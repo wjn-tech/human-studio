@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+*.blend1
+*.blend2
+HumanStudio/08_R4_Tissue/data/edits/
