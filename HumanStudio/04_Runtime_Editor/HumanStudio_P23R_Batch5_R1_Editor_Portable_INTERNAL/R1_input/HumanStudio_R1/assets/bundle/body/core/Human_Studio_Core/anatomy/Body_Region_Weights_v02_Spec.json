@@ -1,0 +1,11 @@
+{
+  "fields": 153,
+  "same_canonical_index": true,
+  "units": "continuous material carrier weights; 0..1",
+  "files": {
+    "prior": "Body_Region_Weights.npz",
+    "registered": "Body_Region_Weights_v02.npz"
+  },
+  "metadata_in": "Body_Anatomy_Constraints.json",
+  "batch5": "Per-control normalized displacement supports, scoped to the immutable canonical geometry; not biomechanics."
+}

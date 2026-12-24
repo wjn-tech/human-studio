@@ -1,0 +1,7 @@
+{
+  "scope": "Diagnostic reciprocal matching only; never force symmetric indices on non-symmetric topology. Engine uses mirrored world-axis fields; original shape asymmetry remains.",
+  "threshold_m": 0.006,
+  "matched": 33284,
+  "vertices": 43642,
+  "unmatched_index": -1
+}

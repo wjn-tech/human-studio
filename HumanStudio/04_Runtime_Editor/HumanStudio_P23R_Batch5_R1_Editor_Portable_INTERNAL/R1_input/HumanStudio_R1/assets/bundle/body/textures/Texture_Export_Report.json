@@ -1,0 +1,949 @@
+{
+  "entriesVerified": 83,
+  "allSHA256Exact": true,
+  "allImageDimensionsExact": true,
+  "canonicalUVHashExact": true,
+  "legacyFaceArchive": [
+    "body/textures/legacy_face_archive/Face_MicroHeight16.png",
+    "body/textures/legacy_face_archive/Face_MicroNormal_OpenGL.png"
+  ],
+  "bodyUV": {
+    "object": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+    "vertices": 43642,
+    "polygons": 54627,
+    "triangles": 86988,
+    "uv_layer": "Body_UV_v14",
+    "uv_hash": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+    "preserved_production_topology_uv": true,
+    "occupied_udim": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "cross_tile_triangles": 0,
+    "method": "Original production polygon/corner data copied to temporary per-tile objects. Integer tile offsets applied only to scratch copies. The deliverable/master input blend was not overwritten."
+  },
+  "entries": [
+    {
+      "file": "body/textures/baked/Body_AO.1001.png",
+      "sha256": "518cd8132ef1d0e6f96db5c18154a051fa29704920b31bf1a2c9a91a8a823887",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1002.png",
+      "sha256": "9ff29407f2f8e7ecee04b88931cdc651f731a89255cfc5bdaf2c73629012f5d9",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1003.png",
+      "sha256": "1723a8210b17774db441339ec05c70a2c7e85b7bb0418c9a206648896a369a64",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1004.png",
+      "sha256": "7abdb94b1cbe8daf1f90af9fbea38b48c9e232791932aa9b6cb4ca2565dcab65",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1005.png",
+      "sha256": "4ae9ca7c0d722d016d514926a2fe9fec555938fe470067a54b9d0a75fda337eb",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1006.png",
+      "sha256": "45626c81eb1b1e933b790677071134db851e24bb7eae9ba47e32f9a0b5c94b7d",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1007.png",
+      "sha256": "6d7c5ccc772b0b43ed954de32f51edd72a29c2f85b19e4836dbecab4067019bb",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1008.png",
+      "sha256": "6d6d1038d31164c69a93f54e1915e2c9b7b1baf5e588c9d3eed1ccac89101378",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1009.png",
+      "sha256": "0785b12037623f2baba89aa10e633495b1f33f2474b8b649927f21b2e6f75fcf",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1010.png",
+      "sha256": "0756a2b6f1648a64a8d9eb6b026342770a0b2121d1ef838a7f9b33cd3e7eb342",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_AO.1011.png",
+      "sha256": "aa03d4323fc93f474fd154a4481936021206cae19af2cba6aff46d670cc5fa45",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1001.png",
+      "sha256": "6a66479ccb65c1e9ab78d2fc7b1527247a90bea307f60b98271aedab608796f1",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1002.png",
+      "sha256": "bd309e533ed4e679be22912b96f2dc0886c37c20fd7d99d42027599621662258",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1003.png",
+      "sha256": "8443c9ec0dd9c0a9941309c3073104f53c5242092a6f4dfc762fc20386b65ab5",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1004.png",
+      "sha256": "c6baa69c13fb309359b823039fd90e45c8b48068a946fa16c696359bb528626e",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1005.png",
+      "sha256": "ca430ab49aebfe456d87ed087a8d8620dfe51bd2ba0d0cf151d33d2f480f9bbe",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1006.png",
+      "sha256": "d9cafa1b9070b3b230cf2a807be5d4c5c7e4a578b3b2bdc7297e886084e01633",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1007.png",
+      "sha256": "b9644bc762185cf55cf5d4ee5b42d49e97f6a43ccf19c54a35f47a899914d171",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1008.png",
+      "sha256": "fd0828e254d9e3f6f40e3bbae8d9256c6591ad8d474e180bf44c3a308718c9f1",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1009.png",
+      "sha256": "fc4d03cef29be7373599fc55852dcadeab0e95bbc28b9e2ffafaf168050e0cb6",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1010.png",
+      "sha256": "5b0b16cf7d54e4be1f25423b319986b8f5dfcbb6d25bbf796a566cd370a18939",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_BakeConfidence.1011.png",
+      "sha256": "10d7cdb8297a4920d3edc614ac3a7979fc62c58793a8f54cea4c79c7346ab9ae",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1001.png",
+      "sha256": "a046cd5369fd0ae0ba1436ddad35762cec115fb0b8c25aece63604bb6eb0fc54",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1002.png",
+      "sha256": "86926aecf5370d96835b6cfe56b3ae4ad9f868f13fa2b19dcfefeb368aaf6f7d",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1003.png",
+      "sha256": "d351b975a3009dc065c14728a5a34c78a93db275c577871bd2ce6b0a16f5844f",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1004.png",
+      "sha256": "a51a4daf6ccdba0692e7cbc6d5483691b09ae3975b9581ed3ab49018096315ad",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1005.png",
+      "sha256": "5ab5c71d36e2d9f285d8716e486d3983418c142ed70eca7f32a35b59ec1ca04e",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1006.png",
+      "sha256": "8d2f9b7e695befc934674c69c34e6ddb64dad018fe141b8e8fe9d04ff2d73745",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1007.png",
+      "sha256": "28c146e808498570c6f53de2f6808fca9861ee60a15742719dec238cdd651716",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1008.png",
+      "sha256": "7985d8c6bd518d55301a4c5dadbc02e1e22a81516f1766b2329e7f51d57fc591",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1009.png",
+      "sha256": "67345bb45b218c935d06a513184463f3eff92e08db120fc503ba7ff18bed7e61",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1010.png",
+      "sha256": "619ecd7bc82e1d62f7d63350cd57546b003167b2d952ee6b94895c8598d59944",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_Displacement_Signed_MM.1011.png",
+      "sha256": "c18d3d14c31b5d57e149feb256c2fdddcc16ffc93a6af12c5206ae437d78d8fe",
+      "sourcePack": "bakes",
+      "resolution": [
+        1024,
+        1024
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1001.png",
+      "sha256": "a1c374cc56d6392b076d52941adb541b37f914634c188c8680a45e6af4ca5970",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1002.png",
+      "sha256": "546a02a62a8414b31ede8871458758c5101e3dde758267c0e0db697163bd0f5b",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1003.png",
+      "sha256": "bbc84c6cac3ac456ca9ed503f65e622d1a51290984d9fc468bc0daccb88fb0fe",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1004.png",
+      "sha256": "943914df23a737ff1d078e2ffc0976727680a4586aad92fa67e65d24080916c8",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1005.png",
+      "sha256": "c6676fc52951f9f1d1bd04989cd9ae8834a31b53a674202fc4daf4e50b66ed59",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1006.png",
+      "sha256": "95cd43ce0aef9cff5bd74a2536714863934114fe74e695b538b8eec896d94f15",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1007.png",
+      "sha256": "b674007636611220139b0345e087f5cc1eb33fb2083044d39265dec42120beee",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1008.png",
+      "sha256": "59f92ff6543b4868eab27c4692ef21da51d53064f10f43e1585651ec2038bee4",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1009.png",
+      "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1010.png",
+      "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/baked/Body_TangentNormal_OpenGL.1011.png",
+      "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+      "sourcePack": "bakes",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1001.png",
+      "sha256": "6e1be9448bb3dd4dee835c74b5a87d34c82a6bafdd824e693aa50f64f21e98c3",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1002.png",
+      "sha256": "150f2ee2cb7e5db079e60284b5331f31681404da3bcd34e13d25a634ac7b3200",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1003.png",
+      "sha256": "d9e83a635608b114c969dd1a7b3ba931e856a39ed1f447fbc853fb046696eb29",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1004.png",
+      "sha256": "4ab058bf993f1ec83b137f2fc6fcbe58a169e46a8217a216e3502d3e9b29a301",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1005.png",
+      "sha256": "4b22755c9227686151719b011b2fffb2f82b80b4a238f333be9fb4b70de68b55",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1006.png",
+      "sha256": "d9bceb5929314f4b7705323035eb55a34662dbbde6e3551ba0620839fca66572",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1007.png",
+      "sha256": "955b81212ebdfa6aa0655d1644b12ac68b0c3f7f2e899b619668f6549dc57e89",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1008.png",
+      "sha256": "f27398c9a9cb06c8f17952f140c4e31015048fdae4971609ad801f06493c10ca",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1009.png",
+      "sha256": "f92ac262a85f3e8af9663ea14b029228448fa2678a98d13f21ae4c2c1a2211df",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1010.png",
+      "sha256": "68e9b8bd62314776b6aa20a480f865bb971ace64af579fee2186399848f7f6a5",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_BaseColor.1011.png",
+      "sha256": "5d80859d9cdc00d0d208860b017510c28d9549c455ac9678e92ed65d0c4656c5",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "sRGB",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1001.png",
+      "sha256": "87eacb3049e258d643d7fbdaf825fb26843c0121bac8ebc4fb7a40f0576416be",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1002.png",
+      "sha256": "c1c8edf8f1378345e233974b95a5ca6d02567c39743b9b3562ae95714240bd69",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1003.png",
+      "sha256": "f66814521c10cc4d437c681aecac7b194bf66b8e7f41d8a3cb88311fd45311e1",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1004.png",
+      "sha256": "6e8b86e5f0ecfa85c35f71b2c07230b88327580d867b144cf8b382b71497f34d",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1005.png",
+      "sha256": "5ccc5e64d0706658bd1447c7977d89126bcebb0259d873f3f4b4154ac3205633",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1006.png",
+      "sha256": "fec401d0146b83c56ff6f218d8702dcec920a443666bcc95e2ddd9adb250153b",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1007.png",
+      "sha256": "c9ddd72962f4f4516c0e8ed38fd00d5f0b0c966bc1b0822019febbe1c927ff7a",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1008.png",
+      "sha256": "bc80a3fcfcfe1e3919380ed7740d8bc277d8d01e33e7f8dd83867306c099abe1",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1009.png",
+      "sha256": "5c06fc1fcd6a07635a95024158b2faae632514b2c390da0da23f0790943e9a28",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1010.png",
+      "sha256": "f8c504bd28b747ee4f78ecd138afb83fcbce6138ab92507db3b8183ac46141e2",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_RegionalMasks.1011.png",
+      "sha256": "0fd56e31475ce25edad336d478cbf4daa05a4ecac547455b43a278b6dcbafb8c",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1001.png",
+      "sha256": "9ab0a82eaa1e1cd1e252672e0919439a83036970827e02c02c7c8c4c38282864",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1002.png",
+      "sha256": "67631211de5ed78536e80e58de2b15eb14fdbad02708bf1ec9f8b7f14299f0ac",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1003.png",
+      "sha256": "8c368a7f3a198f05aa5fad76e38bbdfde4fdaa88c74ffc4310eec9173ec0aa13",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1004.png",
+      "sha256": "d0fca337fa44ad8789a29b4978c59bf76106e8a32cb9417ae107a26025f4a788",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1005.png",
+      "sha256": "210464dcf702f0d03fd428232c420a23ba948551a58b1afdeb1abee7b23ecdd8",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1006.png",
+      "sha256": "c6311ca198e832339e4f7fd57452cb35571d39a2eabc6d304b6b80c7481397c2",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1007.png",
+      "sha256": "b4e8f49aa422aeb2b8e776c1c9d5bdb8415796f2deaf22b5eb91a3e932e8a941",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1008.png",
+      "sha256": "7f711762abe30b9a0f1c791f267a59f5049081606517275d7936f67bdeab2a14",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1009.png",
+      "sha256": "de8ef3ed8b5a21d18723408ecefe38164e19ab7201459f57b0e57e171d760a0c",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1010.png",
+      "sha256": "814cf49eae06be457d97983e9febcc55d6ab001c699043dbea380ba5a3398ba4",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/master/Body_Roughness.1011.png",
+      "sha256": "ecbc47c24bb60f6a90f546ebb51f1f9c7dafd4fcf6d78c2572d77db37cf9f3f3",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/procedural/Body_MicroHeight16.png",
+      "sha256": "3a49d368fc7f6422c1e0d1937ffe5650f83adf0fb9eb33675f2fed5becb54d6b",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/procedural/Body_MicroNormal_OpenGL.png",
+      "sha256": "bed8d132894c22c727735572963ff58d3929955db0623fee4787ff12d00f9f82",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/legacy_face_archive/Face_MicroHeight16.png",
+      "sha256": "9a70604b7fcdfc306cf54eb418fe7f00936961438b9620cd45a5c22f31493ae3",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "archived only; NOT assigned to new head"
+    },
+    {
+      "file": "body/textures/legacy_face_archive/Face_MicroNormal_OpenGL.png",
+      "sha256": "4e070e2aa9835c2279700d9a40b1800009011d3d1332a9e18ca60d0e8b1e2557",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "archived only; NOT assigned to new head"
+    },
+    {
+      "file": "body/textures/procedural/PalmSole_MicroHeight16.png",
+      "sha256": "6414ef9ffb98ae08c8517bdd94227bbb4b23270de6807f0a51492aa8f0729e7d",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    },
+    {
+      "file": "body/textures/procedural/PalmSole_MicroNormal_OpenGL.png",
+      "sha256": "3d0eb5e74df2ef91cabcbd726f6f220dd3580de26165725e6d1715bdb40c29c9",
+      "sourcePack": "surface",
+      "resolution": [
+        2048,
+        2048
+      ],
+      "colorspace": "Non-Color",
+      "use": "body only, original UV or procedural micro tile"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+ "B3_LongUpperArm_ShortForearm":{"upper_arm_length":0.66,"forearm_length":-0.54,"elbow_contour":0.36},
+ "B3_ShortUpperArm_LongForearm":{"upper_arm_length":-0.62,"forearm_length":0.67,"elbow_contour":-0.40},
+ "B3_RebalancedArm_WithPriorWidth":{"upper_arm_length":0.36,"forearm_length":0.45,"shoulder_width":0.44,"arm_length":-0.24},
+ "B3_ArmLeg_Mixed":{"upper_arm_length":-0.4,"forearm_length":0.58,"thigh_length":0.52,"calf_length":-0.30},
+ "B3_LongThigh_ShortCalf":{"thigh_length":0.72,"calf_length":-0.62,"knee_contour":0.38},
+ "B3_ShortThigh_LongCalf":{"thigh_length":-0.63,"calf_length":0.70,"knee_contour":-0.42},
+ "B3_LegSegments_WithGirth":{"thigh_length":0.49,"calf_length":0.48,"thigh_circ":0.39,"calf_circ":0.35},
+ "B3_CompactLeg_StableFloor":{"thigh_length":-0.58,"calf_length":-0.51,"leg_length":0.26,"knee_contour":0.49}
+}

@@ -1,0 +1,342 @@
+{
+  "status": "STATIC_QA_PASS_PENDING_ART_REVIEW",
+  "sourcesBefore": {
+    "Female_Head_Canonical_V2_UV_Refined.blend": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+    "Female_Parametric_Master_P23M.blend": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818"
+  },
+  "sourcesAfter": {
+    "Female_Head_Canonical_V2_UV_Refined.blend": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+    "Female_Parametric_Master_P23M.blend": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818"
+  },
+  "protectedMeshAndUVExact": true,
+  "protected": {
+    "Brow_L | source eyebrow relief (not canonical skin)": {
+      "vertices": 4218,
+      "faces": 3842,
+      "positionsSHA": "24e0d22cdc4336d250f3269213ba9ba18cbd02ce3acde8533aa565909ea480e1",
+      "topologySHA": "c993f2b5910b5ef75011fd2b83878e9d2ee3eb699a1fed6bbaddcf3569fd1f3c",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Brow_R | source eyebrow relief (not canonical skin)": {
+      "vertices": 4208,
+      "faces": 3835,
+      "positionsSHA": "1109a03216e26e134e6a42a276d6d1bfb502397c1394d0d0847a04621d9462b9",
+      "topologySHA": "772bc5b3212be03e449a2453a504a6d24aa53fd4d860659c45b3040c9766f4a7",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Eye_L lower | source lash relief (review)": {
+      "vertices": 1109,
+      "faces": 798,
+      "positionsSHA": "2e6a6ee982026bf11f320a3691ea40b8097e2d9909dc135a998f258732ce604b",
+      "topologySHA": "38d9fb3199de7b65a853d230e5fe65166121a407cbe9c3c0ff7edbd253ce65a9",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Eye_L upper | source lash relief (review)": {
+      "vertices": 1845,
+      "faces": 1325,
+      "positionsSHA": "cb08ef73de1001b103875102b3c4ba88f3e855803d939ffb961909fa14b1d941",
+      "topologySHA": "bf4edb0738b03aa6095f7fed778d87dbcde830f0e6344622bcc1b95a514b52dc",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Eye_R lower | source lash relief (review)": {
+      "vertices": 1107,
+      "faces": 777,
+      "positionsSHA": "da141c8f7ba7fae4d608532c0e4b69e7486288a0d18696a30576ef98374113ed",
+      "topologySHA": "baab30c84c8037d7c40064fcc9417e8e1967ac17419430d0527f8bb4c6fa322d",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Eye_R upper | source lash relief (review)": {
+      "vertices": 1935,
+      "faces": 1404,
+      "positionsSHA": "70ad3e9596d7bb52c00605c5fcdb9e0d9b52071ba466bfd071f76a2b34945648",
+      "topologySHA": "3e5293e0db828f23431b6a297ef80ac853f8b3e79fc03a08481c2f3a91ba00c1",
+      "uvSHA": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "Head Art Master V2 | working | no sculpt edits": {
+      "vertices": 247649,
+      "faces": 496086,
+      "positionsSHA": "c1a296e40300549807e6445de6af10fb8ba441b5226512a884518f82fb1d1aa2",
+      "topologySHA": "40d73607a07c45dd3ba2e3f3978c7b44bb8d27463b979443c63135cf27508f4d",
+      "uvSHA": "966382ced48b412bf86df8b5539346e2b3078b55a3f3b9b28852242a8e5566c3"
+    },
+    "Head Canonical V2 | candidate | source-first": {
+      "vertices": 19740,
+      "faces": 19710,
+      "positionsSHA": "cdd942c051a5cc33e0a625fbe4c091a7acba7d37a0f6658f7044ce8e6dabfa20",
+      "topologySHA": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+      "uvSHA": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528"
+    },
+    "V2 ORIGINAL | raw GLB | do not modify": {
+      "vertices": 301687,
+      "faces": 496086,
+      "positionsSHA": "e0b798efd347993cd9a92b324d1812f60e0a5813b9717628f2e92f03941e9dc5",
+      "topologySHA": "bebcf98a84eac87cc9772b519e8360a0a138c495d5d1e10837de25e245a6ed30",
+      "uvSHA": "966382ced48b412bf86df8b5539346e2b3078b55a3f3b9b28852242a8e5566c3"
+    }
+  },
+  "eyes": {
+    "L": {
+      "center_world_m": [
+        0.028866451470784354,
+        -0.05690078511807583,
+        1.600253479381595
+      ],
+      "radius_mm": 11.47434196472168,
+      "fit_cost": 4.990477416645863,
+      "optimizer_converged": false,
+      "optimizer_stop": "Maximum number of iterations has been exceeded.",
+      "old_globe_radius_mm": 16.599999697768144,
+      "globe_vertices": 6146,
+      "globe_faces": 6240,
+      "globe_material_face_counts": {
+        "HS V2 | warm neutral sclera": 5088,
+        "HS V2 | procedural chestnut radial iris": 672,
+        "HS V2 | dark pupil": 480
+      },
+      "lining_vertices": 432,
+      "lining_faces": 324,
+      "existing_inner_rim_to_sphere_clearance_mm": {
+        "min": 0.1545499438742013,
+        "median": 0.7266219773439033,
+        "max": 3.6329312938020806
+      },
+      "spherical_skin_clearance_mm": 0.15000000000000036,
+      "spherical_liner_clearance_mm": 0.05348434448242223,
+      "actual_contact_distance_mm": {
+        "min": 0.10518857836723328,
+        "median": 0.10897829756140709,
+        "max": 0.11379394680261612
+      },
+      "canonical_rim_seam_max_mm": 0.0,
+      "canonical_lining_overlap_pairs_total": 0,
+      "canonical_lining_overlap_nonboundary_pairs": 0,
+      "rotations": [
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.71496911501157e-05,
+          "contact_distance_mm_max": 0.11379394680261612
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7136279624003805e-05,
+          "contact_distance_mm_max": 0.11353950947523117
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.717002131433446e-05,
+          "contact_distance_mm_max": 0.11406634747982025
+        },
+        {
+          "yaw_deg": 0,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.760852321401444e-05,
+          "contact_distance_mm_max": 0.11437297612428665
+        },
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.608476412355401e-05,
+          "contact_distance_mm_max": 0.11465727537870407
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.760065069715381e-05,
+          "contact_distance_mm_max": 0.11454721540212631
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.597393259293426e-05,
+          "contact_distance_mm_max": 0.11406175792217255
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7613383333432466e-05,
+          "contact_distance_mm_max": 0.11431146413087845
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.602765808987442e-05,
+          "contact_distance_mm_max": 0.11438112705945969
+        }
+      ],
+      "iris_diameter_approx_mm": 10.59652297998958,
+      "pupil_diameter_approx_mm": 4.221441403605532,
+      "neutral_rotation_quaternion": [
+        0.9946754574775696,
+        0.10305683314800262,
+        0.0,
+        0.0
+      ]
+    },
+    "R": {
+      "center_world_m": [
+        -0.02925318650932378,
+        -0.05690288730683854,
+        1.6002722780856689
+      ],
+      "radius_mm": 11.434429740905761,
+      "fit_cost": 5.032313739178091,
+      "optimizer_converged": false,
+      "optimizer_stop": "Maximum number of iterations has been exceeded.",
+      "old_globe_radius_mm": 16.600000122331224,
+      "globe_vertices": 6146,
+      "globe_faces": 6240,
+      "globe_material_face_counts": {
+        "HS V2 | warm neutral sclera": 5088,
+        "HS V2 | procedural chestnut radial iris": 672,
+        "HS V2 | dark pupil": 480
+      },
+      "lining_vertices": 432,
+      "lining_faces": 324,
+      "existing_inner_rim_to_sphere_clearance_mm": {
+        "min": 0.1516231540719275,
+        "median": 0.8018996500981794,
+        "max": 2.837810829832099
+      },
+      "spherical_skin_clearance_mm": 0.15000000000000036,
+      "spherical_liner_clearance_mm": 0.05373420715332067,
+      "actual_contact_distance_mm": {
+        "min": 0.10535867512226105,
+        "median": 0.10871987789869308,
+        "max": 0.11365760862827301
+      },
+      "canonical_rim_seam_max_mm": 0.0,
+      "canonical_lining_overlap_pairs_total": 0,
+      "canonical_lining_overlap_nonboundary_pairs": 0,
+      "rotations": [
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7009159508680796e-05,
+          "contact_distance_mm_max": 0.11365760862827301
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.6933252524871136e-05,
+          "contact_distance_mm_max": 0.1143987774848938
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": 0,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.687254183150969e-05,
+          "contact_distance_mm_max": 0.11411773413419724
+        },
+        {
+          "yaw_deg": 0,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7205522150383104e-05,
+          "contact_distance_mm_max": 0.11421705037355423
+        },
+        {
+          "yaw_deg": 0,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7186653467766746e-05,
+          "contact_distance_mm_max": 0.11389213800430298
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.718360409190382e-05,
+          "contact_distance_mm_max": 0.11398456245660782
+        },
+        {
+          "yaw_deg": -15,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.696186202008846e-05,
+          "contact_distance_mm_max": 0.11373461037874222
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": -10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.7163511463897976e-05,
+          "contact_distance_mm_max": 0.1140080988407135
+        },
+        {
+          "yaw_deg": 15,
+          "pitch_deg": 10,
+          "canonical_overlap_pairs": 0,
+          "lining_overlap_pairs": 0,
+          "lash_overlap_pairs": 0,
+          "max_radius_excess_mm": 5.6874650326221854e-05,
+          "contact_distance_mm_max": 0.1133662611246109
+        }
+      ],
+      "iris_diameter_approx_mm": 10.559664151993326,
+      "pupil_diameter_approx_mm": 4.206757588651741,
+      "neutral_rotation_quaternion": [
+        0.9945576190948486,
+        0.10418783873319626,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "outputCollection": "HS_V2_Eyes",
+  "capsPolicy": "Hide Eye_L/R PREVIEW CAP in integration scene; source backup unchanged; nostril caps not touched",
+  "license": "Existing internal-only P2.3M procedural globe + locally authored liner; no newly imported third-party asset",
+  "limitations": [
+    "Static spherical surface and separate inner lining. Not eyelid blink, wetline/refraction simulation, final ocular shader, or production rig.",
+    "Horizontal axes parallel, neutral pitch aligns source aperture centers; artist review required.",
+    "Medial tear corner included as liner region, not independently anatomically validated caruncle asset.",
+    "Only sampled eye rotations verified; full eyelid animation and eye/head morph interaction deferred."
+  ]
+}

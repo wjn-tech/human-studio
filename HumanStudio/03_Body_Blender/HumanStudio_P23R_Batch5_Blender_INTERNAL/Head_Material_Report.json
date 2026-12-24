@@ -1,0 +1,384 @@
+{
+  "status": "P2.3R Batch4 internal material and semantic candidate; manual art approval pending",
+  "geometry": {
+    "v": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+    "topology": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+    "vertex_count": 19740,
+    "face_count": 19710,
+    "corner_count": 78302,
+    "uv": {
+      "HS_Head_V2_CandidateUV": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "HS_Head_V2_V10_Backup": "445527d988c91f08b6714a043eea9ca65bffc357a19f701ffc8fdacbc9141df1"
+    },
+    "active_uv": "HS_Head_V2_CandidateUV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "body": {
+    "v": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+    "topology": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+    "vertex_count": 43642,
+    "face_count": 54627,
+    "corner_count": 196242,
+    "uv": {
+      "Body_UV_v14": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a"
+    },
+    "active_uv": "Body_UV_v14",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "neck": {
+    "v": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a",
+    "topology": "1688d252edd4ac436d81bc54c3fa3ceab28730a9d511f342fa87597739a84064",
+    "vertex_count": 1304,
+    "face_count": 2144,
+    "corner_count": 6432,
+    "uv": {
+      "V2_Neck_Collar_UV": "be732895727b65a212daed1b0bff974d136d68a21de6056dbce8d1d64bf3e728"
+    },
+    "active_uv": "V2_Neck_Collar_UV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "protected_asset_checks": true,
+  "default_skin": {
+    "body": "HS_Skin_Body",
+    "head_and_bridge_shared": "HS_Skin_Head",
+    "actual_shared_node_group": "Human Studio Skin Master V1.0",
+    "body_and_head_group_identical": true,
+    "material_lab_named_master": "HS_SKIN_MASTER",
+    "parameters": {
+      "Skin Tint": {
+        "body": [
+          0.5457244515419006,
+          0.28744083642959595,
+          0.20863686501979828,
+          1.0
+        ],
+        "head": [
+          0.5457244515419006,
+          0.28744083642959595,
+          0.20863686501979828,
+          1.0
+        ],
+        "equal": true
+      },
+      "Roughness Bias": {
+        "body": 0.0,
+        "head": 0.0,
+        "equal": true
+      },
+      "Scatter Strength": {
+        "body": 0.11500000208616257,
+        "head": 0.11500000208616257,
+        "equal": true
+      },
+      "Detail Strength": {
+        "body": 1.0,
+        "head": 1.0,
+        "equal": true
+      },
+      "Pore Scale": {
+        "body": 1.0,
+        "head": 1.0,
+        "equal": true
+      },
+      "Pore Diameter": {
+        "body": 0.11500000208616257,
+        "head": 0.11500000208616257,
+        "equal": true
+      },
+      "Pore Depth M": {
+        "body": 5.500000042957254e-05,
+        "head": 5.500000042957254e-05,
+        "equal": true
+      },
+      "Macro Normal Strength": {
+        "body": 0.0,
+        "head": 0.0,
+        "equal": true
+      }
+    },
+    "node_architecture": "Original P2.3M metrical base-color, roughness, SSS, micro-normal, separate optional macro V2 normal decode; no old face map, photo or displacement data linked"
+  },
+  "source_derived_normal_default": false,
+  "optional_internal_normal": {
+    "status": "V2 source-derived tangent normal attached only under explicit internal-review gate",
+    "geometry_uv_unchanged": true,
+    "body_shader_unchanged": true,
+    "body_attrs_unchanged": true,
+    "shared_p23m_skin_master_unchanged": true,
+    "head_and_bridge_same_material": true,
+    "packed_image": "Head_V2_Normal_OpenGL.png",
+    "map_sha256": "2e3a1051224c58c9619ef8a3431df9d171d94324f7f9573a981a90268943d5d2",
+    "gate_descriptor": {
+      "map_sha256": "2e3a1051224c58c9619ef8a3431df9d171d94324f7f9573a981a90268943d5d2",
+      "target_topology_sha256": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+      "target_position_sha256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+      "target_uv_sha256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "uv_layer": "HS_Head_V2_CandidateUV",
+      "encoding": "tangent_space_normal_rgb",
+      "color_space": "Non-Color",
+      "gate": "approved_for_internal_material_review",
+      "assets_only": true,
+      "resolution": [
+        1024,
+        1024
+      ],
+      "coverage_hits": 0.9736898079084353,
+      "trusted_coverage": 0.8310453655718338
+    },
+    "macro_normal_strength": 0.25,
+    "macro_normal_weights_head_zero_on_rim": true,
+    "macro_normal_weights_bridge_all_zero": true,
+    "effective_uv_layer": "HS_Head_V2_CandidateUV",
+    "old_face_bake_assigned": false,
+    "displacement_applied": false,
+    "license": "internal-only; asset source commercial use not established"
+  },
+  "source_bake": {
+    "res": 1024,
+    "atlas": "HS_Head_V2_CandidateUV",
+    "uv_sha256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+    "source_material": "Material_0",
+    "source_base_color_node": "Image Texture",
+    "source_base_color_image": "Image_0",
+    "candidate_overlap_sampled": 0,
+    "covered": 695814,
+    "valid_hits": 677507,
+    "trusted_gt_60": 578253,
+    "zones": {
+      "neck_below_1.530": {
+        "texels": 113010,
+        "hits": 97767,
+        "trusted": 16785
+      },
+      "aperture_proximity_above_neck": {
+        "texels": 10085,
+        "hits": 9012,
+        "trusted": 3480
+      },
+      "rest_of_chart": {
+        "texels": 572719,
+        "hits": 570728,
+        "trusted": 557988
+      }
+    },
+    "raw_abs_signed_distance_mm_p50_90_99": [
+      0.03648160398006439,
+      1.6422126531600965,
+      7.126176424026476
+    ],
+    "normal_open_gl": "MikkTSpace target tangents, OpenGL +Y, normalized raw source triangle geometric normals confidence blended to neutral. Winding checked via positive dot. Not selected-to-active Cycles.",
+    "displacement": "diagnostic only, 0.5 + signed_m/0.004 (+ outward), zeros for unreliable and above 2mm",
+    "basecolor": "INTERNAL ONLY, provenance unverified, no commercial hook. Alpha indicates projection confidence above .04, not skin transparency.",
+    "normalization_gate": "Boundary vertex distance smoothstep 1.4-6 mm; neck height fade 1.497-1.530m; reject distance >8mm or source/target dot <.48; trust tapers .53-.90 dot and 1.3-3.8mm; padding into unoccupied texels only.",
+    "wall_sec": 230.3970501422882,
+    "head_basis_sha256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+    "head_ordered_topology_sha256": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+    "file_sha256": {
+      "Head_V2_BakeConfidence.png": "6512f919b8a7b729a4ed313e50b12c81072ff4df043c77769b8ce8fdae09f299",
+      "Head_V2_Displacement_Diagnostic.png": "09bb852175671a5d6b550261dbe01d226b72121955eaef4137d61431e8c22f0b",
+      "Head_V2_Normal_OpenGL.png": "2e3a1051224c58c9619ef8a3431df9d171d94324f7f9573a981a90268943d5d2",
+      "Head_V2_Source_BaseColor_INTERNAL.png": "9b3409f870ecfcb341fea6fe5bb93a46649464c89e693d316432b3643f8ad047"
+    },
+    "proof_sha256": {
+      "Head_V2_Atlas_QA.jpg": "b40aa27432ba133c3a9fa4c857eda112011710bf11f300ef486a6dab848441ff",
+      "Review_Head_Atlas_023.png": "ec98d0ea2a76845e0886f8ac740ace4070208beb4fc3d1f041e0b8f496da34bc",
+      "Review_Head_Procedural_Clay.png": "24369eb8fd2e6ef5d5db0b92a725ce355984a8a8bf81e1bfd6e46eb439878eb1",
+      "Eye_Source_Internal.png": "fa3e0fdb90bdda01b9fb8e6622f315c81aeee3d21e3927a9f2a0d1c82796eb91"
+    },
+    "proof_comparison": {
+      "strength": 0.23,
+      "dimensions_px": [
+        420,
+        520
+      ],
+      "mean_abs_rgb_8bit_levels": 0.13013125763125763,
+      "geometry": "isolated canonical clay, other modules hidden; evaluation aid only"
+    },
+    "resolution_scope": "1K single atlas actual full bake; 2K not run"
+  },
+  "optic": {
+    "status": "static optical material prototype, art approval pending",
+    "new_original_images": [
+      "Iris_V2_blue_gray.png",
+      "Iris_V2_hazel_brown.png"
+    ],
+    "iris_variant_default": 0.0,
+    "iris_palette": "blue-gray",
+    "source_iris_color_observed": "Original internal projection shows pale icy blue. Authored rather than copied map.",
+    "geometry_uv_exact": true,
+    "assignments": {
+      "Eye_R upper | source lash relief (review)": [
+        "HS V2 | Natural eyelash fibers"
+      ],
+      "Eye_R lower | source lash relief (review)": [
+        "HS V2 | Natural eyelash fibers"
+      ],
+      "Eye_L upper | source lash relief (review)": [
+        "HS V2 | Natural eyelash fibers"
+      ],
+      "Eye_L lower | source lash relief (review)": [
+        "HS V2 | Natural eyelash fibers"
+      ],
+      "Brow_R | source eyebrow relief (not canonical skin)": [
+        "HS V2 | Natural eyebrow fibers"
+      ],
+      "Brow_L | source eyebrow relief (not canonical skin)": [
+        "HS V2 | Natural eyebrow fibers"
+      ],
+      "HS_V2_Eye_L | independent globe": [
+        "HS V2 | Optical sclera",
+        "HS V2 | Optical iris",
+        "HS V2 | Optical pupil"
+      ],
+      "HS_V2_LidInner_L | contact lining": [
+        "HS V2 | Lid margin transition",
+        "HS V2 | Wet conjunctiva",
+        "HS V2 | Lacrimal caruncle"
+      ],
+      "HS_V2_Eye_R | independent globe": [
+        "HS V2 | Optical sclera",
+        "HS V2 | Optical iris",
+        "HS V2 | Optical pupil"
+      ],
+      "HS_V2_LidInner_R | contact lining": [
+        "HS V2 | Lid margin transition",
+        "HS V2 | Wet conjunctiva",
+        "HS V2 | Lacrimal caruncle"
+      ],
+      "V2 | inner lips and oral vestibule": [
+        "HS V2 | Oral lining"
+      ],
+      "V2 | Gingiva upper": [
+        "HS V2 | Gingiva"
+      ],
+      "V2 | Gingiva lower": [
+        "HS V2 | Gingiva"
+      ],
+      "V2 | Nasal vestibule L": [
+        "HS V2 | Nasal inner tissue"
+      ],
+      "V2 | Nasal vestibule R": [
+        "HS V2 | Nasal inner tissue"
+      ]
+    },
+    "old_tooth_tongue_optics_retained": true,
+    "limitations": "Single-surface globe approximation with coating. No separate optical cornea, tear film geometry or animation. Existing review eyebrow/lash source relief retained; materials only."
+  },
+  "material_lab": {
+    "modes": [
+      {
+        "mode": "SKIN",
+        "status": "PASS"
+      },
+      {
+        "mode": "CLAY",
+        "status": "PASS"
+      },
+      {
+        "mode": "BASE_COLOR",
+        "status": "PASS"
+      },
+      {
+        "mode": "NORMAL",
+        "status": "PASS"
+      },
+      {
+        "mode": "ROUGHNESS",
+        "status": "PASS"
+      },
+      {
+        "mode": "SSS",
+        "status": "PASS"
+      },
+      {
+        "mode": "MASK",
+        "status": "PASS"
+      },
+      {
+        "mode": "UV",
+        "status": "PASS"
+      }
+    ],
+    "all_modes_passed": true,
+    "reset_material_slots_exact": true,
+    "mesh_geometry_uv_exact": true,
+    "scene_mesh_count": 47,
+    "shared_skin_master": true
+  },
+  "stage_scope": "No facial Morph, skeleton, animation or clothing. Current facial semantic fields only."
+}

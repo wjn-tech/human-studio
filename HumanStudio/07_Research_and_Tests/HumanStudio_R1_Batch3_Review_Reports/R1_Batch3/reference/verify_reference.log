@@ -1,0 +1,27 @@
+{
+  "pass": true,
+  "total": 578,
+  "accepted": 486,
+  "rejected": 92,
+  "verified_payloads": 972,
+  "verified_source_files": 59,
+  "counts": {
+    "neutral/accepted": 1,
+    "reset/accepted": 1,
+    "single/accepted": 276,
+    "legal_combination_candidate/accepted": 128,
+    "targeted_combination/accepted": 13,
+    "asymmetry/accepted": 17,
+    "asymmetry_cancel/accepted": 17,
+    "rejection_candidate/rejected": 80,
+    "invalid_input/rejected": 6,
+    "dimension_solve/accepted": 27,
+    "dimension_solve_coupled/accepted": 6,
+    "dimension_rejection/rejected": 6
+  },
+  "max_body_encoding_roundoff_m": 3.7251557394313295e-09,
+  "max_nail_encoding_roundoff_m": 3.724694788709293e-09,
+  "max_neck_gap_m": 0.0,
+  "max_reference_target_error_mm": 0.21000000000004349,
+  "missing_measurement_values": 0
+}

@@ -1,0 +1,109 @@
+{
+  "implementation": "Exact upstream src/character/morph.js:morph, src/math/mesh.js:normals,topology",
+  "source": "Human Studio native sampled body engine basis (positive/negative endpoints ±0.5), Y-up mapped; true nonlinear original engine remains authoritative",
+  "tests": [
+    {
+      "param": "shoulder_width",
+      "value": -0.5,
+      "max_mm": 0,
+      "rms_mm": 0,
+      "native_reference": "shoulder_width_neg",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "shoulder_width",
+      "value": 0.5,
+      "max_mm": 0,
+      "rms_mm": 0,
+      "native_reference": "shoulder_width_pos",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "shoulder_width",
+      "value": 0.25,
+      "max_mm": 0.000029802322387695312,
+      "rms_mm": 0.0000012699815783396608,
+      "native_reference": "shoulder_width_mid",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "waist",
+      "value": -0.5,
+      "max_mm": 1.1641532182693481e-7,
+      "rms_mm": 2.0086254469225086e-9,
+      "native_reference": "waist_neg",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "waist",
+      "value": 0.5,
+      "max_mm": 2.3283064365386963e-7,
+      "rms_mm": 2.6734323997753786e-9,
+      "native_reference": "waist_pos",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "waist",
+      "value": 0.25,
+      "max_mm": 0.00001501712528671799,
+      "rms_mm": 9.2206211225562e-7,
+      "native_reference": "waist_mid",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "leg_length",
+      "value": -0.5,
+      "max_mm": 0,
+      "rms_mm": 0,
+      "native_reference": "leg_length_neg",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "leg_length",
+      "value": 0.5,
+      "max_mm": 0,
+      "rms_mm": 0,
+      "native_reference": "leg_length_pos",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "leg_length",
+      "value": 0.25,
+      "max_mm": 0.00011920928955078125,
+      "rms_mm": 0.00003344768665327246,
+      "native_reference": "leg_length_mid",
+      "finite": true,
+      "count": 43642
+    },
+    {
+      "param": "combination",
+      "value": {
+        "shoulder_width": 0.35,
+        "waist": -0.3,
+        "leg_length": 0.25
+      },
+      "max_mm": 0.00013328003749250113,
+      "rms_mm": 0.00004005389665202418,
+      "note": "sampled sparse approximation to nonlinear engine, not equivalent to original combination solver"
+    }
+  ],
+  "neutral_reset": {
+    "max_mm": 0,
+    "rms_mm": 0
+  },
+  "passed_endpoints": 6,
+  "native_body_vertices": 43642,
+  "native_head_vertices": 19740,
+  "body_normals_all_finite": true,
+  "head_normals_all_finite": true,
+  "body_adjacency_offsets": 43643,
+  "head_adjacency_offsets": 19741
+}

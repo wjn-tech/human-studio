@@ -1,0 +1,33 @@
+{
+  "status": "internal geometric cavity only, no medical airway",
+  "sides": [
+    {
+      "side": "L",
+      "rim_match_mm": 0.0,
+      "candidate_pairs": 0,
+      "deep_pairs": 0,
+      "self_candidates": 0,
+      "parameters": {
+        "forward": -0.002,
+        "up": 0.006,
+        "side_bias": 0,
+        "small": 0.76,
+        "planar": 1.0
+      }
+    },
+    {
+      "side": "R",
+      "rim_match_mm": 0.0,
+      "candidate_pairs": 0,
+      "deep_pairs": 0,
+      "self_candidates": 0,
+      "parameters": {
+        "forward": 0.002,
+        "up": 0.004,
+        "side_bias": -0.001,
+        "small": 0.76,
+        "planar": 0.3
+      }
+    }
+  ]
+}

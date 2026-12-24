@@ -1,0 +1,39 @@
+{
+  "head": {
+    "self_candidates": 0,
+    "normal_direction_reversal": 0,
+    "degenerate": 0,
+    "min_triangle_area_ratio": 0.8176692178027558
+  },
+  "collar": {
+    "self_candidates": 0,
+    "normal_direction_reversal": 0,
+    "degenerate": 0,
+    "min_triangle_area_ratio": 0.9934161140122292
+  },
+  "cross": {
+    "head_body": 0,
+    "head_collar_away": 0,
+    "body_collar_away": 0
+  },
+  "gaps_mm": {
+    "head": 0.0,
+    "body": 0.0
+  },
+  "max_head_delta_mm": 0.18760712612910094,
+  "max_collar_delta_mm": 0.11447523866825028,
+  "changed_head_vertices": 2315,
+  "all_other_mesh_coordinates_exact": true,
+  "all_mesh_topology_UV_exact": true,
+  "face_front_exact": true,
+  "normal_sync": {
+    "body": {
+      "median_deg": 0.0009598966949734967,
+      "max_deg": 0.026715937197016638
+    },
+    "head": {
+      "median_deg": 0.0007246296768070379,
+      "max_deg": 0.007079174665201874
+    }
+  }
+}

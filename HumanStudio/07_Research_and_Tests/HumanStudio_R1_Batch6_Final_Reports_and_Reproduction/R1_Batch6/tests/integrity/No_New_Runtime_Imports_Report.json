@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "modules": [
+    {
+      "path": "R1_Batch3/runtime/normals/index.mjs",
+      "importsBefore": [
+        "../frozen-mesh.mjs"
+      ],
+      "importsAfter": [
+        "../frozen-mesh.mjs"
+      ],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch4/adapters/humanoit/render/index.mjs",
+      "importsBefore": [
+        "./upstream/src/math/mesh.js",
+        "./upstream/src/studio/rig-light.js",
+        "./upstream/src/studio/softbox.js",
+        "./upstream/src/studio/wire.js",
+        "three"
+      ],
+      "importsAfter": [
+        "./upstream/src/math/mesh.js",
+        "./upstream/src/studio/rig-light.js",
+        "./upstream/src/studio/softbox.js",
+        "./upstream/src/studio/wire.js",
+        "three"
+      ],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch4/assembly/component-catalog.mjs",
+      "importsBefore": [
+        "./r1-loader/asset-loader.mjs"
+      ],
+      "importsAfter": [
+        "./r1-loader/asset-loader.mjs"
+      ],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch4/assembly/r1-loader/asset-loader.mjs",
+      "importsBefore": [],
+      "importsAfter": [],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch5/editor/app.mjs",
+      "importsBefore": [
+        "./body-panel.mjs",
+        "./controller.mjs",
+        "./export-current.mjs",
+        "./inspector.mjs",
+        "./viewport.mjs",
+        "/R1_Batch3/runtime/body-runtime.mjs",
+        "/R1_Batch3/runtime/body-worker-client.mjs",
+        "/R1_Batch3/runtime/parameters/index.mjs",
+        "/R1_Batch4/assembly/character-assembly.mjs",
+        "/R1_Batch4/assembly/component-catalog.mjs"
+      ],
+      "importsAfter": [
+        "./body-panel.mjs",
+        "./controller.mjs",
+        "./export-current.mjs",
+        "./inspector.mjs",
+        "./viewport.mjs",
+        "/R1_Batch3/runtime/body-runtime.mjs",
+        "/R1_Batch3/runtime/body-worker-client.mjs",
+        "/R1_Batch3/runtime/parameters/index.mjs",
+        "/R1_Batch4/assembly/character-assembly.mjs",
+        "/R1_Batch4/assembly/component-catalog.mjs"
+      ],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch5/editor/body-panel.mjs",
+      "importsBefore": [],
+      "importsAfter": [],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch5/editor/controller.mjs",
+      "importsBefore": [
+        "../../R1_Batch3/runtime/parameters/index.mjs",
+        "./quick-quality.mjs"
+      ],
+      "importsAfter": [
+        "../../R1_Batch3/runtime/parameters/index.mjs",
+        "./quick-quality.mjs"
+      ],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch5/editor/inspector.mjs",
+      "importsBefore": [],
+      "importsAfter": [],
+      "addedImports": []
+    },
+    {
+      "path": "R1_Batch5/editor/viewport.mjs",
+      "importsBefore": [
+        "../../R1_Batch4/adapters/humanoit/render/index.mjs",
+        "three/addons/controls/OrbitControls.js"
+      ],
+      "importsAfter": [
+        "../../R1_Batch4/adapters/humanoit/render/index.mjs",
+        "three/addons/controls/OrbitControls.js"
+      ],
+      "addedImports": []
+    }
+  ],
+  "noNewImportSpecifiers": true
+}

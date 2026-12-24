@@ -1,0 +1,27 @@
+{
+  "objectName": "HandNailPlate_R_04",
+  "vertexCount": 866,
+  "faceCount": 1728,
+  "cornerCount": 5184,
+  "triangleCount": 1728,
+  "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+  "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+  "dataDomains": {
+    "positions": "vertex xyz f32 LE",
+    "faceCounts": "face u32 LE",
+    "cornerIndices": "corner u32 LE",
+    "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+    "normals": "vertex xyz f32 LE",
+    "cornerNormals": "corner xyz f32 LE",
+    "tangents": "corner xyzw f32 LE (w bitangent sign)",
+    "triangles": "triangle vertices u32 LE",
+    "triangleCorners": "triangle corner indices u32 LE"
+  },
+  "uvLayer": "Nail_Planar",
+  "materials": [
+    "Nail | natural neutral / editable PBR",
+    "Nail | subtle clean free edge"
+  ],
+  "attributes": {},
+  "vertexGroupCount": 0
+}

@@ -1,0 +1,103 @@
+{
+  "vertexCount": 271,
+  "faceCount": 486,
+  "cornerCount": 1458,
+  "signature": "eb64c2e515b738a530e76fe019fd2f55ea4419e4767d534e7d5f07a9ee8093e6",
+  "triangleCount": 486,
+  "objectName": "V2 | Nasal vestibule L",
+  "role": "nasal-vestibule",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Nasal inner tissue"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "c9ebd86b516735986497f57e31050363d58a07327af99493ff35fd6d420177dd",
+  "topologySignature": "eb64c2e515b738a530e76fe019fd2f55ea4419e4767d534e7d5f07a9ee8093e6",
+  "activeUVSHA256": null,
+  "normalSHA256": "a83da256654f8b076ea08ea4ff5b4ca45387fec2ffcd831c7cb8b4add993b0e9",
+  "cornerNormalsSHA256": "7c8fb37eb55894102f284f3439c3075aa020227ab32d5671185c3c8c64078f02",
+  "edgeCount": 756,
+  "edgeFiles": {
+    "indices": "meshes/v2.nasal.l/edgeIndices.u32le",
+    "seams": "meshes/v2.nasal.l/edgeSeams.u8",
+    "sharp": "meshes/v2.nasal.l/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

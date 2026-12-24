@@ -1,0 +1,57 @@
+parity 50 failures 0 elapsed sec 2.3
+parity 100 failures 0 elapsed sec 4.2
+parity 150 failures 0 elapsed sec 6.1
+parity 200 failures 0 elapsed sec 7.7
+parity 250 failures 0 elapsed sec 9.3
+parity 300 failures 0 elapsed sec 11.5
+parity 350 failures 0 elapsed sec 14.2
+parity 400 failures 0 elapsed sec 16.9
+parity 450 failures 0 elapsed sec 18.7
+parity 550 failures 0 elapsed sec 21.1
+{
+  "status": "PASS",
+  "scope": "Native JS complete ordered runtime versus independent Python oracle; Float32 delta oracle quantization recorded separately; P1.8 rigid legacy offset only, V2 head not assembled",
+  "counts": {
+    "neutral/accepted": 1,
+    "reset/accepted": 1,
+    "single/accepted": 276,
+    "legal_combination_candidate/accepted": 128,
+    "targeted_combination/accepted": 13,
+    "asymmetry/accepted": 17,
+    "asymmetry_cancel/accepted": 17,
+    "rejection_candidate/rejected": 80,
+    "invalid_input/rejected": 6,
+    "dimension_solve/accepted": 27,
+    "dimension_solve_coupled/accepted": 6,
+    "dimension_rejection/rejected": 6
+  },
+  "cases": 578,
+  "controlsCovered": 92,
+  "legalCombos": 128,
+  "stats": {
+    "coords": 3.7251557394313295e-9,
+    "nails": 3.724694774831505e-9,
+    "metrics": 4.440892098500626e-13,
+    "head": 1.141448047192739e-15,
+    "coeff": 8.523737271559639e-14,
+    "accepted": 486,
+    "rejected": 92,
+    "maxP95": 3.0994415922691587e-9,
+    "maxMedian": 7.988413020036333e-11,
+    "maxActualTargetError": 0.00021000000000004349
+  },
+  "thresholds": {
+    "positionM": 2e-7,
+    "measurementsSI": 1e-8,
+    "coefficient": 1e-7,
+    "dimensionTargetToleranceM": 0.0003
+  },
+  "immutableReset": true,
+  "rejectedLeavesState": true,
+  "presetExact": true,
+  "resetExact": true,
+  "topologyExact": true,
+  "uvExact": true,
+  "elapsedMs": 25482.555328000002,
+  "failures": []
+}

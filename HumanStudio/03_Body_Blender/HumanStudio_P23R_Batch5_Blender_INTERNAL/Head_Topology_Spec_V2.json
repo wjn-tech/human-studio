@@ -1,0 +1,85 @@
+{
+  "status": "approved Batch3 art geometry preserved during Batch4; final topology freeze pending",
+  "version": "V2 Batch4 material candidate",
+  "geometry": {
+    "v": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+    "topology": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+    "vertex_count": 19740,
+    "face_count": 19710,
+    "corner_count": 78302,
+    "uv": {
+      "HS_Head_V2_CandidateUV": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "HS_Head_V2_V10_Backup": "445527d988c91f08b6714a043eea9ca65bffc357a19f701ffc8fdacbc9141df1"
+    },
+    "active_uv": "HS_Head_V2_CandidateUV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "neck": {
+    "v": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a",
+    "topology": "1688d252edd4ac436d81bc54c3fa3ceab28730a9d511f342fa87597739a84064",
+    "vertex_count": 1304,
+    "face_count": 2144,
+    "corner_count": 6432,
+    "uv": {
+      "V2_Neck_Collar_UV": "be732895727b65a212daed1b0bff974d136d68a21de6056dbce8d1d64bf3e728"
+    },
+    "active_uv": "V2_Neck_Collar_UV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "permanent_source_head": "Female_Head_ArtMaster_V2.blend (previous separate archive)",
+  "canonical_pose": "Z-up face -Y, metres; approved source restored and unchanged",
+  "landmarks": "Head_Semantics/Head_Landmarks_V2.json",
+  "weights": "Head_Semantics/Head_Region_Weights_V2.npz",
+  "symmetry": "Head_Semantics/Head_Symmetry_Map_V2.json",
+  "neck_interface": "Neck_Interface_V2.json"
+}

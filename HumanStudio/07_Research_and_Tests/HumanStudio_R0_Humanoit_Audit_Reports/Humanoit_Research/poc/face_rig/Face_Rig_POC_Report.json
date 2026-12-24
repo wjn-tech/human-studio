@@ -1,0 +1,351 @@
+{
+  "scope": "R0, actual user-owned geometry and original imported Humanoit algorithms with explicit locally-authored adapters. No MetaHuman assets, original HumanStudio files never written.",
+  "head_count": 19740,
+  "body_count": 43642,
+  "assets": {
+    "head_npz_sha256": "95fad03a9645676d32c9a419623792887362a1f09737e0d45b54ff91ba2efc4a",
+    "body_npz_sha256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+    "head_final_uv_sha256": "8ded1066567e0ecf68e97ab64ce5cefc9d46997227d0f6b9143e7d8b3b67b00a",
+    "head_vertices": 19740,
+    "body_vertices": 43642,
+    "coord": "Z-up,-Y forward (m) -> x,z,-y (m)",
+    "body_landmark_provenance": "Human Studio own surface proxy guide, not clinical data"
+  },
+  "head_position_sha256": "2dece0c2611fce7a3041a1564c1398630a489ae168f94211e5352c3275fb8087",
+  "head_tri_sha256": "6088cee94b42ef0ba422a5dbb44b5a8fedbd960459ff2831009d442b3326eb0b",
+  "upstream": {
+    "git_commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+    "HEAD": 24049,
+    "JOINTS": 870,
+    "TEETH": 4246,
+    "EYE": 770
+  },
+  "Test4": {
+    "status": "PASS_ADAPTED_ALGORITHM",
+    "direct_upstream": "src/head/sculpt.js:createSculpt (unmodified), src/head/sculpt.js:pinnedVertices; src/math/mesh.js:normals",
+    "adapter": "Synthetic compact-support 9-mode basis authored from HumanStudio indices; no Humanoit PCA, DNA, face archive, or UI; upstream factor/solve used directly. Default compensate handles mm->cm.",
+    "reset_hash_exact": true,
+    "same_connectivity": true,
+    "cases": [
+      {
+        "subset": [
+          "nose_tip"
+        ],
+        "errors": [
+          {
+            "name": "nose_tip",
+            "vertex": 8030,
+            "target_mm": [
+              0,
+              0,
+              1
+            ],
+            "actual_mm": [
+              0,
+              0,
+              0.9990036487579346
+            ],
+            "absolute_error_mm": 0.0009963512420654297
+          }
+        ],
+        "pin_max_displacement_mm": 0,
+        "neck_max_displacement_mm": 0,
+        "changed_vertices": 394,
+        "baseline_degenerate_triangles": 0,
+        "new_degenerate_triangles": 0,
+        "normal_dot_negative_triangles": 0,
+        "edge_ratio_p01": 1,
+        "edge_ratio_p99": 1.0175254810108674,
+        "edge_ratio_min": 0.9980667893373526,
+        "edge_ratio_max": 1.0858458764406915
+      },
+      {
+        "subset": [
+          "mouth_corner_left"
+        ],
+        "errors": [
+          {
+            "name": "mouth_corner_left",
+            "vertex": 17304,
+            "target_mm": [
+              1,
+              0.45,
+              0
+            ],
+            "actual_mm": [
+              0.9990017861127853,
+              0.4495382308959961,
+              0
+            ],
+            "absolute_error_mm": 0.0010998462029032895
+          }
+        ],
+        "pin_max_displacement_mm": 0,
+        "neck_max_displacement_mm": 0,
+        "changed_vertices": 298,
+        "baseline_degenerate_triangles": 0,
+        "new_degenerate_triangles": 0,
+        "normal_dot_negative_triangles": 0,
+        "edge_ratio_p01": 1,
+        "edge_ratio_p99": 1,
+        "edge_ratio_min": 0.8901005451679089,
+        "edge_ratio_max": 1.117983211875873
+      },
+      {
+        "subset": [
+          "cheek_right_proxy"
+        ],
+        "errors": [
+          {
+            "name": "cheek_right_proxy",
+            "vertex": 8321,
+            "target_mm": [
+              -0.9,
+              0.5,
+              0
+            ],
+            "actual_mm": [
+              -0.8991025388240814,
+              0.49948692321777344,
+              0
+            ],
+            "absolute_error_mm": 0.0010337719026657485
+          }
+        ],
+        "pin_max_displacement_mm": 0,
+        "neck_max_displacement_mm": 0,
+        "changed_vertices": 404,
+        "baseline_degenerate_triangles": 0,
+        "new_degenerate_triangles": 0,
+        "normal_dot_negative_triangles": 0,
+        "edge_ratio_p01": 1,
+        "edge_ratio_p99": 1.000690147923583,
+        "edge_ratio_min": 0.9468093808237351,
+        "edge_ratio_max": 1.065994772125462
+      },
+      {
+        "subset": [
+          "nose_tip",
+          "mouth_corner_left",
+          "cheek_right_proxy"
+        ],
+        "errors": [
+          {
+            "name": "nose_tip",
+            "vertex": 8030,
+            "target_mm": [
+              0,
+              0,
+              1
+            ],
+            "actual_mm": [
+              0,
+              0,
+              0.9990036487579346
+            ],
+            "absolute_error_mm": 0.0009963512420654297
+          },
+          {
+            "name": "mouth_corner_left",
+            "vertex": 17304,
+            "target_mm": [
+              1,
+              0.45,
+              0
+            ],
+            "actual_mm": [
+              0.9990017861127853,
+              0.4495382308959961,
+              0
+            ],
+            "absolute_error_mm": 0.0010998462029032895
+          },
+          {
+            "name": "cheek_right_proxy",
+            "vertex": 8321,
+            "target_mm": [
+              -0.9,
+              0.5,
+              0
+            ],
+            "actual_mm": [
+              -0.8991025388240814,
+              0.49948692321777344,
+              0
+            ],
+            "absolute_error_mm": 0.0010337719026657485
+          }
+        ],
+        "pin_max_displacement_mm": 0,
+        "neck_max_displacement_mm": 0,
+        "changed_vertices": 1096,
+        "baseline_degenerate_triangles": 0,
+        "new_degenerate_triangles": 0,
+        "normal_dot_negative_triangles": 0,
+        "edge_ratio_p01": 0.998845009677319,
+        "edge_ratio_p99": 1.0362738455301956,
+        "edge_ratio_min": 0.8901005451679089,
+        "edge_ratio_max": 1.117983211875873
+      }
+    ],
+    "native_face_conform_rejects_source": "Invalid head points. Check the template units.",
+    "native_ui_status": "BLOCKED: readHead fixed HEAD=24049 and precomputed 22 regional models; full identity and expression rig not adapted."
+  },
+  "Test5": {
+    "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
+    "direct_upstream": "src/portrait/lid-surface.js:lidSurface/fit (unmodified)",
+    "adapter": "27 point ordered upper/lower outer and inner arcs from each own semantic ring, original provisional least squares sphere; no fixed DNA IDs.",
+    "neutral": {
+      "shell_vertices": 594,
+      "tear_vertices": 432,
+      "shell_triangles": 1000,
+      "tear_triangles": 624,
+      "max_outer_edge_seam_mm": 0
+    },
+    "globe_1mm_forward": {
+      "shell_vertices": 594,
+      "tear_vertices": 432,
+      "shell_triangles": 1000,
+      "tear_triangles": 624,
+      "max_outer_edge_seam_mm": 0
+    },
+    "max_shell_response_to_globe_shift_mm": 0.05877902502392087,
+    "closure_test": {
+      "shell_vertices": 594,
+      "tear_vertices": 432,
+      "shell_triangles": 1000,
+      "tear_triangles": 624,
+      "max_outer_edge_seam_mm": 0
+    },
+    "neutral_mid_gap_mm": [
+      10.90265403467777,
+      10.864125586618348
+    ],
+    "closed_mid_gap_mm": [
+      4.361120166430456,
+      4.34570538030295
+    ],
+    "provisional_globe_fit": {
+      "left": {
+        "center_m": [
+          0.02875383956648074,
+          1.6005415622270063,
+          0.05536433003531759
+        ],
+        "radius_m": 0.013445927320758324,
+        "inner_rim_sphere_residual_mm": {
+          "min": -0.8084343904862372,
+          "max": 1.6476339643431253,
+          "rms": 0.49866024632387285
+        },
+        "fit": "original least-squares provisional sphere; V10 lacks production eyeball; not native fitEyes"
+      },
+      "right": {
+        "center_m": [
+          -0.029159934481238457,
+          1.6004538204312868,
+          0.05601538670568468
+        ],
+        "radius_m": 0.01290268119490279,
+        "inner_rim_sphere_residual_mm": {
+          "min": -0.7411768817672382,
+          "max": 1.438923605045174,
+          "rms": 0.46421388422299115
+        },
+        "fit": "original least-squares provisional sphere; V10 lacks production eyeball; not native fitEyes"
+      }
+    },
+    "missing_curve_rejected": "Incomplete eyelid curves.",
+    "limitations": [
+      "No complete ocular rig, unmodified fitEyes requires sparse template anchors and vertex maps; ocularFit hard-codes HEAD/LEFT/RIGHT/LIDS and nominal socket curves.",
+      "Provisional globe fits have residuals; signed error is not collision certification. LidSurface shell represents an occlusion surface/tear film; no eyeball rotation, full lid skin contact, or expression ANIMATION claims.",
+      "Simulated closure changes sampled anchors only, deliberately not whole skin mesh."
+    ]
+  },
+  "Test6": {
+    "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
+    "direct_upstream": "src/math/mesh.js:applySkin4,src/rig/game.js:gameRigProfiles/reduceGameRig (unmodified)",
+    "adapter": "Generated original temporary skeleton from own Body_Landmarks surface proxies, region weights, finger PCA. Six nearest/anatomically gated candidate weights then actual Humanoit four-influence conversion; actual Three SkinnedMesh; no skin weights or joints from Epic. Separate head remains own mesh.",
+    "before_bones": 57,
+    "after_bones": 52,
+    "output_profile": {
+      "preset": "game",
+      "profile": "godot",
+      "naming": "Godot Humanoid",
+      "up": "Y",
+      "joints": 52,
+      "body": 52,
+      "face": 0,
+      "shared": 0,
+      "limitations": [
+        "Retarget animation to the fitted A-pose",
+        "Facial animation uses blendshapes only",
+        "No independent Mouth Close pose",
+        "No tongueRoll channel"
+      ]
+    },
+    "before_weights": {
+      "body": {
+        "max_weight_sum_error": 4.516914486885071e-08,
+        "min_sum": 0.9999999552965164,
+        "nonzero_influences": 174568
+      },
+      "head": {
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "min_sum": 0.9999999701976776,
+        "nonzero_influences": 27931
+      }
+    },
+    "after_weights": {
+      "body": {
+        "max_weight_sum_error": 6.705522537231445e-08,
+        "min_sum": 0.9999999403953552,
+        "nonzero_influences": 165369
+      },
+      "head": {
+        "max_weight_sum_error": 2.9802322387695312e-08,
+        "min_sum": 0.9999999701976776,
+        "nonzero_influences": 27931
+      }
+    },
+    "rest_error_before_mm": {
+      "body": 0.00013329305248569582,
+      "head": 0
+    },
+    "rest_error_after_mm": {
+      "body": 0.0001201947465904182,
+      "head": 0
+    },
+    "pose_test": {
+      "joint": "LeftLowerArm",
+      "angle_deg": 20,
+      "max_body_displacement_mm": 147.2120689571285,
+      "left_forearm_proxy_displacement_mm": 21.634017482521926,
+      "right_forearm_proxy_displacement_mm": 0,
+      "head_max_displacement_mm": 0,
+      "reset_error_mm": {
+        "body": 0.0001201947465904182,
+        "head": 0
+      }
+    },
+    "geometry_indices_exact": true,
+    "native_validateRig_rejects_custom_engine": "Unsupported local rig settings.",
+    "limitations": [
+      "Skeleton generation and weights were original research adapter, not Humanoit buildRig or production rig. Native buildRig/identity/posedRig requires epic engine and native 342/870 joint structures.",
+      "No full joint topology stress test, retargeted animation, pose correctives, skin collision, or alignment of new 170-head-rim and old 294-body-rim; separate head/body on shared temporary rig only.",
+      "No HumanStudio canonical mesh or authored parameter changes."
+    ]
+  },
+  "additional_runtime_evidence": {
+    "upstream_node_tests": "12/12 passed: tests/character-runtime/anatomy.test.mjs; tests/rig/game.test.mjs; tests/head/handles.test.mjs",
+    "upstream_log": "upstream_tests.log",
+    "renders": [
+      "renders/landmark_review.png",
+      "renders/eye_follower_front.png",
+      "renders/eye_follower_45.png",
+      "renders/rig_arm_pose_review.png"
+    ],
+    "render_log": "render_review.log",
+    "render_note": "Actual Blender technical visualization of POC vertex arrays using synthetic diagnostic materials and temporary scene. Not the upstream editor UI, not a production art review."
+  }
+}

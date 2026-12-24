@@ -1,0 +1,329 @@
+{
+  "raw_GLTF_triangles": 498728,
+  "removed_closed_islands_vertices": 1843,
+  "retained_original_outer_triangles_before_cut": 495038,
+  "cut_z_m": 1.488,
+  "neck_lower_region_z_m": 1.389,
+  "source_body_vertices": 221800,
+  "source_body_triangles": 443428,
+  "reconstructed_body_height_without_head_m": 1.4880000352859497,
+  "source_armspan_m": 1.2808190297771322,
+  "artmaster_armspan_m": 1.6499986693498248,
+  "vertex_counts_by_provenance": {
+    "0": 87161,
+    "1": 76027,
+    "2": 58318,
+    "3": 0,
+    "4": 294
+  },
+  "unchanged_source_vertices_exact_after_registration": 57708,
+  "maximum_body_vertex_displacement_m": 0.1847549848233919,
+  "source_registration_delta_to_preserve_P18_socket_m": [
+    2.0768633922016444e-08,
+    -7.249868767696468e-05,
+    0.0
+  ],
+  "source_upper_cut_fit_verification_mm": 0.004015501534727681,
+  "heads_tall_landmark_estimate": 8.21676800680542,
+  "head_uniform_scale_applied": 1.0,
+  "B_reference_sections_zm_source_artmaster_B_width_depth_mm": [
+    [
+      0.95,
+      [
+        327.09,
+        182.95
+      ],
+      [
+        327.09,
+        179.66
+      ],
+      [
+        319.74,
+        220.09
+      ]
+    ],
+    [
+      1.04,
+      [
+        268.94,
+        167.88
+      ],
+      [
+        266.31,
+        164.66
+      ],
+      [
+        262.16,
+        183.1
+      ]
+    ],
+    [
+      1.13,
+      [
+        180.54,
+        129.85
+      ],
+      [
+        176.8,
+        126.26
+      ],
+      [
+        246.06,
+        194.77
+      ]
+    ],
+    [
+      1.2,
+      [
+        192.58,
+        154.75
+      ],
+      [
+        188.44,
+        150.44
+      ],
+      [
+        274.02,
+        215.28
+      ]
+    ]
+  ],
+  "arm_original_station_abs_x_m": [
+    0.115,
+    0.151,
+    0.184,
+    0.231,
+    0.302,
+    0.388,
+    0.449,
+    0.505,
+    0.565,
+    0.64041
+  ],
+  "arm_new_station_abs_x_m": [
+    0.115,
+    0.151,
+    0.184,
+    0.267,
+    0.405,
+    0.492,
+    0.572,
+    0.66,
+    0.728,
+    0.825
+  ],
+  "training_preview_triangles": 113449,
+  "art_A_B": {
+    "A": "body high-density internal prototype, art gate not met",
+    "B": "integrated bounded prototype with frozen head, art gate not met",
+    "C": "not begun",
+    "D": "not begun"
+  },
+  "head_ratio_decision": {
+    "ratio_actual_approx": 8.21676800680542,
+    "no_scale_applied": true,
+    "uniform_head_scale_to_8_with_1_70m_height_fixed_estimate": 1.0270960008506775,
+    "interpretation": "~2.7% scale candidate only; would require maintaining crown height and adjusting neck interface; no scale without explicit approval"
+  },
+  "assembly": {
+    "integrated_height_m": 1.7000000476837158,
+    "source_anatomical_neck_shared_vertex_count": 294,
+    "seam_position_delta_mm": 0.0,
+    "non_two_face_edges_in_Neck_ROI": 0,
+    "neck_nonadjacent_triangle_overlap_candidates": 0,
+    "base_face_and_head_vertices_upper_cut_exact": true,
+    "face_source_count": 25453,
+    "upper_P18_head_faces": 48448,
+    "copied_face_controls": 44,
+    "P18_sha256": "08f876d56931756d239c0ae409794fd925f111c6b53dc9b8c80699739d4fb2c8",
+    "prior_F01_sha256": "f06480d478164c4af1a4f0ede5a0583ba80ed323ea7488405aa795c48067d3a5",
+    "upper_join_detection": "Numerical neck-only region; no full-body mesh or dynamic certification.",
+    "eye_globes_and_oral_structures_geometry_retained": [
+      "L | single-surface procedural globe",
+      "R | single-surface procedural globe",
+      "Continuous oral lining",
+      "Upper dental arch | fixed",
+      "Lower dental arch | hinge",
+      "Tongue | hinge"
+    ]
+  },
+  "reopen_diagnostics": {
+    "face_verification_objects": [
+      "accepted head",
+      "L | single-surface procedural globe",
+      "R | single-surface procedural globe",
+      "Continuous oral lining",
+      "Upper dental arch | fixed",
+      "Lower dental arch | hinge",
+      "Tongue | hinge"
+    ],
+    "P18_faces_rig_reopen_samples": [
+      {
+        "frame": 1,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 10,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 18,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 25,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 33,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 49,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 64,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      },
+      {
+        "frame": 80,
+        "geometry_max_mm": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "transforms_unchanged": true
+      }
+    ],
+    "head_unscaled": true,
+    "input_P18_unmodified": true,
+    "source_neck_roi_bvh": {
+      "faces": 32326,
+      "nonadjacent_overlap_candidates": 0,
+      "range_by_centre_390_to_432": 0,
+      "range_by_centre_432_to_480": 0,
+      "range_by_centre_above_480": 0
+    },
+    "edited_source_neck_roi_bvh": {
+      "faces": 32224,
+      "nonadjacent_overlap_candidates": 0,
+      "range_by_centre_390_to_432": 0,
+      "range_by_centre_432_to_480": 0,
+      "range_by_centre_above_480": 0
+    },
+    "overlap_candidates_by_exact_source_triangle": {
+      "neck": {
+        "same_index_faces": 31615,
+        "source_candidates": 0,
+        "new_candidates": 0,
+        "revised_candidates": 0
+      },
+      "arm": {
+        "same_index_faces": 67042,
+        "source_candidates": 0,
+        "new_candidates": 0,
+        "revised_candidates": 0
+      },
+      "pelvis": {
+        "same_index_faces": 86761,
+        "source_candidates": 0,
+        "new_candidates": 0,
+        "revised_candidates": 0
+      },
+      "knee": {
+        "same_index_faces": 39404,
+        "source_candidates": 0,
+        "new_candidates": 0,
+        "revised_candidates": 0
+      },
+      "hand": {
+        "same_index_faces": 28437,
+        "source_candidates": 0,
+        "new_candidates": 0,
+        "revised_candidates": 0
+      }
+    },
+    "interpretation": "Not geometric collision proof. Blender BVH uses triangle overlaps; raw vs edited uses same source triangle IDs. Integrated cut/p18 split counted separately. Open torso is not an anatomical ground truth."
+  },
+  "provenance_0_1_2_4": {
+    "0": "frozen or sub-0.25mm source delta",
+    "1": "local deformation >=0.25mm",
+    "2": "inferred because training wear covers surface",
+    "4": "new analytical upper cut vertex"
+  },
+  "exact_same_source_position_definition": "compared with registered source coordinates in metres, not original GLB object scale.",
+  "limits": [
+    "No full-surface proof or artist acceptance",
+    "Do not infer true anatomy from clothing",
+    "Hand digit topology is not repaired",
+    "CC0 Blender Body used as anatomy reference, not copied as output geometry"
+  ]
+}

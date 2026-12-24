@@ -1,0 +1,10 @@
+{
+ "B2_UpperBust_SlenderRib":{"bust_upper_fill":0.66,"bust_lower_fill":-0.35,"bust_volume":0.25,"rib_width":-0.42},
+ "B2_LowerBust_FullCore":{"bust_upper_fill":-0.32,"bust_lower_fill":0.65,"bust_volume":0.38,"rib_depth":0.38},
+ "B2_LeanWaist_LowerAbdomen":{"waist_width":-0.63,"abdomen_lower":0.53,"body_depth":-0.28},
+ "B2_WideWaist_FlattenAbdomen":{"waist_width":0.55,"abdomen_lower":-0.62,"waist":0.20},
+ "B2_ProjectedGlute_ShallowPelvis":{"glute_projection":0.67,"glute_upper_fill":-0.22,"pelvis_depth":-0.38},
+ "B2_UpperHip_Volume":{"glute_projection":-0.29,"glute_upper_fill":0.66,"glute_volume":0.46,"pelvis_width":0.34},
+ "B2_ContainedSoftTissue":{"bust_volume":-0.40,"abdomen_lower":-0.49,"glute_projection":-0.61,"waist_width":0.40},
+ "B2_AthleticSoftContour":{"bust_upper_fill":0.48,"bust_lower_fill":0.35,"abdomen_lower":0.32,"glute_upper_fill":0.54,"thigh_circ":0.38,"neck_length":0.25}
+}

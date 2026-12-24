@@ -1,0 +1,100 @@
+{
+  "method": "Original procedural Blender shaders; authored look, not scan-derived",
+  "slots_preserved": true,
+  "faces_reassigned": false,
+  "objects": {
+    "L | single-surface procedural globe": {
+      "vertices": 6146,
+      "faces": 6240,
+      "before": [
+        "left neutral gray 0.74",
+        "left neutral gray 0.36",
+        "left neutral gray 0.22"
+      ],
+      "after": [
+        "HS P2.3M | Eyes \u00b7 warm neutral sclera",
+        "HS P2.3M | Eyes \u00b7 procedural chestnut radial iris",
+        "HS P2.3M | Eyes \u00b7 dark pupil"
+      ],
+      "uv_channels_unchanged": []
+    },
+    "R | single-surface procedural globe": {
+      "vertices": 6146,
+      "faces": 6240,
+      "before": [
+        "right neutral gray 0.74",
+        "right neutral gray 0.36",
+        "right neutral gray 0.22"
+      ],
+      "after": [
+        "HS P2.3M | Eyes \u00b7 warm neutral sclera",
+        "HS P2.3M | Eyes \u00b7 procedural chestnut radial iris",
+        "HS P2.3M | Eyes \u00b7 dark pupil"
+      ],
+      "uv_channels_unchanged": []
+    },
+    "Continuous oral lining": {
+      "vertices": 768,
+      "faces": 742,
+      "before": [
+        "Mucosa clay"
+      ],
+      "after": [
+        "HS P2.3M | Oral \u00b7 soft wet lining"
+      ],
+      "uv_channels_unchanged": []
+    },
+    "Upper dental arch | fixed": {
+      "vertices": 1440,
+      "faces": 1224,
+      "before": [
+        "Upper teeth neutral"
+      ],
+      "after": [
+        "HS P2.3M | Oral \u00b7 enamel upper"
+      ],
+      "uv_channels_unchanged": []
+    },
+    "Lower dental arch | hinge": {
+      "vertices": 1440,
+      "faces": 1224,
+      "before": [
+        "Lower teeth neutral"
+      ],
+      "after": [
+        "HS P2.3M | Oral \u00b7 enamel lower"
+      ],
+      "uv_channels_unchanged": []
+    },
+    "Tongue | hinge": {
+      "vertices": 912,
+      "faces": 866,
+      "before": [
+        "Tongue clay"
+      ],
+      "after": [
+        "HS P2.3M | Oral \u00b7 warm tongue"
+      ],
+      "uv_channels_unchanged": []
+    }
+  },
+  "lips": {
+    "attribute": "HS_LipMask",
+    "weighted_points": 306,
+    "fully_pigmented_points": 185,
+    "local_extent_m": [
+      [
+        -0.025074850767850876,
+        -0.08988643437623978,
+        1.526118278503418
+      ],
+      [
+        0.021301720291376114,
+        -0.07251729816198349,
+        1.5360465049743652
+      ]
+    ],
+    "method": "Neutral front-mouth soft trace with camera-facing ray depth restriction; rest-vertex weights follow expressions"
+  },
+  "base_coordinates_face_connections_shape_keys_and_slot_indices_identical": true
+}

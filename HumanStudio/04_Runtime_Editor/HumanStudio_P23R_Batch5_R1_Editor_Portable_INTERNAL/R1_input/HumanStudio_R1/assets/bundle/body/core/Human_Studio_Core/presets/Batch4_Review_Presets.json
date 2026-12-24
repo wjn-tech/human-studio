@@ -1,0 +1,10 @@
+{
+ "B4_LongPalm_ShortFinger":{"palm_length":0.64,"finger_length":-0.52,"palm_width":0.29},
+ "B4_ShortPalm_LongFinger":{"palm_length":-0.66,"finger_length":0.63,"finger_fan":0.40},
+ "B4_CompactHand":{"palm_width":-0.61,"finger_fan":-0.48,"palm_length":-0.27},
+ "B4_OpenHand_WithForearm":{"palm_width":0.46,"finger_fan":0.61,"forearm_length":0.29,"finger_length":0.24},
+ "B4_LongFoot_ShortToe":{"foot_length":0.65,"toe_length":-0.50,"arch_height":0.42},
+ "B4_CompactForefoot":{"foot_length":-0.42,"forefoot_width":-0.63,"toe_length":-0.47},
+ "B4_WideForefoot_LongToe":{"forefoot_width":0.64,"toe_length":0.60,"arch_height":-0.40},
+ "B4_ArchFoot_LegContext":{"arch_height":0.64,"foot_length":0.35,"forefoot_width":-0.29,"calf_length":0.28}
+}

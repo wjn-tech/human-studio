@@ -1,0 +1,64 @@
+{
+  "project_paused_at": "P2.3R Batch 2 V10 UV Refined; no Batch3 changes",
+  "humanstudio_master_files_read_only": true,
+  "source_deliverables": {
+    "current_head_uv_refined": {
+      "library_id": "libfile_fde3_f-1f9de06048cc81919a98e14b49e29183_e0bdaaea1c6c819181fa1d31399cc7a1",
+      "filename": "Female_Head_Canonical_V2_UV_Refined.blend",
+      "sha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7"
+    },
+    "body_p23m_core_internal": {
+      "library_id": "libfile_fde3_f-d960dc16629881918712656070f6155b_e0bdaaea1c6c819181fa1d31399cc7a1",
+      "filename": "Human_Studio_P23M_Core_INTERNAL.zip",
+      "sha256": "f8d8f21bd0c1ad95c4c258f5df5c846efcf415fba11e81cbe0e8ccb654d6a290",
+      "matches_prior_stage_exact": true
+    },
+    "head_art_original": {
+      "library_id": "libfile_fde3_f-4f662cf735388191b24a5c1b004f6096_e0bdaaea1c6c819181fa1d31399cc7a1",
+      "note": "durable prior delivery, not modified"
+    }
+  },
+  "body_canonical_npz_sha256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+  "head_canonical_readonly_geometry": {
+    "source": "Female_Head_Canonical_V2_UV_Refined.blend",
+    "object": "Head Canonical V2 | candidate | source-first",
+    "v": 19740,
+    "faces": 19710,
+    "triangles": 38882,
+    "uv_name": "HS_Head_V2_CandidateUV",
+    "coordinate_sha256": "cdd942c051a5cc33e0a625fbe4c091a7acba7d37a0f6658f7044ce8e6dabfa20",
+    "face_corner_sha256": "26d8c949478b7653d46428bab4793201d4f54db0039b0cc7ba314e4fc3c6eb32",
+    "face_sizes_sha256": "71e4eae154c84647c176a3e5e38038c24ce7a970a36e650c31a717c791b087cf",
+    "uv_sha256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+    "world_transform": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ],
+    "scope": "only independent read-only canonical head; no preview eyes, no old source models; no modifications"
+  },
+  "original_source_git_commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "original_source_git_status": "",
+  "scope": "Test folders independent; no migration or overwrite performed; full project backups are prior durable deliveries."
+}

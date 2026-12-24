@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Human Studio — R1 Character Editor</title>
+<script type="importmap">{"imports":{"three":"/R1_Batch4/node_modules/three/build/three.module.js","three/addons/":"/R1_Batch4/node_modules/three/examples/jsm/"}}</script>
+<link rel="stylesheet" href="./editor.css">
+<link rel="stylesheet" href="./body-panel.css">
+<link rel="stylesheet" href="./inspector.css">
+<link rel="stylesheet" href="./viewport.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brandmark">H</span><div><strong>Human Studio</strong><small>CHARACTER EDITOR / R1.5</small></div></div>
+  <nav class="lab-tabs" aria-label="编辑模块">
+    <button data-lab="body" aria-pressed="true">身体 Body</button><button data-lab="face">面部 Face</button><button data-lab="pose">姿态 Pose</button><button data-lab="hair">毛发 Hair</button><button data-lab="clothing">服装 Clothing</button>
+  </nav>
+  <div class="top-actions">
+    <button id="undo" title="撤销 Ctrl+Z" disabled>↶ 撤销</button><button id="redo" title="重做 Ctrl+Shift+Z" disabled>↷ 重做</button>
+    <button id="export" class="primary" disabled>导出 GLB</button>
+  </div>
+</header>
+<div id="init-status" class="notice" role="status"><span class="status-dot"></span>正在校验内部人体资产与原生形变运行时…</div>
+<main class="workbench" id="workbench">
+ <aside class="side-panel left-panel" id="left-panel">
+   <div class="panel-bar"><span>BODY LAB</span><span class="badge" id="parameter-count">—</span></div>
+   <div id="body-panel" class="panel-content" aria-live="off"></div>
+   <div id="module-placeholder" class="module-placeholder" hidden></div>
+ </aside>
+ <section class="center-panel">
+   <div class="viewbar">
+     <div class="view-group"><button id="view-front" data-view="front" class="is-active">正面</button><button id="view-side" data-view="side">侧面</button><button id="view-back" data-view="back">背面</button><button id="view-angle" data-view="perspective">45°</button><button id="view-fit" title="适应视口">⌂ 适应</button></div>
+     <div class="view-group modes"><button data-mode="gray" id="mode-gray" class="is-active">灰模</button><button data-mode="skin" id="mode-skin">皮肤预览</button><button data-mode="wire" id="mode-wire">线框</button></div>
+   </div>
+   <div id="viewport" class="viewport"><div class="viewport-loading">正在准备可操作的三维视口</div></div>
+   <div class="viewport-info">
+     <div><span class="small-label">MODEL</span><b id="model-info">F01 · V2 integrated static</b></div>
+     <div><span class="small-label">VIEWPORT</span><span id="view-status">准备中</span></div>
+     <div><span class="small-label">SOURCE</span><span>冻结身体 / V2 实际组件</span></div>
+   </div>
+   <div class="viewport-controls"><label><input type="checkbox" id="show-head" checked> V2 头部</label><label><input type="checkbox" id="show-nails" checked> 甲片</label><label><input type="checkbox" id="show-coverage" checked> 技术审片覆盖</label><span class="tip">拖动旋转 · 右键平移 · 滚轮缩放</span></div>
+ </section>
+ <aside class="side-panel right-panel" id="right-panel">
+   <div class="panel-bar"><span>INSPECTOR</span><span class="badge">SI</span></div>
+   <div id="inspector" class="panel-content"></div>
+ </aside>
+</main>
+<nav class="mobile-docks" aria-label="移动端面板"><button data-dock="controls">参数</button><button data-dock="view" class="is-active">视口</button><button data-dock="inspector">测量</button></nav>
+<footer class="statusbar"><span id="runtime-status"><i class="status-dot"></i>初始化</span><span id="quality-status">等待原生运行时</span><span class="status-right">内部验证 · 未商用清权 · V2 实际独立接缝</span></footer>
+<div id="toast" class="toast" role="status" hidden></div>
+<dialog id="export-dialog"><h2>静态 GLB 导出</h2><p>使用当前已经稳定的原生形变结果。保持标准顶点与面角 ID，输出内部几何互操作文件，并保留实际独立组件与静态 PBR 预览材质。无生产骨骼或商业清权。</p><div><button id="export-body" class="primary">导出当前身体</button> <button id="export-head">导出 V2 独立头部</button></div><button id="export-full">导出完整 V2 静态 GLB</button><p id="export-status"></p><button id="export-close">关闭</button></dialog>
+<script type="module" src="./app.mjs"></script>
+</body>
+</html>

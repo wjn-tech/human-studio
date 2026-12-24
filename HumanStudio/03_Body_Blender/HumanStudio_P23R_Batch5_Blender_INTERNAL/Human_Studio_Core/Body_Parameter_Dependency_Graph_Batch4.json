@@ -1,0 +1,591 @@
+{
+  "schema": "p23-b1-dependency-1",
+  "graph_scope": "有向计算图；参数交互为独立关系（不是图节点回边）。个别层由运行时合并实现，不表示新增骨骼或求解器。",
+  "topological_stage_order": [
+    "canonical",
+    "validate_inputs",
+    "p22_compat",
+    "overall_envelope",
+    "torso_pelvis",
+    "rib_reference",
+    "shoulder_neck",
+    "anatomy_handoff",
+    "protected_constraints",
+    "measurement",
+    "tissue"
+  ],
+  "nodes": [
+    {
+      "id": "canonical",
+      "level": "reference",
+      "depends_on": [],
+      "controls": [
+        "v14"
+      ],
+      "purpose": "不可写标准网格、指趾甲与原始头部组件"
+    },
+    {
+      "id": "validate_inputs",
+      "level": "guard",
+      "depends_on": [
+        "canonical"
+      ],
+      "controls": [
+        "body_width",
+        "body_depth",
+        "torso_length",
+        "neck_length",
+        "neck_width",
+        "neck_depth",
+        "shoulder_slope",
+        "rib_length",
+        "pelvis_depth",
+        "height",
+        "leg_length",
+        "arm_length",
+        "shoulder_width",
+        "rib_width",
+        "rib_depth",
+        "bust_volume",
+        "waist",
+        "pelvis_width",
+        "glute_volume",
+        "thigh_circ",
+        "calf_circ"
+      ],
+      "purpose": "单位/默认/硬范围/条件范围；不可信输入和冲突明确报错"
+    },
+    {
+      "id": "p22_compat",
+      "level": "legacy",
+      "depends_on": [
+        "validate_inputs"
+      ],
+      "controls": [
+        "height",
+        "leg_length",
+        "arm_length",
+        "shoulder_width",
+        "rib_width",
+        "rib_depth",
+        "bust_volume",
+        "waist",
+        "pelvis_width",
+        "glute_volume",
+        "thigh_circ",
+        "calf_circ"
+      ],
+      "purpose": "在原始母版上运行 v01.2：既有权重、组合修正和头部平移"
+    },
+    {
+      "id": "overall_envelope",
+      "level": "layer_1",
+      "depends_on": [
+        "p22_compat"
+      ],
+      "controls": [
+        "body_width",
+        "body_depth"
+      ],
+      "purpose": "躯干截面低频参照；不做全身 XYZ 缩放"
+    },
+    {
+      "id": "torso_pelvis",
+      "level": "layer_2",
+      "depends_on": [
+        "overall_envelope"
+      ],
+      "controls": [
+        "torso_length",
+        "pelvis_depth"
+      ],
+      "purpose": "躯干与骨盆局部段变换，更新下游帧"
+    },
+    {
+      "id": "rib_reference",
+      "level": "layer_2",
+      "depends_on": [
+        "torso_pelvis"
+      ],
+      "controls": [
+        "rib_length"
+      ],
+      "purpose": "沿躯干局部帧更新胸廓长度 / 参照"
+    },
+    {
+      "id": "shoulder_neck",
+      "level": "layer_2",
+      "depends_on": [
+        "rib_reference"
+      ],
+      "controls": [
+        "shoulder_slope",
+        "neck_length",
+        "neck_width",
+        "neck_depth"
+      ],
+      "purpose": "宽厚场减弱到缝线；颈长沿 Z 刚体跟头平移"
+    },
+    {
+      "id": "anatomy_handoff",
+      "level": "reference",
+      "depends_on": [
+        "shoulder_neck"
+      ],
+      "controls": [],
+      "purpose": "量测/区域/局部帧参考随形体一起更新，非真实骨架"
+    },
+    {
+      "id": "protected_constraints",
+      "level": "guard",
+      "depends_on": [
+        "anatomy_handoff"
+      ],
+      "controls": [],
+      "purpose": "局部保护带、颈口、脚底、闭合关键截线、现有头部的刚性矩阵"
+    },
+    {
+      "id": "measurement",
+      "level": "readout",
+      "depends_on": [
+        "protected_constraints"
+      ],
+      "controls": [],
+      "purpose": "只读取生成的真实几何；欲解参数，外层候选独立重跑"
+    },
+    {
+      "id": "tissue",
+      "level": "readout",
+      "depends_on": [
+        "protected_constraints"
+      ],
+      "controls": [],
+      "purpose": "冻结语义布局与索引；按现有面积响应更新美术权重，无求解器"
+    }
+  ],
+  "pair_edges": [
+    {
+      "driver": "height",
+      "related": "leg_length",
+      "status": "legacy + boundary review",
+      "action": "height 刚性移动头颈；下肢与躯干从母版重新推算，极值设联合边界。"
+    },
+    {
+      "driver": "height",
+      "related": "arm_length",
+      "status": "legacy + boundary review",
+      "action": "身高与臂长反馈使用不同量测区，四肢比例进入组合审片。"
+    },
+    {
+      "driver": "torso_length",
+      "related": "leg_length",
+      "status": "batch1 guard candidate",
+      "action": "保护躯干、髋和膝部参考过渡；不得用重复身高抵消。"
+    },
+    {
+      "driver": "shoulder_width",
+      "related": "rib_width",
+      "status": "existing + batch1 guard candidate",
+      "action": "肩带与胸廓形态必须共同通过图像评审。"
+    },
+    {
+      "driver": "shoulder_width",
+      "related": "arm_length",
+      "status": "legacy corrective",
+      "action": "先运行 v01.2 兼容形变及既有二阶修正。"
+    },
+    {
+      "driver": "rib_width",
+      "related": "bust_volume",
+      "status": "legacy corrective + batch1 carry",
+      "action": "沿用已实现的胸廓/胸部组合修正；结构坐标须带动附着候选区。"
+    },
+    {
+      "driver": "rib_length",
+      "related": "bust_base_extent",
+      "status": "batch2 gated",
+      "action": "保留依赖，在 Batch2 才验证附着与底部宽度的相容性。"
+    },
+    {
+      "driver": "waist",
+      "related": "lower_abdomen_depth",
+      "status": "batch2 gated",
+      "action": "避免腰围变化被下腹厚度全局抵消或重复放大。"
+    },
+    {
+      "driver": "waist",
+      "related": "pelvis_width",
+      "status": "legacy corrective",
+      "action": "保留既有二阶腰骨盆修正。"
+    },
+    {
+      "driver": "pelvis_width",
+      "related": "glute_volume",
+      "status": "baseline + required pair review",
+      "action": "冻结拓扑；臀与侧髋为同一连续体表，不能双重各自缩放。"
+    },
+    {
+      "driver": "pelvis_depth",
+      "related": "glute_volume",
+      "status": "batch1 pair review",
+      "action": "新结构轮廓与沿用体积一起测试；超安全域拒绝。"
+    },
+    {
+      "driver": "glute_volume",
+      "related": "thigh_circ",
+      "status": "batch2 gated refinement",
+      "action": "先用现有样本做臀腿过渡边界测试，再开发柔和局部修正。"
+    },
+    {
+      "driver": "leg_length",
+      "related": "knee_width",
+      "status": "batch3 gated",
+      "action": "Batch1 先保护膝表面参考；分段长度/膝宽到 Batch3。"
+    },
+    {
+      "driver": "neck_width",
+      "related": "shoulder_slope",
+      "status": "batch1 guard candidate",
+      "action": "孤立颈圈不代替肩颈共同过渡；极值叠加收紧。"
+    },
+    {
+      "driver": "neck_depth",
+      "related": "shoulder_width",
+      "status": "batch1 guard candidate",
+      "action": "保持眼/口腔姿态和颈口一致。"
+    },
+    {
+      "driver": "neck_circ",
+      "related": "shoulder_width",
+      "status": "readout only",
+      "action": "宽厚控制后的测量，不让围度目标变成第三层变形。"
+    }
+  ],
+  "implemented_same_direction_caps": [
+    {
+      "left": "body_width",
+      "right": "rib_width",
+      "max_sum_abs_when_same_sign": 1.5
+    },
+    {
+      "left": "body_width",
+      "right": "shoulder_width",
+      "max_sum_abs_when_same_sign": 1.57
+    },
+    {
+      "left": "body_width",
+      "right": "pelvis_width",
+      "max_sum_abs_when_same_sign": 1.55
+    },
+    {
+      "left": "body_depth",
+      "right": "rib_depth",
+      "max_sum_abs_when_same_sign": 1.48
+    },
+    {
+      "left": "body_depth",
+      "right": "pelvis_depth",
+      "max_sum_abs_when_same_sign": 1.46
+    },
+    {
+      "left": "neck_width",
+      "right": "neck_depth",
+      "max_sum_abs_when_same_sign": 1.54
+    },
+    {
+      "left": "torso_length",
+      "right": "neck_length",
+      "max_sum_abs_when_same_sign": 1.49
+    },
+    {
+      "left": "torso_length",
+      "right": "height",
+      "max_sum_abs_when_same_sign": 1.67
+    },
+    {
+      "left": "torso_length",
+      "right": "rib_length",
+      "max_sum_abs_when_same_sign": 1.54
+    },
+    {
+      "left": "shoulder_slope",
+      "right": "neck_length",
+      "max_sum_abs_when_same_sign": 1.64
+    },
+    {
+      "left": "rib_length",
+      "right": "rib_depth",
+      "max_sum_abs_when_same_sign": 1.55
+    },
+    {
+      "left": "pelvis_depth",
+      "right": "glute_volume",
+      "max_sum_abs_when_same_sign": 1.63
+    }
+  ],
+  "guard_rule": "When both values have the same nonzero sign, the absolute values must sum to no more than the pair cap; clamp the displayed interval or reject manual values. Opposite signs do not trip this particular guard; QA still applies.",
+  "update_rule": "只接受本次参数，单向从 canonical 重算；目标尺寸迭代在图外部，用成形后量测反馈验证。",
+  "pending_layers": [
+    "level 3 extension (Batch 2)",
+    "level 4 detailed / free asymmetry (Batch 3–5)",
+    "new corrective terms not tested are not assumed installed"
+  ],
+  "batch2_runtime": {
+    "active_candidates": [
+      "bust_upper_fill",
+      "bust_lower_fill",
+      "waist_width",
+      "abdomen_lower",
+      "glute_projection",
+      "glute_upper_fill"
+    ],
+    "order": [
+      "accepted_p22",
+      "accepted_batch1_structure",
+      "transport_local_tissue",
+      "pair_condition_limit",
+      "tissue_weight_refresh",
+      "static_validation"
+    ],
+    "conditional_rules": [
+      {
+        "a": "bust_upper_fill",
+        "b": "bust_lower_fill",
+        "same_sign_sum_limit": 1.42
+      },
+      {
+        "a": "bust_upper_fill",
+        "b": "bust_volume",
+        "same_sign_sum_limit": 1.48
+      },
+      {
+        "a": "bust_lower_fill",
+        "b": "bust_volume",
+        "same_sign_sum_limit": 1.44
+      },
+      {
+        "a": "bust_upper_fill",
+        "b": "rib_depth",
+        "same_sign_sum_limit": 1.57
+      },
+      {
+        "a": "bust_lower_fill",
+        "b": "rib_width",
+        "same_sign_sum_limit": 1.56
+      },
+      {
+        "a": "waist_width",
+        "b": "waist",
+        "same_sign_sum_limit": 1.48
+      },
+      {
+        "a": "waist_width",
+        "b": "body_width",
+        "same_sign_sum_limit": 1.56
+      },
+      {
+        "a": "waist_width",
+        "b": "pelvis_width",
+        "same_sign_sum_limit": 1.68
+      },
+      {
+        "a": "abdomen_lower",
+        "b": "waist",
+        "same_sign_sum_limit": 1.6
+      },
+      {
+        "a": "abdomen_lower",
+        "b": "body_depth",
+        "same_sign_sum_limit": 1.48
+      },
+      {
+        "a": "abdomen_lower",
+        "b": "pelvis_depth",
+        "same_sign_sum_limit": 1.6
+      },
+      {
+        "a": "glute_projection",
+        "b": "glute_upper_fill",
+        "same_sign_sum_limit": 1.46
+      },
+      {
+        "a": "glute_projection",
+        "b": "glute_volume",
+        "same_sign_sum_limit": 1.44
+      },
+      {
+        "a": "glute_upper_fill",
+        "b": "glute_volume",
+        "same_sign_sum_limit": 1.49
+      },
+      {
+        "a": "glute_projection",
+        "b": "pelvis_depth",
+        "same_sign_sum_limit": 1.53
+      },
+      {
+        "a": "glute_upper_fill",
+        "b": "pelvis_width",
+        "same_sign_sum_limit": 1.63
+      },
+      {
+        "a": "glute_projection",
+        "b": "thigh_circ",
+        "same_sign_sum_limit": 1.62
+      }
+    ],
+    "approved_for_dynamic_simulation": false
+  },
+  "batch3_runtime": {
+    "sequence": [
+      "accepted_batch2_r1",
+      "segmented_limbs_and_local_contour",
+      "recheck_exact_ring_floor_and_palm",
+      "measure_surface_proxies",
+      "update_existing_tissue_fields"
+    ],
+    "conditional_rules": [
+      {
+        "a": "upper_arm_length",
+        "b": "arm_length",
+        "same_sign_sum_limit": 1.46
+      },
+      {
+        "a": "forearm_length",
+        "b": "arm_length",
+        "same_sign_sum_limit": 1.46
+      },
+      {
+        "a": "upper_arm_length",
+        "b": "forearm_length",
+        "same_sign_sum_limit": 1.56
+      },
+      {
+        "a": "upper_arm_length",
+        "b": "shoulder_width",
+        "same_sign_sum_limit": 1.64
+      },
+      {
+        "a": "elbow_contour",
+        "b": "upper_arm_length",
+        "same_sign_sum_limit": 1.63
+      },
+      {
+        "a": "elbow_contour",
+        "b": "forearm_length",
+        "same_sign_sum_limit": 1.62
+      },
+      {
+        "a": "thigh_length",
+        "b": "leg_length",
+        "same_sign_sum_limit": 1.43
+      },
+      {
+        "a": "calf_length",
+        "b": "leg_length",
+        "same_sign_sum_limit": 1.48
+      },
+      {
+        "a": "thigh_length",
+        "b": "calf_length",
+        "same_sign_sum_limit": 1.56
+      },
+      {
+        "a": "thigh_length",
+        "b": "height",
+        "same_sign_sum_limit": 1.58
+      },
+      {
+        "a": "calf_length",
+        "b": "height",
+        "same_sign_sum_limit": 1.59
+      },
+      {
+        "a": "thigh_length",
+        "b": "thigh_circ",
+        "same_sign_sum_limit": 1.57
+      },
+      {
+        "a": "calf_length",
+        "b": "calf_circ",
+        "same_sign_sum_limit": 1.57
+      },
+      {
+        "a": "knee_contour",
+        "b": "thigh_circ",
+        "same_sign_sum_limit": 1.61
+      },
+      {
+        "a": "knee_contour",
+        "b": "calf_circ",
+        "same_sign_sum_limit": 1.61
+      },
+      {
+        "a": "knee_contour",
+        "b": "thigh_length",
+        "same_sign_sum_limit": 1.7
+      }
+    ]
+  },
+  "batch4_runtime": {
+    "sequence": [
+      "accepted_batch3",
+      "material_supported_hand_and_foot",
+      "foot_floor_lower_guard",
+      "existing_nail_binding",
+      "static_validation"
+    ],
+    "conditional_rules": [
+      {
+        "a": "palm_length",
+        "b": "finger_length",
+        "same_sign_sum_limit": 1.54
+      },
+      {
+        "a": "palm_width",
+        "b": "finger_fan",
+        "same_sign_sum_limit": 1.46
+      },
+      {
+        "a": "finger_length",
+        "b": "finger_fan",
+        "same_sign_sum_limit": 1.68
+      },
+      {
+        "a": "palm_length",
+        "b": "forearm_length",
+        "same_sign_sum_limit": 1.67
+      },
+      {
+        "a": "foot_length",
+        "b": "toe_length",
+        "same_sign_sum_limit": 1.42
+      },
+      {
+        "a": "forefoot_width",
+        "b": "toe_length",
+        "same_sign_sum_limit": 1.58
+      },
+      {
+        "a": "arch_height",
+        "b": "forefoot_width",
+        "same_sign_sum_limit": 1.64
+      },
+      {
+        "a": "arch_height",
+        "b": "foot_length",
+        "same_sign_sum_limit": 1.63
+      },
+      {
+        "a": "foot_length",
+        "b": "calf_length",
+        "same_sign_sum_limit": 1.68
+      },
+      {
+        "a": "palm_width",
+        "b": "elbow_contour",
+        "same_sign_sum_limit": 1.73
+      }
+    ]
+  }
+}

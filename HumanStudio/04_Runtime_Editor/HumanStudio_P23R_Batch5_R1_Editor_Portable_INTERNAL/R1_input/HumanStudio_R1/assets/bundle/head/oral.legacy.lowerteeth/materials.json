@@ -1,0 +1,206 @@
+{
+  "slots": [
+    {
+      "name": "HS P2.3M | Oral · enamel lower",
+      "diffuseColor": [
+        0.6869999766349792,
+        0.5929999947547913,
+        0.4699999988079071,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4000000059604645,
+      "useNodes": true,
+      "nodes": [
+        {
+          "name": "Surface",
+          "type": "ShaderNodeBsdfPrincipled",
+          "image": null,
+          "inputs": {
+            "Metallic": 0.0,
+            "Roughness": 0.30000001192092896,
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.06499999761581421,
+            "Subsurface Radius": [
+              1.0,
+              0.4300000071525574,
+              0.2199999988079071
+            ],
+            "Subsurface Scale": 0.0017999999690800905,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.1899999976158142,
+            "Coat Roughness": 0.17100000381469727,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "ShaderNodeTexCoord",
+          "image": null,
+          "inputs": {}
+        },
+        {
+          "name": "Separate XYZ",
+          "type": "ShaderNodeSeparateXYZ",
+          "image": null,
+          "inputs": {}
+        },
+        {
+          "name": "Map Range",
+          "type": "ShaderNodeMapRange",
+          "image": null,
+          "inputs": {
+            "From Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "From Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "To Min": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "To Max": [
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Steps": [
+              4.0,
+              4.0,
+              4.0
+            ],
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "ShaderNodeMixRGB",
+          "image": null,
+          "inputs": {
+            "Color1": [
+              0.5899999737739563,
+              0.46000000834465027,
+              0.3400000035762787,
+              1.0
+            ],
+            "Color2": [
+              0.7699999809265137,
+              0.6769999861717224,
+              0.5540000200271606,
+              1.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        {
+          "fromNode": "Surface",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        },
+        {
+          "fromNode": "Texture Coordinate",
+          "fromSocket": "Generated",
+          "toNode": "Separate XYZ",
+          "toSocket": "Vector"
+        },
+        {
+          "fromNode": "Separate XYZ",
+          "fromSocket": "Z",
+          "toNode": "Map Range",
+          "toSocket": "Value"
+        },
+        {
+          "fromNode": "Map Range",
+          "fromSocket": "Result",
+          "toNode": "Mix (Legacy)",
+          "toSocket": "Fac"
+        },
+        {
+          "fromNode": "Mix (Legacy)",
+          "fromSocket": "Color",
+          "toNode": "Surface",
+          "toSocket": "Base Color"
+        }
+      ]
+    }
+  ],
+  "images": [],
+  "note": "Source material description only, not a baked PBR conversion. Shader groups/Blender procedural effects may need future adapters."
+}

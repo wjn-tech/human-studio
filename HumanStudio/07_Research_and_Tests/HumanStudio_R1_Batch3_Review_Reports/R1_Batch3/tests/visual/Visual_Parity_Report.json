@@ -1,0 +1,13 @@
+{
+  "scope": "Actual Blender Workbench renders of same topology foot crop; no new sculpting or art review; source vs JS max vertex distance 0 m",
+  "pixelDifferences": {
+    "top": {
+      "maxChannelDiff": 0,
+      "differentPixels": 0
+    },
+    "sole": {
+      "maxChannelDiff": 0,
+      "differentPixels": 0
+    }
+  }
+}

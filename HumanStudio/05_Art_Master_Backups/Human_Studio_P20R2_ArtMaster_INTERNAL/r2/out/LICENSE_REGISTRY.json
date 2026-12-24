@@ -1,0 +1,851 @@
+{
+  "schema_version": "1.0.0",
+  "project": "Human Studio",
+  "scope": "P1–P1.5R Open head/body branch; direct project tools, inputs, inherited pre-production artifacts, evaluation exclusions. Not a transitive binary SBOM. No third-party binaries, fonts, commercial plugin data or original source JPEGs are bundled in this prototype. Extended by P2.0 parametric body prototype. P2.0R F01 review branch added. Official Blender body rendered for comparison only, source bundle binary not included. P2.0R2 added; source data retained in private project, not cleared for game redistribution.",
+  "known_ai_metadata": {
+    "generator": "pygltflib@v1.16.5",
+    "version": "2.0"
+  },
+  "release_policy": "Fail closed for unknown or non-approved dependencies. Never treat an internal test artifact as cleared commercial output. Source-derived art stays isolated in internal prototype until operator provides origin-generation terms and reference rights or swaps in a cleared replacement.",
+  "source_clearance_needed": [
+    "Provider/model and version",
+    "Generation date and applicable subscription/terms, or written grant confirming commercial use/modification/game redistribution",
+    "Rights/permissions on reference images and any likeness",
+    "Approval record for all 3 embedded textures or rights-cleared replacements"
+  ],
+  "entries": [
+    {
+      "id": "tool.blender",
+      "kind": "software",
+      "name": "Blender and built-in bpy/BVH/Workbench",
+      "source": "https://www.blender.org/about/license/",
+      "version": "4.3.2",
+      "original_license": "GPL-2.0-or-later (Blender application; bundled components under their own notices)",
+      "decision": "approved_build_only",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "artwork_yes_software_separate",
+      "attribution_obligations": "GPL notices for redistributed software; not imposed on ordinary generated art",
+      "source_release_obligations": "If distributing GPL-covered software or a covered modified version, comply with GPL/source requirements; using it offline imposes no game-source release",
+      "other_restrictions": "No Blender binary, linked Blender runtime or plugin in shipped game; this does not clear independently imported assets.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "tool.numpy",
+      "kind": "code",
+      "name": "NumPy",
+      "source": "https://numpy.org/doc/stable/license.html",
+      "version": "2.2.4 in Blender 4.3.2; 2.3.5 in shell",
+      "original_license": "BSD-3-Clause (top-level; binaries can carry bundled component terms)",
+      "decision": "approved_build_only",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "possible_with_notices_not_bundled",
+      "attribution_obligations": "Retain copyright/license if redistributing code or package",
+      "source_release_obligations": "None for top-level BSD license",
+      "other_restrictions": "Build-only; Python binaries and BLAS not included.",
+      "evidence": [
+        "Local wheel LICENSE.txt",
+        "Blender built-in runtime reported separately in QA"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "tool.scipy",
+      "kind": "code",
+      "name": "SciPy (P1.4/P1.5 analysis and archived replay)",
+      "source": "https://scipy.org/license/",
+      "version": "1.17.0",
+      "original_license": "BSD-3-Clause (top-level; inspect bundled notices if distributing)",
+      "decision": "approved_build_only",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "possible_with_notices_not_bundled",
+      "attribution_obligations": "Retain copyright/license if redistributing",
+      "source_release_obligations": "None for top-level BSD license",
+      "other_restrictions": "Not required for P1.5R anatomy or runtime. No wheels bundled.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "tool.pillow",
+      "kind": "code",
+      "name": "Pillow (render sheet composition only)",
+      "source": "https://pillow.readthedocs.io/en/stable/about.html",
+      "version": "13.0.0",
+      "original_license": "MIT-CMU per installed package metadata",
+      "decision": "approved_build_only",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "possible_with_notices_not_bundled",
+      "attribution_obligations": "Keep copyright/license on software redistribution",
+      "source_release_obligations": "None for top-level license",
+      "other_restrictions": "Image report generation offline; no binary bundled.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "tool.dejavu",
+      "kind": "font",
+      "name": "DejaVu Sans/DejaVu Sans Bold (documentation only)",
+      "source": "https://dejavu-fonts.github.io/",
+      "version": "system package (see local font notice)",
+      "original_license": "Bitstream Vera Font License with public-domain DejaVu changes",
+      "decision": "approved_build_only",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "conditional_font_itself_not_shipped",
+      "attribution_obligations": "Notices when redistributing font binaries",
+      "source_release_obligations": "None",
+      "other_restrictions": "Do not sell typeface as standalone; font naming conditions apply to modifications; documentation text pixels only. No font file in prototype.",
+      "evidence": [
+        "/usr/share/doc/fonts-dejavu-core/copyright"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "asset.hm08_mesh",
+      "kind": "model",
+      "name": "MakeHuman hm08 core mesh, original UV/canonical IDs",
+      "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "version": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; keep source in register",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Upstream LICENSE.ASSETS.md"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+      }
+    },
+    {
+      "id": "asset.hm08_morph",
+      "kind": "morph_and_rig_data",
+      "name": "MPFB core .target data: female seed and P1 archived nose/mouth QA targets",
+      "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "version": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; keep source in register",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Upstream LICENSE.ASSETS.md"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "asian-female-young.target": "095fe79694fa19e1fe98d93009ec116199bd524e081c640351a10eccf2cca1eb",
+        "asian-male-young.target": "ed2e8c191cb6b87b4a2d97c80486acb2604fa549316c7aa2a738a5d5a14334dc",
+        "nose-scale-depth-incr.target": "6bb03c3065e048d6e9abbcfa58961bfbe1753a307be0d3de477cac6aeaf5f750",
+        "mouth-scale-horiz-incr.target": "ccfc39cca249883ebc46af6f2c96c4130df13a67ebce30a2550af17a48637770"
+      }
+    },
+    {
+      "id": "asset.hm08_rig",
+      "kind": "morph_and_rig_data",
+      "name": "Official hm08 skeleton/weights and T-pose data",
+      "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "version": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; keep source in register",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Upstream LICENSE.ASSETS.md"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "tpose.bvh": "9fd962b94a623f4c6ff1a81161f3755d7859188fdf3a6bc62cef6784827ca1b2"
+      }
+    },
+    {
+      "id": "asset.hm08_oral",
+      "kind": "model",
+      "name": "hm08 core helper teeth/upper, teeth/lower, tongue (subsets of base.obj)",
+      "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "version": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; keep source in register",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html",
+        "https://creativecommons.org/publicdomain/zero/1.0/",
+        "Upstream LICENSE.ASSETS.md"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "base.obj": "8e761e6624b8f54536409135d1636da63b32486a90d4897f84e121d144f6fb4c"
+      }
+    },
+    {
+      "id": "code.mpfb",
+      "kind": "code",
+      "name": "MPFB program (not shipped/imported as project runtime)",
+      "source": "https://github.com/makehumancommunity/mpfb2/blob/master/LICENSE.md",
+      "version": "not an input or installed runtime; code license reference only",
+      "original_license": "GPL-3.0-or-later (program separate from assets)",
+      "decision": "excluded_runtime",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "software_only_under_GPL_not_packaged",
+      "attribution_obligations": "Keep GPL notices if distributing code",
+      "source_release_obligations": "GPL conditions for software distribution",
+      "other_restrictions": "Do not infer GPL from downloaded core artwork; no MPFB runtime dependency.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "code.makehuman_archived",
+      "kind": "code",
+      "name": "Archived MakeHuman parser references bvh.py and skeleton.py",
+      "source": "https://github.com/makehumancommunity/makehuman",
+      "version": "source file headers, 2001–2020; exact commits not verified",
+      "original_license": "AGPL-3.0-or-later per file headers",
+      "decision": "excluded_runtime",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "under_AGPL_only_not_packaged",
+      "attribution_obligations": "Retain notices",
+      "source_release_obligations": "Corresponding source on redistribution and applicable AGPL network obligations",
+      "other_restrictions": "Archived inputs referenced for provenance, no import in the open prototype; do not copy into closed game runtime.",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "bvh.py": "72471f90b3ae6eb4bea1ce784459d188f2bc7f79cce85d239015ffc8cbcb9d4d",
+        "skeleton.py": "ef3a8564e6c55f85d045b45a5307c6cf8af03a7b8a50a9211b95edc3f5137a07"
+      }
+    },
+    {
+      "id": "asset.blender_head",
+      "kind": "model",
+      "name": "Blender Realistic Animation Head (topology reference only)",
+      "source": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+      "version": "1.4.1 archive; embedded README refers to 1.4 series",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; preserve credits in project notes",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://www.blender.org/download/demo-files/",
+        "Embedded asset bundle README states public domain; no Rain data imported into new prototype"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "blender_hbm.zip": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515"
+      }
+    },
+    {
+      "id": "asset.blender_eye",
+      "kind": "model",
+      "name": "Blender Animation Head sclera / iris standalone anatomy parts",
+      "source": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+      "version": "1.4.1 archive; embedded README refers to 1.4 series",
+      "original_license": "CC0-1.0",
+      "decision": "approved_asset_component",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No mandatory attribution under CC0; preserve credits in project notes",
+      "source_release_obligations": "None",
+      "other_restrictions": "CC0 does not clear patents, trademarks, likeness or unrelated community assets. Depends on exact official core files, not similarly named uploads.",
+      "evidence": [
+        "https://www.blender.org/download/demo-files/",
+        "Embedded asset bundle README states public domain; no Rain data imported into new prototype"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "blender_hbm.zip": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515"
+      }
+    },
+    {
+      "id": "asset.blender_nonselected",
+      "kind": "model",
+      "name": "Rain Rig and other unrelated/embedded material outside selected head and eye objects",
+      "source": "https://download.blender.org/demo/asset-bundles/human-base-meshes/human-base-meshes-bundle-v1.4.1.zip",
+      "version": "1.4.1 archive; embedded named Rain notice",
+      "original_license": "CC-BY-4.0 notice for Rain; other materials individually scoped",
+      "decision": "excluded_runtime",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "conditional_attribution_not_imported",
+      "attribution_obligations": "Rain notice: © Blender Foundation | cloud.blender.org, license and change indication if applicable",
+      "source_release_obligations": "None under CC BY",
+      "other_restrictions": "Do not generalize selected CC0 asset status to the whole .blend or mix unused assets into exports.",
+      "evidence": [
+        "Local bundle embedded License text; no Rain object in deliverable"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "asset.ai_source_geometry",
+      "kind": "ai_generated_3d",
+      "name": "User-supplied Female Source reconstructed GLB / reference appearance",
+      "source": "User private Library folder 人物模型",
+      "version": "20261221004810_3d2db7ae.glb; GLB glTF 2.0; exporter pygltflib@v1.16.5",
+      "original_license": "UNKNOWN – no origin-generation terms in GLB metadata",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Unknown",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Missing AI/3D generation service/model and version, generation date/plan terms or rights grant, and provenance/permissions of any reference images. \"pygltflib@v1.16.5\" declares the GLB writing tool, not the generative provider or rights. User supplied the file; that alone does not prove commercial distribution rights.",
+      "evidence": [
+        "GLB asset metadata (generator only; no copyright or license)",
+        "P1 source QA"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "20261221004810_3d2db7ae.glb": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de"
+      }
+    },
+    {
+      "id": "texture.ai_0",
+      "kind": "texture",
+      "name": "8K Base Color (sRGB)",
+      "source": "Embedded JPEG in user AI source GLB; no image rights metadata",
+      "version": "image buffer #0",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Unknown",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Do not bake or distribute into commercial games until the texture source and references are cleared.",
+      "evidence": [
+        "Verified embedded 8192×8192 source textures in Mesh_Report.json"
+      ],
+      "depends_on": [
+        "asset.ai_source_geometry"
+      ],
+      "input_file_sha256": {
+        "embedded_JPEG_sha256": "55be3fb6d8c91891a65520ea8631b494c318a26bdd8187435c6ae67dd20e95e3"
+      }
+    },
+    {
+      "id": "texture.ai_1",
+      "kind": "texture",
+      "name": "8K metallic/roughness packed (non-color)",
+      "source": "Embedded JPEG in user AI source GLB; no image rights metadata",
+      "version": "image buffer #1",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Unknown",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Do not bake or distribute into commercial games until the texture source and references are cleared.",
+      "evidence": [
+        "Verified embedded 8192×8192 source textures in Mesh_Report.json"
+      ],
+      "depends_on": [
+        "asset.ai_source_geometry"
+      ],
+      "input_file_sha256": {
+        "embedded_JPEG_sha256": "64971b252d3372e19baf339416cabf87abb868ab7cc11632f638daad0d6be41b"
+      }
+    },
+    {
+      "id": "texture.ai_2",
+      "kind": "texture",
+      "name": "8K tangent normal (non-color)",
+      "source": "Embedded JPEG in user AI source GLB; no image rights metadata",
+      "version": "image buffer #2",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Unknown",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Do not bake or distribute into commercial games until the texture source and references are cleared.",
+      "evidence": [
+        "Verified embedded 8192×8192 source textures in Mesh_Report.json"
+      ],
+      "depends_on": [
+        "asset.ai_source_geometry"
+      ],
+      "input_file_sha256": {
+        "embedded_JPEG_sha256": "f4f7e3bbcd7d5122af0202921c89676ecfcd6d9f1a2a792555d9f638b2715b30"
+      }
+    },
+    {
+      "id": "artifact.project_scripts",
+      "kind": "project_code",
+      "name": "Human Studio local Python processing, tests and reports",
+      "source": "Project-authored output, no copied third-party runtime files",
+      "version": "P1 through P1.5R Open",
+      "original_license": "Project work product; no additional OSS license applied by this registry",
+      "decision": "internal_build_work_product",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "project_policy_applies_not_game_runtime",
+      "attribution_obligations": "Per project terms, plus any redistributed dependencies’ notices",
+      "source_release_obligations": "No asserted third-party source-release obligation for these scripts as delivered",
+      "other_restrictions": "Scripts call bpy/NumPy offline; do not distribute GPL/AGPL binaries as closed runtime.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "artifact.clean_source_body_head",
+      "kind": "derived_asset",
+      "name": "P1 Clean source and independent P1.5R high-poly source head / OBJ",
+      "source": "Project source processing",
+      "version": "P1, P1.5R",
+      "original_license": "Source derivative; inherited source grants not established",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Inherit source terms",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Any derivative geometry is blocked even if materials and textures are removed.",
+      "evidence": [],
+      "depends_on": [
+        "asset.ai_source_geometry"
+      ],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "artifact.hm08_fitted_body",
+      "kind": "derived_asset",
+      "name": "Source-guided fitted body from P1.4/P1.5 (not untouched CC0 master)",
+      "source": "CC0 hm08 template + fitting to project reference",
+      "version": "P1.4/P1.5",
+      "original_license": "Mixed lineage; hm08 core is CC0, source reference unverified",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "hm08 CC0 imposes none; source unknown",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Conservative project release gate; clean-room unfitted core is separately approved.",
+      "evidence": [],
+      "depends_on": [
+        "asset.hm08_mesh",
+        "asset.hm08_morph",
+        "asset.hm08_rig",
+        "asset.ai_source_geometry"
+      ],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "artifact.face_morph_and_anatomy",
+      "kind": "derived_asset",
+      "name": "P1.5R nose/eye/jaw deltas; hand-authored contours and source-guided lining coordinates",
+      "source": "Locally authored, derived from source coordinates; eyes and dental helpers independently CC0",
+      "version": "P1.5R Open",
+      "original_license": "Mixed or project-authored with blocked source dependency",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Depends on cleared lineage",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Can reuse method on rights-cleared geometry; only the stock CC0 anatomy components are individually allowed.",
+      "evidence": [],
+      "depends_on": [
+        "asset.ai_source_geometry",
+        "asset.blender_eye",
+        "asset.hm08_oral"
+      ],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "artifact.p15r_open",
+      "kind": "derived_asset",
+      "name": "Combined P1.5R preview .blend, fitted body, adapted head, gray renders and fitted morph data",
+      "source": "Project internal prototype",
+      "version": "P1.5R Open",
+      "original_license": "Inherits input restrictions; original source geometry cannot be cleared by changing topology or rendering gray",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Inherit upstream rights",
+      "source_release_obligations": "Unknown",
+      "other_restrictions": "Not a release artifact, not a clean-room fallback; no original texture bundled in this gray prototype.",
+      "evidence": [],
+      "depends_on": [
+        "artifact.clean_source_body_head",
+        "artifact.hm08_fitted_body",
+        "artifact.face_morph_and_anatomy"
+      ],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "candidate.instant_meshes",
+      "kind": "retopo_software",
+      "name": "Instant Meshes upstream",
+      "source": "https://github.com/wjakob/instant-meshes",
+      "version": "upstream master; not installed or pinned for production",
+      "original_license": "BSD-3-Clause upstream LICENSE.txt; dependencies separately licensed",
+      "decision": "evaluation_only_no_dependency",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": "conditioned_software_not_packaged",
+      "attribution_obligations": "Retain notices if redistributing",
+      "source_release_obligations": "None for top-level BSD license",
+      "other_restrictions": "Only large non-facial surfaces as optional experiment; no automated retopo results used here.",
+      "evidence": [
+        "https://github.com/wjakob/instant-meshes/blob/master/LICENSE.txt"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "excluded.wrap",
+      "kind": "excluded_third_party",
+      "name": "Faceform Wrap",
+      "source": "https://docs.faceform.com/Wrap/LicenseAgreements/Wrap/WrapEULA.html",
+      "version": "2026.12.23 previously probed",
+      "original_license": "Proprietary Faceform EULA",
+      "decision": "excluded_runtime",
+      "commercial_use": "vendor_terms_not_relied_on",
+      "modification": null,
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "Not relied on",
+      "source_release_obligations": "Not relied on",
+      "other_restrictions": "Paused by project. No trial/education license or external service use; no output used.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "excluded.facebuilder",
+      "kind": "excluded_third_party",
+      "name": "KeenTools FaceBuilder / Core",
+      "source": "https://keentools.io/products/facebuilder-for-blender",
+      "version": "2026.4.0 previously probed",
+      "original_license": "GPL adapter and proprietary Core, separately licensed",
+      "decision": "excluded_runtime",
+      "commercial_use": "vendor_terms_not_relied_on",
+      "modification": null,
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "Not relied on",
+      "source_release_obligations": "Not relied on",
+      "other_restrictions": "Evaluation from previous stage only; not a dependency or bundled.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "excluded.metahuman",
+      "kind": "excluded_third_party",
+      "name": "Epic MetaHuman",
+      "source": "https://www.metahuman.com/license?lang=en-US",
+      "version": "not tested, not installed",
+      "original_license": "Epic terms / standard Unreal Engine license",
+      "decision": "excluded_runtime",
+      "commercial_use": "vendor_terms_not_relied_on",
+      "modification": null,
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "Not relied on",
+      "source_release_obligations": "Not relied on",
+      "other_restrictions": "External visual comparison only; not required, no Epic assets or DNA copied.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "excluded.charmorph",
+      "kind": "excluded_third_party",
+      "name": "CharMorph / MB-Lab candidate library",
+      "source": "https://github.com/Upliner/CharMorph/blob/master/license.txt",
+      "version": "candidate inspected earlier; not used",
+      "original_license": "Component-specific; MB-Lab packs identified as AGPL, others vary",
+      "decision": "excluded_runtime",
+      "commercial_use": "vendor_terms_not_relied_on",
+      "modification": null,
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "Not relied on",
+      "source_release_obligations": "Not relied on",
+      "other_restrictions": "No alternative dataset included; no inference of blanket rights.",
+      "evidence": [],
+      "depends_on": [],
+      "input_file_sha256": {}
+    },
+    {
+      "id": "artifact.p16_single_eye_pilot",
+      "kind": "derived_asset",
+      "name": "P1.6 Right Eye Pilot (gray geometry, procedural eyeball and authored loops)",
+      "source": "Project work product derived from P1.5R Open source-based body/head",
+      "version": "P1.6 Pilot",
+      "original_license": "Source-derived preview blocked under prior source clearance policy",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "attribution_obligations": "Unknown inherited source terms",
+      "source_release_obligations": "Unknown inherited source terms",
+      "other_restrictions": "This procedural one-eye pilot does not clear source-derived anatomy. No new paid assets or plugins.",
+      "evidence": [
+        "P1.5R Open Build",
+        "Eye_Pilot_QA.json"
+      ],
+      "depends_on": [
+        "artifact.p15r_open"
+      ],
+      "input_file_sha256": {
+        "Human_Studio_P15R_Open_Pipeline.blend": "d79a8cb1e6860901062b34a5978fc84ef46d67caeda1e88d05b44296928f09db"
+      }
+    },
+    {
+      "id": "artifact.p16b_bilateral_eye_pilot",
+      "kind": "derived_asset",
+      "name": "P1.6B bilateral eye pilot",
+      "source": "Project vendor-independent local work; preserved P1.6 and P1.5R source-derived head",
+      "version": "P1.6B pilot",
+      "original_license": "Inherited source asset not rights-cleared",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "depends_on": [
+        "artifact.p16_single_eye_pilot"
+      ],
+      "other_restrictions": "Engineering/artist review only. Blender offline. No paid dependency, no external generated assets or textures."
+    },
+    {
+      "id": "artifact.p17_jaw_pilot",
+      "kind": "derived_asset",
+      "name": "P1.7 local lip, oral cavity and jaw pilot",
+      "source": "Locally-authored lip topology and prototype tooth/liner/tongue geometry on the P1.6B character",
+      "version": "P1.7",
+      "original_license": "Source-derived character not rights-cleared",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "depends_on": [
+        "artifact.p16b_bilateral_eye_pilot"
+      ],
+      "other_restrictions": "Art and geometry verification only. No texture shipped. No paid tools or new third-party geometry."
+    },
+    {
+      "id": "artifact.p17r_lip_refine",
+      "kind": "derived_asset",
+      "name": "P1.7R Lower lip and corner polish",
+      "source": "Human Studio P1.7; local corrective geometry compared against the embedded original",
+      "version": "P1.7R",
+      "original_license": "Source-derived character not rights-cleared",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "depends_on": [
+        "artifact.p17_jaw_pilot"
+      ],
+      "other_restrictions": "Internal geometry and art review only. No added paid tools or source textures."
+    },
+    {
+      "id": "artifact.p18_three_viseme_pilot",
+      "kind": "derived_asset",
+      "name": "P1.8 A, O and M/B/P viseme pilot",
+      "source": "Human Studio P1.7R and locally authored shape deltas",
+      "version": "P1.8",
+      "original_license": "Source-derived character not rights-cleared",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "modification": null,
+      "in_game_asset_redistribution": null,
+      "depends_on": [
+        "artifact.p17r_lip_refine"
+      ],
+      "other_restrictions": "Art and engineering samples, Blender offline. No source textures or paid dependencies."
+    },
+    {
+      "id": "data.hm08_p20_body_controls",
+      "kind": "morph_data_and_rig_data",
+      "name": "MakeHuman shoulder/waist/leg targets, default skeleton and weights",
+      "source": "https://github.com/makehumancommunity/makehuman/tree/a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "version": "a8bc2d54ff0ac92e78ff71431b1023eda42bf482",
+      "original_license": "CC0-1.0 for used core assets",
+      "decision": "approved_asset",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "No CC0 attribution required; source recorded",
+      "source_release_obligations": "None for these assets",
+      "other_restrictions": "No MakeHuman software bundled",
+      "evidence": [
+        "https://static.makehumancommunity.org/about/license.html"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "measure-shoulder-dist-decr.target": "15034d390da69ce7a3e46dfee0e248d0649bf6fc0bfec575b4cacf48b7a1ba5a",
+        "measure-shoulder-dist-incr.target": "af7394300c91d64fb0b032377aae72e546c778d1d5c00daed88858c04ee9150b",
+        "measure-waist-circ-decr.target": "6a976bd7819fa037a290b381bb3e04dfd04220dddeac194c476472295d2baba8",
+        "measure-waist-circ-incr.target": "4949212ec9a5e227b177a029ee42b0be3fd3b273a211bc91c6f4d4dbf0334856",
+        "upperlegs-height-decr.target": "56fae81607701bdae1f0b3b6cd6b013cd047a71442cbfafe256867157affec3d",
+        "lowerlegs-height-decr.target": "267a461a42209dc1547fba016179646d38f9148fa177867e234b6018a404e98a",
+        "upperlegs-height-incr.target": "8668f753040f677f683b00176f6aaecb117b1c8bb3539438e38753a176ff0b31",
+        "lowerlegs-height-incr.target": "b76887923140e6fbf91d3488f10faff33f9ad0269e614061592ba324e9384d7b",
+        "default.mhskel": "99f179bce0aa850b45d4191a1d0d234c5851f881c057439470ded3bddf729a24",
+        "default_weights.mhw": "0f3641d651ae3d00ad6b4ccee43142edb109d3bd909d27d9e4139ef1beed8625",
+        "LICENSE.ASSETS.md": "f6089cba01cb570a24712b41ab8a586ccd3cc5ef53dc266ca50b95c288956d2c"
+      }
+    },
+    {
+      "id": "artifact.p20_body_prototype",
+      "kind": "derived_model",
+      "name": "P2.0 body prototype",
+      "source": "Human Studio P1.8 frozen input and P2.0 work",
+      "version": "P2.0",
+      "original_license": "Inherited P1.8 mixed; AI rights pending",
+      "decision": "internal_only_block_release",
+      "commercial_use": "unverified",
+      "modification": "internal_prototype_only",
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "See inherited registry",
+      "source_release_obligations": "No third-party program redistributed",
+      "other_restrictions": "No commercial release until cleared",
+      "evidence": [
+        "P20_Body_QA.json"
+      ],
+      "depends_on": [
+        "artifact.p18_three_viseme_pilot",
+        "data.hm08_p20_body_controls"
+      ],
+      "input_file_sha256": {
+        "P18": "08f876d56931756d239c0ae409794fd925f111c6b53dc9b8c80699739d4fb2c8"
+      }
+    },
+    {
+      "id": "artifact.p20r_f01_review",
+      "kind": "derived_model",
+      "name": "Human Studio F01 Route A and modular Neck Interface",
+      "source": "Human Studio P1.8 frozen head and hm08 body lineage",
+      "version": "P2.0R F01 Review",
+      "original_license": "Owner project geometry; inherited AI source rights pending",
+      "decision": "internal_only_block_release",
+      "commercial_use": "unverified",
+      "modification": "internal_prototype_only",
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "See inherited original project registry entries",
+      "source_release_obligations": "No redistributed runtime or GPL binary",
+      "other_restrictions": "No cleared commercial release; no reevaluation of AI rights",
+      "evidence": [
+        "F01_Geometry_QA.json"
+      ],
+      "depends_on": [
+        "artifact.p18_three_viseme_pilot",
+        "artifact.p20_body_prototype"
+      ],
+      "input_file_sha256": {
+        "Human_Studio_F01_Route_A_REVIEW.blend": "f06480d478164c4af1a4f0ede5a0583ba80ed323ea7488405aa795c48067d3a5",
+        "20261221004810_3d2db7ae.glb": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de",
+        "女性基础人体参考图工作板.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f"
+      }
+    },
+    {
+      "id": "comparison.blender_v141_body",
+      "kind": "model_reference",
+      "name": "Blender Human Base Meshes realistic female geometry (comparison render only)",
+      "source": "https://www.blender.org/download/demo-files/",
+      "version": "1.4.1",
+      "original_license": "CC0-1.0 (official bundle)",
+      "decision": "approved_reference_asset",
+      "commercial_use": true,
+      "modification": true,
+      "in_game_asset_redistribution": true,
+      "attribution_obligations": "Not required; keep provenance",
+      "source_release_obligations": "None",
+      "other_restrictions": "Not used in the F01 geometry",
+      "evidence": [
+        "https://projects.blender.org/blender/blender/commit/4c4293010c2e21122b54681cd22556b727efbb11"
+      ],
+      "depends_on": [],
+      "input_file_sha256": {
+        "blender-human.zip": "811f43accbb31a88266d932f8f5563b2d13586fca0ba2693aad1f5fe582b3515"
+      }
+    },
+    {
+      "id": "artifact.p20r2_source_art_master",
+      "kind": "derived_art",
+      "name": "Human Studio Body Art Master / Neck Art Master / P1.8 integrated review",
+      "source": "original GLB, reference board and prior P1.8 head; Blender v1.4.1 comparator only",
+      "version": "P2.0R2",
+      "original_license": "AI origin/asset distribution not verified",
+      "decision": "internal_only_block_release",
+      "commercial_use": "unverified",
+      "modification": "internal_prototype_only",
+      "in_game_asset_redistribution": false,
+      "attribution_obligations": "See upstream reference registry",
+      "source_release_obligations": "No paid tools or runtime program included",
+      "other_restrictions": "AI source and reference-rights provenance remain unresolved; no production approval",
+      "evidence": [
+        "Body_Anatomy_Report.json",
+        "Body_Reconstruction_Report.json"
+      ],
+      "depends_on": [
+        "artifact.p18_three_viseme_pilot",
+        "comparison.blender_v141_body"
+      ],
+      "input_file_sha256": {
+        "20261221004810_3d2db7ae.glb": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de",
+        "女性基础人体参考图工作板.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f",
+        "Human_Studio_P18_Three_Visemes_INTERNAL.blend": "08f876d56931756d239c0ae409794fd925f111c6b53dc9b8c80699739d4fb2c8"
+      }
+    }
+  ],
+  "release_profiles": {
+    "approved_stock_components": [
+      "asset.hm08_mesh",
+      "asset.hm08_morph",
+      "asset.hm08_rig",
+      "asset.hm08_oral",
+      "asset.blender_head",
+      "asset.blender_eye"
+    ],
+    "commercial_character_current": [
+      "artifact.p18_three_viseme_pilot"
+    ]
+  }
+}

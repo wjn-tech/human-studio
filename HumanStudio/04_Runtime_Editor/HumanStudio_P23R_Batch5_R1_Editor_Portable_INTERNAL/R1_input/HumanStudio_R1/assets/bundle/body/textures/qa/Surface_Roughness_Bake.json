@@ -1,0 +1,25 @@
+{
+  "source": "Human Studio procedural optical shader",
+  "kind": "Roughness",
+  "colorspace": "Non-Color",
+  "px": [
+    2048,
+    2048
+  ],
+  "uv": "Body_UV_v14",
+  "method": "Cycles emission output, no direct or indirect illumination",
+  "files": [
+    "Body_Roughness.1001.png",
+    "Body_Roughness.1002.png",
+    "Body_Roughness.1003.png",
+    "Body_Roughness.1004.png",
+    "Body_Roughness.1005.png",
+    "Body_Roughness.1006.png",
+    "Body_Roughness.1007.png",
+    "Body_Roughness.1008.png",
+    "Body_Roughness.1009.png",
+    "Body_Roughness.1010.png",
+    "Body_Roughness.1011.png"
+  ],
+  "elapsed_s": 83.87852915899998
+}

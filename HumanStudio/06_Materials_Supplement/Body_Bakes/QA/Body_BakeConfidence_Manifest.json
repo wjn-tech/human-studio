@@ -1,0 +1,100 @@
+{
+  "settings": {
+    "resolution": 1024,
+    "declared_signed_scale_m": 0.004,
+    "signed_midlevel": 0.5,
+    "threshold_abs_m": 0.002,
+    "uv": "Body_UV_v14",
+    "png_orientation": "UDIM raster Y flipped to top-row-first PNG"
+  },
+  "tiles": {
+    "1001": {
+      "atlas_texels": 328047,
+      "accepted_bidirectional_rays": 323294,
+      "signed_output_texels": 323275,
+      "discarded_abs_over_2mm": 19,
+      "usable_confidence_nonzero_texels": 323232,
+      "confidence_at_least_half": 253913
+    },
+    "1002": {
+      "atlas_texels": 414626,
+      "accepted_bidirectional_rays": 411352,
+      "signed_output_texels": 410638,
+      "discarded_abs_over_2mm": 714,
+      "usable_confidence_nonzero_texels": 410294,
+      "confidence_at_least_half": 345226
+    },
+    "1003": {
+      "atlas_texels": 465393,
+      "accepted_bidirectional_rays": 461341,
+      "signed_output_texels": 460610,
+      "discarded_abs_over_2mm": 731,
+      "usable_confidence_nonzero_texels": 460360,
+      "confidence_at_least_half": 383937
+    },
+    "1004": {
+      "atlas_texels": 566132,
+      "accepted_bidirectional_rays": 558331,
+      "signed_output_texels": 557936,
+      "discarded_abs_over_2mm": 395,
+      "usable_confidence_nonzero_texels": 557781,
+      "confidence_at_least_half": 469186
+    },
+    "1005": {
+      "atlas_texels": 363997,
+      "accepted_bidirectional_rays": 358279,
+      "signed_output_texels": 358147,
+      "discarded_abs_over_2mm": 132,
+      "usable_confidence_nonzero_texels": 358047,
+      "confidence_at_least_half": 281819
+    },
+    "1006": {
+      "atlas_texels": 505886,
+      "accepted_bidirectional_rays": 498722,
+      "signed_output_texels": 498053,
+      "discarded_abs_over_2mm": 669,
+      "usable_confidence_nonzero_texels": 497810,
+      "confidence_at_least_half": 395080
+    },
+    "1007": {
+      "atlas_texels": 524830,
+      "accepted_bidirectional_rays": 516237,
+      "signed_output_texels": 515922,
+      "discarded_abs_over_2mm": 315,
+      "usable_confidence_nonzero_texels": 515694,
+      "confidence_at_least_half": 402262
+    },
+    "1008": {
+      "atlas_texels": 463429,
+      "accepted_bidirectional_rays": 449930,
+      "signed_output_texels": 445313,
+      "discarded_abs_over_2mm": 4617,
+      "usable_confidence_nonzero_texels": 443937,
+      "confidence_at_least_half": 329459
+    },
+    "1009": {
+      "atlas_texels": 80584,
+      "accepted_bidirectional_rays": 54914,
+      "signed_output_texels": 29528,
+      "discarded_abs_over_2mm": 25386,
+      "usable_confidence_nonzero_texels": 28059,
+      "confidence_at_least_half": 19547
+    },
+    "1010": {
+      "atlas_texels": 49433,
+      "accepted_bidirectional_rays": 42674,
+      "signed_output_texels": 27344,
+      "discarded_abs_over_2mm": 15330,
+      "usable_confidence_nonzero_texels": 26351,
+      "confidence_at_least_half": 19348
+    },
+    "1011": {
+      "atlas_texels": 96948,
+      "accepted_bidirectional_rays": 87365,
+      "signed_output_texels": 76294,
+      "discarded_abs_over_2mm": 11071,
+      "usable_confidence_nonzero_texels": 74724,
+      "confidence_at_least_half": 60304
+    }
+  }
+}

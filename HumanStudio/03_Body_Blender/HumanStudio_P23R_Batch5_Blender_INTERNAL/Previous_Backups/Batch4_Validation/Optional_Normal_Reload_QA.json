@@ -1,0 +1,14 @@
+{
+  "pass": true,
+  "packed_original_map_sha256_match": true,
+  "packed_size": [
+    1024,
+    1024
+  ],
+  "Non_Color": true,
+  "actual_active_uv": "HS_Head_V2_CandidateUV",
+  "head_geometry_uv_hash_match": true,
+  "seam_weight_zero": true,
+  "macro_strength": 0.25,
+  "source_group_shared": true
+}

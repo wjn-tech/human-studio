@@ -1,0 +1,7 @@
+{
+  "stage": "P2.3 Batch 5 v02b5",
+  "Blender": "4.3.2",
+  "real_Tissue_Lab_overlay_asymmetric": true,
+  "scope": "Static data-field overlay tested; no simulated muscle, collision or FEM/XPBD.",
+  "preserved_previous": "Previous_Release_Reports/Batch4/Soft_Tissue_Integration_Report.json"
+}

@@ -1,0 +1,107 @@
+{
+  "object": "Tongue | hinge",
+  "mesh": "Tongue | hinge",
+  "sourceBlend": "Female_Parametric_Master_P23M.blend",
+  "sourceSha256": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818",
+  "originalWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "exportedWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinatesBaked": true,
+  "semantics": "Archived old P1.8/P2.3M component; original coordinates and raw base mesh; not adapted to V2; no V2 dependency",
+  "hideRender": false,
+  "hideViewport": false,
+  "uvLayer": null,
+  "sourceUVLayers": [],
+  "tangentStatus": "not present: source has no UV",
+  "triangleCount": 1820,
+  "coordinateSystem": "right-handed,Z up,-Y front,meters",
+  "bounds": {
+    "min": [
+      -0.013500000350177288,
+      -0.04879070073366165,
+      1.5110079050064087
+    ],
+    "max": [
+      0.013500000350177288,
+      -0.015209298580884933,
+      1.5195921659469604
+    ]
+  },
+  "vertexNormalDomain": "vertex",
+  "cornerNormalDomain": "corner",
+  "faceMaterialIndexDomain": "face",
+  "shapeKeyNames": [
+    "Basis",
+    "Jaw | 05%",
+    "Jaw | 10%",
+    "Jaw | 15%",
+    "Jaw | 20%",
+    "Jaw | 25%",
+    "Jaw | 30%",
+    "Jaw | 35%",
+    "Jaw | 40%",
+    "Jaw | 45%",
+    "Jaw | 50%",
+    "Jaw | 55%",
+    "Jaw | 60%",
+    "Jaw | 65%",
+    "Jaw | 70%",
+    "Jaw | 75%",
+    "Jaw | 80%",
+    "Jaw | 85%",
+    "Jaw | 90%",
+    "Jaw | 95%",
+    "Jaw | 100%"
+  ],
+  "modifiers": [],
+  "note": "Raw original mesh, not dependency-graph evaluated. Canonical vertex IDs preserved; loop triangle vertices use canonical vertex IDs, triangleCorners map UV and split normals."
+}

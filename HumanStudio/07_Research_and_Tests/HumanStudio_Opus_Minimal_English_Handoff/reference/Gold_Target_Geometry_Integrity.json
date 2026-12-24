@@ -1,0 +1,14 @@
+{
+  "original_sha256": "fc769ec3f2d749a90465be7f096401d7ddf2568bf297d9d7506752603c7ba959",
+  "geometry_only_sha256": "60689b7453a2cb0d01ba05db399a363156dd7f0aec42dcc8b77524c23ed4601c",
+  "original_geometry_buffer_hashes": {
+    "triangle_indices": "fc1e7efa9dc80b7541311a5cee4c0f7732eae9def876bb6c474aecd9ea954c8c",
+    "positions": "9d270418919a20b128804d8d89d8ca8581150c6fe9502281eaf1b8027eec33ed"
+  },
+  "positions_and_indices_preserved_byte_identical": true,
+  "original_size": 53075040,
+  "stripped_size": 10542384,
+  "original_vertices": 395116,
+  "original_triangles": 483346,
+  "omitted": "texture pixels, materials, normals, UVs only; unmodified original has all resources"
+}

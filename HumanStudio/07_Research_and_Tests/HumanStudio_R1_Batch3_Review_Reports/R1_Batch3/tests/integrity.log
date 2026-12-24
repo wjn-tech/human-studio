@@ -1,0 +1,13 @@
+✔ corrupted assets/body/positions.f32 is rejected (13.467016ms)
+✔ corrupted runtime/base/data/fields.bin is rejected (264.016899ms)
+✔ corrupted runtime/extremities/data/B3_upper_arm_length.idx.u32 is rejected (6.723384ms)
+✔ corrupted runtime/normals/data/fans.json is rejected (477.359719ms)
+✔ production gate refuses internal-only assets (1.471156ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 945.900459

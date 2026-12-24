@@ -1,0 +1,89 @@
+{
+  "object": "Lid R Lower | authored skin + lining",
+  "mesh": "Lid R Lower | authored skin + lining",
+  "sourceBlend": "Female_Parametric_Master_P23M.blend",
+  "sourceSha256": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818",
+  "originalWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "exportedWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinatesBaked": true,
+  "semantics": "Archived old P1.8/P2.3M component; original coordinates and raw base mesh; not adapted to V2; no V2 dependency",
+  "hideRender": false,
+  "hideViewport": false,
+  "uvLayer": null,
+  "sourceUVLayers": [],
+  "tangentStatus": "not present: source has no UV",
+  "triangleCount": 310,
+  "coordinateSystem": "right-handed,Z up,-Y front,meters",
+  "bounds": {
+    "min": [
+      -0.04962195083498955,
+      -0.07171230763196945,
+      1.5732423067092896
+    ],
+    "max": [
+      -0.01794024370610714,
+      -0.057141002267599106,
+      1.590741515159607
+    ]
+  },
+  "vertexNormalDomain": "vertex",
+  "cornerNormalDomain": "corner",
+  "faceMaterialIndexDomain": "face",
+  "shapeKeyNames": [
+    "Basis",
+    "QA Blink (detached)",
+    "Eye separation | barycentric transfer"
+  ],
+  "modifiers": [],
+  "note": "Raw original mesh, not dependency-graph evaluated. Canonical vertex IDs preserved; loop triangle vertices use canonical vertex IDs, triangleCorners map UV and split normals."
+}

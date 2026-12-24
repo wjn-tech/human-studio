@@ -1,0 +1,10 @@
+Downloaded preset_TallNarrow body 1 12823824 9358640bad5602b4c835f446e5bc6f2e4bee5ab0e625242b6f8c3b9d4bc6dc9b
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+Error: asymmetric edit not actually retained
+    at must (file:///workspace/scratch/80bca6479b7f/R1_Batch6/tests/export/browser_multi_export.mjs:13:32)
+    at file:///workspace/scratch/80bca6479b7f/R1_Batch6/tests/export/browser_multi_export.mjs:56:2
+
+Node.js v24.24.0

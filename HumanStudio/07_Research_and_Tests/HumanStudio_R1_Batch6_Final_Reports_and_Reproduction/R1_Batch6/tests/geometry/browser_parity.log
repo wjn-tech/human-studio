@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "caseCount": 578,
+  "accepted": 486,
+  "rejected": 92,
+  "parameters": 92,
+  "loadMs": 1140.1999999999534,
+  "elapsedMs": 46875.700000000186,
+  "maxBodyErrorM": 3.7251557394313295e-9,
+  "maxNailErrorM": 3.724694774831505e-9,
+  "maxMeasurementErrorSI": 4.440892098500626e-13,
+  "maxSolverCoefficientError": 8.523737271559639e-14,
+  "relockRejected": true,
+  "presetExact": true,
+  "resetExact": true,
+  "renderMapped": true,
+  "normalsExact": true,
+  "workerPass": true,
+  "normalRenderMs": 253.4000000001397,
+  "geometryMeasurementNailsMs": {
+    "median": 35.800000000046566,
+    "p95": 101.19999999995343
+  },
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+  "failures": [],
+  "browserVersion": "158.0.8127.0",
+  "scope": "Frozen B3 Python oracle and diagnostic harness, B6 optimized native body runtime, actual Chromium browser and worker; localhost-only test",
+  "errors": [],
+  "externalRequests": []
+}

@@ -1,0 +1,17 @@
+# B6 viewport rendering optimization proof
+
+Owned source changes only:
+- B6_Work/R1_Batch4/adapters/humanoit/render/index.mjs
+- B6_Work/R1_Batch5/editor/viewport.mjs
+
+B4 original bottlenecks: per pose allocated canonical and expanded position/normal arrays, copied expanded arrays into already existing GPU buffers, checked values repeatedly, recalculated bounds over every seam-split duplicate corner, and uploaded both attributes even if a preview and final used exactly the same positions. Constructor validated original buffers and copied buffers separately.
+
+B6 copies canonical data first and validates its private snapshot once. Fixed topology, UV, material grouping, canonical IDs and wire topology remain unchanged. Persistent canonical float32 scratch and existing attributes are re-used for each update. Original upstream expand and normals math remains unchanged. Validation finishes before mutation; exact float32 rounding/sign, per-corner authored normals, geometric preview normal semantics, and referenced-vertex equivalence of the Three bounding box and sphere are retained. Position attributes are marked dirty only when canonical float32 values actually change. Normal buffers are only skipped if the correct render values are already present. B5 skips an unchanged nail carrier pose only after exact element comparison against a private previous snapshot; changed nail poses use the same original B4 dynamic normal computation. No anatomy/Morph solver, measurement, texture, shader, UV, skeleton or export edits.
+
+Reproduce with the immutable B6_baseline and final B6_Work sibling trees:
+    node R1_Batch6/tests/viewport/bench_adapter.mjs
+    node R1_Batch6/tests/viewport/run_browser_bench.mjs
+
+Node uses actual B3 poses generated once by baseline runtime then feeds both versions identical inputs; times exclude model evaluation and GPU rendering. 12 body cases (6 pending + 6 final), 120 nail mesh states, static V2 head and synthetic mixed/unused-vertex/signed-zero case all retain byte-exact render position, normal, UV, index and canonical ID arrays, exact geometry bounding box/sphere and wire index/count. Negative validation rejects invalid values and missing final normals without changing prior render state. 8 alternating constructor measurements and 64 alternating samples/mode. Raw JSON includes samples. Benchmarks executed under concurrent root browser/QA workload; median differences are indicative local improvements, not hardware-independent performance guarantees; p95 startup has an outlier/worsening and is reported, not suppressed.
+
+Browser harness uses actual verified catalog, precomputed identical baseline B3 pose inputs, identical gray/coverage, wire, skin textures and cameras. The separate local browser page imports only the corresponding baseline or optimized viewport. Frames hashed from actual WebGL pixel readback for exact parity. Timings separate synchronous viewport CPU update and renderer draw + gl.finish wall time. Browser runs in headless Chromium with SwiftShader/software GPU (driver reported), concurrent workload; does not measure hardware GPU frame rate, display refresh, sustained FPS or VRAM residency. Textures still load verified sequentially; deliberately no change to decode concurrency. Full mip RGBA proxy for 22 × 2048² images is roughly 492 MB (~469 MiB), not measured GPU memory; actual residency and image format driver-dependent. No private assets, no external browser network.

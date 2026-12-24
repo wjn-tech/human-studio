@@ -1,0 +1,13 @@
+{
+  "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "source": "src/studio/bake.js",
+  "sourceSHA256": "d8002d8d51d5547b1bb8834df3f1f372691f165d44a84bb0ea431e7573fd665e",
+  "sourceBytes": 6941,
+  "licenseSHA256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+  "sliceStartByte": 220,
+  "sliceEndByteExclusive": 1134,
+  "sliceSHA256": "f062afcaca96b2d69c34b9aa5c68cd4c5dcfdbc03a9f145cc340ad2359b813a8",
+  "exactFunctionBodies": true,
+  "derivedSHA256": "1888cbf2227e6aa9b09e58bce784f57f420beede6ffb4deb557d15940eb000c0",
+  "reason": "Original bake.js imports fabric.js unrelated shader closure. Static export uses unchanged expandAttribute/exportGeometry only; no private runtime, renderer or shader dependencies imported."
+}

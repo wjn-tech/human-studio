@@ -1,0 +1,499 @@
+{
+  "vertexCount": 19740,
+  "faceCount": 19710,
+  "cornerCount": 78302,
+  "signature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+  "triangleCount": 38882,
+  "objectName": "Head Canonical V2 | candidate | source-first",
+  "role": "canonical-head",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS_Skin_Head"
+  ],
+  "attributes": {
+    "HS_LipMask": {
+      "path": "meshes/v2.head/attr_HS_LipMask.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "1ef59bfbad93c2941d549c38245f73ed2edb2360ce4cb7db119718c0101a0b95"
+    },
+    "HS_V2_MacroNormalWeight": {
+      "path": "meshes/v2.head/attr_HS_V2_MacroNormalWeight.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "2c18958f4b0ec3d7eb391ec8db3b1687973753ccefd693de195446f64110943d"
+    },
+    "HS_V2_sem_face_front": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_face_front.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "02c2032f8d8c89a9db55ed4397cacb092a79b696f9c944670afb7fcdf4555d3f"
+    },
+    "HS_V2_sem_forehead": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_forehead.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "8942aa24305707212cebae43d7ab01122edfa928cd13aadcd572a6a3a396dc0d"
+    },
+    "HS_V2_sem_scalp": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_scalp.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "1478e206e0c42e6cf2fe73a2aa45bcb8036c4bc3409ca5d9048043d311e24f9e"
+    },
+    "HS_V2_sem_temple_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_temple_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "93f19ea72db269e7faa8b967226a7f98f8c8880b42afb03728cf240a7f436a88"
+    },
+    "HS_V2_sem_cheek_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_cheek_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "2a616d8e13382dc6d3271e10545a606fc41c5813a6687d6de6c641fdc229a171"
+    },
+    "HS_V2_sem_zygoma_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_zygoma_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "c2e30007832a0b611a921b0c6a32bfe88976023f446bd552adfe78de6759ddfd"
+    },
+    "HS_V2_sem_eye_orbit_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eye_orbit_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "6520f85c93425fb5eec01bca5b72000d3a060d9940d51508e50e8e824dca8a3a"
+    },
+    "HS_V2_sem_eyelid_upper_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eyelid_upper_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "d71293aa7eaf4a0a557e23c020098bed0f6a030a6591ae56d06bfbb0661f3edb"
+    },
+    "HS_V2_sem_eyelid_lower_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eyelid_lower_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "f19be1e149b43658b0e99abf2b6dca7a7f25fe59b15e9eb7b2861e82c6e8d841"
+    },
+    "HS_V2_sem_brow_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_brow_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "dc9082ea827065e4247662def551f694c01c259a618789ff0c7c8db8003b90ad"
+    },
+    "HS_V2_sem_nose_ala_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_nose_ala_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "1345f4bd9087b747e1d69cd0e43657a4f4613e2a626586e27e28c754c45f91f0"
+    },
+    "HS_V2_sem_jaw_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_jaw_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "8416aabfb1078a12ad2b035f7abc17750c19de3e68c5c51d485325e926fea750"
+    },
+    "HS_V2_sem_ear_L": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_ear_L.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "85314d11d5258e6316ab7cc86c123abee1178f605ceb321524ff8f03637090a2"
+    },
+    "HS_V2_sem_temple_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_temple_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "df1df3d4df6da525492da3efde6511d9b393b6926b3372f217f2d365e3deb1f6"
+    },
+    "HS_V2_sem_cheek_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_cheek_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "a3aee0a75d38a04f361e7f7e1ed22b6229718179d8691a3ecb2f2f17f55bd042"
+    },
+    "HS_V2_sem_zygoma_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_zygoma_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "6577c7967274567ba2896432320c94fa254bba4cd266e8f791e477f60a018349"
+    },
+    "HS_V2_sem_eye_orbit_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eye_orbit_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "93eb23c890b8548e364c48a338788a300941b8d1297585ec595818627cb87605"
+    },
+    "HS_V2_sem_eyelid_upper_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eyelid_upper_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "36b0f9f4dabe31e6a0575607a8206cccde58fa199f6003ed364b07e315ac9509"
+    },
+    "HS_V2_sem_eyelid_lower_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_eyelid_lower_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "474e7efbbfa8e2ed7923254ce1ceb5b8b9c53550f6beac76f05cbc482925ce8d"
+    },
+    "HS_V2_sem_brow_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_brow_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "b6253b820867188e4cf4cdbebc1715d9240db6a2c1fc4fe0508949bd6ad4d001"
+    },
+    "HS_V2_sem_nose_ala_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_nose_ala_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "12ed9034c0848b57a388a988b586eea3529ab8865f3540103f9e657a15b02255"
+    },
+    "HS_V2_sem_jaw_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_jaw_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "b91d49c0d34e76245fc33f33e3927c51eb208ca1e7ad8b0ddb60eaf5e2c60f97"
+    },
+    "HS_V2_sem_ear_R": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_ear_R.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "995860bd85d3aadcb5eab06331f8b449678e042302eb0b2b8529de0982fdd637"
+    },
+    "HS_V2_sem_nose": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_nose.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "32bd966240c85a0b7c4b83385d30c1daeee44c1f502671b1af086c5a812ac4c0"
+    },
+    "HS_V2_sem_lips_lower": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_lips_lower.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "0087e28ae1f8fc46a4ae05fe857e45ab940177d746f9eda94954633f1f81cd95"
+    },
+    "HS_V2_sem_lips_upper": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_lips_upper.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "afa00c300fff3fc3d1c91e954026aaa8247512c4ea45eab45b8c3415dcb7cf6d"
+    },
+    "HS_V2_sem_perioral": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_perioral.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "6c73fde0612188c24883d67606facfcbdd067a4eda991e2298d66bd2aaf84d5f"
+    },
+    "HS_V2_sem_chin": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_chin.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "0c5c3f843aa909e43d0aeee49dbb04fd62d0ce4c6b25bd182025822442d78b5d"
+    },
+    "HS_V2_sem_neck": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_neck.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "b052f556e6d458c81085e44ab3c16967bdef6fc0efd4f0f76de101374e07b58d"
+    },
+    "HS_V2_sem_neck_attachment": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_neck_attachment.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "6e77559ac7c5d88144d3011374fdbef5e348bdb7c8c35820710db8773fa6c37e"
+    },
+    "HS_V2_sem_tissue_mobility_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_mobility_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "098ae4facad9c44bfafc671530e5fef20f72a55a28bcb9adb6aef5641454e160"
+    },
+    "HS_V2_sem_tissue_fat_distribution_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_fat_distribution_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "db1e0097eef0e6c1dca9732f42699cd32ab683b2719ab4b2002a6ed80f1ce91c"
+    },
+    "HS_V2_sem_tissue_attachment_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_attachment_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "3d71af2d230429da13f7db01f004ed757f8d1617dfb303d898daef2800434abf"
+    },
+    "HS_V2_sem_tissue_stiffness_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_stiffness_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "b3d56f6acf65669944233abb18c2521eb597f292fbd66ef0735a7614883098d1"
+    },
+    "HS_V2_sem_tissue_damping_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_damping_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "e4a5b20a702ffc75ae7ada9d003dece84c5e9fdca9f9f26f5b1269bb670e2967"
+    },
+    "HS_V2_sem_tissue_volume_constraint_art": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_volume_constraint_art.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "926c5a0075a4da5bbdaa53d77caf5822485f39b4449f7f1d3323656a068dfaf1"
+    },
+    "HS_V2_sem_tissue_collision_reference": {
+      "path": "meshes/v2.head/attr_HS_V2_sem_tissue_collision_reference.bin",
+      "count": 19740,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "560d00b6ed6d75ac97cf56d48b117adba6fe78b17348a5dbb689005391d30447"
+    },
+    "HS_Skin_Masks": {
+      "path": "meshes/v2.head/attr_HS_Skin_Masks.bin",
+      "count": 19740,
+      "width": 4,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_COLOR",
+      "sha256": "e8be64ddc1395dccdbe51c468888ec2e00d680478aa4fd0fba1b734d2e971974"
+    },
+    "HS_Skin_Optics": {
+      "path": "meshes/v2.head/attr_HS_Skin_Optics.bin",
+      "count": 19740,
+      "width": 4,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_COLOR",
+      "sha256": "c79788d41d98afc6d238795e4e8043c8c2f9c3acd75c72d1d8d6604b1e13d677"
+    },
+    "HS_Skin_Rest": {
+      "path": "meshes/v2.head/attr_HS_Skin_Rest.bin",
+      "count": 19740,
+      "width": 3,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_VECTOR",
+      "sha256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64"
+    }
+  },
+  "activeUV": "HS_Head_V2_CandidateUV",
+  "uvLayers": [
+    {
+      "name": "HS_Head_V2_CandidateUV",
+      "path": "meshes/v2.head/uv.f32le",
+      "sha256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "active": true,
+      "activeRender": true
+    },
+    {
+      "name": "HS_Head_V2_V10_Backup",
+      "path": "meshes/v2.head/uv_HS_Head_V2_V10_Backup.f32le",
+      "sha256": "445527d988c91f08b6714a043eea9ca65bffc357a19f701ffc8fdacbc9141df1",
+      "active": false,
+      "activeRender": false
+    }
+  ],
+  "hasCustomNormals": true,
+  "tangentAvailable": true,
+  "positionsSHA256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+  "topologySignature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+  "activeUVSHA256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+  "normalSHA256": "846757eacbe645203ab2941b73777acb6a1f1b21000f2b919e6ea37e029212a6",
+  "cornerNormalsSHA256": "7a2d0d7fe76206dc17bccf2086e00886159db1ef2fdbc449a691282499d94c8d",
+  "edgeCount": 39454,
+  "edgeFiles": {
+    "indices": "meshes/v2.head/edgeIndices.u32le",
+    "seams": "meshes/v2.head/edgeSeams.u8",
+    "sharp": "meshes/v2.head/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_Status": "v10 experimental ear ring density refinement; not frozen",
+    "HS_UV_Status": "Refined skin UV; V10 topology and geometry exact; production bake pending.",
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

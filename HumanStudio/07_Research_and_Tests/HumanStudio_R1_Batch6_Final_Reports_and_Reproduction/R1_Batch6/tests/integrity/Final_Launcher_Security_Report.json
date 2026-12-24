@@ -1,0 +1,149 @@
+{
+  "passed": true,
+  "loopback": "127.0.0.1",
+  "externalNetwork": false,
+  "sourceAssets": 45,
+  "sourceFiles": 752,
+  "allowedRoutes": 958,
+  "requests": [
+    {
+      "target": "/R1_Batch5/editor/index.html",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/",
+      "status": 302,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/",
+      "status": 302,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/notfound.js",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_input/HumanStudio_R1/assets/bundle/manifest.json",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32",
+      "status": 200,
+      "method": "HEAD"
+    },
+    {
+      "target": "/R1_Batch3/runtime/body-runtime.mjs",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch4/node_modules/three/build/three.module.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch4/node_modules/three/examples/jsm/controls/OrbitControls.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch4/node_modules/three/examples/jsm/exporters/GLTFExporter.js",
+      "status": 200,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch4/node_modules/three/examples/jsm/libs/draco/draco_decoder.js",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch3/reference/fixtures.json",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_input/HumanStudio_R1/README.md",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_input/HumanStudio_R1/assets/bundle/",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/tests/launch.test.mjs",
+      "status": 404,
+      "method": "GET"
+    },
+    {
+      "target": "/../etc/passwd",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/%2e%2e/etc/passwd",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/%252e%252e/launch.mjs",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/%5c..%5c..",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "//example.org/",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/abc%00",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/bad%zz",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/index.html?external=1",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/index.html",
+      "status": 405,
+      "method": "POST"
+    },
+    {
+      "target": "/R1_Batch5/editor/index.html",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "target": "/R1_Batch5/editor/index.html",
+      "status": 403,
+      "method": "GET"
+    },
+    {
+      "check": "symlink rejected, changed/hash byte count rejected",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,1450 @@
+{
+  "source": "original NumPy engine_p22.Model.deform vs native JS evaluateBase",
+  "count": 205,
+  "exactCases": 205,
+  "maxErrorM": 0,
+  "maxErrorMM": 0,
+  "maxRmsM": 0,
+  "maxHeadOffsetErrorM": 0,
+  "resetExact": true,
+  "invalidRejected": 4,
+  "toleranceM": 1e-12,
+  "passed": true,
+  "results": [
+    {
+      "label": "default",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "height -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "height -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "height +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "height +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "height +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "shoulder_width -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "shoulder_width -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "shoulder_width +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "shoulder_width +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "shoulder_width +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_width -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_width -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_width +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_width +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_width +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_depth -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_depth -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_depth +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_depth +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "rib_depth +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "bust_volume -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "bust_volume -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "bust_volume +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "bust_volume +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "bust_volume +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "waist -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "waist -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "waist +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "waist +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "waist +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "pelvis_width -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "pelvis_width -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "pelvis_width +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "pelvis_width +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "pelvis_width +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "glute_volume -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "glute_volume -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "glute_volume +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "glute_volume +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "glute_volume +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "leg_length -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "leg_length -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "leg_length +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "leg_length +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "leg_length +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "arm_length -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "arm_length -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "arm_length +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "arm_length +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "arm_length +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "thigh_circ -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "thigh_circ -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "thigh_circ +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "thigh_circ +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "thigh_circ +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "calf_circ -1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "calf_circ -0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "calf_circ +0",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "calf_circ +0.5",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "calf_circ +1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume -0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume -0.75",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume -0.3",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume -0.1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume +0.1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume +0.3",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume +0.75",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "nonlinear bust_volume +0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective rib-bust +1,+1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective rib-bust +0.37,+0.68",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective rib-bust +0.8,-0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective rib-bust -1,-1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective pelvis-waist +1,+1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective pelvis-waist +0.37,+0.68",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective pelvis-waist +0.8,-0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective pelvis-waist -1,-1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective leg-thigh +1,+1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective leg-thigh +0.37,+0.68",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective leg-thigh +0.8,-0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective leg-thigh -1,-1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective shoulder-arm +1,+1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective shoulder-arm +0.37,+0.68",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective shoulder-arm +0.8,-0.9",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "corrective shoulder-arm -1,-1",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 000",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 001",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 002",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 003",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 004",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 005",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 006",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 007",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 008",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 009",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 010",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 011",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 012",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 013",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 014",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 015",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 016",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 017",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 018",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 019",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 020",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 021",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 022",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 023",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 024",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 025",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 026",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 027",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 028",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 029",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 030",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 031",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 032",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 033",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 034",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 035",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 036",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 037",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 038",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 039",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 040",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 041",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 042",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 043",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 044",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 045",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 046",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 047",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 048",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 049",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 050",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 051",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 052",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 053",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 054",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 055",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 056",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 057",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 058",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 059",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 060",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 061",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 062",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 063",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 064",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 065",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 066",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 067",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 068",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 069",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 070",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 071",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 072",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 073",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 074",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 075",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 076",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 077",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 078",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 079",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 080",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 081",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 082",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 083",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 084",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 085",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 086",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 087",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 088",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 089",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 090",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 091",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 092",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 093",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 094",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 095",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 096",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 097",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 098",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 099",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 100",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 101",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 102",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 103",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 104",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 105",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 106",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 107",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 108",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 109",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 110",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 111",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 112",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 113",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 114",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 115",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 116",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 117",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 118",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    },
+    {
+      "label": "lhs 119",
+      "maxErrorM": 0,
+      "rmsM": 0,
+      "headErrorM": 0,
+      "nonExactCoordinates": 0
+    }
+  ]
+}

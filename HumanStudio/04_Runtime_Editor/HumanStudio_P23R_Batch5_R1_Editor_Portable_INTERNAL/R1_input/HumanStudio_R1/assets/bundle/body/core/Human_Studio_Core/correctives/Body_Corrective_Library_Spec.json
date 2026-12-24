@@ -1,0 +1,266 @@
+{
+  "scope": "fixed-state residual samples, not a replacement for ordered runtime",
+  "entries": {
+    "body_width__rib_width": {
+      "controls": {
+        "body_width": 0.65,
+        "rib_width": 0.65
+      },
+      "peak_mm": 0.5340670943260193,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "body_depth__pelvis_depth": {
+      "controls": {
+        "body_depth": 0.65,
+        "pelvis_depth": 0.65
+      },
+      "peak_mm": 0.4533613920211792,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "torso_length__rib_length": {
+      "controls": {
+        "torso_length": 0.65,
+        "rib_length": 0.65
+      },
+      "peak_mm": 0.6069954633712769,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "neck_width__neck_depth": {
+      "controls": {
+        "neck_width": 0.65,
+        "neck_depth": 0.65
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "rib_width__bust_volume": {
+      "controls": {
+        "rib_width": 0.65,
+        "bust_volume": 0.65
+      },
+      "peak_mm": 1.1040172576904297,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "pelvis_width__waist": {
+      "controls": {
+        "pelvis_width": 0.65,
+        "waist": -0.65
+      },
+      "peak_mm": 0.029703116044402122,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "shoulder_width__arm_length": {
+      "controls": {
+        "shoulder_width": 0.65,
+        "arm_length": 0.65
+      },
+      "peak_mm": 0.8816998600959778,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "leg_length__thigh_circ": {
+      "controls": {
+        "leg_length": 0.65,
+        "thigh_circ": 0.65
+      },
+      "peak_mm": 1.2622298002243042,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "bust_upper_fill__bust_volume": {
+      "controls": {
+        "bust_upper_fill": 0.65,
+        "bust_volume": 0.65
+      },
+      "peak_mm": 0.3882952928543091,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "bust_lower_fill__rib_width": {
+      "controls": {
+        "bust_lower_fill": 0.65,
+        "rib_width": 0.65
+      },
+      "peak_mm": 0.04618678614497185,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "bust_upper_fill__bust_lower_fill": {
+      "controls": {
+        "bust_upper_fill": 0.65,
+        "bust_lower_fill": 0.65
+      },
+      "peak_mm": 0.6050183773040771,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "waist_width__waist": {
+      "controls": {
+        "waist_width": 0.65,
+        "waist": 0.65
+      },
+      "peak_mm": 0.34430304169654846,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "abdomen_lower__body_depth": {
+      "controls": {
+        "abdomen_lower": 0.65,
+        "body_depth": 0.65
+      },
+      "peak_mm": 0.1281524896621704,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "glute_projection__glute_volume": {
+      "controls": {
+        "glute_projection": 0.65,
+        "glute_volume": 0.65
+      },
+      "peak_mm": 0.5318648815155029,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "glute_upper_fill__pelvis_width": {
+      "controls": {
+        "glute_upper_fill": 0.65,
+        "pelvis_width": 0.65
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "upper_arm_length__arm_length": {
+      "controls": {
+        "upper_arm_length": 0.65,
+        "arm_length": 0.65
+      },
+      "peak_mm": 5.551115123125783e-14,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "forearm_length__elbow_contour": {
+      "controls": {
+        "forearm_length": 0.65,
+        "elbow_contour": 0.65
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "thigh_length__leg_length": {
+      "controls": {
+        "thigh_length": 0.65,
+        "leg_length": 0.65
+      },
+      "peak_mm": 1.1102230246251565e-13,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "calf_length__knee_contour": {
+      "controls": {
+        "calf_length": 0.65,
+        "knee_contour": 0.65
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "palm_width__finger_fan": {
+      "controls": {
+        "palm_width": 0.65,
+        "finger_fan": 0.65
+      },
+      "peak_mm": 6.938893903907228e-15,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "palm_length__forearm_length": {
+      "controls": {
+        "palm_length": 0.65,
+        "forearm_length": 0.65
+      },
+      "peak_mm": 1.1102230246251565e-13,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "foot_length__toe_length": {
+      "controls": {
+        "foot_length": 0.65,
+        "toe_length": 0.65
+      },
+      "peak_mm": 1.3877787807814457e-14,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "arch_height__forefoot_width": {
+      "controls": {
+        "arch_height": 0.65,
+        "forefoot_width": 0.65
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "actual contextual residual; zero is allowed for paths without active interplay"
+    },
+    "index_length__finger_length": {
+      "controls": {
+        "index_length": 0.62,
+        "finger_length": 0.55
+      },
+      "peak_mm": 0.3055360019207001,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    },
+    "pinky_girth__palm_width": {
+      "controls": {
+        "pinky_girth": 0.62,
+        "palm_width": 0.55
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    },
+    "toe_length_fourth__toe_length": {
+      "controls": {
+        "toe_length_fourth": 0.62,
+        "toe_length": 0.55
+      },
+      "peak_mm": 1.3877787807814457e-14,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    },
+    "toe_length_fifth__forefoot_width": {
+      "controls": {
+        "toe_length_fifth": 0.62,
+        "forefoot_width": 0.55
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    },
+    "elbow_profile__elbow_contour": {
+      "controls": {
+        "elbow_profile": 0.62,
+        "elbow_contour": 0.55
+      },
+      "peak_mm": 0.0,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    },
+    "knee_profile__knee_contour": {
+      "controls": {
+        "knee_profile": 0.62,
+        "knee_contour": 0.55
+      },
+      "peak_mm": 3.469446951953614e-15,
+      "head_residual_m": 0.0,
+      "kind": "contextual residual probe, not an independent user control"
+    }
+  }
+}

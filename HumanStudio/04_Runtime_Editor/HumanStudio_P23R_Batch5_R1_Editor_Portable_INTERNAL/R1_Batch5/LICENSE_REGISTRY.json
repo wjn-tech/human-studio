@@ -1,0 +1,24 @@
+{
+  "schemaVersion": "1.0.0",
+  "release": "Human Studio R1 Batch5 internal only",
+  "assets": "Complete original validated R1 B1/2 45 asset 752 file catalog, B3 native runtime fields and B4 approved adapters. No new source head/body art or third-party model weights.",
+  "sourceRights": "Original AI-derived body/head assets are not cleared for public distribution. Loopback private use only. No commercial release.",
+  "previousRuntime": "R1_Batch3/LICENSE_REGISTRY.json",
+  "previousAdapter": "R1_Batch4/LICENSE_REGISTRY.json",
+  "runtimeDependencies": [
+    {
+      "name": "Three.js",
+      "version": "0.181.2",
+      "license": "MIT",
+      "scope": "exact necessary core module, OrbitControls, GLTFExporter and related required modules copied; license carried"
+    }
+  ],
+  "humanoit": {
+    "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+    "scope": "Only previously audited B4 mesh/wire/light and exact selected static export logic; original MIT notices preserved. No private CharacterRuntime, Student model, MetaHuman DNA or SAFE-Hair."
+  },
+  "testTools": "Chromium 158, Playwright, Blender 4.3.2 and Python used for external verification; executable binaries not bundled.",
+  "previewCoverage": "Shader-only UI coverage does not modify model or export and is not a clothing asset. Realistic body material preview uses only P23M verified body maps; no old face maps assigned.",
+  "productionGate": "No public server or remote access; loopback launcher and original component license policy refuse production; export remains internal geometry.",
+  "unresolved": "V2 eye/oral/neck/face material and source asset commercial clearance; final Batch6 review required."
+}

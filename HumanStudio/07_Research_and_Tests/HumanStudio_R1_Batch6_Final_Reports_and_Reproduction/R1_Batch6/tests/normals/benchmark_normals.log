@@ -1,0 +1,25 @@
+{
+  "pass": true,
+  "bitExact": true,
+  "maximumComparison": 0,
+  "oldMorph": {
+    "count": 55,
+    "minMs": 130.60656899999958,
+    "medianMs": 210.2147870000008,
+    "p95Ms": 247.67842799999926,
+    "maxMs": 265.6660260000008,
+    "meanMs": 205.20109609090895
+  },
+  "newMorph": {
+    "count": 55,
+    "minMs": 76.52411000000211,
+    "medianMs": 114.05983500000002,
+    "p95Ms": 157.63358700000026,
+    "maxMs": 170.34115100000054,
+    "meanMs": 117.94819918181852
+  },
+  "medianSpeedup": 1.8430220155938395,
+  "p95Speedup": 1.5712287762632646,
+  "priorActualBlenderMaxVertexDeg": 0.024094141107873113,
+  "priorActualBlenderMaxCornerDeg": 0.005883395113455347
+}

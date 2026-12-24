@@ -1,0 +1,53 @@
+{
+  "passed": true,
+  "parts": [
+    {
+      "name": "preset_TallNarrow",
+      "part": "body",
+      "rawUVExact": true,
+      "rawNormalExact": true,
+      "glbPositionVsF32Exact": true,
+      "baselineVsTestedRuntimeParity": {
+        "bodyPositions": 0,
+        "cornerNormals": 0,
+        "legacyHeadOffset": 0
+      }
+    },
+    {
+      "name": "asymmetric_digits",
+      "part": "body",
+      "rawUVExact": true,
+      "rawNormalExact": true,
+      "glbPositionVsF32Exact": true,
+      "baselineVsTestedRuntimeParity": {
+        "bodyPositions": 0,
+        "cornerNormals": 0,
+        "legacyHeadOffset": 0
+      }
+    },
+    {
+      "name": "solve_height_undo",
+      "part": "body",
+      "rawUVExact": true,
+      "rawNormalExact": true,
+      "glbPositionVsF32Exact": true,
+      "baselineVsTestedRuntimeParity": {
+        "bodyPositions": 0,
+        "cornerNormals": 0,
+        "legacyHeadOffset": 0
+      }
+    },
+    {
+      "name": "independent_V2",
+      "part": "head",
+      "rawUVExact": true,
+      "rawNormalExact": true,
+      "glbPositionVsF32Exact": true,
+      "baselineVsTestedRuntimeParity": {
+        "bodyPositions": 0,
+        "cornerNormals": 0,
+        "legacyHeadOffset": 0
+      }
+    }
+  ]
+}

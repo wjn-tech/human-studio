@@ -1,0 +1,122 @@
+{
+  "status": "static integrated candidate, final user review pending",
+  "approved_batch4_source_sha256": "42c41aa6a0e8764a81ad337bf5c48dbfeb84660baf5c25b74e865d021ea18b34",
+  "saved_blend_sha256": "050025f43d313995bd8865d7f37b9120883fc11b023c60fdbd55f8db03561ba0",
+  "all_mesh_coordinates_topology_uv_and_normals_unchanged": true,
+  "mesh_object_count": 59,
+  "head_semantic_attributes": [
+    "HS_V2_sem_face_front",
+    "HS_V2_sem_forehead",
+    "HS_V2_sem_scalp",
+    "HS_V2_sem_temple_L",
+    "HS_V2_sem_cheek_L",
+    "HS_V2_sem_zygoma_L",
+    "HS_V2_sem_eye_orbit_L",
+    "HS_V2_sem_eyelid_upper_L",
+    "HS_V2_sem_eyelid_lower_L",
+    "HS_V2_sem_brow_L",
+    "HS_V2_sem_nose_ala_L",
+    "HS_V2_sem_jaw_L",
+    "HS_V2_sem_ear_L",
+    "HS_V2_sem_temple_R",
+    "HS_V2_sem_cheek_R",
+    "HS_V2_sem_zygoma_R",
+    "HS_V2_sem_eye_orbit_R",
+    "HS_V2_sem_eyelid_upper_R",
+    "HS_V2_sem_eyelid_lower_R",
+    "HS_V2_sem_brow_R",
+    "HS_V2_sem_nose_ala_R",
+    "HS_V2_sem_jaw_R",
+    "HS_V2_sem_ear_R",
+    "HS_V2_sem_nose",
+    "HS_V2_sem_lips_lower",
+    "HS_V2_sem_lips_upper",
+    "HS_V2_sem_perioral",
+    "HS_V2_sem_chin",
+    "HS_V2_sem_neck",
+    "HS_V2_sem_neck_attachment",
+    "HS_V2_sem_tissue_mobility_art",
+    "HS_V2_sem_tissue_fat_distribution_art",
+    "HS_V2_sem_tissue_attachment_art",
+    "HS_V2_sem_tissue_stiffness_art",
+    "HS_V2_sem_tissue_damping_art",
+    "HS_V2_sem_tissue_volume_constraint_art",
+    "HS_V2_sem_tissue_collision_reference"
+  ],
+  "head": {
+    "vertices": 19740,
+    "faces": 19710,
+    "xyz": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+    "face_counts": "71e4eae154c84647c176a3e5e38038c24ce7a970a36e650c31a717c791b087cf",
+    "indices": "26d8c949478b7653d46428bab4793201d4f54db0039b0cc7ba314e4fc3c6eb32",
+    "normals": "7a2d0d7fe76206dc17bccf2086e00886159db1ef2fdbc449a691282499d94c8d",
+    "uv": {
+      "HS_Head_V2_CandidateUV": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "HS_Head_V2_V10_Backup": "445527d988c91f08b6714a043eea9ca65bffc357a19f701ffc8fdacbc9141df1"
+    },
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "body": {
+    "vertices": 43642,
+    "faces": 54627,
+    "xyz": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+    "face_counts": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+    "indices": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+    "normals": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+    "uv": {
+      "Body_UV_v14": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a"
+    },
+    "matrix": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "notes": "No commercial release flag, no facial Morph or production rig."
+}

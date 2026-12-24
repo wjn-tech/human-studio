@@ -1,0 +1,51 @@
+{
+  "blender": "4.3.2",
+  "fixture_only": false,
+  "mode_count": 8,
+  "verified_modes": [
+    [
+      "SKIN",
+      "写实皮肤"
+    ],
+    [
+      "CLAY",
+      "灰模"
+    ],
+    [
+      "BASE_COLOR",
+      "基础色"
+    ],
+    [
+      "NORMAL",
+      "法线"
+    ],
+    [
+      "ROUGHNESS",
+      "粗糙度"
+    ],
+    [
+      "SSS",
+      "次表面散射"
+    ],
+    [
+      "MASK",
+      "区域遮罩"
+    ],
+    [
+      "UV",
+      "UV 检查"
+    ]
+  ],
+  "verified_actual_channel_routing": true,
+  "uv_tiles_color_coded_on_authored_uv_and_no_fake_head_uv": true,
+  "whole_actor_clay_objects": 28,
+  "original_object_data_or_object_slot_links_restored": true,
+  "vertex_and_uv_bytes_unchanged": true,
+  "lights_unchanged": true,
+  "body_lab_coexistence_with_asymmetric_pose_verified": true,
+  "preset_mode_and_strength_readback": true,
+  "reset_authored_strengths": {
+    "HS_Skin_Head": 1.0,
+    "HS_Skin_Body": 1.0
+  }
+}

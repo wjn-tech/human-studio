@@ -1,0 +1,242 @@
+{
+  "apiVersion": "1.0.0",
+  "scope": "R1 Batch4 interface-only; historical R0 evidence does not change readiness",
+  "capabilities": [
+    {
+      "id": "face.sculpt",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "head.regions.interface.v2",
+        "head.landmarks.interface.v2"
+      ],
+      "requires": [
+        "head.canonical.v2"
+      ],
+      "priorEvidence": {
+        "test": 4,
+        "status": "PASS_ADAPTED_ALGORITHM",
+        "scope": "R0 original createSculpt factor/solve on HS V2 with synthetic local basis; no native PCA/identity model"
+      },
+      "blockers": [
+        "V2 landmarks and region fields not approved",
+        "native readHead fixed HEAD=24049 and 22 regional models",
+        "no reviewed HS face basis or identity/expressions"
+      ],
+      "request": "head reference + semantic region ID + sparse vertex displacement records in m + request mode=preview",
+      "output": "Topology-preserving shape preview with full source reference, finite deltas, unchanged UV/connectivity; no canonical overwrite"
+    },
+    {
+      "id": "face.landmark.edit",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "head.landmarks.interface.v2",
+        "head.regions.interface.v2"
+      ],
+      "requires": [
+        "head.canonical.v2"
+      ],
+      "priorEvidence": {
+        "test": 4,
+        "status": "PASS_ADAPTED_ALGORITHM",
+        "scope": "3 HS-specific surface landmarks; 0.000996–0.001100mm residual in synthetic basis, pinned neck unchanged"
+      },
+      "blockers": [
+        "No accepted full landmark atlas/semantic region data",
+        "R0 native conform rejected source template units/vertex count",
+        "no production identity rig"
+      ],
+      "request": "head reference + named topology-bound surface anchors + world-metre targets",
+      "output": "Read-only source plus preview displacement and residual; same canonical topology"
+    },
+    {
+      "id": "eye.eyelid.follow",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "eye.v2.interface",
+        "head.landmarks.interface.v2"
+      ],
+      "requires": [
+        "head.canonical.v2"
+      ],
+      "priorEvidence": {
+        "test": 5,
+        "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
+        "scope": "R0 ordered 27-point eyelid surface curves; neutral seam 0mm; provisional globe shift response 0.058779mm; closure remains >4mm"
+      },
+      "blockers": [
+        "V2 true eye/globe/rotation center and accepted eyelid arcs not integrated",
+        "provisional old eyes and review caps are not V2 anatomical eyes",
+        "native fitEyes requires fixed head/eye/lid IDs",
+        "no signed-contact/rotation/closure certification"
+      ],
+      "request": "head reference + side + ordered upper/lower outer and inner anchored arrays + provisional globe center/radius (m)",
+      "output": "Independent derived eyelid shell/tear surface preview, with source references; no replacement of approved head"
+    },
+    {
+      "id": "skeleton.convert",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "skeleton.interface.v1",
+        "skinning.interface.v1"
+      ],
+      "requires": [
+        "body.canonical.v14",
+        "head.canonical.v2"
+      ],
+      "priorEvidence": {
+        "test": 6,
+        "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
+        "scope": "R0 original temporary HS rig 57→52 Godot bones, 4-weight conversion, 20deg arm test, geometry indices exact"
+      },
+      "blockers": [
+        "No production skeleton or skin weights",
+        "native buildRig/posedRig require epic and fixed 342/870-joint structures",
+        "170/294 head/body neck mapping pending",
+        "no pose corrective, retargeting or full joint stress test"
+      ],
+      "request": "body/head references + original local joint hierarchy, rest affine matrices, explicit influence weights + target profile",
+      "output": "Independent profile-conversion preview: explicit joint map and skinned surface weights, frozen mesh references"
+    },
+    {
+      "id": "hair.curves.edit",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "hair.interface.v1",
+        "head.regions.interface.v2"
+      ],
+      "requires": [
+        "head.canonical.v2"
+      ],
+      "priorEvidence": {
+        "test": 7,
+        "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
+        "scope": "R0 actual HS head 480 native guides / 20k followers; max root distance 0.000118mm; 120 finite preview steps"
+      },
+      "blockers": [
+        "No approved scalp/ear/neck region data or exported hair asset",
+        "hardcoded head cap, ear bounds, scalp center and follower indices need adapter",
+        "researchHair export defaults research-only; provenance review required",
+        "no full UI, motion/contact certification"
+      ],
+      "request": "head reference + original/legal source declaration + anchored guides, stable guide IDs and world-metre xyz curve points",
+      "output": "Separate hair guide data, root anchor mapping and preview report; no fixed default head indices"
+    },
+    {
+      "id": "clothing.pattern.edit",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "clothing.interface.v1"
+      ],
+      "requires": [
+        "body.canonical.v14"
+      ],
+      "priorEvidence": {
+        "test": 8,
+        "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
+        "scope": "R0 actual HS body two-panel pattern geometry, pins and seams; no simulation"
+      },
+      "blockers": [
+        "No approved garments or production solver",
+        "Humanoit stature/waist nominal-block fit assumptions and fixed cm measurement slot",
+        "no dynamic fit/drape verification"
+      ],
+      "request": "body reference + stable panel IDs + 2D points in m (x-right/y-down) + actual HS waist measurements m",
+      "output": "Independent pattern/mesh preview and anchor report; explicitly not clothing simulation"
+    },
+    {
+      "id": "clothing.seam.edit",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "clothing.interface.v1"
+      ],
+      "requires": [
+        "body.canonical.v14"
+      ],
+      "priorEvidence": {
+        "test": 8,
+        "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
+        "scope": "R0 two panels; 46 paired seam constraints, 38 pins, max initial gap 2.186mm, topology weld only"
+      },
+      "blockers": [
+        "No dynamic stitched garment or strain validation",
+        "garment seam groups are independent of body indices",
+        "no verified complex seam/tack/gather production system"
+      ],
+      "request": "body reference + named 2D panels + directed edge/arc interval pairs + dimensionless strength",
+      "output": "Independent seam constraint/particle weld graph; not cloth equilibrium"
+    },
+    {
+      "id": "cloth.solve",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "clothing.interface.v1",
+        "physics.interface.v1"
+      ],
+      "requires": [
+        "body.canonical.v14"
+      ],
+      "priorEvidence": {
+        "test": 8,
+        "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
+        "scope": "R0 CPU probe exited 1: ModuleNotFoundError: No module named warp"
+      },
+      "blockers": [
+        "NeDO/Warp solver and native dependency licensing not yet verified",
+        "no approved collision proxy, solver config, moving contact validation",
+        "geometry projection/weld is not simulation"
+      ],
+      "request": "body reference + independent proxy mesh ref + cloth mesh ref + seam constraints and SI timestep/material coefficients",
+      "output": "Separate simulated cloth proxy frame and mapping; no canonical body edits or solver claim"
+    },
+    {
+      "id": "physics.xpbd.solve",
+      "version": "1.0.0",
+      "status": "INTERFACE_ONLY",
+      "implemented": false,
+      "productionReady": false,
+      "interfaces": [
+        "physics.interface.v1"
+      ],
+      "requires": [
+        "body.canonical.v14",
+        "body.soft_tissue.v01"
+      ],
+      "priorEvidence": {
+        "test": null,
+        "status": "NOT_RUN",
+        "scope": "R0 no soft-tissue tetrahedral proxy or XPBD tissue solver; hair-only preview steps are not tissue validation"
+      },
+      "blockers": [
+        "No independent volumetric proxy or approved surface transfer",
+        "stiffness/damping/attachment fields are art estimates, not medical",
+        "no solver, continuous collision, tissue/cloth coupling or validation"
+      ],
+      "request": "body reference + tissue field asset ref + independent proxy ref + constraints SI and timestep seconds",
+      "output": "Separate proxy state and topology-bound surface displacement preview; not clinical or production solver"
+    }
+  ]
+}

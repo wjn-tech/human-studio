@@ -1,0 +1,2096 @@
+{
+  "scope": "Same original source B2 input and old full B5 engine; all B3/4/5 controls at endpoints then combined/coupled states. Float64 geometry and original nail carrier displacement. No full rig/physics or art assessment.",
+  "stageIDs": [
+    "upper_arm_length",
+    "forearm_length",
+    "thigh_length",
+    "calf_length",
+    "elbow_contour",
+    "knee_contour",
+    "palm_length",
+    "palm_width",
+    "finger_length",
+    "finger_fan",
+    "foot_length",
+    "forefoot_width",
+    "arch_height",
+    "toe_length",
+    "thumb_length",
+    "thumb_length_l",
+    "thumb_length_r",
+    "thumb_girth",
+    "thumb_girth_l",
+    "thumb_girth_r",
+    "index_length",
+    "index_length_l",
+    "index_length_r",
+    "index_girth",
+    "index_girth_l",
+    "index_girth_r",
+    "middle_length",
+    "middle_length_l",
+    "middle_length_r",
+    "middle_girth",
+    "middle_girth_l",
+    "middle_girth_r",
+    "ring_length",
+    "ring_length_l",
+    "ring_length_r",
+    "ring_girth",
+    "ring_girth_l",
+    "ring_girth_r",
+    "pinky_length",
+    "pinky_length_l",
+    "pinky_length_r",
+    "pinky_girth",
+    "pinky_girth_l",
+    "pinky_girth_r",
+    "toe_length_hallux",
+    "toe_length_hallux_l",
+    "toe_length_hallux_r",
+    "toe_length_second",
+    "toe_length_second_l",
+    "toe_length_second_r",
+    "toe_length_third",
+    "toe_length_third_l",
+    "toe_length_third_r",
+    "toe_length_fourth",
+    "toe_length_fourth_l",
+    "toe_length_fourth_r",
+    "toe_length_fifth",
+    "toe_length_fifth_l",
+    "toe_length_fifth_r",
+    "elbow_profile",
+    "elbow_profile_l",
+    "elbow_profile_r",
+    "knee_profile",
+    "knee_profile_l",
+    "knee_profile_r"
+  ],
+  "controlCount": 65,
+  "caseCount": 142,
+  "accepted": 141,
+  "rejectedByOriginal": 1,
+  "bodyExactCases": 141,
+  "nailExactCases": 141,
+  "unaffectedExactCases": 141,
+  "maxBodyError_m": 0,
+  "maxNailError_m": 0,
+  "maxHeadOffsetError_m": 0,
+  "maxUnaffectedCoordinateError_m": 0,
+  "allPassed": true,
+  "results": [
+    {
+      "label": "neutral",
+      "p": {},
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130926,
+      "changedCoordinates": 0,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "upper_arm_length@-1.0",
+      "p": {
+        "upper_arm_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 123303,
+      "changedCoordinates": 7623,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "upper_arm_length@+1.0",
+      "p": {
+        "upper_arm_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 123303,
+      "changedCoordinates": 7623,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "forearm_length@-1.0",
+      "p": {
+        "forearm_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 124491,
+      "changedCoordinates": 6435,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "forearm_length@+1.0",
+      "p": {
+        "forearm_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 124491,
+      "changedCoordinates": 6435,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thigh_length@-1.0",
+      "p": {
+        "thigh_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 113206,
+      "changedCoordinates": 17720,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thigh_length@+1.0",
+      "p": {
+        "thigh_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 113206,
+      "changedCoordinates": 17720,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "calf_length@-1.0",
+      "p": {
+        "calf_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 109158,
+      "changedCoordinates": 21768,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "calf_length@+1.0",
+      "p": {
+        "calf_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 109158,
+      "changedCoordinates": 21768,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "elbow_contour@-1.0",
+      "p": {
+        "elbow_contour": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129534,
+      "changedCoordinates": 1392,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "elbow_contour@+1.0",
+      "p": {
+        "elbow_contour": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129534,
+      "changedCoordinates": 1392,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "knee_contour@-1.0",
+      "p": {
+        "knee_contour": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128333,
+      "changedCoordinates": 2593,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "knee_contour@+1.0",
+      "p": {
+        "knee_contour": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128333,
+      "changedCoordinates": 2593,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "palm_length@-1.0",
+      "p": {
+        "palm_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125799,
+      "changedCoordinates": 5127,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "palm_length@+1.0",
+      "p": {
+        "palm_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125799,
+      "changedCoordinates": 5127,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "palm_width@-1.0",
+      "p": {
+        "palm_width": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125799,
+      "changedCoordinates": 5127,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "palm_width@+1.0",
+      "p": {
+        "palm_width": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125799,
+      "changedCoordinates": 5127,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "finger_length@-1.0",
+      "p": {
+        "finger_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127068,
+      "changedCoordinates": 3858,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "finger_length@+1.0",
+      "p": {
+        "finger_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127068,
+      "changedCoordinates": 3858,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "finger_fan@-1.0",
+      "p": {
+        "finger_fan": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128045,
+      "changedCoordinates": 2881,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "finger_fan@+1.0",
+      "p": {
+        "finger_fan": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128045,
+      "changedCoordinates": 2881,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "foot_length@-1.0",
+      "p": {
+        "foot_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 109908,
+      "changedCoordinates": 21018,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "foot_length@+1.0",
+      "p": {
+        "foot_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 109908,
+      "changedCoordinates": 21018,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "forefoot_width@-1.0",
+      "p": {
+        "forefoot_width": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 110970,
+      "changedCoordinates": 19956,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "forefoot_width@+1.0",
+      "p": {
+        "forefoot_width": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 110970,
+      "changedCoordinates": 19956,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "arch_height@-1.0",
+      "p": {
+        "arch_height": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129932,
+      "changedCoordinates": 994,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "arch_height@+1.0",
+      "p": {
+        "arch_height": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129932,
+      "changedCoordinates": 994,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length@-1.0",
+      "p": {
+        "toe_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 112731,
+      "changedCoordinates": 18195,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length@+1.0",
+      "p": {
+        "toe_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 112731,
+      "changedCoordinates": 18195,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thumb_length@-1.0",
+      "p": {
+        "thumb_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130096,
+      "changedCoordinates": 830,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thumb_length@+1.0",
+      "p": {
+        "thumb_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130096,
+      "changedCoordinates": 830,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thumb_length_l@-1.0",
+      "p": {
+        "thumb_length_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130532,
+      "changedCoordinates": 394,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_length_l@+1.0",
+      "p": {
+        "thumb_length_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130532,
+      "changedCoordinates": 394,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_length_r@-1.0",
+      "p": {
+        "thumb_length_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130490,
+      "changedCoordinates": 436,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_length_r@+1.0",
+      "p": {
+        "thumb_length_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130490,
+      "changedCoordinates": 436,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth@-1.0",
+      "p": {
+        "thumb_girth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130284,
+      "changedCoordinates": 642,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth@+1.0",
+      "p": {
+        "thumb_girth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130284,
+      "changedCoordinates": 642,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth_l@-1.0",
+      "p": {
+        "thumb_girth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130665,
+      "changedCoordinates": 261,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth_l@+1.0",
+      "p": {
+        "thumb_girth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130665,
+      "changedCoordinates": 261,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth_r@-1.0",
+      "p": {
+        "thumb_girth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130545,
+      "changedCoordinates": 381,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "thumb_girth_r@+1.0",
+      "p": {
+        "thumb_girth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130545,
+      "changedCoordinates": 381,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_length@-1.0",
+      "p": {
+        "index_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130470,
+      "changedCoordinates": 456,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "index_length@+1.0",
+      "p": {
+        "index_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130470,
+      "changedCoordinates": 456,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "index_length_l@-1.0",
+      "p": {
+        "index_length_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130667,
+      "changedCoordinates": 259,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_length_l@+1.0",
+      "p": {
+        "index_length_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130667,
+      "changedCoordinates": 259,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_length_r@-1.0",
+      "p": {
+        "index_length_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130729,
+      "changedCoordinates": 197,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_length_r@+1.0",
+      "p": {
+        "index_length_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130729,
+      "changedCoordinates": 197,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_girth@-1.0",
+      "p": {
+        "index_girth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130296,
+      "changedCoordinates": 630,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "index_girth@+1.0",
+      "p": {
+        "index_girth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130296,
+      "changedCoordinates": 630,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "index_girth_l@-1.0",
+      "p": {
+        "index_girth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130556,
+      "changedCoordinates": 370,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_girth_l@+1.0",
+      "p": {
+        "index_girth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130556,
+      "changedCoordinates": 370,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_girth_r@-1.0",
+      "p": {
+        "index_girth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130666,
+      "changedCoordinates": 260,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "index_girth_r@+1.0",
+      "p": {
+        "index_girth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130666,
+      "changedCoordinates": 260,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_length@-1.0",
+      "p": {
+        "middle_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130225,
+      "changedCoordinates": 701,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "middle_length@+1.0",
+      "p": {
+        "middle_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130225,
+      "changedCoordinates": 701,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "middle_length_l@-1.0",
+      "p": {
+        "middle_length_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130639,
+      "changedCoordinates": 287,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_length_l@+1.0",
+      "p": {
+        "middle_length_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130639,
+      "changedCoordinates": 287,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_length_r@-1.0",
+      "p": {
+        "middle_length_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130512,
+      "changedCoordinates": 414,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_length_r@+1.0",
+      "p": {
+        "middle_length_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130512,
+      "changedCoordinates": 414,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_girth@-1.0",
+      "p": {
+        "middle_girth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129954,
+      "changedCoordinates": 972,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "middle_girth@+1.0",
+      "p": {
+        "middle_girth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129954,
+      "changedCoordinates": 972,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "middle_girth_l@-1.0",
+      "p": {
+        "middle_girth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130540,
+      "changedCoordinates": 386,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_girth_l@+1.0",
+      "p": {
+        "middle_girth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130540,
+      "changedCoordinates": 386,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_girth_r@-1.0",
+      "p": {
+        "middle_girth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130340,
+      "changedCoordinates": 586,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "middle_girth_r@+1.0",
+      "p": {
+        "middle_girth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130340,
+      "changedCoordinates": 586,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_length@-1.0",
+      "p": {
+        "ring_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130334,
+      "changedCoordinates": 592,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "ring_length@+1.0",
+      "p": {
+        "ring_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130334,
+      "changedCoordinates": 592,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "ring_length_l@-1.0",
+      "p": {
+        "ring_length_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130625,
+      "changedCoordinates": 301,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_length_l@+1.0",
+      "p": {
+        "ring_length_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130625,
+      "changedCoordinates": 301,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_length_r@-1.0",
+      "p": {
+        "ring_length_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130635,
+      "changedCoordinates": 291,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_length_r@+1.0",
+      "p": {
+        "ring_length_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130635,
+      "changedCoordinates": 291,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_girth@-1.0",
+      "p": {
+        "ring_girth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130136,
+      "changedCoordinates": 790,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "ring_girth@+1.0",
+      "p": {
+        "ring_girth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130136,
+      "changedCoordinates": 790,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "ring_girth_l@-1.0",
+      "p": {
+        "ring_girth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130526,
+      "changedCoordinates": 400,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_girth_l@+1.0",
+      "p": {
+        "ring_girth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130526,
+      "changedCoordinates": 400,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_girth_r@-1.0",
+      "p": {
+        "ring_girth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130536,
+      "changedCoordinates": 390,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "ring_girth_r@+1.0",
+      "p": {
+        "ring_girth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130536,
+      "changedCoordinates": 390,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_length@-1.0",
+      "p": {
+        "pinky_length": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130606,
+      "changedCoordinates": 320,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "pinky_length@+1.0",
+      "p": {
+        "pinky_length": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130606,
+      "changedCoordinates": 320,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "pinky_length_l@-1.0",
+      "p": {
+        "pinky_length_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130759,
+      "changedCoordinates": 167,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_length_l@+1.0",
+      "p": {
+        "pinky_length_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130759,
+      "changedCoordinates": 167,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_length_r@-1.0",
+      "p": {
+        "pinky_length_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130773,
+      "changedCoordinates": 153,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_length_r@+1.0",
+      "p": {
+        "pinky_length_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130773,
+      "changedCoordinates": 153,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth@-1.0",
+      "p": {
+        "pinky_girth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130542,
+      "changedCoordinates": 384,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth@+1.0",
+      "p": {
+        "pinky_girth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130542,
+      "changedCoordinates": 384,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth_l@-1.0",
+      "p": {
+        "pinky_girth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130726,
+      "changedCoordinates": 200,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth_l@+1.0",
+      "p": {
+        "pinky_girth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130726,
+      "changedCoordinates": 200,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth_r@-1.0",
+      "p": {
+        "pinky_girth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130742,
+      "changedCoordinates": 184,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "pinky_girth_r@+1.0",
+      "p": {
+        "pinky_girth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130742,
+      "changedCoordinates": 184,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux@-1.0",
+      "p": {
+        "toe_length_hallux": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 126301,
+      "changedCoordinates": 4625,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux@+1.0",
+      "p": {
+        "toe_length_hallux": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 126301,
+      "changedCoordinates": 4625,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux_l@-1.0",
+      "p": {
+        "toe_length_hallux_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128586,
+      "changedCoordinates": 2340,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux_l@+1.0",
+      "p": {
+        "toe_length_hallux_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128586,
+      "changedCoordinates": 2340,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux_r@-1.0",
+      "p": {
+        "toe_length_hallux_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128641,
+      "changedCoordinates": 2285,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_hallux_r@+1.0",
+      "p": {
+        "toe_length_hallux_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128641,
+      "changedCoordinates": 2285,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second@-1.0",
+      "p": {
+        "toe_length_second": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125048,
+      "changedCoordinates": 5878,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second@+1.0",
+      "p": {
+        "toe_length_second": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125048,
+      "changedCoordinates": 5878,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second_l@-1.0",
+      "p": {
+        "toe_length_second_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127984,
+      "changedCoordinates": 2942,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second_l@+1.0",
+      "p": {
+        "toe_length_second_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127984,
+      "changedCoordinates": 2942,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second_r@-1.0",
+      "p": {
+        "toe_length_second_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127990,
+      "changedCoordinates": 2936,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_second_r@+1.0",
+      "p": {
+        "toe_length_second_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127990,
+      "changedCoordinates": 2936,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third@-1.0",
+      "p": {
+        "toe_length_third": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125484,
+      "changedCoordinates": 5442,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third@+1.0",
+      "p": {
+        "toe_length_third": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125484,
+      "changedCoordinates": 5442,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third_l@-1.0",
+      "p": {
+        "toe_length_third_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128114,
+      "changedCoordinates": 2812,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third_l@+1.0",
+      "p": {
+        "toe_length_third_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128114,
+      "changedCoordinates": 2812,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third_r@-1.0",
+      "p": {
+        "toe_length_third_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128296,
+      "changedCoordinates": 2630,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_third_r@+1.0",
+      "p": {
+        "toe_length_third_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128296,
+      "changedCoordinates": 2630,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth@-1.0",
+      "p": {
+        "toe_length_fourth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 126370,
+      "changedCoordinates": 4556,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth@+1.0",
+      "p": {
+        "toe_length_fourth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 126370,
+      "changedCoordinates": 4556,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth_l@-1.0",
+      "p": {
+        "toe_length_fourth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128536,
+      "changedCoordinates": 2390,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth_l@+1.0",
+      "p": {
+        "toe_length_fourth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128536,
+      "changedCoordinates": 2390,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth_r@-1.0",
+      "p": {
+        "toe_length_fourth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128760,
+      "changedCoordinates": 2166,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fourth_r@+1.0",
+      "p": {
+        "toe_length_fourth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128760,
+      "changedCoordinates": 2166,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth@-1.0",
+      "p": {
+        "toe_length_fifth": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127536,
+      "changedCoordinates": 3390,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth@+1.0",
+      "p": {
+        "toe_length_fifth": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127536,
+      "changedCoordinates": 3390,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth_l@-1.0",
+      "p": {
+        "toe_length_fifth_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129167,
+      "changedCoordinates": 1759,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth_l@+1.0",
+      "p": {
+        "toe_length_fifth_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129167,
+      "changedCoordinates": 1759,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth_r@-1.0",
+      "p": {
+        "toe_length_fifth_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129295,
+      "changedCoordinates": 1631,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "toe_length_fifth_r@+1.0",
+      "p": {
+        "toe_length_fifth_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 129295,
+      "changedCoordinates": 1631,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile@-1.0",
+      "p": {
+        "elbow_profile": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130681,
+      "changedCoordinates": 245,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile@+1.0",
+      "p": {
+        "elbow_profile": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130681,
+      "changedCoordinates": 245,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile_l@-1.0",
+      "p": {
+        "elbow_profile_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130800,
+      "changedCoordinates": 126,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile_l@+1.0",
+      "p": {
+        "elbow_profile_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130800,
+      "changedCoordinates": 126,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile_r@-1.0",
+      "p": {
+        "elbow_profile_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130807,
+      "changedCoordinates": 119,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "elbow_profile_r@+1.0",
+      "p": {
+        "elbow_profile_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130807,
+      "changedCoordinates": 119,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "knee_profile@-1.0",
+      "p": {
+        "knee_profile": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130584,
+      "changedCoordinates": 342,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "knee_profile@+1.0",
+      "p": {
+        "knee_profile": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130584,
+      "changedCoordinates": 342,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "knee_profile_l@-1.0",
+      "p": {
+        "knee_profile_l": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130741,
+      "changedCoordinates": 185,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "knee_profile_l@+1.0",
+      "p": {
+        "knee_profile_l": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130741,
+      "changedCoordinates": 185,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "knee_profile_r@-1.0",
+      "p": {
+        "knee_profile_r": -1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130769,
+      "changedCoordinates": 157,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "knee_profile_r@+1.0",
+      "p": {
+        "knee_profile_r": 1
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130769,
+      "changedCoordinates": 157,
+      "oppositeSideGeometryNailsError_m": 0,
+      "passed": true
+    },
+    {
+      "label": "B3+core",
+      "p": {
+        "height": 0.2,
+        "shoulder_width": -0.2,
+        "upper_arm_length": 0.3,
+        "thigh_length": 0.2,
+        "knee_contour": 0.2
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 102990,
+      "changedCoordinates": 27936,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "B4+core",
+      "p": {
+        "leg_length": 0.2,
+        "foot_length": 0.3,
+        "arch_height": -0.5,
+        "palm_width": 0.4,
+        "finger_fan": 0.5
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 103787,
+      "changedCoordinates": 27139,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "B5+core",
+      "p": {
+        "waist": 0.18,
+        "thumb_length_l": 0.4,
+        "knee_profile_r": 0.4,
+        "toe_length_fifth_r": 0.5
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 128744,
+      "changedCoordinates": 2182,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Hand length gain",
+      "p": {
+        "finger_length": 0.6,
+        "index_length_l": 0.5,
+        "middle_length_r": -0.45
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 127068,
+      "changedCoordinates": 3858,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Hand close gain",
+      "p": {
+        "palm_width": -0.5,
+        "finger_fan": -0.4,
+        "ring_girth": 0.5,
+        "thumb_girth_l": -0.3
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125230,
+      "changedCoordinates": 5696,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Toe alternating left",
+      "p": {
+        "toe_length_hallux_l": -0.7,
+        "toe_length_second_l": 0.7,
+        "toe_length_third_l": -0.7,
+        "toe_length_fourth_l": 0.7,
+        "toe_length_fifth_l": -0.7
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 121702,
+      "changedCoordinates": 9224,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Toe alternating right",
+      "p": {
+        "toe_length_hallux_r": -0.7,
+        "toe_length_second_r": 0.7,
+        "toe_length_third_r": -0.7,
+        "toe_length_fourth_r": 0.7,
+        "toe_length_fifth_r": -0.7
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 122075,
+      "changedCoordinates": 8851,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Toe bilateral and offset",
+      "p": {
+        "toe_length_fourth": 0.3,
+        "toe_length_fourth_l": -0.5,
+        "toe_length_fifth_r": 0.7
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 125442,
+      "changedCoordinates": 5484,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Joint bilateral and offset",
+      "p": {
+        "knee_profile": 0.3,
+        "knee_profile_l": -0.2,
+        "elbow_profile_r": 0.5
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130465,
+      "changedCoordinates": 461,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "label": "Cancellation",
+      "p": {
+        "thumb_length": 0.35,
+        "thumb_length_l": -0.35,
+        "thumb_length_r": -0.35
+      },
+      "bodyMaxError_m": 0,
+      "nailMaxError_m": 0,
+      "headOffsetError_m": 0,
+      "unaffectedCoordinateMaxError_m": 0,
+      "unchangedCoordinates": 130926,
+      "changedCoordinates": 0,
+      "oppositeSideGeometryNailsError_m": null,
+      "passed": true
+    },
+    {
+      "id": 141,
+      "label": "Clamp rejection",
+      "p": {
+        "thumb_length": 0.8,
+        "thumb_length_l": 0.6
+      },
+      "rejected": "thumb_length: 组合限幅 [-1.00, 0.40]; thumb_length_l: 组合限幅 [-1.00, 0.20]",
+      "scope": "Rejected by original parameter registry; stage-only tester does not bypass admission"
+    }
+  ]
+}

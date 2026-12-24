@@ -1,0 +1,16 @@
+{
+  "original_batch4_package": {
+    "name": "HumanStudio_P23R_Batch4_Skin_Semantics_INTERNAL.zip",
+    "library_id": "libfile_fde3_f-4dd1dfbbd38c8191b4a119e1c82f3519_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "1e98aba0e8e06dc7e6aae69d67d2f0baf5d74f7b8a726e9a21cd8e120eeebc99"
+  },
+  "original_r1_b6_editor": {
+    "name": "HumanStudio_R1_Batch6_Editor_Portable_INTERNAL.zip",
+    "library_id": "libfile_fde3_f-f493db4b93148191bef5db143d543a6d_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "1c13a134d00eb3d44dfadd4c97aeb96cb3e4eabdbd995384ca9850ca61f7308c"
+  },
+  "oracle": {
+    "name": "HumanStudio_R1_Batch3_Native_Runtime_INTERNAL.zip",
+    "sha256": "d5472b474d5e60f2f25864e689bc3bd53323e6b438a4cfbcdec58b54ec51c6b3"
+  }
+}

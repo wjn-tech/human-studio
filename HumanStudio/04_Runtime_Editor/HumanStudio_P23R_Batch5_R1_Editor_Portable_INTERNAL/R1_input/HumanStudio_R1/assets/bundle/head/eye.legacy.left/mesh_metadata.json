@@ -1,0 +1,85 @@
+{
+  "object": "L | single-surface procedural globe",
+  "mesh": "L | single-surface procedural globe",
+  "sourceBlend": "Female_Parametric_Master_P23M.blend",
+  "sourceSha256": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818",
+  "originalWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "exportedWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinatesBaked": true,
+  "semantics": "Archived old P1.8/P2.3M component; original coordinates and raw base mesh; not adapted to V2; no V2 dependency",
+  "hideRender": false,
+  "hideViewport": false,
+  "uvLayer": null,
+  "sourceUVLayers": [],
+  "tangentStatus": "not present: source has no UV",
+  "triangleCount": 12288,
+  "coordinateSystem": "right-handed,Z up,-Y front,meters",
+  "bounds": {
+    "min": [
+      0.014894744381308556,
+      -0.07018260657787323,
+      1.5726499557495117
+    ],
+    "max": [
+      0.04808696359395981,
+      -0.03698260709643364,
+      1.605842113494873
+    ]
+  },
+  "vertexNormalDomain": "vertex",
+  "cornerNormalDomain": "corner",
+  "faceMaterialIndexDomain": "face",
+  "shapeKeyNames": [],
+  "modifiers": [],
+  "note": "Raw original mesh, not dependency-graph evaluated. Canonical vertex IDs preserved; loop triangle vertices use canonical vertex IDs, triangleCorners map UV and split normals."
+}

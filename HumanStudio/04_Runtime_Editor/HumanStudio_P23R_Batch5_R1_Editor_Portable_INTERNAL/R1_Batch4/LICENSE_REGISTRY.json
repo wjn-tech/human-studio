@@ -1,0 +1,225 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "R1 Batch4 internal-only assembly and vetted adapter modules",
+  "priorLicenseRegistry": "research/Previous_B3_LICENSE_REGISTRY.json",
+  "thirdPartyAudit": "third_party/Third_Party_Dependency_Registry.json",
+  "upstreamPinnedCommit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "originalCodeAuditPass": true,
+  "originalVendoredFiles": [
+    {
+      "path": "adapters/humanoit/render/upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+      "sha256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "bytes": 1099,
+      "scope": "license notice",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/math/mesh.js",
+      "upstream_path": "src/math/mesh.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/math/mesh.js",
+      "sha256": "37a1213f38b542cdb00782f55486c365df691c40e48497109baa30a969afffaf",
+      "bytes": 2556,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/close-light.js",
+      "upstream_path": "src/studio/close-light.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/close-light.js",
+      "sha256": "7a09cb4f4aa9a3f50818128b85b1ea109ef5145d4b473c8ccab2919bada83dd1",
+      "bytes": 4318,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three",
+        "./key-flag.js"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/key-flag.js",
+      "upstream_path": "src/studio/key-flag.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/key-flag.js",
+      "sha256": "fdf8b29fc4be02c7518e26f05f9f7fdca2fc5b549e52c8886f9a9591ac59509a",
+      "bytes": 4063,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/rig-light.js",
+      "upstream_path": "src/studio/rig-light.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/rig-light.js",
+      "sha256": "6f25c8bab5de856684d94d59476bf69caa0a0417b6be7b8891893fdf87ff086a",
+      "bytes": 7585,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three",
+        "./close-light.js",
+        "./softbox.js"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/softbox.js",
+      "upstream_path": "src/studio/softbox.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/softbox.js",
+      "sha256": "f4cacab4b330fb6e6ac2bd410215137ac4b86bdb4bad85397d7b319985db3f7b",
+      "bytes": 2881,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/wire.js",
+      "upstream_path": "src/studio/wire.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/wire.js",
+      "sha256": "c3684e812d0864e8542350d1de953d3a45d6d7d418bbbb7cb79d390a0bd0bad0",
+      "bytes": 2631,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/export/upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+      "sha256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "bytes": 1099,
+      "scope": "license notice",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/export/upstream/bake.js",
+      "upstream_path": "src/studio/bake.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/bake.js",
+      "sha256": "d8002d8d51d5547b1bb8834df3f1f372691f165d44a84bb0ea431e7573fd665e",
+      "bytes": 6941,
+      "scope": "reference source only (not full imported module); selected generic function slice in derived adapter",
+      "import_specifiers": [
+        "three",
+        "./fabric.js"
+      ],
+      "dependency_status": "not executed directly; original fabric.js not included",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    }
+  ],
+  "derivedFiles": [
+    {
+      "path": "adapters/humanoit/export/upstream/export-geometry.mjs",
+      "sha256": "1888cbf2227e6aa9b09e58bce784f57f420beede6ffb4deb557d15940eb000c0",
+      "upstream_source": "src/studio/bake.js",
+      "upstream_sha256": "d8002d8d51d5547b1bb8834df3f1f372691f165d44a84bb0ea431e7573fd665e",
+      "exact_function_slice_sha256": "f062afcaca96b2d69c34b9aa5c68cd4c5dcfdbc03a9f145cc340ad2359b813a8",
+      "functions": [
+        "expandAttribute",
+        "exportGeometry"
+      ],
+      "byte_preserved_function_slice": true,
+      "import_specifiers": [
+        "three"
+      ],
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "classification": "A",
+      "adaptation": "extract function block only, exclude fabricGLSL/private material loader",
+      "scope": "runtime adapter, not full material bake"
+    }
+  ],
+  "runtimeDependencies": [
+    {
+      "path": "node_modules/three",
+      "name": "three",
+      "version": "0.181.2",
+      "resolved": "https://registry.npmjs.org/three/-/three-0.181.2.tgz",
+      "integrity": "sha512-k/CjiZ80bYss6Qs7/ex1TBlPD11whT9oKfT8oTGiHa34W4JRd1NiH/Tr1DbHWQ2/vMUypxksLnF2CfmlmM5XFQ==",
+      "license": "MIT",
+      "r0_lock_match": true,
+      "actual_installed_license_verified": true,
+      "classification": "A",
+      "notice_files": [
+        {
+          "path": "third_party/npm_three_LICENSE",
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+        }
+      ],
+      "conditions": "preserve notices; do not bundle unused examples codecs/assets; audited entrypoints only",
+      "scope": "runtime dependency"
+    }
+  ],
+  "commercialAssetPolicy": "original Human Studio source clearance still unresolved; private internal test assets only. No commercial release. No V2 face textures or old eye/oral assigned. No prohibited assets copied.",
+  "morphRuntime": "R1 Batch3 authoritative 92-ID native JS, optional audited pinned original morph helper for linear preview retained in prior package, not simplified.",
+  "productionMode": "rejected by component catalog; no V2 unified asset exists.",
+  "browserTesting": "Chromium 158 and Playwright are optional test-only, npm lock in tests/browser_tools, executable binaries not bundled.",
+  "originalSourceArchiveCheck": "research/Source_Archive_Checksums.txt and Source_Bundle_Validation.json"
+}

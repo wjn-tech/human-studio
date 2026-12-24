@@ -1,0 +1,188 @@
+{
+  "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "version": "1.2.0",
+  "runtime": "v24.24.0",
+  "input": {
+    "adapter": "(x,y,z) -> (x,z,-y)",
+    "asset_provenance": {
+      "head": "Head_Canonical_V2_v10_Data.npz",
+      "head_sha256": "95fad03a9645676d32c9a419623792887362a1f09737e0d45b54ff91ba2efc4a",
+      "body": "poc/assets/retained_body/Human_Studio_Core/canonical/body.npz",
+      "body_sha256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+      "landmarks_sha256": "c6df9a399c52d41b4a929402b7f189fbe736ed25ecae78dc660c399c6b08c12e"
+    },
+    "head_vertices": 19740,
+    "head_triangles": 38882,
+    "body_vertices": 43642,
+    "body_triangles": 86988,
+    "waist_height_m": 1.149999976158142,
+    "waist_circumference_m": 0.4859868775363557,
+    "waist_samples": 145,
+    "root_samples": 20480,
+    "root_source_triangles": 5338,
+    "stature_cm": 170,
+    "hair_license": "Original procedural geometry generated for this POC; no Humanoit hairstyle, external model/data or solver weights used."
+  },
+  "tests": {
+    "Test7_Hair": {
+      "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
+      "scope": "Procedural HS-rooted strand asset encoded and decoded by Humanoit; actual guide fit/comb and follower scissors edits, polar scalp projection, JS guide XPBD steps. No full hosted editor or production hair render/physics.",
+      "sourceFiles": [
+        "src/hair-studio/curves.js:linkFibers,style,children,validateGroom",
+        "src/hair-studio/import.js:encodeAsset,decodeAsset,validateGroomAsset",
+        "src/hair-studio/fit-shape.js:fitShape",
+        "src/hair-studio/trim.js:commitTrim,trimFibers",
+        "src/hair-studio/scalp-field.js:scalpField",
+        "src/hair-studio/dynamics.js:simulate"
+      ],
+      "guide_count": 480,
+      "follower_count": 20000,
+      "samples_per_curve": 24,
+      "archive_bytes": 6018260,
+      "roundtrip_source_sha256": {
+        "src": "5203c452d3f49c06c64a0e54f2f4a9dbe29a6b7deeed5b17b955d779548c23d3",
+        "fibers": "fb56a25b89c89f43df0f3c6c18886f32ad78d74d0ea6259ed53b69c57cb249cf"
+      },
+      "neutral_max_error_m": 0,
+      "changed_guide_ids": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        10,
+        11
+      ],
+      "root_max_error_after_edit_m": 0,
+      "trim_end_original_station": {
+        "25": 12,
+        "26": 9,
+        "27": 17.5
+      },
+      "root_triangle_distance_m_stats": {
+        "min": 4.841640669321784e-12,
+        "median": 1.1658487930673218e-08,
+        "p95": 4.522077360296464e-08,
+        "max": 5.75796156979528e-08
+      },
+      "polar_scalp_cells_nonzero": 13814,
+      "projection_vertices_changed": 42432,
+      "projection_max_m": 0.05997454242608506,
+      "simulation_steps": 48,
+      "simulation_root_error_m": 0,
+      "simulation_max_guide_delta_m": 0.12657198728993535,
+      "elapsed_ms": 1418.388058,
+      "limitations": [
+        "HAI5 format enforces exactly 480 guides, 20000 followers, 24 samples; cannot assume arbitrary asset shape without resampling.",
+        "Humanoit scalp field uses portrait center (0,1.61,.01) m, fixed grid and max 24049 indices; standalone HS head falls within this bound but other topology/scale needs standard adapter.",
+        "This is a synthetic short groom proof, not AAA hairstyle. Browser Hair Studio, hair cards, tangent bake, hair/body/garment full collision and final physically simulated styling not certified.",
+        "No SAFE-Hair, AI/photo assets, private downloaded hairstyles, or vendor character assets used."
+      ]
+    },
+    "Test8_Clothing": {
+      "status": "PASS_GEOMETRIC_PATTERN_AND_HS_BODY_FIT_PARTIAL_NATIVE_PHYSICS_UNTESTED",
+      "sourceFiles": [
+        "src/clothing/pattern.js:validatePattern",
+        "src/clothing/draft-tools.js:transformPanel,panelBounds",
+        "src/clothing/pattern-mesh.js:meshPattern (constrained triangulation, stitch samples)",
+        "src/clothing/pattern-fit.js:arrangement,sections,attachAnchors,updateAnchors,waistHeight",
+        "src/clothing/pattern-weld.js:weld",
+        "src/clothing/cloth-contact.js:bodyColliders"
+      ],
+      "waist_height_m": 1.149999976158142,
+      "waist_circumference_cm": 48.59868775363557,
+      "triangulated_vertices": 1306,
+      "triangles": 2422,
+      "panel_count": 2,
+      "seam_count_authored": 18,
+      "paired_seam_vertex_constraints": 46,
+      "pre_solver_seam_gap_m": {
+        "min": 0,
+        "median": 0,
+        "p95": 0.0015331537673972735,
+        "max": 0.002186404205475558
+      },
+      "pinned_vertices": 38,
+      "pins_barycentric_attached": 38,
+      "welded_solver_vertices": 1260,
+      "actual_vs_fallback_max_axis_distance_m": 0.07097284868359566,
+      "contact_signed_gap_m": {
+        "min": 0.012401702400882418,
+        "median": 0.023500103041540356,
+        "p95": 0.07992157716461795,
+        "max": 0.12186152608036677
+      },
+      "vertices_negative_gap_over_1mm": 0,
+      "enclosed_vertex_count": 0,
+      "edited_vertices": 1502,
+      "edited_triangles": 2800,
+      "translated_skin_pin_anchor_max_error_m": 1.9073486328541334e-08,
+      "elapsed_ms": 352.77580999999986,
+      "limitations": [
+        "Pattern-generated rest preview on actual HS body with nearest-surface collision projection and barycentric pins. A seam graph weld is not a dynamic simulation; measure pre-solver seam mismatch explicitly.",
+        "Pattern-fit.js has Humanoit stature/waist/nominal-block constants, hardcoded frame.values[4] in cm, frame.samples[4] barycentrics and optional semantic arm regions. Adapter constructed from HS actual measurements, not private rig.",
+        "No garment NeDO/Warp solver or CUDA/Metal run in this test; this system currently lacks warp and native setup was not attempted without dependency licensing verification. No drape, stress, moving collision or cloth-to-body pressure certification.",
+        "Original two-panel simple test design only, NOT a vendor garment mesh or preset asset."
+      ]
+    }
+  },
+  "source_geometry_hashes_before": {
+    "head": "2dece0c2611fce7a3041a1564c1398630a489ae168f94211e5352c3275fb8087",
+    "head_tri": "6088cee94b42ef0ba422a5dbb44b5a8fedbd960459ff2831009d442b3326eb0b",
+    "body": "7d441a5c86de9da02b98b5c94442e8d8b8186f12d5fb345bd64faa04da1b899b",
+    "body_tri": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d"
+  },
+  "source_geometry_hashes_after": {
+    "head": "2dece0c2611fce7a3041a1564c1398630a489ae168f94211e5352c3275fb8087",
+    "head_tri": "6088cee94b42ef0ba422a5dbb44b5a8fedbd960459ff2831009d442b3326eb0b",
+    "body": "7d441a5c86de9da02b98b5c94442e8d8b8186f12d5fb345bd64faa04da1b899b",
+    "body_tri": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d"
+  },
+  "protected_geometry_bitwise_unchanged": true,
+  "upstream_tests": {
+    "status": "PASS",
+    "count": 29,
+    "fail": 0,
+    "log": "upstream_unit_tests.log",
+    "command": "node --test --test-concurrency=1 tests/hair-studio/strand-only.test.mjs tests/hair-studio/cut-brush.test.mjs tests/hair-studio/scalp-field.test.mjs tests/hair-studio/sculpt.test.mjs tests/clothing/draft.test.mjs tests/clothing/pattern-safety.test.mjs tests/clothing/panel-seams.test.mjs"
+  },
+  "native_cpu_probe": {
+    "status": "BLOCKED_NOT_RUN_SIMULATION",
+    "command": "python -B scripts/cloth-bake/garment.py --probe --backend cpu",
+    "exit": 1,
+    "observed_error": "ModuleNotFoundError: No module named 'warp'",
+    "log": "native_cpu_probe.log",
+    "other_known_source_dependencies": [
+      "nedo_sim",
+      "nedo_metal",
+      "NeDO weights"
+    ],
+    "caveat": "Subsequent dependencies/licenses/runtime not validated. No cloth simulation claim."
+  },
+  "blender_import_validation": {
+    "blender": "4.3.2",
+    "head_vertices": 19740,
+    "head_triangles": 38882,
+    "body_vertices": 43642,
+    "body_triangles": 86988,
+    "garment_vertices": 1306,
+    "garment_triangles": 2422,
+    "imported_coordinates_and_triangles_exact": true,
+    "hair_visualization_strands": 1600,
+    "edited_highlight_count": 45,
+    "scope": "True Blender geometry import and actual Workbench renders; no proprietary shader/groom/drape assets. Orange emphasis = strands with largest changes including scalp clearance."
+  },
+  "blender_evidence": [
+    "Hair_Cloth_Blender_POC.blend",
+    "Hair_POC_Before.png",
+    "Hair_POC_After.png",
+    "Hair_POC_Front.png",
+    "Cloth_POC_Front.png",
+    "Cloth_POC_45.png",
+    "POC_Review_Board.jpg",
+    "render_poc.log",
+    "Blender_Import_Report.json"
+  ],
+  "visual_review": "Source-derived geometry loaded in Blender; procedural hair visibly attached and skirt assembled around waist. Hair deliberately not production art, and front/45-degree garment captures show geometry only before cloth physics. Before/after hair changes are local and some are subtle at full-head scale."
+}

@@ -1,0 +1,68 @@
+{
+  "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "version": "1.2.0",
+  "files": [
+    {
+      "path": "LICENSE",
+      "bytes": 1099,
+      "sha256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE"
+    },
+    {
+      "path": "src/math/mesh.js",
+      "bytes": 2556,
+      "sha256": "37a1213f38b542cdb00782f55486c365df691c40e48497109baa30a969afffaf",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/math/mesh.js"
+    },
+    {
+      "path": "src/studio/close-light.js",
+      "bytes": 4318,
+      "sha256": "7a09cb4f4aa9a3f50818128b85b1ea109ef5145d4b473c8ccab2919bada83dd1",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/close-light.js"
+    },
+    {
+      "path": "src/studio/key-flag.js",
+      "bytes": 4063,
+      "sha256": "fdf8b29fc4be02c7518e26f05f9f7fdca2fc5b549e52c8886f9a9591ac59509a",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/key-flag.js"
+    },
+    {
+      "path": "src/studio/rig-light.js",
+      "bytes": 7585,
+      "sha256": "6f25c8bab5de856684d94d59476bf69caa0a0417b6be7b8891893fdf87ff086a",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/rig-light.js"
+    },
+    {
+      "path": "src/studio/softbox.js",
+      "bytes": 2881,
+      "sha256": "f4cacab4b330fb6e6ac2bd410215137ac4b86bdb4bad85397d7b319985db3f7b",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/softbox.js"
+    },
+    {
+      "path": "src/studio/wire.js",
+      "bytes": 2631,
+      "sha256": "c3684e812d0864e8542350d1de953d3a45d6d7d418bbbb7cb79d390a0bd0bad0",
+      "verified": true,
+      "license": "MIT",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/wire.js"
+    }
+  ],
+  "three": {
+    "version": "0.181.2",
+    "integrity": "sha512-k/CjiZ80bYss6Qs7/ex1TBlPD11whT9oKfT8oTGiHa34W4JRd1NiH/Tr1DbHWQ2/vMUypxksLnF2CfmlmM5XFQ==",
+    "license": "MIT"
+  },
+  "verified": true
+}

@@ -1,0 +1,47 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "R1 Batch 3 internal development only, no commercial release",
+  "priorLicenseRegistry": "research/Prior_R1_LICENSE_REGISTRY.json",
+  "currentAssetRights": "Original AI-derived body and new head are not newly cleared. Runtime geometry, deterministic coefficients and oracle data remain internal-only. V2 head not packed in runtime geometry bundle.",
+  "auditedHumanoitReuse": {
+    "repository": "https://github.com/azakhary/humanoit",
+    "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+    "path": "src/character/morph.js",
+    "sha256": "4383aaadfcf4c7df8fe7ea5ac46e17c8d1d9574e211a92da6ffd7f83ee80247f",
+    "classification": "A",
+    "license": "MIT",
+    "notice": "reference/upstream_humanoit/LICENSE",
+    "actualUse": "optional Float32 preview adapter and six actual-data tests; not used for authoritative nonlinear shape evaluation",
+    "privateAssetDependencies": []
+  },
+  "runtimeDependencies": [],
+  "testDependencies": [
+    {
+      "package": "@sparticuz/chromium",
+      "version": "158.0.1",
+      "license": "MIT",
+      "integrity": "sha512-Dke+49EVhHZTFiaNV65V7+U0WCQMvQp1cDSs14zy5lSPu5hQgkv0Z13L9JOCfTKMGImHEhN9R/BlOugLE+G5Vw==",
+      "scope": "test only; not bundled"
+    },
+    {
+      "package": "modern-tar",
+      "version": "0.8.7",
+      "license": "MIT",
+      "integrity": "sha512-q17gyzLiCw2wf/Rcl5c3EA5ynB2hOHb5+qMpbaILOQBaTiBx9bumfXC5sMk0wQrVoLtlBhW77dJTnLArlczsGg==",
+      "scope": "test only; not bundled"
+    },
+    {
+      "package": "playwright-core",
+      "version": "1.66.1",
+      "license": "Apache-2.0",
+      "integrity": "sha512-lP5efAl+gYWinAxY57w9Nmrx84KG5xTxwNkMp+wygEFVXHLLjSIoVqRqW0DgJlLcTdr4qOKjyiyMb3tLHxJBAg==",
+      "scope": "test only; not bundled"
+    }
+  ],
+  "sourceSoftware": [
+    "Blender 4.3.2 (GPL-2.0-or-later, external)",
+    "Python 3.12.16 (PSF, external)",
+    "NumPy 2.3.5 (BSD-3-Clause and bundled licenses, external)"
+  ],
+  "releaseGate": "No production runtime distribution until provenance clearance; createBodyRuntime rejects production:true."
+}

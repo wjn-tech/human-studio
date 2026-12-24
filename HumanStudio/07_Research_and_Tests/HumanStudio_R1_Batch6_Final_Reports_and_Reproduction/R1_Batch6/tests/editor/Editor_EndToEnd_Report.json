@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "name": "actual 92 controls, 27 dimension targets, 81 native measurements, all components",
+      "pass": true,
+      "sliders": 92,
+      "targets": 27,
+      "measurements": 81,
+      "nailCount": 20,
+      "headProvisional": true,
+      "webGL2": true,
+      "catalogGettersIsolated": true
+    },
+    {
+      "name": "actual normalized parameter entry, undo and redo",
+      "pass": true,
+      "heightM": 1.7287366434464349
+    },
+    {
+      "name": "physical target inverse via UI and invalid target rollback",
+      "pass": true,
+      "heightCm": 172.97491430172812,
+      "rollback": true
+    },
+    {
+      "name": "single-side lock and rejected re-lock, preset JSON export/import",
+      "pass": true,
+      "preset": "human-studio-body-lab-v1",
+      "locked": false
+    },
+    {
+      "name": "search and region filter, conditional invalid value remains prior pose",
+      "pass": true,
+      "searchVisible": 2
+    },
+    {
+      "name": "camera views, wireframe and actual skin maps",
+      "pass": true,
+      "maps": 22,
+      "tiles": 11
+    },
+    {
+      "name": "inspector quick check and reserved module status tabs",
+      "pass": true,
+      "report": "基础检查通过 · 非最终验收\n\n基础运行时检查：不涵盖完整自相交、关节变形、碰撞、人体美术验收或商业发布\n\n✓ 身体拓扑与坐标\n冻结身体：43,642 顶点 · 54,627 面 · 86,988 三角形；检查签名、计数、索引、有限值\n✓ V2 独立头部\n19,740 顶点 · 19,710 面 · 38,882 三角形；此版本仍为候选头模\n✓ 连接关系及 UV 对照\n逐项比较中性冻结参考，未修改拓扑／UV\n✓ V2 局部几何保持\n逐项校验 V2 局部坐标不因身体参数改变\n✓ V2 头部刚性随动\n最大位置偏差 0.000000 mm\n✓ 旧身体颈环同步\n294 点颈环：刚性偏差 0.000000 mm；位移一致性 0.000000 mm\n✓ 指甲与趾甲组件\n20 个独立甲片：仅检查当前组件和有限坐标\n✓ 测量结果\n81 项实际 SI 测量全部具备有限数值；未测得的数据不填造数\n✓ 身体快速静态质量检测\nquick static body geometry only; no self-intersection BVH, no full V2 neck or art approval\n✓ 边长应变与翻转\nP01 / P99 1.000 / 1.035；新退化 0；可能翻转 0"
+    },
+    {
+      "name": "random valid seed through UI",
+      "pass": true
+    },
+    {
+      "name": "responsive mobile docking and viewport",
+      "pass": true,
+      "bodyWidth": 412,
+      "windowWidth": 412
+    }
+  ],
+  "pageErrors": [],
+  "externalRequests": [],
+  "loadMs": 8554.600000000093,
+  "browser": "158.0.8127.0"
+}

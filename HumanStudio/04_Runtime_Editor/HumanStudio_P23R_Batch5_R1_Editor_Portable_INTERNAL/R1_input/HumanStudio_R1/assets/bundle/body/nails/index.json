@@ -1,0 +1,2082 @@
+[
+  {
+    "name": "HandNailPlate_L_01",
+    "mesh": {
+      "objectName": "HandNailPlate_L_01",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_L_01/positions.f32",
+        "sha256": "a14e3a08937d0866357f8ae569abf1b0d9a13939055357be482d3e6a84828c40",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/normals.f32",
+        "sha256": "24282998c7649f8b04b25e7c0e2cd9559d98fa975b67775f28820fba2e53816f",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/cornerNormals.f32",
+        "sha256": "4e5248fb6d7a69f7dbf9fa072488ee6bb6aab733bef019b2c851d5e51b7252a7",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/uv.f32",
+        "sha256": "c94363650eb841173cc5464fcb637cc37461d6cf8de6422ee5d04c74cb8f1a66",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/tangents.f32",
+        "sha256": "ef52d8cb03208f312acff7d9f14449efe7fa4e23fc5232ea80b1d6e20037937c",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_01/mesh_spec.json",
+        "sha256": "6cbc885845933eda27a781c9ad9aa65d5d9e241cf2b16d13f09ee12f0f522d68",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_L_02",
+    "mesh": {
+      "objectName": "HandNailPlate_L_02",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_L_02/positions.f32",
+        "sha256": "1500762ae12b2443cfa6e88b6574494731d79b50c6fed4fbc1e24636fe9b98b9",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/normals.f32",
+        "sha256": "0ce32e3efb752e14a29df17a9052d87f4eb72f35f6d7fe6dda8db129cfb5fec9",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/cornerNormals.f32",
+        "sha256": "2ebddeda2cf6f4e5b9498c5e7f2be7b340498edff0a754b54ebc98cbac274ef0",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/uv.f32",
+        "sha256": "3c51dc19fdc06143d88ffcbd1b755c67d08a5dc601f577aba20f894c61db9d7d",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/tangents.f32",
+        "sha256": "bb60d9fb21363434c2fdc0dbac4eb3820567dc1561027af6b5421aa219ad3ef6",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_02/mesh_spec.json",
+        "sha256": "8d27bc2b061c64f2fcf9de0a89bd1d9911759e276f04fb1b2b85eb89ba8143d9",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_L_03",
+    "mesh": {
+      "objectName": "HandNailPlate_L_03",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_L_03/positions.f32",
+        "sha256": "6e38e3cdbab703c832ec27caa1002c0498c3dcabd7582c16e9cfd5a7ff02cecc",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/normals.f32",
+        "sha256": "54f7aa0132dc5962d300996819ee4dca3eee43c2ae97c54c241eed105a75f88c",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/cornerNormals.f32",
+        "sha256": "162ab0856e441b402ba6599fcd17efca2bda20993f179ec681d80db4dfaaaef2",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/uv.f32",
+        "sha256": "9f165fe2676688dfc5b387d4a321cb45eea0809153b1214ed0c93bfba487ef18",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/tangents.f32",
+        "sha256": "94dd15330ec1464f220054686be72c79d678ee9226141705ee186c43561997c1",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_03/mesh_spec.json",
+        "sha256": "3427abfaba58e95812f44bb7cdfba73dbe816f468c76a49b4750b318aab9e80f",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_L_04",
+    "mesh": {
+      "objectName": "HandNailPlate_L_04",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_L_04/positions.f32",
+        "sha256": "dad655fa31b7da341b3dc8f45a64cd2dba86b12e051df80c75774435b7f8ed3a",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/normals.f32",
+        "sha256": "cde69be20ee0b881bd83206f552958a46d89f2460a1f457b8256c257bb255347",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/cornerNormals.f32",
+        "sha256": "cc11f6eabc42d3f84fb12bb267c44173ad092952a6479cb326ae81ebf258c81c",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/uv.f32",
+        "sha256": "79047467ed58a988760c786cd97b99ae9add4ea2c04e677c506e97dfeb32cfdc",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/tangents.f32",
+        "sha256": "7237b6706f9dbc4ba4bb0d3d3ec515751abc9c6c3f49e61f04f83468029d62d6",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_04/mesh_spec.json",
+        "sha256": "29c94d0c5384dafc97467f69ce673216b3fa9e61f9bea5330f5ec0b282464d6a",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_L_05",
+    "mesh": {
+      "objectName": "HandNailPlate_L_05",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_L_05/positions.f32",
+        "sha256": "3a374a2b3668d64ff0dcd3c4d94b21ecde8c441f8c5f91ce45abc8eb44f10290",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/normals.f32",
+        "sha256": "35c9c2464b3b1d9af641d3e474efacc4a7f592d7ce59eaa5286984b59bfb519c",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/cornerNormals.f32",
+        "sha256": "bb580f1246ac54ed3a8deca654a3249b637db7db7d01775e4a5788378ff9d702",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/uv.f32",
+        "sha256": "ccc97e60ae35a0c2386b29b5984f7ca24d7e277f4d95cb437322ad1c852063c7",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/tangents.f32",
+        "sha256": "1134875751532171c40994596fa415e2282958b01eb67275970077a16cf2a79f",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_L_05/mesh_spec.json",
+        "sha256": "c8bde4ee72a16668a0253b6f5c605083e3c04221174415ca3a1247d54f2b3cf1",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_R_01",
+    "mesh": {
+      "objectName": "HandNailPlate_R_01",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_R_01/positions.f32",
+        "sha256": "4a1e689ade3f5dffb347c8489483e1b66b646232219f830a771f240a5acacc74",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/normals.f32",
+        "sha256": "ca141c41ac3188cdecf751118f4c915182bf8c0be10abcefffa9259655880301",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/cornerNormals.f32",
+        "sha256": "4b1188b41943e6244d108625f6a2f6256e5fb7b67fc190fa47d4665d83348e6e",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/uv.f32",
+        "sha256": "8341f88a448861ca09040864929018ba0910130eae6361ed044d4534ce1abd30",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/tangents.f32",
+        "sha256": "6ef329aff89be38cdaee65cd67d04d6ce59201702c8bdd15469d9cad86ee83a4",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_01/mesh_spec.json",
+        "sha256": "1799829b21bf379149050c6f3acd60f199789a5d9e02c6b98e07a185b979a7ec",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_R_02",
+    "mesh": {
+      "objectName": "HandNailPlate_R_02",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_R_02/positions.f32",
+        "sha256": "b1088e1ffd25a82732365d4439c01e4a906c36d3094bfdffbfb8aba274f04512",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/normals.f32",
+        "sha256": "284bb4f887a5e077960831a731efaced5e7edea78c745a4a0e9237bea419e8db",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/cornerNormals.f32",
+        "sha256": "e1aeb0f03f3990a28c6b9618c88b4c54f1c577ec9eda08fe664972e4a6318f40",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/uv.f32",
+        "sha256": "04a3382b8d235858e556dbb73eb38e6527fbe366b979b9d65d8586b7c6910d41",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/tangents.f32",
+        "sha256": "b3daf1288f0b7d8e04bef736efa3c8411cc877bbac43be47124dc19677a1653c",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_02/mesh_spec.json",
+        "sha256": "3eb48aae0abb88beeaddad81af85dc65a3f1f1e346e4fe695e33f7de1582e8c7",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_R_03",
+    "mesh": {
+      "objectName": "HandNailPlate_R_03",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_R_03/positions.f32",
+        "sha256": "b103e670b6fe438913f5ddbcdb363bd41530d14dde03fd4fd412b00f5ada4373",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/normals.f32",
+        "sha256": "10e88ceeee4aef229454ce61b320adee66b321d0c09d0318b0f6581ccc2c1e91",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/cornerNormals.f32",
+        "sha256": "1f549a80a14a1ec90475c8da1f6352f09d1d00a85b535eb940a16b1652d12ddf",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/uv.f32",
+        "sha256": "18d955c8eeac73fbdbc06b94ad0343c0be399a8e7a88c49df33f6a7652df8364",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/tangents.f32",
+        "sha256": "5504d929d23bd9cea8d0eba21dd0844299f117edae4882c2e8ad257b98ef0289",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_03/mesh_spec.json",
+        "sha256": "90c9d1cebff9a9ce94d7f6aa10af88c98b6a39663942a57502b27ffd1446b41f",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_R_04",
+    "mesh": {
+      "objectName": "HandNailPlate_R_04",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_R_04/positions.f32",
+        "sha256": "0426eb9d8e2770c93c5c51d462e8e5e3b539be79b00ebb5c70a336261664a0e9",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/normals.f32",
+        "sha256": "813bf41c7cb593780fc1dcd3f6ee3b32999fc1e6bc41198471bc1effb334e4d6",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/cornerNormals.f32",
+        "sha256": "c11570553186a2b56da7ff1c60d11f0dbb022c9ef812c257d1747770c16bc6a5",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/uv.f32",
+        "sha256": "265f365ef5192712e0ef42b5b914e3dcad1287a18c0232dfd896708bb4696003",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/tangents.f32",
+        "sha256": "1293bd9999ca6eafe6865038c63922c9cac3b30b6f743328710d686307932469",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_04/mesh_spec.json",
+        "sha256": "46b77dac6b677395fc64b7002b72eddd6b949d63c5abfccb6d80aa2640630d28",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "HandNailPlate_R_05",
+    "mesh": {
+      "objectName": "HandNailPlate_R_05",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR",
+        "Nail | subtle clean free edge"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/HandNailPlate_R_05/positions.f32",
+        "sha256": "1aa4a13eb0622f4debe211b34cd8d5adcf9bb2cb1897f86ec0b3ed070d2fee72",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/normals.f32",
+        "sha256": "e4bb6c396addfa82150d01b7d12ba9cef33e05fb4f04c22ca2411bba48228700",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/cornerNormals.f32",
+        "sha256": "af6bcc6ed5fe6793e321fb49abe4816f111ad04ffb58b6228988e152385fa03f",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/uv.f32",
+        "sha256": "15d4faa2e34d49fda01356eef8deac113b50d683a18407513a1548a08e81df81",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/tangents.f32",
+        "sha256": "e508fd1ef1a79788e7f82b3dcded3271a878b9a31c8078b7f0e9d2b08bdbb5f3",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/HandNailPlate_R_05/mesh_spec.json",
+        "sha256": "2f2d8c0780b618bf8d387eb40c2b54125e0e0032604ee7e50042821fec68c646",
+        "bytes": 916,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_L_01",
+    "mesh": {
+      "objectName": "NailPlate_L_01",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_L_01/positions.f32",
+        "sha256": "1d1f021664454e44013db616b12f0ae9b2433179a26fb28ca261c10e413376af",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/normals.f32",
+        "sha256": "23854b3f54e491a0d915c7f85c703b5d19cb74dd26a1d4f96603cef4f56d28d8",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/cornerNormals.f32",
+        "sha256": "dbfa19a8ad0957a6d3183d14e5dff6b830f31afd9f32be06a74799fe9e166e4e",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/uv.f32",
+        "sha256": "d7307683ea2c3130f176d22548b79a91e4f0d184d6f273f80bd446e6a8b95274",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/tangents.f32",
+        "sha256": "ded37a4063deecd523b9d25d78f5641606f2d358d90398219464040bb9b0d5e0",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_L_01/mesh_spec.json",
+        "sha256": "48deed3a4ef1baf638336e7f47544b33893854aaae3775c46e53906fadbba86d",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_L_02",
+    "mesh": {
+      "objectName": "NailPlate_L_02",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_L_02/positions.f32",
+        "sha256": "074cabbbc94d29e0e832e4d74481693e2f317ab21b89e0c6d929bc8efedd040e",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/normals.f32",
+        "sha256": "30bf9281a13adf46f99942061d275911d38b945cfcfb7761d8e776d49162397a",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/cornerNormals.f32",
+        "sha256": "b8f8776689932dc96e9a45dda6e36f040c2311556756b1915f277c0524eb775c",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/uv.f32",
+        "sha256": "98ad4844ad2b040184f6115cb13b2cab82334cc805459941a544f42e4ffeabba",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/tangents.f32",
+        "sha256": "a8f8816c4ee26c04e1b0608ed34c4b85ae37649429d6df33f16a4ab7bde64051",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_L_02/mesh_spec.json",
+        "sha256": "1a50c4d8636c4eb63fc06a7ee568d0990fcebdd7784f8a48561af55367d7fcdc",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_L_03",
+    "mesh": {
+      "objectName": "NailPlate_L_03",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_L_03/positions.f32",
+        "sha256": "21dc9b88d98de3adc62da42a222da02556e9d3786707418197a579fe83444002",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/normals.f32",
+        "sha256": "dd411e77d1167f1b4456620821d45ec2b7dad703d4a1f8c17777639456cb0577",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/cornerNormals.f32",
+        "sha256": "6caa93616ebf9c8c727c339e99af0d7f6586fe1e9003ce1e693d4fd8ffdb571b",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/uv.f32",
+        "sha256": "86f91c1f3e6be454a070df2c8878016ad1d892423457f319bf56f51697380b5b",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/tangents.f32",
+        "sha256": "e161224314692175a215a62d6eb34d4841931de6fe3b6024b9edf45b985b0198",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_L_03/mesh_spec.json",
+        "sha256": "ab54ac1fe9f391151dd4bb6c8a76be23b8ccc004a00f91537b687328c5b5d110",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_L_04",
+    "mesh": {
+      "objectName": "NailPlate_L_04",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_L_04/positions.f32",
+        "sha256": "3d8682d3c8eb48f8bc0f836060b0a6450282f5e9f6d4f12bac91a70bd450167a",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/normals.f32",
+        "sha256": "0e242b960d75e88a44ef9facead44f17ccdd426a11c24e90ee9b6e7d33f3194e",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/cornerNormals.f32",
+        "sha256": "259d052821138120993ec9de9d7abf2968d5ad2533ff4f077340f315a85ef9ac",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/uv.f32",
+        "sha256": "7d17091b40dc504acf5a7d179d03207d64b9c3d5c28bc9bc70d2a86db02fef96",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/tangents.f32",
+        "sha256": "c8c1a75cabaa67f0b04c9bb753d57ff3e4ac4d46d2efe03c6dd51cb90af9e0eb",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_L_04/mesh_spec.json",
+        "sha256": "eac7d7b9f9fc5580170efb62122868f87151851c30a692988ec21b7d705524ba",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_L_05",
+    "mesh": {
+      "objectName": "NailPlate_L_05",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_L_05/positions.f32",
+        "sha256": "411b1ed3ad5b4f349aca657a45d70052e70aaf33a00245d7ac76c1bf230e2dd4",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/cornerIndices.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/triangles.u32",
+        "sha256": "46f1ea44aa5706a4d6ca7b26cfc44e6e0e5ad15206bd531f1e5f07f54c39a43e",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/normals.f32",
+        "sha256": "de12733da31c351537b25090cfff65a42675194663b5e007fc28d8fad5635eb2",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/cornerNormals.f32",
+        "sha256": "4b29edff734a42124e70f909c2e570396d7776ad50c1eddaddb60c4af06b3cf3",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/uv.f32",
+        "sha256": "4dd1300586468bebef6679fb1faf9a98023dcc3bc310042946eed333e4892f78",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/tangents.f32",
+        "sha256": "8dc4ab174c74d047cb708a44e45078e9da3199d565da3327ed4a910bbf0e645f",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_L_05/mesh_spec.json",
+        "sha256": "2142f5d1cae7cf0c01a5f2c73ecb091922fb7139debc19a7896806666de60610",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_R_01",
+    "mesh": {
+      "objectName": "NailPlate_R_01",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_R_01/positions.f32",
+        "sha256": "bfd47b9ffd9fecdde7cb05f26904393e0b5da187985b7e70923f32c46f7b5a59",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/normals.f32",
+        "sha256": "2cbc6e87eb959a94c042c08c386d89b284e721112346db72f2309a931a605ea4",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/cornerNormals.f32",
+        "sha256": "2dd407a59ba9d8d7da6abdeaf8612075eb351025480d3709c3ddc78e0bcdfed6",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/uv.f32",
+        "sha256": "1d0d56ae362ce77a72a25b3c7de19430a5ce65071c5eb75c8235c9437ef5ca1e",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/tangents.f32",
+        "sha256": "793d3ee0a24b05cb7f95981ef5ba6b5cffb689af3b1708ccdddf5a2424d95fcb",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_R_01/mesh_spec.json",
+        "sha256": "8a1eabf8695d9a425112f809cedbd9c605c811464292ad159ba1cb52a3a73ba4",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_R_02",
+    "mesh": {
+      "objectName": "NailPlate_R_02",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_R_02/positions.f32",
+        "sha256": "632700930eb37ec57ef010626b56310f032ca8e2bc60d56eff30cada6878e73a",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/normals.f32",
+        "sha256": "1aad009bced1fb7b2e745570d6c32490273de59f7809ffd378e33837779a9f35",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/cornerNormals.f32",
+        "sha256": "26fec44fc0e7fd02a1f5c8c53c0580b3ba4b11fe13c7c07e4091dc9fe890dbe6",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/uv.f32",
+        "sha256": "9b71868096a486d0895c23aa2a734f9e40a40a503561ecf1a6af4aa02da69255",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/tangents.f32",
+        "sha256": "92c8c6d1036bf52d9115c759f0c02d6150e8a2a9f52fe4cbaa73f05e6b9f9f60",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_R_02/mesh_spec.json",
+        "sha256": "f2c6d782ea97ddf5b0d1ae88d9b06b644e304f3c8b4e9a829a5a36f18305817c",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_R_03",
+    "mesh": {
+      "objectName": "NailPlate_R_03",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_R_03/positions.f32",
+        "sha256": "d859b66a562e75462b715a2b3bf560ecd48da15e630fa386779f7c4b875d6788",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/normals.f32",
+        "sha256": "bf712a78c205e8837c3301901ef0d8112e16366d21a513f79210054b583bb691",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/cornerNormals.f32",
+        "sha256": "aacac06e9a4dc3bd7835460c7322fbc16dbea56c773bdc7a1acf4c2c09f8bed9",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/uv.f32",
+        "sha256": "15e9cdfc4a246541e5dde3dbe129157cfb844add5ec1f78400f0510e38a534bb",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/tangents.f32",
+        "sha256": "f6519492fbe9645eeb8c94d02d758977c019ada94bb0aaa39f8ce6c56fc711ae",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_R_03/mesh_spec.json",
+        "sha256": "5dfa3b51f7d5cdba6ef515c3005360426410edded2ffeb4c7e96a6f16e888dc6",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_R_04",
+    "mesh": {
+      "objectName": "NailPlate_R_04",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_R_04/positions.f32",
+        "sha256": "2f1f381f8f7d619ebfbde9b32f50380df7ff909a58ec9aee0e461afcb916a101",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/normals.f32",
+        "sha256": "e13832aabd1481b497a34929f10d9c19a4d28e4f3f77b3821fece5fc574e2149",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/cornerNormals.f32",
+        "sha256": "145e0c0fb7ad28d2347d67c857b261dd613f6491efef2f1bba82081c30092f0e",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/uv.f32",
+        "sha256": "e8d1e79042e5931039dfccf9ea30fbc5b41e33f4007e6538e18abb31cc0ab2a7",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/tangents.f32",
+        "sha256": "733caf818448b1d29228f8dfcbbb1b60cbe2688006dee764ca5ad4e6b1ca1738",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_R_04/mesh_spec.json",
+        "sha256": "862d91d6832991d665fc3f97a3ad44246abeb34cd013a43e3fcf2cd5c569e646",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  },
+  {
+    "name": "NailPlate_R_05",
+    "mesh": {
+      "objectName": "NailPlate_R_05",
+      "vertexCount": 866,
+      "faceCount": 1728,
+      "cornerCount": 5184,
+      "triangleCount": 1728,
+      "signature": "4155f1ec594d961360a2ce7ed26886180677d47da0f39428055a4f898feeb6f2",
+      "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+      "dataDomains": {
+        "positions": "vertex xyz f32 LE",
+        "faceCounts": "face u32 LE",
+        "cornerIndices": "corner u32 LE",
+        "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+        "normals": "vertex xyz f32 LE",
+        "cornerNormals": "corner xyz f32 LE",
+        "tangents": "corner xyzw f32 LE (w bitangent sign)",
+        "triangles": "triangle vertices u32 LE",
+        "triangleCorners": "triangle corner indices u32 LE"
+      },
+      "uvLayer": "Nail_Planar",
+      "materials": [
+        "Nail | natural neutral / editable PBR.002",
+        "Nail | subtle clean free edge.002"
+      ],
+      "attributes": {},
+      "vertexGroupCount": 0
+    },
+    "files": [
+      {
+        "path": "body/nails/NailPlate_R_05/positions.f32",
+        "sha256": "5cfc1ee6bb4f01929af9892624b0863ee0a757bf85870a5a8873721bb1eda4ee",
+        "bytes": 10392,
+        "role": "mesh.positions"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/faceCounts.u32",
+        "sha256": "38b1251b02a5f8719b02fc404237676e3120c2a586949b21d041f076f5735fca",
+        "bytes": 6912,
+        "role": "mesh.faceCounts"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/cornerIndices.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.cornerIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/triangles.u32",
+        "sha256": "34029f1c99265d1c39af42896a0f2f1922b1af53ba52ec502e6ad119b1d79266",
+        "bytes": 20736,
+        "role": "mesh.triangles"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/triangleCorners.u32",
+        "sha256": "84d822fc752ac3b14800b9c84972d174293e9095faf93d64d718d2aa4a14ffb6",
+        "bytes": 20736,
+        "role": "mesh.triangleCorners"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/normals.f32",
+        "sha256": "aa122d9615fb36cbd3cea9b13cd23cd76b9ea3f6349a052c6095104597e613a9",
+        "bytes": 10392,
+        "role": "mesh.normals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/cornerNormals.f32",
+        "sha256": "5630f0057790181659736b0a63852f84b192f9fbae0a3a3fff299cd8d60d1cf3",
+        "bytes": 62208,
+        "role": "mesh.cornerNormals"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/uv.f32",
+        "sha256": "48466a8c7f979983c8f39dc9007b0eac09671ac325c68c75889a3ee7f6c2781a",
+        "bytes": 41472,
+        "role": "mesh.uv"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/tangents.f32",
+        "sha256": "01812870e072116281e056e4f6e2fa86db79c9ab2186ffba260caebb8a5e677f",
+        "bytes": 82944,
+        "role": "mesh.tangents"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/faceMaterialIndices.u32",
+        "sha256": "04585788b19e031ed7e6928147d3eadeb9e8963cb8d7a36e5b5eba8ce9e5c2ac",
+        "bytes": 6912,
+        "role": "mesh.faceMaterialIndices"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/faceSmooth.u8",
+        "sha256": "9db7119ac1ff7c6cc624131b4ed9627ee29553a60e21f004d2a068f97463c9df",
+        "bytes": 1728,
+        "role": "mesh.faceSmooth"
+      },
+      {
+        "path": "body/nails/NailPlate_R_05/mesh_spec.json",
+        "sha256": "c05b1cbe1eca21793ef3388e5181de710fa34089d94df69adcfadc720d0ded35",
+        "bytes": 920,
+        "role": "mesh.spec"
+      }
+    ]
+  }
+]

@@ -1,0 +1,9 @@
+{
+  "native_vertices": 19158,
+  "native_polygons": 18486,
+  "exact_connectivity": true,
+  "native_uv_max_float_error": 2.9796600298226394e-08,
+  "key_count_including_basis": 174,
+  "native_eval_vertex_error_mm": 0.0002957188883424188,
+  "actual_body_and_original_assets_not_modified": true
+}

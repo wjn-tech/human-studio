@@ -1,0 +1,34 @@
+{
+  "Gold": {
+    "source_filename": "20261222225119_04455014.glb",
+    "observed_point_count": 5196,
+    "included_vertices": 5168,
+    "included_polygons": 5319,
+    "model_file": "Gold_Observed_Skin_Patch.obj",
+    "limitation": "Observed V5 raw ray samples only, no inferred regions or full scan topology. Not independent full head, no full anatomy."
+  },
+  "SilverShort": {
+    "source_filename": "20261222230633_cdcd8bc4.glb",
+    "observed_point_count": 2502,
+    "included_vertices": 2462,
+    "included_polygons": 2451,
+    "model_file": "SilverShort_Observed_Skin_Patch.obj",
+    "limitation": "Observed V5 raw ray samples only, no inferred regions or full scan topology. Not independent full head, no full anatomy."
+  },
+  "SilverLong": {
+    "source_filename": "20261222225115_24bc56c9.glb",
+    "observed_point_count": 4587,
+    "included_vertices": 4546,
+    "included_polygons": 4630,
+    "model_file": "SilverLong_Observed_Skin_Patch.obj",
+    "limitation": "Observed V5 raw ray samples only, no inferred regions or full scan topology. Not independent full head, no full anatomy."
+  },
+  "PurpleBlue": {
+    "source_filename": "20261222230518_2120f036.glb",
+    "observed_point_count": 5581,
+    "included_vertices": 5568,
+    "included_polygons": 5769,
+    "model_file": "PurpleBlue_Observed_Skin_Patch.obj",
+    "limitation": "Observed V5 raw ray samples only, no inferred regions or full scan topology. Not independent full head, no full anatomy."
+  }
+}

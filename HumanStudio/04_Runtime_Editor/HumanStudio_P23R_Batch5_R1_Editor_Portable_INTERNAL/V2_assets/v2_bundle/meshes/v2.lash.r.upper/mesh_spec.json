@@ -1,0 +1,114 @@
+{
+  "vertexCount": 1935,
+  "faceCount": 1404,
+  "cornerCount": 5616,
+  "signature": "3e5293e0db828f23431b6a297ef80ac853f8b3e79fc03a08481c2f3a91ba00c1",
+  "triangleCount": 2808,
+  "objectName": "Eye_R upper | source lash relief (review)",
+  "role": "separate-eyelash-relief",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Natural eyelash fibers"
+  ],
+  "attributes": {
+    "HS_V2_HairCoverage": {
+      "path": "meshes/v2.lash.r.upper/attr_HS_V2_HairCoverage.bin",
+      "count": 1935,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "f20635ba8c639c043af768dd9ec5b7619ae5dc495b044258483b95c39280a754"
+    }
+  },
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "70ad3e9596d7bb52c00605c5fcdb9e0d9b52071ba466bfd071f76a2b34945648",
+  "topologySignature": "3e5293e0db828f23431b6a297ef80ac853f8b3e79fc03a08481c2f3a91ba00c1",
+  "activeUVSHA256": null,
+  "normalSHA256": "5a8a3675bfb88a227884b2f13ef880eb144a99bd321ddbc42a9a92a48dc01cdf",
+  "cornerNormalsSHA256": "4a9ba9a611e1ec18971fb2377b75143a06b06df12f9da0327ebbc5a3b987708f",
+  "edgeCount": 3340,
+  "edgeFiles": {
+    "indices": "meshes/v2.lash.r.upper/edgeIndices.u32le",
+    "seams": "meshes/v2.lash.r.upper/edgeSeams.u8",
+    "sharp": "meshes/v2.lash.r.upper/edgeSharp.u8"
+  },
+  "customProperties": {
+    "role": "Source-derived surface-detail preview, separate from canonical skin; not a final lash asset",
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

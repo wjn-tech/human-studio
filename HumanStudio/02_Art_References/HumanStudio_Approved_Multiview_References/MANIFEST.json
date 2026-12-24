@@ -1,0 +1,110 @@
+[
+  {
+    "path": "01_Gold/01_Gold_Source.png",
+    "size_pixels": [
+      1180,
+      1333
+    ],
+    "bytes": 2387630,
+    "sha256": "a8b46128dc92f16de9089332d84f6e8afd425bc5682e8d24eceb7c43880fe900"
+  },
+  {
+    "path": "01_Gold/01_Gold_Left_45deg.png",
+    "size_pixels": [
+      1180,
+      1333
+    ],
+    "bytes": 2203676,
+    "sha256": "426f841529f588f6c3ad15986ff7cb4c7e30676ce4c1e88c2a1bf21e381a2dae"
+  },
+  {
+    "path": "01_Gold/01_Gold_Left_90deg.png",
+    "size_pixels": [
+      1180,
+      1333
+    ],
+    "bytes": 2072877,
+    "sha256": "ad0907b056c5c9c96e5598c20a913a0a699a671e027dd8678346f2269ec8d9d9"
+  },
+  {
+    "path": "02_SilverShort/02_SilverShort_Source.png",
+    "size_pixels": [
+      1790,
+      878
+    ],
+    "bytes": 1841222,
+    "sha256": "c45202cdc1ad6f4dccdb8b8c801dc7ca6755270dad29b02b79b9d21c47d0000e"
+  },
+  {
+    "path": "02_SilverShort/02_SilverShort_Left_45deg.png",
+    "size_pixels": [
+      1790,
+      879
+    ],
+    "bytes": 1714556,
+    "sha256": "114e6d6dc04b2bc9782aef00e49888dfc9fbe85048188553f1f04814b9d4c4e4"
+  },
+  {
+    "path": "02_SilverShort/02_SilverShort_Left_90deg.png",
+    "size_pixels": [
+      1790,
+      879
+    ],
+    "bytes": 1765993,
+    "sha256": "b536b1a0d7e7596e119473f22e0ceb4ec415b1c8870aed88dc94cbed7eeba03f"
+  },
+  {
+    "path": "03_SilverLong/03_SilverLong_Source.png",
+    "size_pixels": [
+      936,
+      1681
+    ],
+    "bytes": 2513025,
+    "sha256": "0765d0268a3d2aa922d7444a82e042615dc2b144c88a5d7c7467fcda4a258000"
+  },
+  {
+    "path": "03_SilverLong/03_SilverLong_Left_45deg.png",
+    "size_pixels": [
+      936,
+      1681
+    ],
+    "bytes": 2531424,
+    "sha256": "d9396004aa698feb13bd9c6fcc4fc0bfed45bd72d18ee0ced99dee5c71e33385"
+  },
+  {
+    "path": "03_SilverLong/03_SilverLong_Left_90deg.png",
+    "size_pixels": [
+      936,
+      1681
+    ],
+    "bytes": 2258722,
+    "sha256": "898ae987ed847442db721c90f6776a0ac853aedc655718a75074dc17bc7dbe62"
+  },
+  {
+    "path": "04_PurpleBlue/04_PurpleBlue_Source.png",
+    "size_pixels": [
+      1290,
+      1219
+    ],
+    "bytes": 1692690,
+    "sha256": "64cc1d9000e122f7047267578030c86e0fadc0c23a1e49bb93ceb7524f3a33d1"
+  },
+  {
+    "path": "04_PurpleBlue/04_PurpleBlue_Left_45deg.png",
+    "size_pixels": [
+      1290,
+      1219
+    ],
+    "bytes": 1696755,
+    "sha256": "c0d35afb5160a0924f333e6bac56f362fe8fdcd3ccb93c9d3c67757cd44924aa"
+  },
+  {
+    "path": "04_PurpleBlue/04_PurpleBlue_Left_90deg.png",
+    "size_pixels": [
+      1290,
+      1219
+    ],
+    "bytes": 1766589,
+    "sha256": "137d1045154462419317be5527b98848afc504c68bcef41147e30c3ff6f2481e"
+  }
+]

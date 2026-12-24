@@ -1,0 +1,3934 @@
+{
+  "version": "v02b5",
+  "notes": "Linear guards, including effective side and combined ranges; limits do not certify unsampled states.",
+  "rules": [
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": -1,
+        "thumb_length_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_length": 1,
+        "thumb_length_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": -1,
+        "thumb_girth_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "thumb_girth": 1,
+        "thumb_girth_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": -1,
+        "index_length_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_length": 1,
+        "index_length_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": -1,
+        "index_girth_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "index_girth": 1,
+        "index_girth_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": -1,
+        "middle_length_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_length": 1,
+        "middle_length_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": -1,
+        "middle_girth_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "middle_girth": 1,
+        "middle_girth_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": -1,
+        "ring_length_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_length": 1,
+        "ring_length_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": -1,
+        "ring_girth_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "ring_girth": 1,
+        "ring_girth_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": -1,
+        "pinky_length_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_length": 1,
+        "pinky_length_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_l": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_l": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "finger_length": -1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "finger_length": 1
+      },
+      "limit": 1.58,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "finger_fan": -1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "finger_fan": 1
+      },
+      "limit": 1.64,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": -1,
+        "pinky_girth_r": -1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "palm_width": -1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "pinky_girth": 1,
+        "pinky_girth_r": 1,
+        "palm_width": 1
+      },
+      "limit": 1.62,
+      "reason": "digit refinement retains clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_l": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_l": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": -1,
+        "toe_length_hallux_r": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_hallux": 1,
+        "toe_length_hallux_r": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_l": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_l": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": -1,
+        "toe_length_second_r": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_second": 1,
+        "toe_length_second_r": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_l": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_l": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": -1,
+        "toe_length_third_r": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_third": 1,
+        "toe_length_third_r": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_l": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_l": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": -1,
+        "toe_length_fourth_r": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fourth": 1,
+        "toe_length_fourth_r": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_l": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_l": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "toe_length": -1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "toe_length": 1
+      },
+      "limit": 1.62,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "forefoot_width": -1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "forefoot_width": 1
+      },
+      "limit": 1.59,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": -1,
+        "toe_length_fifth_r": -1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "foot_length": -1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "toe_length_fifth": 1,
+        "toe_length_fifth_r": 1,
+        "foot_length": 1
+      },
+      "limit": 1.82,
+      "reason": "toe proportions retain interdigital clearance"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_l": -1,
+        "elbow_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_l": -1,
+        "elbow_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_l": 1,
+        "elbow_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_l": 1,
+        "elbow_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_r": -1,
+        "elbow_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": -1,
+        "elbow_profile_r": -1,
+        "elbow_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_r": 1,
+        "elbow_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "elbow_profile": 1,
+        "elbow_profile_r": 1,
+        "elbow_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_l": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_l": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_l": -1,
+        "knee_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_l": -1,
+        "knee_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_l": 1,
+        "knee_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_l": 1,
+        "knee_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_r": -1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_r": 1
+      },
+      "limit": 1.0,
+      "reason": "effective side = base + offset"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_r": -1,
+        "knee_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": -1,
+        "knee_profile_r": -1,
+        "knee_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_r": 1,
+        "knee_contour": -1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    },
+    {
+      "coef": {
+        "knee_profile": 1,
+        "knee_profile_r": 1,
+        "knee_contour": 1
+      },
+      "limit": 1.7,
+      "reason": "joint profile/contour"
+    }
+  ]
+}

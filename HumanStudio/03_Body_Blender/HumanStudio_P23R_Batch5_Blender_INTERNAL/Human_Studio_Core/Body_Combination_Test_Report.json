@@ -1,0 +1,36 @@
+{
+  "stage": "P2.3 Batch 5 v02b5",
+  "counts": {
+    "single": {
+      "validated": 255
+    },
+    "latin_hypercube": {
+      "validated": 144
+    },
+    "focused": {
+      "validated": 74,
+      "rejected_conditionally": 68
+    },
+    "review_render": {
+      "validated": 13
+    }
+  },
+  "head_shell_baseline": {
+    "baseline_contacts": 0,
+    "contacts": 0,
+    "new_contacts": 0,
+    "new_contact_sample": []
+  },
+  "thresholds": {
+    "root_mm": 0.005,
+    "floor_mm": 0.03,
+    "side_leakage_mm": 1e-05,
+    "body_and_head_BVH": "No new triangle pairs versus neutral; adjacent/shared neck contacts filtered; neutral known pairs retained. Blender BVH triangle candidates, not proof of swept collision freedom.",
+    "nail_gap": "Signed distance change to bound skin-carrier normal. Does not prove nail/skin separation. Original contact under nail plate is intentional.",
+    "nail_surface": "No new baseline-normal reversal candidates using area >1e-13 square metres.",
+    "asymmetry": "Mirror-distance warnings may be expected when side-only offsets are intentionally opposed and are not promoted to geometry failures."
+  },
+  "validated_presets": "QA/Batch5_Validated_Presets.json",
+  "manual_review": "pending",
+  "details": "QA/Batch5_Strict_QA_Report.json"
+}

@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "scope": "actual baseline native runtime & verified assembly, optimized controller only",
+  "rows": [
+    {
+      "name": "Filtered state listeners skip preview and full geometry payload",
+      "passed": true,
+      "details": {
+        "events": [
+          "state",
+          "state",
+          "quality"
+        ]
+      }
+    },
+    {
+      "name": "Default full subscribers never share mutable state/result/pose",
+      "passed": true,
+      "details": {
+        "height": 1.7215366438755881
+      }
+    },
+    {
+      "name": "Begin/end drag reuse exactly identical previously validated shape; still one geometry call on distinct change",
+      "passed": true,
+      "details": {
+        "dragTransitionEvalCalls": 3,
+        "distinctPreviewEvalCalls": 1,
+        "undoRedoChecked": true
+      }
+    },
+    {
+      "name": "Measurement-only internals report current exact geometry without exposing arrays",
+      "passed": true,
+      "details": {
+        "targetCm": 172.5,
+        "actualCm": 172.52491430172813
+      }
+    },
+    {
+      "name": "Rejected conditional value retains state and exact quality; subscription error includes no geometry",
+      "passed": true,
+      "details": true
+    }
+  ]
+}

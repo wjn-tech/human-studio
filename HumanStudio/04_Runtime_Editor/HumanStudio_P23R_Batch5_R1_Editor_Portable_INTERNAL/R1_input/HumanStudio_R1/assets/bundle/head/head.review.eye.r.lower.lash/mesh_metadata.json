@@ -1,0 +1,85 @@
+{
+  "object": "Eye_R lower | source lash relief (review)",
+  "mesh": "Eye_R_lower_lash_detail",
+  "sourceBlend": "Female_Head_Canonical_V2_UV_Refined.blend",
+  "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+  "originalWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "exportedWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinatesBaked": true,
+  "semantics": "Source-derived lash relief, review-only; no UV or hair simulation",
+  "hideRender": false,
+  "hideViewport": false,
+  "uvLayer": null,
+  "sourceUVLayers": [],
+  "tangentStatus": "not present: source has no UV",
+  "triangleCount": 1554,
+  "coordinateSystem": "right-handed,Z up,-Y front,meters",
+  "bounds": {
+    "min": [
+      -0.04763999953866005,
+      -0.06951750814914703,
+      1.5910799503326416
+    ],
+    "max": [
+      -0.01372000016272068,
+      -0.05530717596411705,
+      1.5963599681854248
+    ]
+  },
+  "vertexNormalDomain": "vertex",
+  "cornerNormalDomain": "corner",
+  "faceMaterialIndexDomain": "face",
+  "shapeKeyNames": [],
+  "modifiers": [],
+  "note": "Raw original mesh, not dependency-graph evaluated. Canonical vertex IDs preserved; loop triangle vertices use canonical vertex IDs, triangleCorners map UV and split normals."
+}

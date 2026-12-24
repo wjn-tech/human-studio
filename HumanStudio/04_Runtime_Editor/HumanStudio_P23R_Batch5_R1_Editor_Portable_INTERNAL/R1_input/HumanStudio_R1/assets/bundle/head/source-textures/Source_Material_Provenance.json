@@ -1,0 +1,256 @@
+{
+  "materials": [
+    {
+      "name": "Material_0",
+      "diffuseColor": [
+        0.800000011920929,
+        0.800000011920929,
+        0.800000011920929,
+        1.0
+      ],
+      "metallic": 0.0,
+      "roughness": 0.4000000059604645,
+      "useNodes": true,
+      "nodes": [
+        {
+          "name": "Principled BSDF",
+          "type": "ShaderNodeBsdfPrincipled",
+          "image": null,
+          "inputs": {
+            "IOR": 1.5,
+            "Alpha": 1.0,
+            "Weight": 0.0,
+            "Diffuse Roughness": 0.0,
+            "Subsurface Weight": 0.0,
+            "Subsurface Radius": [
+              1.0,
+              0.20000000298023224,
+              0.10000000149011612
+            ],
+            "Subsurface Scale": 0.05000000074505806,
+            "Subsurface IOR": 1.399999976158142,
+            "Subsurface Anisotropy": 0.0,
+            "Specular IOR Level": 0.5,
+            "Specular Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Anisotropic": 0.0,
+            "Anisotropic Rotation": 0.0,
+            "Tangent": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Transmission Weight": 0.0,
+            "Coat Weight": 0.0,
+            "Coat Roughness": 0.029999999329447746,
+            "Coat IOR": 1.5,
+            "Coat Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Coat Normal": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Sheen Weight": 0.0,
+            "Sheen Roughness": 0.5,
+            "Sheen Tint": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Color": [
+              1.0,
+              1.0,
+              1.0,
+              1.0
+            ],
+            "Emission Strength": 0.0,
+            "Thin Film Thickness": 0.0,
+            "Thin Film IOR": 1.3300000429153442
+          }
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "image": null,
+          "inputs": {
+            "Displacement": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "Thickness": 0.0
+          }
+        },
+        {
+          "name": "Image Texture",
+          "type": "ShaderNodeTexImage",
+          "image": "Image_0",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Separate Color",
+          "type": "ShaderNodeSeparateColor",
+          "image": null,
+          "inputs": {}
+        },
+        {
+          "name": "Image Texture.001",
+          "type": "ShaderNodeTexImage",
+          "image": "Image_1",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        },
+        {
+          "name": "Normal Map",
+          "type": "ShaderNodeNormalMap",
+          "image": null,
+          "inputs": {
+            "Strength": 1.0
+          }
+        },
+        {
+          "name": "Image Texture.002",
+          "type": "ShaderNodeTexImage",
+          "image": "Image_2",
+          "inputs": {
+            "Vector": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        }
+      ],
+      "links": [
+        {
+          "fromNode": "Principled BSDF",
+          "fromSocket": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface"
+        },
+        {
+          "fromNode": "Image Texture",
+          "fromSocket": "Color",
+          "toNode": "Principled BSDF",
+          "toSocket": "Base Color"
+        },
+        {
+          "fromNode": "Separate Color",
+          "fromSocket": "Blue",
+          "toNode": "Principled BSDF",
+          "toSocket": "Metallic"
+        },
+        {
+          "fromNode": "Separate Color",
+          "fromSocket": "Green",
+          "toNode": "Principled BSDF",
+          "toSocket": "Roughness"
+        },
+        {
+          "fromNode": "Image Texture.001",
+          "fromSocket": "Color",
+          "toNode": "Separate Color",
+          "toSocket": "Color"
+        },
+        {
+          "fromNode": "Normal Map",
+          "fromSocket": "Normal",
+          "toNode": "Principled BSDF",
+          "toSocket": "Normal"
+        },
+        {
+          "fromNode": "Image Texture.002",
+          "fromSocket": "Color",
+          "toNode": "Normal Map",
+          "toSocket": "Color"
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "name": "Image_0",
+      "file": "Image_0.jpg",
+      "width": 8192,
+      "height": 8192,
+      "colorSpace": "sRGB",
+      "fileFormat": "JPEG",
+      "packed": true,
+      "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7"
+    },
+    {
+      "name": "Image_1",
+      "file": "Image_1.jpg",
+      "width": 8192,
+      "height": 8192,
+      "colorSpace": "Non-Color",
+      "fileFormat": "JPEG",
+      "packed": true,
+      "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7"
+    },
+    {
+      "name": "Image_2",
+      "file": "Image_2.jpg",
+      "width": 8192,
+      "height": 8192,
+      "colorSpace": "Non-Color",
+      "fileFormat": "JPEG",
+      "packed": true,
+      "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7"
+    }
+  ],
+  "sourceBlend": "Female_Head_Canonical_V2_UV_Refined.blend",
+  "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+  "artMaster": {
+    "vertices": 247649,
+    "faces": 496086,
+    "matrixWorld": [
+      [
+        0.39461150765419006,
+        0.0,
+        0.0,
+        -0.00039461231790483
+      ],
+      [
+        0.0,
+        0.39461150765419006,
+        0.0,
+        0.01410809624940157
+      ],
+      [
+        0.0,
+        0.0,
+        0.39461150765419006,
+        1.3733888864517212
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "note": "Original high-poly and raw source protected in .blend; no canonical mapping or baking performed."
+}

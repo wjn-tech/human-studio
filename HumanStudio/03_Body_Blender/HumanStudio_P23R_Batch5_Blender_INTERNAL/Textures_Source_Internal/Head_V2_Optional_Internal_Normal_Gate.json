@@ -1,0 +1,17 @@
+{
+  "map_sha256": "2e3a1051224c58c9619ef8a3431df9d171d94324f7f9573a981a90268943d5d2",
+  "target_topology_sha256": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+  "target_position_sha256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+  "target_uv_sha256": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+  "uv_layer": "HS_Head_V2_CandidateUV",
+  "encoding": "tangent_space_normal_rgb",
+  "color_space": "Non-Color",
+  "gate": "approved_for_internal_material_review",
+  "assets_only": true,
+  "resolution": [
+    1024,
+    1024
+  ],
+  "coverage_hits": 0.9736898079084353,
+  "trusted_coverage": 0.8310453655718338
+}

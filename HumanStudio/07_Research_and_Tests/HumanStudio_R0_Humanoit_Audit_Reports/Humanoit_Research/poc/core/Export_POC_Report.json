@@ -1,0 +1,82 @@
+{
+  "export_method": "Three GLTFExporter + actual Humanoit normals/expand; tried full native rig-export and exportGeometry separately; not a rigged production export",
+  "results": [
+    {
+      "mesh": "body",
+      "geometry_function": "actual Humanoit exportGeometry"
+    },
+    {
+      "mesh": "body",
+      "original_vertices": 43642,
+      "export_vertices": 53320,
+      "triangles": 86988,
+      "uv_count": 53320,
+      "canonical_id_retained": true
+    },
+    {
+      "mesh": "head",
+      "geometry_function": "actual Humanoit exportGeometry"
+    },
+    {
+      "mesh": "head",
+      "original_vertices": 19740,
+      "export_vertices": 20544,
+      "triangles": 38882,
+      "uv_count": 20544,
+      "canonical_id_retained": true
+    },
+    {
+      "mesh": 0,
+      "glb_positions_bit_exact": true,
+      "glb_indices_exact": true,
+      "uv_vflip_max_error": 1.6319608688354492,
+      "uv_same_or_vflip_within_tol": true
+    },
+    {
+      "mesh": 1,
+      "glb_positions_bit_exact": true,
+      "glb_indices_exact": true,
+      "uv_vflip_max_error": 0.98828125,
+      "uv_same_or_vflip_within_tol": true
+    }
+  ],
+  "native_exportGeometry_import": "success",
+  "native_rig_export_import": "blocked: Error: ENOENT: no such file or directory, lstat '/home/agent/Humanoit'",
+  "glb": {
+    "magic": true,
+    "version": 2,
+    "bytes": 4173776,
+    "meshes": 2,
+    "primitives": [
+      [
+        {
+          "attributes": {
+            "POSITION": 0,
+            "NORMAL": 1,
+            "TEXCOORD_0": 2,
+            "__HS_CANONICAL_ID": 3
+          },
+          "indices": 4,
+          "vertex_count": 53320,
+          "triangle_count": 86988
+        }
+      ],
+      [
+        {
+          "attributes": {
+            "POSITION": 5,
+            "NORMAL": 6,
+            "TEXCOORD_0": 7,
+            "__HS_CANONICAL_ID": 8
+          },
+          "indices": 9,
+          "vertex_count": 20544,
+          "triangle_count": 38882
+        }
+      ]
+    ],
+    "contains_skin": false,
+    "contains_animation": false,
+    "surface_roundtrip_binary_exact": true
+  }
+}

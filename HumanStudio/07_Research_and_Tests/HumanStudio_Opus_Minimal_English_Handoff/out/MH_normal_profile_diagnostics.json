@@ -1,0 +1,36 @@
+{
+  "default": {
+    "normal_angle_deg": {
+      "n": 1013,
+      "median": 10.106600004341228,
+      "p95": 145.35486657248782
+    },
+    "observed_centerline_depth_mm": {
+      "n": 77,
+      "median": 1.4365041175225421,
+      "p95": 4.374695320683309
+    },
+    "observed_lower_jaw_projected_xz_mm": {
+      "n": 61,
+      "median": 1.600338513871396,
+      "p95": 3.237318301827285
+    }
+  },
+  "fit": {
+    "normal_angle_deg": {
+      "n": 1013,
+      "median": 8.31121282731742,
+      "p95": 30.185527911079255
+    },
+    "observed_centerline_depth_mm": {
+      "n": 77,
+      "median": 0.33343584598616616,
+      "p95": 0.8382703582119854
+    },
+    "observed_lower_jaw_projected_xz_mm": {
+      "n": 61,
+      "median": 0.19511951756420162,
+      "p95": 0.6641580422195149
+    }
+  }
+}

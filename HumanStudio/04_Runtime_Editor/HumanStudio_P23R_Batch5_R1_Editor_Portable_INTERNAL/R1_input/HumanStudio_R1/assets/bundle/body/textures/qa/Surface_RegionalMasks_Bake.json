@@ -1,0 +1,25 @@
+{
+  "source": "Human Studio procedural optical shader",
+  "kind": "RegionalMasks",
+  "colorspace": "Non-Color",
+  "px": [
+    2048,
+    2048
+  ],
+  "uv": "Body_UV_v14",
+  "method": "Cycles emission output, no direct or indirect illumination",
+  "files": [
+    "Body_RegionalMasks.1001.png",
+    "Body_RegionalMasks.1002.png",
+    "Body_RegionalMasks.1003.png",
+    "Body_RegionalMasks.1004.png",
+    "Body_RegionalMasks.1005.png",
+    "Body_RegionalMasks.1006.png",
+    "Body_RegionalMasks.1007.png",
+    "Body_RegionalMasks.1008.png",
+    "Body_RegionalMasks.1009.png",
+    "Body_RegionalMasks.1010.png",
+    "Body_RegionalMasks.1011.png"
+  ],
+  "elapsed_s": 71.25088667900013
+}

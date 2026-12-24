@@ -1,0 +1,642 @@
+{
+  "status": "SEMANTIC_DATA_PASS_PROVISIONAL_ART_REVIEW",
+  "sourceSha256": "9a5981f9e4f55920be3bafe5ee28b9470606663965bca1c0684621bdabaf672d",
+  "sourceTopologySignature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+  "canonicalCount": 19740,
+  "sourceTopologyVerifiedAgainstV10": true,
+  "sourceUVPreserved": true,
+  "sourceGeometryUntouched": true,
+  "landmarkCount": 59,
+  "curveCount": 29,
+  "maskCount": 37,
+  "maskQA": {
+    "face_front": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.4057246148586273,
+      "nonzero": 8873,
+      "edgeDeltaP95": 0.031376052647829056,
+      "maxEdgeDelta": 0.8197594881057739,
+      "edgeCountDeltaAbove0p5": 100,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 7.890344522698082,
+        "median": 10.499349351403803,
+        "max": 13.78865886851761
+      }
+    },
+    "forehead": {
+      "min": 0.0,
+      "max": 0.9739795923233032,
+      "mean": 0.01088873390108347,
+      "nonzero": 586,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.24559913575649261,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "scalp": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.37861621379852295,
+      "nonzero": 8139,
+      "edgeDeltaP95": 0.007927723228931427,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 278,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.784745862640218,
+        "median": 7.799245765234583,
+        "max": 14.011710764083608
+      }
+    },
+    "temple_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.01256025955080986,
+      "nonzero": 672,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.3328106105327606,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "cheek_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.015605330467224121,
+      "nonzero": 632,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.3344285190105438,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "zygoma_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.005978759843856096,
+      "nonzero": 247,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.4538370966911316,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "eye_orbit_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.07759987562894821,
+      "nonzero": 1840,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.6916162967681885,
+      "edgeCountDeltaAbove0p5": 15,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 3.646420076494765,
+        "median": 4.273504003967397,
+        "max": 5.707706975067057
+      }
+    },
+    "eyelid_upper_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.02118292823433876,
+      "nonzero": 556,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.8353318572044373,
+      "edgeCountDeltaAbove0p5": 52,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.6851090793825927,
+        "median": 3.9544498761571156,
+        "max": 5.569422870931525
+      }
+    },
+    "eyelid_lower_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.02297309972345829,
+      "nonzero": 584,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.7320336103439331,
+      "edgeCountDeltaAbove0p5": 44,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.084475436059797,
+        "median": 3.527611571977449,
+        "max": 4.600693008144898
+      }
+    },
+    "brow_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.006806196179240942,
+      "nonzero": 204,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 83,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.73698157079727,
+        "median": 4.186483191779615,
+        "max": 9.721742816575356
+      }
+    },
+    "nose_ala_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.017005061730742455,
+      "nonzero": 412,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.9733960032463074,
+      "edgeCountDeltaAbove0p5": 30,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.1064673424374143,
+        "median": 3.2347870728905406,
+        "max": 5.759485979749996
+      }
+    },
+    "jaw_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.016575859859585762,
+      "nonzero": 697,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.28547927737236023,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "ear_L": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.03941432014107704,
+      "nonzero": 944,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 176,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 1.7549224605021236,
+        "median": 3.339026309527008,
+        "max": 6.125166184303087
+      }
+    },
+    "temple_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.01293437834829092,
+      "nonzero": 684,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.2719387412071228,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "cheek_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.015592966228723526,
+      "nonzero": 633,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.31599855422973633,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "zygoma_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.006009552162140608,
+      "nonzero": 251,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.410086065530777,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "eye_orbit_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.07771538943052292,
+      "nonzero": 1841,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.6447091102600098,
+      "edgeCountDeltaAbove0p5": 12,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 3.7063639837606943,
+        "median": 4.296029087117535,
+        "max": 5.219055781409033
+      }
+    },
+    "eyelid_upper_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.020916273817420006,
+      "nonzero": 541,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.7983194589614868,
+      "edgeCountDeltaAbove0p5": 55,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.677023491318169,
+        "median": 3.9431978636148695,
+        "max": 6.4382118650936535
+      }
+    },
+    "eyelid_lower_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.023206418380141258,
+      "nonzero": 582,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.8014020323753357,
+      "edgeCountDeltaAbove0p5": 43,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 1.827085773868221,
+        "median": 3.7657017740414553,
+        "max": 5.3550167295764854
+      }
+    },
+    "brow_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.006778224837034941,
+      "nonzero": 201,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 84,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.72815949343516,
+        "median": 4.280712728585378,
+        "max": 10.360993549285679
+      }
+    },
+    "nose_ala_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.017009228467941284,
+      "nonzero": 410,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.9837419390678406,
+      "edgeCountDeltaAbove0p5": 27,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.0875353467256232,
+        "median": 3.222321647780914,
+        "max": 5.753408159061191
+      }
+    },
+    "jaw_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.016421519219875336,
+      "nonzero": 688,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.2797001898288727,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "ear_R": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.03935662657022476,
+      "nonzero": 945,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 174,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 1.7554788103336374,
+        "median": 3.4178287867433763,
+        "max": 6.212669968120083
+      }
+    },
+    "nose": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.06023208424448967,
+      "nonzero": 1503,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.6367986798286438,
+      "edgeCountDeltaAbove0p5": 12,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 3.4844526541228533,
+        "median": 4.787378661123009,
+        "max": 6.07904186990504
+      }
+    },
+    "lips_lower": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.012536248192191124,
+      "nonzero": 275,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 49,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 0.6630164799020347,
+        "median": 1.6853412873330818,
+        "max": 2.2419000598276293
+      }
+    },
+    "lips_upper": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.011862555518746376,
+      "nonzero": 275,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.9436089396476746,
+      "edgeCountDeltaAbove0p5": 41,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 0.65965300417677,
+        "median": 1.3657562313097489,
+        "max": 1.5404229497807347
+      }
+    },
+    "perioral": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.02236311510205269,
+      "nonzero": 869,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 90,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 0.65965300417677,
+        "median": 1.4164284365960134,
+        "max": 2.2419000598276293
+      }
+    },
+    "chin": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.010758180171251297,
+      "nonzero": 487,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.2709433436393738,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "neck": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.25163543224334717,
+      "nonzero": 5240,
+      "edgeDeltaP95": 0.0,
+      "maxEdgeDelta": 0.8668602705001831,
+      "edgeCountDeltaAbove0p5": 56,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 2.445897809886776,
+        "median": 2.7111400087074102,
+        "max": 5.3980922923501975
+      }
+    },
+    "neck_attachment": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.06248060613870621,
+      "nonzero": 2114,
+      "edgeDeltaP95": 0.021460572257637978,
+      "maxEdgeDelta": 0.5505445003509521,
+      "edgeCountDeltaAbove0p5": 7,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 31.722124101667706,
+        "median": 32.39703641496713,
+        "max": 32.86310220146066
+      }
+    },
+    "tissue_mobility_art": {
+      "min": 0.0,
+      "max": 0.8500000238418579,
+      "mean": 0.19166773557662964,
+      "nonzero": 10062,
+      "edgeDeltaP95": 0.10396437346935272,
+      "maxEdgeDelta": 0.5429657101631165,
+      "edgeCountDeltaAbove0p5": 5,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 0.8818757641905246,
+        "median": 5.336196290278273,
+        "max": 5.569422870931525
+      }
+    },
+    "tissue_fat_distribution_art": {
+      "min": 0.0,
+      "max": 0.800000011920929,
+      "mean": 0.11857352405786514,
+      "nonzero": 9025,
+      "edgeDeltaP95": 0.04359240084886551,
+      "maxEdgeDelta": 0.2675428092479706,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "tissue_attachment_art": {
+      "min": 0.1499999761581421,
+      "max": 1.0,
+      "mean": 0.8083323240280151,
+      "nonzero": 19740,
+      "edgeDeltaP95": 0.10396434366703033,
+      "maxEdgeDelta": 0.5429657101631165,
+      "edgeCountDeltaAbove0p5": 5,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 0.8818757641905246,
+        "median": 5.336196290278273,
+        "max": 5.569422870931525
+      }
+    },
+    "tissue_stiffness_art": {
+      "min": 0.29749998450279236,
+      "max": 0.8499999642372131,
+      "mean": 0.7254159450531006,
+      "nonzero": 19740,
+      "edgeDeltaP95": 0.06757685542106628,
+      "maxEdgeDelta": 0.35292768478393555,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "tissue_damping_art": {
+      "min": 0.2529999911785126,
+      "max": 0.5240000486373901,
+      "mean": 0.4310337007045746,
+      "nonzero": 19740,
+      "edgeDeltaP95": 0.019346173852682114,
+      "maxEdgeDelta": 0.13387206196784973,
+      "edgeCountDeltaAbove0p5": 0,
+      "edgeLengthMmForDeltaAbove0p5": null
+    },
+    "tissue_volume_constraint_art": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.045837581157684326,
+      "nonzero": 1815,
+      "edgeDeltaP95": 0.026556745171546936,
+      "maxEdgeDelta": 0.6000000238418579,
+      "edgeCountDeltaAbove0p5": 55,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 1.3484603629176772,
+        "median": 1.5909331082337077,
+        "max": 2.2419000598276293
+      }
+    },
+    "tissue_collision_reference": {
+      "min": 0.0,
+      "max": 1.0,
+      "mean": 0.23547828197479248,
+      "nonzero": 5893,
+      "edgeDeltaP95": 0.16400885581970215,
+      "maxEdgeDelta": 1.0,
+      "edgeCountDeltaAbove0p5": 528,
+      "edgeLengthMmForDeltaAbove0p5": {
+        "min": 1.7549224605021236,
+        "median": 3.5920475332613244,
+        "max": 6.4382118650936535
+      }
+    }
+  },
+  "symmetry": {
+    "mappedVertices": 19691,
+    "unmatchedVertices": 49,
+    "selfPairs": 243,
+    "pairedNonselfVertices": 19448,
+    "errorMm": {
+      "median": 0.37587810552494766,
+      "p95": 1.4514834211194996,
+      "max": 6.4289343795092915
+    },
+    "confidenceCounts": {
+      "high_authored_loop": 1406,
+      "high_surface_match": 17464,
+      "medium_surface_match": 548,
+      "midline_self": 237,
+      "review": 36,
+      "unmatched": 49
+    },
+    "mappedEdgeTopologyAgreement": 0.9402140672782875
+  },
+  "neckMappingGapsMm": {
+    "head": 0.0,
+    "body": 0.0
+  },
+  "limitations": [
+    "Low-confidence landmarks and symmetry pairs need artist confirmation; no automatic forced anatomy.",
+    "Surface semantic tissue fields are unitless visual estimates, not medical biomechanics or physics simulation.",
+    "No new morph, rig, expression weights or head deformation created."
+  ],
+  "sourceSha256After": "9a5981f9e4f55920be3bafe5ee28b9470606663965bca1c0684621bdabaf672d",
+  "continuityPolicy": "C1 geodesic fade or ellipsoidal surface supports; visual interpolation continuous, ten broad plateau masks now have zero >0.5 edge deltas. Fine semantic/material masks may transition steeply along existing nonuniform mesh edges (reported). Not certified as production morph displacement fields.",
+  "maskFinalSHA256": "e03b96596495edef611e3556ebe7759347ce0a48a31731de12a2fa4a7d9885de",
+  "initialMaskArchiveSHA256": "8a70befbcb78a196243d18cd5f42f25c86d778964118e9eb671006c018518d60",
+  "broadRegionRefinement": {
+    "status": "provisional_refined_broad_candidate",
+    "baseSHA256": "8a70befbcb78a196243d18cd5f42f25c86d778964118e9eb671006c018518d60",
+    "variantSHA256": "e03b96596495edef611e3556ebe7759347ce0a48a31731de12a2fa4a7d9885de",
+    "changedFields": [
+      "forehead",
+      "temple_L",
+      "cheek_L",
+      "zygoma_L",
+      "jaw_L",
+      "temple_R",
+      "cheek_R",
+      "zygoma_R",
+      "jaw_R",
+      "chin",
+      "tissue_mobility_art",
+      "tissue_fat_distribution_art",
+      "tissue_attachment_art",
+      "tissue_stiffness_art",
+      "tissue_damping_art",
+      "tissue_volume_constraint_art",
+      "tissue_collision_reference"
+    ],
+    "exactUnchangedLocalAndInterfaceMasks": true,
+    "gradientComparison": {
+      "forehead": {
+        "baseMaxEdgeDelta": 0.5135896801948547,
+        "refinedMaxEdgeDelta": 0.24559913575649261,
+        "baseEdgesAbove0p5": 2,
+        "refinedEdgesAbove0p5": 0
+      },
+      "temple_L": {
+        "baseMaxEdgeDelta": 0.7497618794441223,
+        "refinedMaxEdgeDelta": 0.3328106105327606,
+        "baseEdgesAbove0p5": 10,
+        "refinedEdgesAbove0p5": 0
+      },
+      "cheek_L": {
+        "baseMaxEdgeDelta": 0.9851192831993103,
+        "refinedMaxEdgeDelta": 0.3344285190105438,
+        "baseEdgesAbove0p5": 28,
+        "refinedEdgesAbove0p5": 0
+      },
+      "zygoma_L": {
+        "baseMaxEdgeDelta": 1.0,
+        "refinedMaxEdgeDelta": 0.4538370966911316,
+        "baseEdgesAbove0p5": 12,
+        "refinedEdgesAbove0p5": 0
+      },
+      "jaw_L": {
+        "baseMaxEdgeDelta": 1.0,
+        "refinedMaxEdgeDelta": 0.28547927737236023,
+        "baseEdgesAbove0p5": 23,
+        "refinedEdgesAbove0p5": 0
+      },
+      "temple_R": {
+        "baseMaxEdgeDelta": 0.818087100982666,
+        "refinedMaxEdgeDelta": 0.2719387412071228,
+        "baseEdgesAbove0p5": 10,
+        "refinedEdgesAbove0p5": 0
+      },
+      "cheek_R": {
+        "baseMaxEdgeDelta": 0.9887999892234802,
+        "refinedMaxEdgeDelta": 0.31599855422973633,
+        "baseEdgesAbove0p5": 27,
+        "refinedEdgesAbove0p5": 0
+      },
+      "zygoma_R": {
+        "baseMaxEdgeDelta": 0.9998398423194885,
+        "refinedMaxEdgeDelta": 0.410086065530777,
+        "baseEdgesAbove0p5": 10,
+        "refinedEdgesAbove0p5": 0
+      },
+      "jaw_R": {
+        "baseMaxEdgeDelta": 1.0,
+        "refinedMaxEdgeDelta": 0.2797001898288727,
+        "baseEdgesAbove0p5": 22,
+        "refinedEdgesAbove0p5": 0
+      },
+      "chin": {
+        "baseMaxEdgeDelta": 0.5561022758483887,
+        "refinedMaxEdgeDelta": 0.2709433436393738,
+        "baseEdgesAbove0p5": 4,
+        "refinedEdgesAbove0p5": 0
+      },
+      "tissue_mobility_art": {
+        "baseMaxEdgeDelta": 0.7910400032997131,
+        "refinedMaxEdgeDelta": 0.5429657101631165,
+        "baseEdgesAbove0p5": 44,
+        "refinedEdgesAbove0p5": 5
+      },
+      "tissue_fat_distribution_art": {
+        "baseMaxEdgeDelta": 0.7910400032997131,
+        "refinedMaxEdgeDelta": 0.2675428092479706,
+        "baseEdgesAbove0p5": 39,
+        "refinedEdgesAbove0p5": 0
+      },
+      "tissue_attachment_art": {
+        "baseMaxEdgeDelta": 0.7910400032997131,
+        "refinedMaxEdgeDelta": 0.5429657101631165,
+        "baseEdgesAbove0p5": 44,
+        "refinedEdgesAbove0p5": 5
+      },
+      "tissue_stiffness_art": {
+        "baseMaxEdgeDelta": 0.5141759514808655,
+        "refinedMaxEdgeDelta": 0.35292768478393555,
+        "baseEdgesAbove0p5": 7,
+        "refinedEdgesAbove0p5": 0
+      },
+      "tissue_damping_art": {
+        "baseMaxEdgeDelta": 0.1325264573097229,
+        "refinedMaxEdgeDelta": 0.13387206196784973,
+        "baseEdgesAbove0p5": 0,
+        "refinedEdgesAbove0p5": 0
+      },
+      "tissue_volume_constraint_art": {
+        "baseMaxEdgeDelta": 0.9887999892234802,
+        "refinedMaxEdgeDelta": 0.6000000238418579,
+        "baseEdgesAbove0p5": 110,
+        "refinedEdgesAbove0p5": 55
+      },
+      "tissue_collision_reference": {
+        "baseMaxEdgeDelta": 1.0,
+        "refinedMaxEdgeDelta": 1.0,
+        "baseEdgesAbove0p5": 532,
+        "refinedEdgesAbove0p5": 528
+      }
+    }
+  }
+}

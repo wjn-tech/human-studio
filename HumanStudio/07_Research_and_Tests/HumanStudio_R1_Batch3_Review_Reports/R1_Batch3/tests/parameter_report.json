@@ -1,0 +1,20 @@
+{
+  "pass": true,
+  "node_tests": 18,
+  "ids": 92,
+  "paired": 17,
+  "side_offsets": 34,
+  "inherited_aliases": 27,
+  "rules_b5": 444,
+  "range_cases": 314,
+  "range_parameter_comparisons": 28888,
+  "validation_cases": 318,
+  "validation_accept": 303,
+  "validation_reject": 15,
+  "warning_strings_exact": true,
+  "solver_trace_cases": 9,
+  "solver_trace_callback_max_discrepancy": 1.1102230246251565e-16,
+  "random_seed_output_parity": 4000,
+  "built_in_presets": 12,
+  "scope": "Parameter layer exact parity; actual Python measurement traces used for inverse callback replay. Standalone geometry/runtime acceptance remains separate."
+}

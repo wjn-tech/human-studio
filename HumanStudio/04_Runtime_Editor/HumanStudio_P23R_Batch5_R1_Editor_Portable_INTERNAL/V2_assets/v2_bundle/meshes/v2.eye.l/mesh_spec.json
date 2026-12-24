@@ -1,0 +1,113 @@
+{
+  "vertexCount": 6146,
+  "faceCount": 6240,
+  "cornerCount": 24768,
+  "signature": "f30df5a2adf865dc19464d5dcc788d302ba29ea6ae8f760ee6f5890d9117c2dd",
+  "triangleCount": 12288,
+  "objectName": "HS_V2_Eye_L | independent globe",
+  "role": "independent-globe",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.028866451233625412
+    ],
+    [
+      0.0,
+      0.9787585735321045,
+      -0.20501621067523956,
+      -0.056900784373283386
+    ],
+    [
+      0.0,
+      0.20501621067523956,
+      0.9787585735321045,
+      1.6002534627914429
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.028866451233625412
+    ],
+    [
+      0.0,
+      0.9787585735321045,
+      -0.20501621067523956,
+      -0.056900784373283386
+    ],
+    [
+      0.0,
+      0.20501621067523956,
+      0.9787585735321045,
+      1.6002534627914429
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Optical sclera",
+    "HS V2 | Optical iris",
+    "HS V2 | Optical pupil"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "c46ba1661b1fbe77344eb11360eb9cc2577710adeb48e2ebad8727c7f01b4dab",
+  "topologySignature": "f30df5a2adf865dc19464d5dcc788d302ba29ea6ae8f760ee6f5890d9117c2dd",
+  "activeUVSHA256": null,
+  "normalSHA256": "85646343e45751aeb231bc17f4778615025fd8db865ce2918c33fbafbfecd7ad",
+  "cornerNormalsSHA256": "9ae61b00d20e6b8cebeb35d27246a7feab4b9f37709b28071f3c0613d3db2d4c",
+  "edgeCount": 12384,
+  "edgeFiles": {
+    "indices": "meshes/v2.eye.l/edgeIndices.u32le",
+    "seams": "meshes/v2.eye.l/edgeSeams.u8",
+    "sharp": "meshes/v2.eye.l/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "HS_ComponentRole": "independent closed globe; V2 static integration test, no final rig",
+    "HS_RotationCenter_m": [
+      0.028866451470784354,
+      -0.05690078511807583,
+      1.600253479381595
+    ],
+    "HS_GlobeRadius_m": 0.01147434196472168,
+    "HS_OldTopologySource": "P2.3M procedural globe; vertex/face order retained; uniform rescale and iris region adjustment only",
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.028866451233625412,
+      0.0,
+      0.9787585735321045,
+      -0.20501621067523956,
+      -0.056900784373283386,
+      0.0,
+      0.20501621067523956,
+      0.9787585735321045,
+      1.6002534627914429,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

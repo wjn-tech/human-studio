@@ -1,0 +1,11 @@
+{
+  "scope": "R1 Batch 1–2 internal bundle; matching denylisted explicit hashes and known prohibited paths, not a proof of all legal provenance",
+  "r0AuditRecords": 45,
+  "denylistedHashes": 239,
+  "manifestFiles": 752,
+  "forbiddenMatches": [],
+  "undeclaredPayloads": [],
+  "allAssetsInternalOnly": true,
+  "productionGate": "must deny entire bundle",
+  "passedInternalScan": true
+}

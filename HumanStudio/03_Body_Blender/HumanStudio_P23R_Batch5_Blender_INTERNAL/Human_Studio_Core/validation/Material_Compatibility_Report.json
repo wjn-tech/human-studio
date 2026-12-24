@@ -1,0 +1,5668 @@
+{
+  "technical_pass": true,
+  "baseline_master_sha256": "7d1527b5016083f64c3db75d2d1c146010146d3a18bd9ccb608767e5973c85f6",
+  "review_master_sha256": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818",
+  "both_input_blends_unchanged_during_test": true,
+  "presets_manifest_sha256": "b4b42187f512def3c5564098d7d8fea3142dffb2338c5965c54b1fd96f02ff19",
+  "protected_geometry_exact": {
+    "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+    "P1.8 head | frozen, no scaling": true,
+    "L | single-surface procedural globe": true,
+    "R | single-surface procedural globe": true,
+    "Continuous oral lining": true,
+    "Upper dental arch | fixed": true,
+    "Lower dental arch | hinge": true,
+    "Tongue | hinge": true,
+    "Body Art Master | R9 final axilla": true,
+    "NailPlate_L_01": true,
+    "NailPlate_L_02": true,
+    "NailPlate_L_03": true,
+    "NailPlate_L_04": true,
+    "NailPlate_L_05": true,
+    "NailPlate_R_01": true,
+    "NailPlate_R_02": true,
+    "NailPlate_R_03": true,
+    "NailPlate_R_04": true,
+    "NailPlate_R_05": true,
+    "HandNailPlate_L_01": true,
+    "HandNailPlate_L_02": true,
+    "HandNailPlate_L_03": true,
+    "HandNailPlate_L_04": true,
+    "HandNailPlate_L_05": true,
+    "HandNailPlate_R_01": true,
+    "HandNailPlate_R_02": true,
+    "HandNailPlate_R_03": true,
+    "HandNailPlate_R_04": true,
+    "HandNailPlate_R_05": true
+  },
+  "all_original_mesh_names_present": true,
+  "missing_original_meshes": [],
+  "changed_original_mesh_geometry_or_uv": {},
+  "neutral_runtime_and_body_head_exact": true,
+  "skin_material_output_linked": {
+    "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+    "P1.8 head | frozen, no scaling": true
+  },
+  "material_networks": {
+    "Body Canonical | P2.1 v14 Long Arc Toe Ends": {
+      "HS_Skin_Body": [
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "HS_SKIN_MASTER",
+          "label": "",
+          "type": "ShaderNodeGroup",
+          "group": "Human Studio Skin Master V1.0",
+          "children": [
+            {
+              "node": "Inputs",
+              "label": "",
+              "type": "NodeGroupInput"
+            },
+            {
+              "node": "Outputs",
+              "label": "",
+              "type": "NodeGroupOutput"
+            },
+            {
+              "node": "Group",
+              "label": "HS 01 | Base Color and Regional Variation",
+              "type": "ShaderNodeGroup",
+              "group": "HS 01 | Base Color and Regional Variation",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy)",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).001",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).002",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Noise Texture.001",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Vector Math",
+                  "label": "",
+                  "type": "ShaderNodeVectorMath"
+                },
+                {
+                  "node": "Mix (Legacy).003",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).004",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                }
+              ]
+            },
+            {
+              "node": "Group.001",
+              "label": "HS 02 | Roughness Specular SSS",
+              "type": "ShaderNodeGroup",
+              "group": "HS 02 | Roughness Specular SSS",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.007",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.008",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.009",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.010",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.011",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.012",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                }
+              ]
+            },
+            {
+              "node": "Group.002",
+              "label": "HS 04 | Tangent Normal Decode",
+              "type": "ShaderNodeGroup",
+              "group": "HS 04 | Tangent Normal Decode",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Normal Map",
+                  "label": "",
+                  "type": "ShaderNodeNormalMap"
+                }
+              ]
+            },
+            {
+              "node": "Mix",
+              "label": "",
+              "type": "ShaderNodeMix"
+            },
+            {
+              "node": "Math",
+              "label": "",
+              "type": "ShaderNodeMath"
+            },
+            {
+              "node": "Group.003",
+              "label": "HS 03 | Pores and Micro Normal",
+              "type": "ShaderNodeGroup",
+              "group": "HS 03 | Pores and Micro Normal",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Voronoi Texture",
+                  "label": "Irregular pore cells in metres",
+                  "type": "ShaderNodeTexVoronoi"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Vector Math",
+                  "label": "",
+                  "type": "ShaderNodeVectorMath"
+                },
+                {
+                  "node": "Noise Texture.001",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.007",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.008",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.009",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Bump",
+                  "label": "",
+                  "type": "ShaderNodeBump"
+                },
+                {
+                  "node": "Math.010",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                }
+              ]
+            },
+            {
+              "node": "Principled BSDF",
+              "label": "Skin surface response in project metres",
+              "type": "ShaderNodeBsdfPrincipled",
+              "linked_pbr": [
+                "Base Color",
+                "Roughness",
+                "Normal",
+                "Subsurface Weight",
+                "Specular IOR Level"
+              ]
+            },
+            {
+              "node": "Vector Math",
+              "label": "",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "node": "Vector Math.001",
+              "label": "",
+              "type": "ShaderNodeVectorMath"
+            }
+          ]
+        },
+        {
+          "node": "Geometry",
+          "label": "Physical detail space",
+          "type": "ShaderNodeNewGeometry"
+        },
+        {
+          "node": "Attribute",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Rest"
+        },
+        {
+          "node": "Attribute.001",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Masks"
+        },
+        {
+          "node": "Attribute.002",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Optics"
+        }
+      ]
+    },
+    "P1.8 head | frozen, no scaling": {
+      "HS_Skin_Head": [
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "HS_SKIN_MASTER",
+          "label": "",
+          "type": "ShaderNodeGroup",
+          "group": "Human Studio Skin Master V1.0",
+          "children": [
+            {
+              "node": "Inputs",
+              "label": "",
+              "type": "NodeGroupInput"
+            },
+            {
+              "node": "Outputs",
+              "label": "",
+              "type": "NodeGroupOutput"
+            },
+            {
+              "node": "Group",
+              "label": "HS 01 | Base Color and Regional Variation",
+              "type": "ShaderNodeGroup",
+              "group": "HS 01 | Base Color and Regional Variation",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy)",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).001",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).002",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Noise Texture.001",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Vector Math",
+                  "label": "",
+                  "type": "ShaderNodeVectorMath"
+                },
+                {
+                  "node": "Mix (Legacy).003",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Mix (Legacy).004",
+                  "label": "",
+                  "type": "ShaderNodeMixRGB"
+                }
+              ]
+            },
+            {
+              "node": "Group.001",
+              "label": "HS 02 | Roughness Specular SSS",
+              "type": "ShaderNodeGroup",
+              "group": "HS 02 | Roughness Specular SSS",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.007",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.008",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.009",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.010",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.011",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.012",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                }
+              ]
+            },
+            {
+              "node": "Group.002",
+              "label": "HS 04 | Tangent Normal Decode",
+              "type": "ShaderNodeGroup",
+              "group": "HS 04 | Tangent Normal Decode",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Normal Map",
+                  "label": "",
+                  "type": "ShaderNodeNormalMap"
+                }
+              ]
+            },
+            {
+              "node": "Mix",
+              "label": "",
+              "type": "ShaderNodeMix"
+            },
+            {
+              "node": "Math",
+              "label": "",
+              "type": "ShaderNodeMath"
+            },
+            {
+              "node": "Group.003",
+              "label": "HS 03 | Pores and Micro Normal",
+              "type": "ShaderNodeGroup",
+              "group": "HS 03 | Pores and Micro Normal",
+              "children": [
+                {
+                  "node": "Inputs",
+                  "label": "",
+                  "type": "NodeGroupInput"
+                },
+                {
+                  "node": "Outputs",
+                  "label": "",
+                  "type": "NodeGroupOutput"
+                },
+                {
+                  "node": "Separate Color",
+                  "label": "",
+                  "type": "ShaderNodeSeparateColor"
+                },
+                {
+                  "node": "Math",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Voronoi Texture",
+                  "label": "Irregular pore cells in metres",
+                  "type": "ShaderNodeTexVoronoi"
+                },
+                {
+                  "node": "Math.001",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.002",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.003",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Noise Texture",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Vector Math",
+                  "label": "",
+                  "type": "ShaderNodeVectorMath"
+                },
+                {
+                  "node": "Noise Texture.001",
+                  "label": "",
+                  "type": "ShaderNodeTexNoise"
+                },
+                {
+                  "node": "Math.004",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.005",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.006",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.007",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.008",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Math.009",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                },
+                {
+                  "node": "Bump",
+                  "label": "",
+                  "type": "ShaderNodeBump"
+                },
+                {
+                  "node": "Math.010",
+                  "label": "",
+                  "type": "ShaderNodeMath"
+                }
+              ]
+            },
+            {
+              "node": "Principled BSDF",
+              "label": "Skin surface response in project metres",
+              "type": "ShaderNodeBsdfPrincipled",
+              "linked_pbr": [
+                "Base Color",
+                "Roughness",
+                "Normal",
+                "Subsurface Weight",
+                "Specular IOR Level"
+              ]
+            },
+            {
+              "node": "Vector Math",
+              "label": "",
+              "type": "ShaderNodeVectorMath"
+            },
+            {
+              "node": "Vector Math.001",
+              "label": "",
+              "type": "ShaderNodeVectorMath"
+            }
+          ]
+        },
+        {
+          "node": "Attribute",
+          "label": "Vermilion mask from approved geometry",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_LipMask"
+        },
+        {
+          "node": "Geometry",
+          "label": "Physical detail space",
+          "type": "ShaderNodeNewGeometry"
+        },
+        {
+          "node": "Attribute.001",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Rest"
+        },
+        {
+          "node": "Attribute.002",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Masks"
+        },
+        {
+          "node": "Attribute.003",
+          "label": "",
+          "type": "ShaderNodeAttribute",
+          "attribute": "HS_Skin_Optics"
+        }
+      ]
+    },
+    "L | single-surface procedural globe": {
+      "HS P2.3M | Eyes · warm neutral sclera": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Math",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.001",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.002",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.003",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.004",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.005",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Noise Texture",
+          "label": "",
+          "type": "ShaderNodeTexNoise"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Mix (Legacy).001",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.001",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy).002",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ],
+      "HS P2.3M | Eyes · procedural chestnut radial iris": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color",
+            "Roughness"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Math",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.001",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.002",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.003",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.004",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.005",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.006",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.007",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.008",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.009",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.010",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.011",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.012",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.013",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.014",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.015",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.016",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.017",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.018",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.019",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.020",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.021",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.022",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.023",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.024",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Math.025",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.026",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.001",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy).001",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.002",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        }
+      ],
+      "HS P2.3M | Eyes · dark pupil": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "R | single-surface procedural globe": {
+      "HS P2.3M | Eyes · warm neutral sclera": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Math",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.001",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.002",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.003",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.004",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.005",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Noise Texture",
+          "label": "",
+          "type": "ShaderNodeTexNoise"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Mix (Legacy).001",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.001",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy).002",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ],
+      "HS P2.3M | Eyes · procedural chestnut radial iris": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color",
+            "Roughness"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Math",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.001",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.002",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.003",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.004",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.005",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.006",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.007",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.008",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.009",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.010",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.011",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.012",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.013",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.014",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.015",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.016",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.017",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.018",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.019",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.020",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.021",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.022",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.023",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.024",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Math.025",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Math.026",
+          "label": "",
+          "type": "ShaderNodeMath"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.001",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy).001",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        },
+        {
+          "node": "Map Range.002",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        }
+      ],
+      "HS P2.3M | Eyes · dark pupil": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "Continuous oral lining": {
+      "HS P2.3M | Oral · soft wet lining": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    "Upper dental arch | fixed": {
+      "HS P2.3M | Oral · enamel upper": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    "Lower dental arch | hinge": {
+      "HS P2.3M | Oral · enamel lower": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Separate XYZ",
+          "label": "",
+          "type": "ShaderNodeSeparateXYZ"
+        },
+        {
+          "node": "Map Range",
+          "label": "",
+          "type": "ShaderNodeMapRange"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    "Tongue | hinge": {
+      "HS P2.3M | Oral · warm tongue": [
+        {
+          "node": "Surface",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": [
+            "Base Color"
+          ]
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        },
+        {
+          "node": "Texture Coordinate",
+          "label": "",
+          "type": "ShaderNodeTexCoord"
+        },
+        {
+          "node": "Noise Texture",
+          "label": "",
+          "type": "ShaderNodeTexNoise"
+        },
+        {
+          "node": "Mix (Legacy)",
+          "label": "",
+          "type": "ShaderNodeMixRGB"
+        }
+      ]
+    },
+    "Body Art Master | R9 final axilla": {
+      "Neutral clay": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_L_01": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_L_02": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_L_03": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_L_04": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_L_05": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_R_01": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_R_02": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_R_03": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_R_04": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "NailPlate_R_05": {
+      "Nail | natural neutral / editable PBR.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge.002": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_L_01": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_L_02": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_L_03": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_L_04": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_L_05": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_R_01": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_R_02": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_R_03": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_R_04": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    },
+    "HandNailPlate_R_05": {
+      "Nail | natural neutral / editable PBR": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ],
+      "Nail | subtle clean free edge": [
+        {
+          "node": "Principled BSDF",
+          "label": "",
+          "type": "ShaderNodeBsdfPrincipled",
+          "linked_pbr": []
+        },
+        {
+          "node": "Material Output",
+          "label": "",
+          "type": "ShaderNodeOutputMaterial",
+          "displacement_linked": false,
+          "surface_linked": true
+        }
+      ]
+    }
+  },
+  "image_data": [],
+  "colorspace_or_role_warnings": [],
+  "missing_image_files": [],
+  "body_uv_audit": {
+    "uv_present": true,
+    "active_layer": "Body_UV_v14",
+    "chart_orientation_not_a_flip_test": true,
+    "uv_triangle_count": 86988,
+    "degenerate_uv_tris_area_le_1e_minus13": 0,
+    "negative_signed_uv_tris_count": 0,
+    "outside_1001_is_expected_for_frozen_UDIM_atlas": true,
+    "outside_single_tile_coordinate_components": 234486,
+    "uv_bounds": [
+      [
+        0.004449999891221523,
+        0.004449999891221523
+      ],
+      [
+        9.773683547973633,
+        1.3159804344177246
+      ]
+    ],
+    "UDIM_triangle_counts": {
+      "1001": 8826,
+      "1011": 9250,
+      "1002": 8785,
+      "1003": 7921,
+      "1004": 5186,
+      "1005": 4328,
+      "1006": 6358,
+      "1007": 6195,
+      "1008": 22027,
+      "1009": 7133,
+      "1010": 979
+    },
+    "UV_triangles_crossing_tile_border": 0,
+    "at_4K_triangle_texels_per_meter_percentile_05_50_95": [
+      2774.939593944836,
+      10042.92270277339,
+      36114.0050281477
+    ],
+    "limitations": "This per-triangle UV orientation and density audit does not measure UV overlaps or baked-map projection quality."
+  },
+  "head_uv_audit": {
+    "uv_present": false,
+    "bake_possible_without_new_uv": false
+  },
+  "presets": [
+    {
+      "id": "tall",
+      "sliders": {
+        "height": 1.0
+      },
+      "head_translation_m": 0.072,
+      "blender_float32_xyzm_error_max_mm": 5.9602924373791666e-05,
+      "blender_world_head_body_seam_max_mm": 2.9802322387695312e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          1.0,
+          1.0000023371013478,
+          1.0605203640651824,
+          1.0842746543130657
+        ],
+        "edge_length_ratio_min_max": [
+          1.0,
+          1.0978988937635996
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          1.0,
+          1.000067405397982,
+          1.0833935648727548,
+          1.092894940757495
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.001727491901786,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0000400768586943
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0552183014579306,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.019110254808379,
+              1.0512023877468506,
+              1.080290409638763
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0632447387487807,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.027152259525243,
+              1.0767506135676022,
+              1.0885201971594873
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0259689406707502,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0045784657930859,
+              1.022299762192229,
+              1.0717762991772775
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0397188387191845,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0004764846081253,
+              1.0127380631391198,
+              1.0934042664565347
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0031179580446556,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0017076116811818,
+              1.0101034930750739
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          39.808110848857844
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0440072981779622,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.002015237350549981,
+          0.20448116117754986,
+          0.2872648988329629
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9999969113785079,
+          0.9999999999862846,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0001770262287437,
+          1.093010014456377
+        ],
+        "area_ratio_quantile_01_50_99": [
+          1.0,
+          1.000177025907209,
+          1.0930091730826594
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0001770265502785,
+          1.0835355371646638,
+          1.0930100184151832
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          70009,
+          15136,
+          25673,
+          13411,
+          25715,
+          26356,
+          26352,
+          15100,
+          26419,
+          15102,
+          26355,
+          23963
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.2078257772871588,
+          1.0979104180926,
+          1.0979092405404174,
+          1.0979070293572042,
+          1.0979035387426135,
+          1.0979021201740997,
+          1.097901367883876,
+          1.0979006044142259,
+          1.0978911448338315,
+          1.0978894146006157,
+          1.09788862627832,
+          1.0978872787223226
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "short",
+      "sliders": {
+        "height": -1.0
+      },
+      "head_translation_m": -0.072,
+      "blender_float32_xyzm_error_max_mm": 5.9602924373791666e-05,
+      "blender_world_head_body_seam_max_mm": 2.9802322387695312e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9160618587117615,
+          0.9999977050149438,
+          1.0,
+          1.0
+        ],
+        "edge_length_ratio_min_max": [
+          0.902102203425935,
+          1.0
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.907436998326047,
+          0.9999331790106951,
+          1.0,
+          1.0
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 0.9982727482384322,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9999599236736156,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 0.9448427201233403,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9197561769630417,
+              0.9488954114134995,
+              0.9808944911984225
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 0.9369387870628864,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9115520071782048,
+              0.9237973189225289,
+              0.9728521367142773
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 0.9741797977403716,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9283934723534749,
+              0.9777005442695554,
+              0.995427994808969
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 0.9605456115653266,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9069236747255063,
+              0.9872888516236079,
+              0.9995302643369391
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 0.9968870697446707,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9899026407549919,
+              0.9982987801603905,
+              1.0
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          36.45210479969627
+        ],
+        "closed_at_neck_body_volume_ratio": 0.9559927018220391,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.002015237350549981,
+          0.20448116117754986,
+          0.2872648988329629
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9073081814443636,
+          0.9998244011007634,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.000000000013984,
+          1.0000031553002426
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9073182902224592,
+          0.9998244017097484,
+          1.0
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0001756963087323,
+          1.0908105344026437,
+          1.1021613421562635
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          70009,
+          15136,
+          25673,
+          13411,
+          25715,
+          26356,
+          26352,
+          15100,
+          26419,
+          15102,
+          26355,
+          23963
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.2118581701772253,
+          1.1085371564691713,
+          1.1085358993770849,
+          1.1085319821195834,
+          1.1085281510589473,
+          1.1085262206947855,
+          1.1085252007375261,
+          1.1085233440388704,
+          1.1085116462730922,
+          1.1085087253918422,
+          1.1085082260992023,
+          1.108507685006081
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "broad",
+      "sliders": {
+        "body_width": 1.0
+      },
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 1.489126300047161e-05,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9911234993708675,
+          1.0,
+          1.0382571815631987,
+          1.0755047142390204
+        ],
+        "edge_length_ratio_min_max": [
+          0.8037426673305017,
+          1.1084838121223388
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.981290977337155,
+          1.0,
+          1.0703006693867838,
+          1.0795072089494477
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0025929986418862,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0117445062570753
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.042675587869261,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9935483625984081,
+              1.0518313214752664,
+              1.0797703685550373
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0252223720680351,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.079066367899742
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0032969229139284,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9963209083825686,
+              1.0,
+              1.0312847555195799
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          39.661825420676934
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0401708173357085,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.18925935937279253,
+          0.3325131908059151
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.951377005978451,
+          1.0,
+          1.0000000000000018
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.079865330366559
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9794254267622192,
+          1.0,
+          1.0795215834266159
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.0762573303698952,
+          1.1083509526877806
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          10070,
+          10468,
+          10073,
+          27632,
+          28422,
+          27773,
+          28423,
+          10072,
+          32110,
+          27638,
+          27655,
+          28424
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.2475036752161786,
+          1.2467036310021817,
+          1.2458924049469482,
+          1.2451483921839008,
+          1.2450105003058158,
+          1.2448002462943022,
+          1.2444417376650767,
+          1.2440892621326878,
+          1.2436593660831368,
+          1.2435827424751273,
+          1.243541098451656,
+          1.2434727891824726
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "narrow",
+      "sliders": {
+        "body_width": -1.0
+      },
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 1.489126300047161e-05,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.924995868093922,
+          1.0,
+          1.0,
+          1.0116498732044028
+        ],
+        "edge_length_ratio_min_max": [
+          0.8971284958926399,
+          1.1963732989867117
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9205385114956472,
+          1.0,
+          1.0,
+          1.0194481139317306
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 0.9976567798533247,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9888731189437472,
+              1.0,
+              1.0000000494331094
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 0.9582620342800726,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9202451111257731,
+              0.9493905748828774,
+              1.0085720728335474
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 0.9752548390129144,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9210393685115947,
+              1.0,
+              1.0
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 0.9968519952466418,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9690479165239825,
+              1.0,
+              1.003769906302704
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          36.598390227877246
+        ],
+        "closed_at_neck_body_volume_ratio": 0.9598291826642945,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.18925935937279253,
+          0.3325131908059119
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9201956462490336,
+          1.0,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.9999999999999991,
+          1.0,
+          1.0518456613310005
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9205247557590444,
+          1.0,
+          1.0209661717448661
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.081845990935357,
+          1.109321222415893
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          11061,
+          27270,
+          11045,
+          27860,
+          27285,
+          27287,
+          10826,
+          27853,
+          27352,
+          27504,
+          27283,
+          27847
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.2064811297113913,
+          1.2056134502627844,
+          1.2051995080899809,
+          1.2032949526619219,
+          1.2025236702568958,
+          1.2017595636583405,
+          1.200995330618407,
+          1.2005216655512376,
+          1.200456208237955,
+          1.2003046589644095,
+          1.2002261402562722,
+          1.1998677502241104
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "thorax",
+      "sliders": {
+        "height": -0.06,
+        "shoulder_width": 0.011999999999999957,
+        "rib_width": -0.388,
+        "rib_depth": -0.41200000000000003,
+        "bust_volume": 0.34800000000000003,
+        "waist": 0.42799999999999994,
+        "pelvis_width": 0.116,
+        "glute_volume": -0.10000000000000002,
+        "leg_length": -0.18,
+        "arm_length": -0.22799999999999998,
+        "thigh_circ": 0.06799999999999996,
+        "calf_circ": 0.052000000000000025,
+        "body_width": -0.22,
+        "body_depth": -0.20400000000000001,
+        "torso_length": 0.09199999999999998,
+        "neck_length": 0.04399999999999995,
+        "neck_width": 0.41200000000000003,
+        "neck_depth": -0.30799999999999994,
+        "shoulder_slope": -0.076,
+        "rib_length": 0.45999999999999996,
+        "pelvis_depth": 0.37199999999999994,
+        "bust_upper_fill": 0.468,
+        "bust_lower_fill": 0.39599999999999996,
+        "waist_width": 0.04399999999999995,
+        "abdomen_lower": -0.148,
+        "glute_projection": 0.43600000000000005,
+        "glute_upper_fill": 0.476,
+        "upper_arm_length": 0.003999999999999985,
+        "forearm_length": -0.15599999999999997,
+        "thigh_length": -0.476,
+        "calf_length": -0.076,
+        "elbow_contour": 0.41200000000000003,
+        "knee_contour": 0.37199999999999994,
+        "palm_length": 0.33199999999999996,
+        "palm_width": -0.22799999999999998,
+        "finger_length": 0.148,
+        "finger_fan": 0.388,
+        "foot_length": 0.42799999999999994,
+        "forefoot_width": 0.364,
+        "arch_height": -0.028000000000000008,
+        "toe_length": -0.27599999999999997
+      },
+      "head_translation_m": -0.016804,
+      "blender_float32_xyzm_error_max_mm": 6.612292680252348e-05,
+      "blender_world_head_body_seam_max_mm": 2.0489096641540527e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9179648578347266,
+          1.0013927582689226,
+          1.0358988875930102,
+          1.0711174902958793
+        ],
+        "edge_length_ratio_min_max": [
+          0.7999311799819018,
+          1.2072241590122863
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9157553089398559,
+          1.0050096144267324,
+          1.0477867099890108,
+          1.0730580907111484
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.016386580298872,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9757482298566252,
+              1.018310593325658,
+              1.0441063339847567
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 0.9871341833007511,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9810522775730571,
+              0.9853987278571854,
+              1.0026225705873513
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 0.963221382918806,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9235472381755351,
+              0.9764307131047145,
+              0.9997408622060804
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0025426264287651,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.960435249744252,
+              1.0003560035293642,
+              1.0329999356318622
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0017587359575515,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9144992248547761,
+              1.0044380277012634,
+              1.073082465663434
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 0.9928639825722729,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9591221153413749,
+              0.9996305188830721,
+              1.0481082746869066
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          37.73788291731767
+        ],
+        "closed_at_neck_body_volume_ratio": 0.9897135117276107,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.6495044517533588,
+          1.4653394395855854,
+          3.6049829097716977
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.019648734032780626,
+          0.23619529016941632,
+          0.5452142701475885
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.8954638145066754,
+          0.9941104950361196,
+          1.0197998323586899
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.9941070973151926,
+          1.0163070763661894,
+          1.1015665549198725
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9145537029439263,
+          1.0045090965961394,
+          1.0732621998472804
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0317980694087707,
+          1.106516843348152,
+          1.1978746304218144
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 1,
+        "highest_anisotropy_triangle_ids": [
+          68741,
+          32215,
+          13486,
+          14968,
+          25839,
+          25843,
+          10630,
+          10553,
+          14232,
+          10516,
+          27208,
+          14873
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.4933113098201976,
+          1.3808431332612088,
+          1.2847779665234407,
+          1.2695662514082668,
+          1.2688854236169709,
+          1.268677017525311,
+          1.2683218400664873,
+          1.2682707424481579,
+          1.2681895387551618,
+          1.2678269877314912,
+          1.2669974715373173,
+          1.266633057233532
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "abdomen",
+      "sliders": {
+        "height": 0.39599999999999996,
+        "shoulder_width": 0.09999999999999996,
+        "rib_width": 0.06799999999999996,
+        "rib_depth": -0.148,
+        "bust_volume": -0.316,
+        "waist": 0.45999999999999996,
+        "pelvis_width": 0.45999999999999996,
+        "glute_volume": -0.10799999999999998,
+        "leg_length": 0.42,
+        "arm_length": 0.035999999999999976,
+        "thigh_circ": -0.268,
+        "calf_circ": -0.42,
+        "body_width": 0.06,
+        "body_depth": -0.42,
+        "torso_length": -0.33199999999999996,
+        "neck_length": -0.356,
+        "neck_width": -0.3,
+        "neck_depth": -0.05199999999999997,
+        "shoulder_slope": -0.08400000000000002,
+        "rib_length": -0.356,
+        "pelvis_depth": 0.34800000000000003,
+        "bust_upper_fill": -0.39599999999999996,
+        "bust_lower_fill": 0.212,
+        "waist_width": 0.4039999999999999,
+        "abdomen_lower": 0.39599999999999996,
+        "glute_projection": 0.15599999999999997,
+        "glute_upper_fill": -0.37999999999999995,
+        "upper_arm_length": -0.15599999999999997,
+        "forearm_length": -0.019999999999999983,
+        "thigh_length": 0.09199999999999998,
+        "calf_length": -0.39599999999999996,
+        "elbow_contour": 0.10800000000000004,
+        "knee_contour": -0.46799999999999997,
+        "palm_length": 0.028000000000000008,
+        "palm_width": -0.23600000000000002,
+        "finger_length": -0.17199999999999996,
+        "finger_fan": -0.29200000000000004,
+        "foot_length": 0.41200000000000003,
+        "forefoot_width": 0.2839999999999999,
+        "arch_height": 0.41200000000000003,
+        "toe_length": -0.37999999999999995
+      },
+      "head_translation_m": 0.014299999999999995,
+      "blender_float32_xyzm_error_max_mm": 6.630884518725939e-05,
+      "blender_world_head_body_seam_max_mm": 1.1175870895385742e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9023911202330566,
+          1.0004329673948889,
+          1.0472791126363736,
+          1.07262542443701
+        ],
+        "edge_length_ratio_min_max": [
+          0.7456424477567891,
+          1.1583869053376596
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.8586876858267242,
+          1.0037583429525587,
+          1.0527121934621788,
+          1.101712355270999
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0107707032936861,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9575039786121479,
+              1.0128659872209071,
+              1.0379886304106307
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 0.9324231141304624,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9094180489160835,
+              0.9254095363663598,
+              0.97129339057226
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0199342639994236,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9893268621602725,
+              1.0229536852394734,
+              1.0627535766768292
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0312857909221052,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9705104148338929,
+              1.0340043592624986,
+              1.0631115785467562
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 0.9714209825361435,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.8556191876761094,
+              0.9885361567999402,
+              1.105797548602777
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 0.9911953551802845,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9496825550467267,
+              0.9937682609295315,
+              1.01185110184385
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          37.71417724869937
+        ],
+        "closed_at_neck_body_volume_ratio": 0.9890918069916174,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.6226437924370846,
+          1.1033173823604734,
+          2.6548617336610825
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.018759890807540272,
+          0.2655532261146371,
+          0.46281896356749624
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.8734276712872835,
+          0.9919997861613015,
+          1.0258997667867449
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.970589863901329,
+          1.016900038926324,
+          1.0958424808564633
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.8577893353770817,
+          1.00300547640359,
+          1.1036242276213903
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0274297348016426,
+          1.1171873666111014,
+          1.1584328115593796
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 6,
+        "highest_anisotropy_triangle_ids": [
+          68741,
+          30314,
+          31178,
+          58263,
+          31262,
+          55632,
+          68751,
+          30324,
+          31265,
+          26822,
+          32215,
+          25889
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.6580025175033841,
+          1.3030310166377095,
+          1.3006400315008881,
+          1.2826582673601947,
+          1.2793250581045545,
+          1.2770611494952944,
+          1.2712515711312609,
+          1.269591376240291,
+          1.2670553267730442,
+          1.2666974678955747,
+          1.2632754982613905,
+          1.2566699882762637
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "pelvis",
+      "sliders": {
+        "height": 0.4039999999999999,
+        "shoulder_width": 0.268,
+        "rib_width": -0.29200000000000004,
+        "rib_depth": -0.42799999999999994,
+        "bust_volume": 0.09999999999999996,
+        "waist": 0.20400000000000001,
+        "pelvis_width": -0.46799999999999997,
+        "glute_volume": 0.24399999999999997,
+        "leg_length": -0.028000000000000008,
+        "arm_length": -0.09199999999999998,
+        "thigh_circ": -0.035999999999999976,
+        "calf_circ": 0.09199999999999998,
+        "body_width": 0.148,
+        "body_depth": 0.33199999999999996,
+        "torso_length": -0.13999999999999999,
+        "neck_length": 0.45199999999999996,
+        "neck_width": -0.148,
+        "neck_depth": 0.38,
+        "shoulder_slope": 0.212,
+        "rib_length": -0.348,
+        "pelvis_depth": 0.4039999999999999,
+        "bust_upper_fill": 0.42799999999999994,
+        "bust_lower_fill": -0.26,
+        "waist_width": -0.08400000000000002,
+        "abdomen_lower": 0.06,
+        "glute_projection": -0.40399999999999997,
+        "glute_upper_fill": -0.22,
+        "upper_arm_length": 0.34800000000000003,
+        "forearm_length": 0.06799999999999996,
+        "thigh_length": 0.25199999999999995,
+        "calf_length": 0.38,
+        "elbow_contour": 0.27599999999999997,
+        "knee_contour": -0.348,
+        "palm_length": -0.164,
+        "palm_width": 0.37199999999999994,
+        "finger_length": 0.011999999999999957,
+        "finger_fan": 0.23600000000000002,
+        "foot_length": -0.27599999999999997,
+        "forefoot_width": -0.003999999999999985,
+        "arch_height": -0.268,
+        "toe_length": -0.028000000000000008
+      },
+      "head_translation_m": 0.04603599999999999,
+      "blender_float32_xyzm_error_max_mm": 6.654972587898412e-05,
+      "blender_world_head_body_seam_max_mm": 3.725290298461914e-06,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9551021697537446,
+          0.9999776957061528,
+          1.0486670045219948,
+          1.0820144115189505
+        ],
+        "edge_length_ratio_min_max": [
+          0.8626453528998085,
+          1.2002521768483194
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9184536497912404,
+          0.9998329482969319,
+          1.0834059076109355,
+          1.1553126447403543
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 0.9926846968440244,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9812256432795551,
+              0.9996086644871509,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.075362650175016,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0260991344602683,
+              1.078964731254293,
+              1.0958525264363232
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0389673772358456,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0129108283613613,
+              1.039887531117538,
+              1.0563626415968657
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0293380567156947,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9780284021384583,
+              1.027981180321718,
+              1.0976317152713355
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.017006088376503,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9160550927694875,
+              1.0059171422975435,
+              1.1601620410256321
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0227684189967121,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9909889701314093,
+              1.0084221669257658,
+              1.0567651558999094
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          39.58637121283929
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0381919556921648,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.5015720386819519,
+          0.9452656859456827,
+          1.600845498508441
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.010400078965622023,
+          0.2402422481502356,
+          0.46334046894480574
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.93286582802562,
+          0.9996045777099828,
+          1.0372942944584087
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.9709298403502664,
+          1.0006785009922623,
+          1.1337176739041563
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9178632849465256,
+          0.9998509552859219,
+          1.1573556042906572
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0059205802253643,
+          1.0676713513403062,
+          1.1275103203360755
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          32224,
+          27208,
+          10515,
+          10518,
+          27183,
+          10520,
+          27209,
+          10525,
+          10519,
+          10444,
+          10409,
+          27200
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.3095796275296865,
+          1.283284045816924,
+          1.2500918362331608,
+          1.2446767357147765,
+          1.2414076656586086,
+          1.2378567756969938,
+          1.2331440758873387,
+          1.2320355094685314,
+          1.2315017866813147,
+          1.2300427883680025,
+          1.2283598503911566,
+          1.2279439024866725
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "limb_circ",
+      "sliders": {
+        "height": -0.08400000000000002,
+        "shoulder_width": -0.076,
+        "rib_width": -0.324,
+        "rib_depth": 0.45999999999999996,
+        "bust_volume": -0.22799999999999998,
+        "waist": -0.22799999999999998,
+        "pelvis_width": 0.444,
+        "glute_volume": 0.20400000000000001,
+        "leg_length": -0.41200000000000003,
+        "arm_length": -0.19599999999999998,
+        "thigh_circ": 0.43600000000000005,
+        "calf_circ": 0.45999999999999996,
+        "body_width": 0.18,
+        "body_depth": 0.212,
+        "torso_length": -0.46799999999999997,
+        "neck_length": 0.324,
+        "neck_width": 0.06,
+        "neck_depth": 0.364,
+        "shoulder_slope": 0.16399999999999995,
+        "rib_length": -0.116,
+        "pelvis_depth": 0.364,
+        "bust_upper_fill": -0.08400000000000002,
+        "bust_lower_fill": -0.076,
+        "waist_width": 0.34800000000000003,
+        "abdomen_lower": 0.011999999999999957,
+        "glute_projection": -0.09199999999999998,
+        "glute_upper_fill": 0.388,
+        "upper_arm_length": 0.31600000000000006,
+        "forearm_length": 0.14000000000000004,
+        "thigh_length": -0.019999999999999983,
+        "calf_length": 0.33199999999999996,
+        "elbow_contour": -0.364,
+        "knee_contour": -0.42799999999999994,
+        "palm_length": 0.33999999999999997,
+        "palm_width": 0.4039999999999999,
+        "finger_length": -0.316,
+        "finger_fan": -0.22799999999999998,
+        "foot_length": 0.30799999999999994,
+        "forefoot_width": 0.16399999999999995,
+        "arch_height": -0.18,
+        "toe_length": -0.29200000000000004
+      },
+      "head_translation_m": -0.0028920000000000005,
+      "blender_float32_xyzm_error_max_mm": 6.534559970716173e-05,
+      "blender_world_head_body_seam_max_mm": 1.7462298274040222e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9501667390914232,
+          1.0033301141274737,
+          1.065858542144921,
+          1.0885244292534177
+        ],
+        "edge_length_ratio_min_max": [
+          0.8952136199940901,
+          1.1571511761406255
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9369323935517955,
+          1.011598268796938,
+          1.0932043642409783,
+          1.1174697576478119
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0113616633672422,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9651308722120517,
+              1.0078273994929645,
+              1.0280421783157307
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0865761495042208,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0527555235547006,
+              1.0911160760291332,
+              1.1088711751704197
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0205592346199892,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9401046438934786,
+              1.0265394961780794,
+              1.0667402259186916
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0644729634585848,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0169156524718062,
+              1.057076636516781,
+              1.1260691978648554
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0295658886462962,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9557845273264315,
+              1.0108396925884016,
+              1.1042575269029835
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0096360026940363,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9527712350287264,
+              1.0050231026102754,
+              1.0843210935753569
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          41.25086694228589
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0818450116215486,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.590572992681383,
+          0.9110390577904083,
+          2.195639362486092
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.020816392501347637,
+          0.2796579679774591,
+          0.47350610202466675
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9289619634320491,
+          0.9998066725920044,
+          1.0317724063691553
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.9910665421408468,
+          1.0152352028462315,
+          1.1061432118467203
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9367216621460148,
+          1.0113662251789386,
+          1.118312855645089
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.024017241562012,
+          1.1002936164133963,
+          1.121191682958015
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          68741,
+          27208,
+          10444,
+          27162,
+          25857,
+          26704,
+          27443,
+          13546,
+          13541,
+          10521,
+          10523,
+          25860
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.473528105806745,
+          1.3041445839168955,
+          1.2719553712813139,
+          1.2573798958216196,
+          1.2370608570061712,
+          1.2340800483384002,
+          1.2315458234913328,
+          1.2304357392132903,
+          1.2292067531133726,
+          1.2273028547274447,
+          1.2250807694901245,
+          1.2249124375543232
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "arm_chain",
+      "sliders": {
+        "elbow_profile": 0.7,
+        "forearm_length": 0.6,
+        "palm_width": -0.6,
+        "finger_length": 0.45
+      },
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 2.980250962484961e-05,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9605516015416252,
+          1.0,
+          1.0012885809792327,
+          1.062558915313404
+        ],
+        "edge_length_ratio_min_max": [
+          0.9104818885594758,
+          1.1244243028870773
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9468396506781804,
+          1.0,
+          1.015118865067371,
+          1.0815446494720462
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.00437316164605,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9502895004187035,
+              1.0,
+              1.0761390242877515
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0085299583123435,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9503957020641934,
+              1.0,
+              1.0789434114983314
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          38.16184454191343
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0008323269837751,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.05326867662511564,
+          0.13304648368038802
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9455118396326121,
+          1.0,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          0.9999999999999998,
+          1.0,
+          1.0969423017959414
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9467296138750623,
+          1.0,
+          1.0822183729137527
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.056359630545315,
+          1.113697047361852
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          38521,
+          36963,
+          35684,
+          35501,
+          42503,
+          42532,
+          35681,
+          42507,
+          35579,
+          42508,
+          42580,
+          35581
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.1856345820042187,
+          1.179076738463685,
+          1.165916329858611,
+          1.164396599640197,
+          1.162109964718672,
+          1.161843972096098,
+          1.1615370194919679,
+          1.1610164024067244,
+          1.1596025706163988,
+          1.1595630807487038,
+          1.159304979916741,
+          1.1587916889851413
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "leg_chain",
+      "sliders": {
+        "knee_profile": -0.7,
+        "calf_length": -0.6,
+        "forefoot_width": 0.6,
+        "toe_length": -0.45
+      },
+      "head_translation_m": -0.0138,
+      "blender_float32_xyzm_error_max_mm": 2.505443102482551e-05,
+      "blender_world_head_body_seam_max_mm": 2.514570951461792e-05,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9253377881757695,
+          1.0,
+          1.0436729896320673,
+          1.0580235081943508
+        ],
+        "edge_length_ratio_min_max": [
+          0.9105030595583029,
+          1.0852646977278535
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9177219737554537,
+          1.0,
+          1.0572369997342748,
+          1.0592991400214722
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0054423157888217,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9575434016518872,
+              1.0229652758704664,
+              1.058821101817079
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 0.9418514343679515,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9128531326655961,
+              0.9381153270965171,
+              0.9948909258020942
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 0.9983490670313853,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9844761601710639,
+              1.0,
+              1.0
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          37.95890807955822
+        ],
+        "closed_at_neck_body_volume_ratio": 0.995510116428,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.09504010341257678,
+          0.2625986595251456
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9148033497201054,
+          1.0,
+          1.0000000000000158
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0000000445126704,
+          1.0698995954783856
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9176148534872776,
+          1.0,
+          1.0592848836455753
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0031408799511337,
+          1.1025257126316215,
+          1.149933877410733
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          68741,
+          55632,
+          68751,
+          58263,
+          68752,
+          58294,
+          59473,
+          59874,
+          59475,
+          49819,
+          68263,
+          49818
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.6064433978035448,
+          1.4227302192186257,
+          1.3624468600782937,
+          1.3022668279937546,
+          1.2248888616196145,
+          1.2168027978623184,
+          1.21131312466599,
+          1.2101885092866826,
+          1.2061160897115824,
+          1.20349287790191,
+          1.2033616208975861,
+          1.2032905851658628
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "asym_hand",
+      "sliders": {
+        "index_length_l": 0.62,
+        "middle_length_r": -0.57,
+        "pinky_girth_l": 0.53,
+        "ring_girth_r": -0.54,
+        "finger_fan": 0.24
+      },
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 5.94973460978999e-05,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9992461529134431,
+          1.0,
+          1.0,
+          1.0021247525745893
+        ],
+        "edge_length_ratio_min_max": [
+          0.9298025688009798,
+          1.07343399661342
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9981625576270919,
+          1.0,
+          1.0,
+          1.0085627405202207
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0001053415830512,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9999861719308001,
+              1.0,
+              1.0059265503511108
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 0.9998578817591129,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9998456698747028,
+              1.0,
+              1.0001589528738581
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          38.13009043549758
+        ],
+        "closed_at_neck_body_volume_ratio": 0.9999995439619649,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.001245016535429124,
+          1.7346191725108075
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.9955763539792662,
+          1.0,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.0102924084395684
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9974017265444565,
+          1.0,
+          1.0089322878506375
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.0000035025686596,
+          1.020752312531728
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          40508,
+          40214,
+          37238,
+          37291,
+          37503,
+          37504,
+          37237,
+          37235,
+          37236,
+          37501,
+          37286,
+          37285
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.0812527306009387,
+          1.0773571330096048,
+          1.0738903569545197,
+          1.0738893332658537,
+          1.0738820892962526,
+          1.0738518232796155,
+          1.0737391910726766,
+          1.0736781259320378,
+          1.0735456230216687,
+          1.0735358597130482,
+          1.0735245970261909,
+          1.0735137340970362
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "asym_foot",
+      "sliders": {
+        "toe_length_fourth_l": -0.76,
+        "toe_length_fifth_l": 0.7,
+        "toe_length_fourth_r": 0.55,
+        "toe_length_fifth_r": -0.62,
+        "foot_length": 0.35
+      },
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 7.434316579013611e-06,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          0.9373195893522286,
+          1.0,
+          1.0135971540663165,
+          1.0628447923301017
+        ],
+        "edge_length_ratio_min_max": [
+          0.7057395458548414,
+          1.372077201644187
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          0.9119178418551372,
+          1.0,
+          1.0296078118568575,
+          1.0905956591010588
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0105359716481765,
+            "triangle_area_ratio_P05_P50_P95": [
+              0.9514442319910454,
+              1.0,
+              1.0464120421784036
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          38.149404414503294
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0005060722701125,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          2.5079999999999965,
+          2.8819999999999957
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          0.8689257684110743,
+          1.0,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.140930312914086
+        ],
+        "area_ratio_quantile_01_50_99": [
+          0.9114266125031076,
+          1.0,
+          1.091315710732174
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.0737042385212776,
+          1.2727632607383992
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 121,
+        "highest_anisotropy_triangle_ids": [
+          77732,
+          55632,
+          59406,
+          58838,
+          58841,
+          58836,
+          49917,
+          59104,
+          59101,
+          59105,
+          75722,
+          59555
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.975738085313962,
+          1.9669296025248961,
+          1.9298488499484265,
+          1.7974412418253163,
+          1.7971526207235193,
+          1.7961981882447597,
+          1.7720812071023624,
+          1.75801209123193,
+          1.7505535705056532,
+          1.7324067042078741,
+          1.724352749525312,
+          1.7116616010855514
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    },
+    {
+      "id": "neutral",
+      "sliders": {},
+      "head_translation_m": 0.0,
+      "blender_float32_xyzm_error_max_mm": 0.0,
+      "blender_world_head_body_seam_max_mm": 0.0,
+      "static_uv_topology_material_slots_indices_and_HS_attrs_exact": {
+        "Body Canonical | P2.1 v14 Long Arc Toe Ends": true,
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true,
+        "Body Art Master | R9 final axilla": true,
+        "NailPlate_L_01": true,
+        "NailPlate_L_02": true,
+        "NailPlate_L_03": true,
+        "NailPlate_L_04": true,
+        "NailPlate_L_05": true,
+        "NailPlate_R_01": true,
+        "NailPlate_R_02": true,
+        "NailPlate_R_03": true,
+        "NailPlate_R_04": true,
+        "NailPlate_R_05": true,
+        "HandNailPlate_L_01": true,
+        "HandNailPlate_L_02": true,
+        "HandNailPlate_L_03": true,
+        "HandNailPlate_L_04": true,
+        "HandNailPlate_L_05": true,
+        "HandNailPlate_R_01": true,
+        "HandNailPlate_R_02": true,
+        "HandNailPlate_R_03": true,
+        "HandNailPlate_R_04": true,
+        "HandNailPlate_R_05": true
+      },
+      "head_local_vertex_bytes_exact": {
+        "P1.8 head | frozen, no scaling": true,
+        "L | single-surface procedural globe": true,
+        "R | single-surface procedural globe": true,
+        "Continuous oral lining": true,
+        "Upper dental arch | fixed": true,
+        "Lower dental arch | hinge": true,
+        "Tongue | hinge": true
+      },
+      "engine_geometry": {
+        "schema_version": 1,
+        "mode": "strict",
+        "pass": true,
+        "failures": [],
+        "warnings": [],
+        "vertices": 43642,
+        "triangles": 86988,
+        "triangle_index_sha256": "cae62cd128fe1b9d844e7ad960bd662b1906e263b3e8f0fd052a0b050cbafba5",
+        "vertex_set_shape_preserved": true,
+        "new_degenerate_triangles": 0,
+        "possible_reversed_triangles": 0,
+        "possible_reversed_triangle_indices": [],
+        "edge_length_ratio_P01_P50_P95_P99": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "edge_length_ratio_min_max": [
+          1.0,
+          1.0
+        ],
+        "edge_length_test_min_original_mm": 0.1,
+        "triangle_area_ratio_P01_P50_P95_P99": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "regional_surface_area_and_collapse_proxy": {
+          "distal_feet": {
+            "rest_area_m2": 0.1133980082064965,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "calf": {
+            "rest_area_m2": 0.12797920647753216,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "thigh": {
+            "rest_area_m2": 0.2970010623598608,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "lower_torso": {
+            "rest_area_m2": 0.24718670834706646,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "upper_torso": {
+            "rest_area_m2": 0.3477968081465542,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          },
+          "neck_socket": {
+            "rest_area_m2": 0.16879453570704028,
+            "area_ratio": 1.0,
+            "triangle_area_ratio_P05_P50_P95": [
+              1.0,
+              1.0,
+              1.0
+            ]
+          }
+        },
+        "global_closed_at_neck_volume_liters": [
+          38.13010782427703,
+          38.13010782427703
+        ],
+        "closed_at_neck_body_volume_ratio": 1.0,
+        "floor_world_z_mm": 0.06340466643450782,
+        "floor_change_from_neutral_mm": 0.0,
+        "neck_gap_max_mm": 0.0,
+        "neck_gap_neutral_max_mm": 0.0,
+        "neck_gap_P50_P95_mm": [
+          0.0,
+          0.0
+        ],
+        "neck_body_surface_normal_change_P50_P95_Max_deg": [
+          0.0,
+          1.2074182697257333e-06,
+          1.7075472925031877e-06
+        ],
+        "approximate_mirror_pair_count": 16592,
+        "mirror_method": "reciprocal_nearest_scipy",
+        "mirror_neutral_vertex_mismatch_P50_P95_mm": [
+          1.350006314692926,
+          4.35557494422313
+        ],
+        "mirror_displacement_error_P50_P95_P99_mm": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "nonmanifold_more_than_two_face_edges": 0,
+        "triangle_boundary_edges": 294,
+        "self_intersection": {
+          "status": "checked_BVH_same_fixed_triangulation",
+          "all_nonadjacent_candidates": 0,
+          "neutral_candidates": 0,
+          "new_nonadjacent_candidates": 0,
+          "sample_new_triangle_pairs": []
+        },
+        "limitations": [
+          "A negative neutral-to-deformed normal dot is a review candidate, not proof of polygon orientation change.",
+          "Regional surface-area collapse is a proxy, not anatomical tissue volume; body volume uses an artificial neck closure.",
+          "Head-body geometric fit here checks corresponding rim coordinates and change of body rim normals; separate-object penetration also needs a shell geometry test.",
+          "Measurement target error is validated by the independent suite; this function does not accept targets.",
+          "No skeleton, motion or manual art approval is inferred."
+        ]
+      },
+      "cross_head_shell_BVH": {
+        "baseline_contacts": 0,
+        "contacts": 0,
+        "new_contacts": 0,
+        "new_contact_sample": []
+      },
+      "body_texture_strain": {
+        "triangles_considered": 85327,
+        "excluded_small_reference_triangles": 1661,
+        "principal_stretch_min_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "principal_stretch_max_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "area_ratio_quantile_01_50_99": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "anisotropy_ratio_quantile_50_95_99": [
+          1.0,
+          1.0,
+          1.0
+        ],
+        "review_principal_limits": [
+          0.75,
+          1.3
+        ],
+        "review_count_compressed_or_stretched": 0,
+        "highest_anisotropy_triangle_ids": [
+          0,
+          86987,
+          86977,
+          86975,
+          86974,
+          86973,
+          86972,
+          86971,
+          86970,
+          86969,
+          86968,
+          86967
+        ],
+        "highest_anisotropy_triangle_ratios": [
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "limitation": "Per-triangle world deformation relative to fixed UV or rest-space textures, not a direct perceptual metric. Micro detail driven in world/object space may use another compensation path."
+      },
+      "technical_pass": true
+    }
+  ],
+  "sampling_limit": "12 exact accepted B4/B5 presets and neutral; Blender geometry/material binding checks, not all 92 controls or perceptual art approval."
+}

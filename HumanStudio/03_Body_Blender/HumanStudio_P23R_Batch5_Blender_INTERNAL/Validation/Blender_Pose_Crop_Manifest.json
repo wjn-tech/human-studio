@@ -1,0 +1,48 @@
+[
+  {
+    "name": "Neutral",
+    "sliders": {},
+    "image": "Pose_Neutral.png",
+    "head_dz_m": 0.0,
+    "neck_normal_error_deg": 0.026715937197016638,
+    "body_lab": "set_params"
+  },
+  {
+    "name": "Short_Wide",
+    "sliders": {
+      "height": -0.44,
+      "neck_length": -0.61,
+      "neck_width": 0.55,
+      "shoulder_width": 0.4
+    },
+    "image": "Pose_Short_Wide.png",
+    "head_dz_m": -0.03656,
+    "neck_normal_error_deg": 0.007079174665201874,
+    "body_lab": "set_params"
+  },
+  {
+    "name": "Long_Narrow",
+    "sliders": {
+      "height": 0.51,
+      "neck_length": 0.65,
+      "neck_width": -0.55,
+      "shoulder_width": -0.39
+    },
+    "image": "Pose_Long_Narrow.png",
+    "head_dz_m": 0.04192,
+    "neck_normal_error_deg": 0.009554411785562893,
+    "body_lab": "set_params"
+  },
+  {
+    "name": "Neck_Depth",
+    "sliders": {
+      "torso_length": 0.42,
+      "neck_depth": 0.58,
+      "shoulder_width": 0.48
+    },
+    "image": "Pose_Neck_Depth.png",
+    "head_dz_m": 0.00588,
+    "neck_normal_error_deg": 0.02356169352772811,
+    "body_lab": "set_params"
+  }
+]

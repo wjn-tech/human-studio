@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "cases": 14,
+  "actualAssets": 27,
+  "actualMeshes": 20,
+  "bodyParameters": 92,
+  "maximumGap": 0,
+  "productionRejected": true
+}

@@ -1,0 +1,68 @@
+{
+  "Tall_Narrow": {
+    "height": 0.75,
+    "shoulder_width": -0.72,
+    "waist": -0.26
+  },
+  "Short_Wide": {
+    "height": -0.72,
+    "shoulder_width": 0.73,
+    "rib_width": 0.22
+  },
+  "LongLeg_ShortTorso": {
+    "leg_length": 0.77,
+    "height": -0.06,
+    "waist": -0.18
+  },
+  "ShortLeg_LongTorso": {
+    "leg_length": -0.72,
+    "height": 0.2,
+    "rib_depth": 0.24
+  },
+  "WidePelvis_SmallWaist": {
+    "pelvis_width": 0.74,
+    "waist": -0.67,
+    "glute_volume": 0.31
+  },
+  "StrongThigh_LongLeg": {
+    "thigh_circ": 0.69,
+    "leg_length": 0.51,
+    "calf_circ": 0.31
+  },
+  "WideRibs_FullBust": {
+    "rib_width": 0.58,
+    "bust_volume": 0.68,
+    "rib_depth": 0.26
+  },
+  "BroadShoulder_LongArm": {
+    "shoulder_width": 0.73,
+    "arm_length": 0.77
+  },
+  "LeanRunner": {
+    "arm_length": 0.23,
+    "leg_length": 0.38,
+    "waist": -0.52,
+    "thigh_circ": -0.34,
+    "calf_circ": 0.39
+  },
+  "CompactAthlete": {
+    "height": -0.42,
+    "shoulder_width": 0.31,
+    "pelvis_width": 0.29,
+    "thigh_circ": 0.57,
+    "calf_circ": 0.2
+  },
+  "LongTorso_AthleticHip": {
+    "height": 0.47,
+    "leg_length": -0.19,
+    "pelvis_width": 0.38,
+    "glute_volume": 0.53,
+    "rib_width": 0.24
+  },
+  "SlimShoulder_DeepRib": {
+    "shoulder_width": -0.51,
+    "rib_depth": 0.57,
+    "bust_volume": -0.38,
+    "waist": -0.33
+  }
+}

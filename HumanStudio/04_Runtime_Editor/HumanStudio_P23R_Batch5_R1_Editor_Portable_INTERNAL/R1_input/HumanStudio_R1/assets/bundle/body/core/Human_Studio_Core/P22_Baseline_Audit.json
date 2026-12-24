@@ -1,0 +1,34 @@
+{
+  "schema": "p22-to-p23-audit-1",
+  "source_revision": "P2.2 v01.2",
+  "method": "Read and cross-checked supplied on-disk actual P2.2 QA; frozen audit does not rerun tests or claim Batch 1 results.",
+  "manual_art_status": "requires_user_visual_review",
+  "rig_or_animation_authorized": false,
+  "canonical_ordered_polygon_connectivity_sha256": "e0fcde4224a077a13084fc010a9315e6df36bda1fed4dfe7a3239edcb795a4f8",
+  "canonical_per_corner_uv_sha256": "695cce7b2094d777cc4d009b6a1a67fc43f6547a48547fd9eeed0aa67a0c0964",
+  "baseline": {
+    "control_count": 12,
+    "strict_single_states": 60,
+    "strict_combo_states": 12,
+    "chest_specialized_states": 81,
+    "neck_states": 72,
+    "neck_pairs": 294,
+    "max_neck_gap_mm": 0.0,
+    "exact_reset": true,
+    "max_target_error_mm": 0.22500000000014175
+  },
+  "source_fingerprints": {
+    "Body_Parameter_Test_Report.json": "ce4e1e1ac5df632ffe58fa939049a5efe0f1679c46bd8efe99be1f28eca31e35",
+    "Body_Combination_Test_Report.json": "354292f5c5cf4369d4dcb62ab05128766517ee9e147946212aa6209100ec044b",
+    "Neck_Interface_Test_Report.json": "37ac2b7d46004da2c6c14dd5b1006760979d8884d5474337b476eccafbc0b3b8",
+    "Body_Lab_Smoke_Report.json": "00a3722cfc6f926192d9f2c13d719692d1b7106f5649f6afb981a7dd93fd549b",
+    "Bust_Sculpt_Geometry_Report.json": "5b5ccd52aa288cc08b4281e5689a548be5e82636dd29bfe6207ae8f75ea9bb85",
+    "Tissue_Validation_Report.json": "04d0cb03c617fec235460ca86daae7dcf7a2df7faa3fc2c9f5255b902985813b"
+  },
+  "issues": [
+    "v01.1 chest endpoints rejected and replaced in v01.2",
+    "Ranges and art acceptance cannot be inferred outside historical samples",
+    "Joint / attachment references are body-surface design proxies",
+    "Internal asset licensing continuity, no production authorization"
+  ]
+}

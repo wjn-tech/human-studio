@@ -1,0 +1,185 @@
+{
+  "passed": true,
+  "cases": [
+    {
+      "p": {},
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "height": 1
+      },
+      "headOffset": 0.072,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "height": -1
+      },
+      "headOffset": -0.072,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "neck_length": 0.8
+      },
+      "headOffset": 0.0064,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "neck_length": -0.8
+      },
+      "headOffset": -0.0064,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "shoulder_width": 0.8
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "shoulder_width": -0.8
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "torso_length": 0.65
+      },
+      "headOffset": 0.0091,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "leg_length": 0.7
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "thigh_length": 0.55,
+        "calf_length": 0.45
+      },
+      "headOffset": 0.02465,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "neck_width": 0.55,
+        "neck_depth": -0.6
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "body_width": 0.6,
+        "rib_depth": 0.4
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "bust_volume": 0.65,
+        "waist": -0.45
+      },
+      "headOffset": 0,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    },
+    {
+      "p": {
+        "height": -0.45,
+        "torso_length": 0.3,
+        "neck_length": 0.3,
+        "glute_volume": 0.4,
+        "arm_length": 0.2
+      },
+      "headOffset": -0.0258,
+      "neckGapMm": 0,
+      "bodyBitExact": true,
+      "bodyNormalsBitExact": true,
+      "nailsBitExact": true,
+      "measuresExact": true,
+      "actors": 20
+    }
+  ],
+  "actualAssets": 27,
+  "actualMeshes": 20,
+  "bodyParameters": 92,
+  "productionRejected": true,
+  "source": "actual unchanged R1 B3 runtime + final P2.3R B4 exported actors, no sampled geometry",
+  "connectorNormals": "B4 angular donor interpolation; source default custom loop normals preserved; browser direct representation without Blender short2 quantization"
+}

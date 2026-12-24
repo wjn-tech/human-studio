@@ -1,0 +1,10 @@
+{
+  "pass": true,
+  "reload_exact_body_shader_and_attributes": true,
+  "head_body_bridge_geometry_uv_equal_source": true,
+  "shared_skin_master": "Human Studio Skin Master V1.0",
+  "material_lab_actual_targets": [
+    "HS_Skin_Head",
+    "HS_Skin_Body"
+  ]
+}

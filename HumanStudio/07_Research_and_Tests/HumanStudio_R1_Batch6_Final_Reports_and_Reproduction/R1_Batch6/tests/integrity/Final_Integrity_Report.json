@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "phase": "final-freeze",
+  "baseManifestSHA256": "07ab2c4beac5753386a04d1fc715929a208cc8d030e9353c91f981c58603775a",
+  "approvedChangedModules": [
+    {
+      "path": "R1_Batch3/runtime/normals/index.mjs",
+      "beforeSHA256": "9c039081a3116e878b2342e752abc40654258abb21df8840340f1295ebb526bf",
+      "afterSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+      "beforeBytes": 7301,
+      "afterBytes": 11709,
+      "scope": "B6 exact normal computation optimization; separate prior parity regression"
+    },
+    {
+      "path": "R1_Batch4/adapters/humanoit/render/index.mjs",
+      "beforeSHA256": "5590ad531eab1969bfe1720b8a53b07482ea03e3be6dd6be9aa6505d89bfb2b0",
+      "afterSHA256": "9cf842f967cee3e4f7c90387a26b5a59f135248b0dbf21d22fec6c525381a897",
+      "beforeBytes": 12756,
+      "afterBytes": 16381,
+      "scope": "B6 own renderer geometry-buffer optimization; public Humanoit originals untouched"
+    },
+    {
+      "path": "R1_Batch4/assembly/component-catalog.mjs",
+      "beforeSHA256": "2598841d8cd6ee6cd3780781bc1f871762ca890d044ba5f80e7d8fd9721227aa",
+      "afterSHA256": "66c1133ee5480ef8bf12c176316774ee4e71d2fa68662d8df9d46c712ebbbec3",
+      "beforeBytes": 15150,
+      "afterBytes": 15667,
+      "scope": "B6 private ownership transfer for fresh verified catalog; public defensive copies retained"
+    },
+    {
+      "path": "R1_Batch4/assembly/r1-loader/asset-loader.mjs",
+      "beforeSHA256": "059e7b92ef2e407d790dfe0a1324ef2fa90874909a5771b0101e0c4a747d5ed1",
+      "afterSHA256": "3e5da0476b389a2446fc18bdd4bdee234d51333a4557ace8d049d8c78216ddb8",
+      "beforeBytes": 18558,
+      "afterBytes": 19124,
+      "scope": "B6 own fork of previous exact B1/2 loader; bounded concurrency, exact SHA and deterministic order preserved"
+    },
+    {
+      "path": "R1_Batch5/editor/app.mjs",
+      "beforeSHA256": "5e458cd2185e9453cb130d1c71bb930e3ae1ea738c91d42016463cd0f74b7cac",
+      "afterSHA256": "91222098598a24af459c1b74eca2074cf07c485cce4e194ed73686acc43ecb6a",
+      "beforeBytes": 8429,
+      "afterBytes": 8512,
+      "scope": "B6 optional subscriptions/no unnecessary pose clone"
+    },
+    {
+      "path": "R1_Batch5/editor/body-panel.mjs",
+      "beforeSHA256": "bf0a25d0104b69226859eee0a50e88a7fcd4b86f25d1c2e5de512e258b25fd1c",
+      "afterSHA256": "245c2c5439964eb532682aa74f809ee94fb109b13e9ecd7e217645f53c66b645",
+      "beforeBytes": 16514,
+      "afterBytes": 18275,
+      "scope": "B6 UI update optimization"
+    },
+    {
+      "path": "R1_Batch5/editor/controller.mjs",
+      "beforeSHA256": "418abceba3e741ee053ddf945778b7cc85c460ba68d033f9131da45fab6e3ab0",
+      "afterSHA256": "a4a441a8753b2cc814564261e17d97310930fb359e3d6da15cb4c8a701fc0b12",
+      "beforeBytes": 13449,
+      "afterBytes": 15113,
+      "scope": "B6 editor event and revision performance"
+    },
+    {
+      "path": "R1_Batch5/editor/inspector.mjs",
+      "beforeSHA256": "aec2e4b00476705a110281f58fb3647f0e2e0ea72ddbc04713f7ba15222471e8",
+      "afterSHA256": "8e2abc039a0726cf4732129c374e9c8251fe6097b458554e723505c5014ae81a",
+      "beforeBytes": 17937,
+      "afterBytes": 18592,
+      "scope": "B6 UI inspection/measurement updates"
+    },
+    {
+      "path": "R1_Batch5/editor/viewport.mjs",
+      "beforeSHA256": "dc52e94c000834fb3c04eea118cd2073e0c17abeddc46a52bd46aece4e372378",
+      "afterSHA256": "98fa03b35478e6c16d10c3920150fef3724d76d79081c80c37d87adc1abedf95",
+      "beforeBytes": 17916,
+      "afterBytes": 18321,
+      "scope": "B6 viewport render/preview resource optimization"
+    }
+  ],
+  "unchangedOriginalPayloads": 977,
+  "originalPayloads": 990,
+  "originalAssetCount": 45,
+  "originalAssetPayloadsByteExact": 752,
+  "originalAssetManifestUnchanged": true,
+  "unexpectedChanges": [],
+  "unmanifestedLocalCachesExcluded": [],
+  "noNewRuntimeDependencies": true,
+  "changedOriginalPayloads": [
+    {
+      "path": "R1_Batch3/Runtime_Asset_Manifest.json",
+      "beforeSHA256": "c64a825cc8a31ff6ae02d38d0058015c3eaed0328cad17479fedf79f602dbaad",
+      "afterSHA256": "9bb3d8979788e17a209955aab71a93c77845ced5963f794119cd095b269ebfb2",
+      "beforeBytes": 33663,
+      "afterBytes": 33993,
+      "scope": "B6 packaging metadata/pinned launcher/readme; original preserved in source history"
+    },
+    {
+      "path": "R1_Batch3/runtime/normals/index.mjs",
+      "beforeSHA256": "9c039081a3116e878b2342e752abc40654258abb21df8840340f1295ebb526bf",
+      "afterSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+      "beforeBytes": 7301,
+      "afterBytes": 11709,
+      "scope": "B6 exact normal computation optimization; separate prior parity regression"
+    },
+    {
+      "path": "R1_Batch4/adapters/humanoit/render/index.mjs",
+      "beforeSHA256": "5590ad531eab1969bfe1720b8a53b07482ea03e3be6dd6be9aa6505d89bfb2b0",
+      "afterSHA256": "9cf842f967cee3e4f7c90387a26b5a59f135248b0dbf21d22fec6c525381a897",
+      "beforeBytes": 12756,
+      "afterBytes": 16381,
+      "scope": "B6 own renderer geometry-buffer optimization; public Humanoit originals untouched"
+    },
+    {
+      "path": "R1_Batch4/assembly/component-catalog.mjs",
+      "beforeSHA256": "2598841d8cd6ee6cd3780781bc1f871762ca890d044ba5f80e7d8fd9721227aa",
+      "afterSHA256": "66c1133ee5480ef8bf12c176316774ee4e71d2fa68662d8df9d46c712ebbbec3",
+      "beforeBytes": 15150,
+      "afterBytes": 15667,
+      "scope": "B6 private ownership transfer for fresh verified catalog; public defensive copies retained"
+    },
+    {
+      "path": "R1_Batch4/assembly/r1-loader/asset-loader.mjs",
+      "beforeSHA256": "059e7b92ef2e407d790dfe0a1324ef2fa90874909a5771b0101e0c4a747d5ed1",
+      "afterSHA256": "3e5da0476b389a2446fc18bdd4bdee234d51333a4557ace8d049d8c78216ddb8",
+      "beforeBytes": 18558,
+      "afterBytes": 19124,
+      "scope": "B6 own fork of previous exact B1/2 loader; bounded concurrency, exact SHA and deterministic order preserved"
+    },
+    {
+      "path": "R1_Batch4/Batch4_Package_Manifest.json",
+      "beforeSHA256": "d2610c3559c821a41ae709ff4299e4a6011bd915313d5e54c8098ecad192cb9d",
+      "afterSHA256": "df9e19c1c92c03e116f9e78dfa5c6cde69b66816fa6f818fb890239d79cbf5cd",
+      "beforeBytes": 18750,
+      "afterBytes": 19193,
+      "scope": "B6 packaging metadata/pinned launcher/readme; original preserved in source history"
+    },
+    {
+      "path": "R1_Batch5/editor/app.mjs",
+      "beforeSHA256": "5e458cd2185e9453cb130d1c71bb930e3ae1ea738c91d42016463cd0f74b7cac",
+      "afterSHA256": "91222098598a24af459c1b74eca2074cf07c485cce4e194ed73686acc43ecb6a",
+      "beforeBytes": 8429,
+      "afterBytes": 8512,
+      "scope": "B6 optional subscriptions/no unnecessary pose clone"
+    },
+    {
+      "path": "R1_Batch5/editor/body-panel.mjs",
+      "beforeSHA256": "bf0a25d0104b69226859eee0a50e88a7fcd4b86f25d1c2e5de512e258b25fd1c",
+      "afterSHA256": "245c2c5439964eb532682aa74f809ee94fb109b13e9ecd7e217645f53c66b645",
+      "beforeBytes": 16514,
+      "afterBytes": 18275,
+      "scope": "B6 UI update optimization"
+    },
+    {
+      "path": "R1_Batch5/editor/controller.mjs",
+      "beforeSHA256": "418abceba3e741ee053ddf945778b7cc85c460ba68d033f9131da45fab6e3ab0",
+      "afterSHA256": "a4a441a8753b2cc814564261e17d97310930fb359e3d6da15cb4c8a701fc0b12",
+      "beforeBytes": 13449,
+      "afterBytes": 15113,
+      "scope": "B6 editor event and revision performance"
+    },
+    {
+      "path": "R1_Batch5/editor/inspector.mjs",
+      "beforeSHA256": "aec2e4b00476705a110281f58fb3647f0e2e0ea72ddbc04713f7ba15222471e8",
+      "afterSHA256": "8e2abc039a0726cf4732129c374e9c8251fe6097b458554e723505c5014ae81a",
+      "beforeBytes": 17937,
+      "afterBytes": 18592,
+      "scope": "B6 UI inspection/measurement updates"
+    },
+    {
+      "path": "R1_Batch5/editor/viewport.mjs",
+      "beforeSHA256": "dc52e94c000834fb3c04eea118cd2073e0c17abeddc46a52bd46aece4e372378",
+      "afterSHA256": "98fa03b35478e6c16d10c3920150fef3724d76d79081c80c37d87adc1abedf95",
+      "beforeBytes": 17916,
+      "afterBytes": 18321,
+      "scope": "B6 viewport render/preview resource optimization"
+    },
+    {
+      "path": "R1_Batch5/launch.mjs",
+      "beforeSHA256": "ec632e70aab0e3004b696a9ec1a7f7c1b22fae8aaa4161a542d0e1717e5d76e1",
+      "afterSHA256": "1f93fbda5601cbd3b52ce39327ca9087e00ee8214cd009061e6d8d3a82ceee2f",
+      "beforeBytes": 13534,
+      "afterBytes": 13564,
+      "scope": "B6 packaging metadata/pinned launcher/readme; original preserved in source history"
+    },
+    {
+      "path": "START_HERE_zh.md",
+      "beforeSHA256": "3fc1f4a3ff38a63b6096b21edd666130e3475d52a68af1bd5767c79452be1f17",
+      "afterSHA256": "26d28e2ed66e757fb332ca6b67b487e3cccc198e87f447513a51e94b5536f001",
+      "beforeBytes": 1922,
+      "afterBytes": 2387,
+      "scope": "B6 packaging metadata/pinned launcher/readme; original preserved in source history"
+    }
+  ],
+  "branchManifestHashes": {
+    "R1_Batch3/Runtime_Asset_Manifest.json": "9bb3d8979788e17a209955aab71a93c77845ced5963f794119cd095b269ebfb2",
+    "R1_Batch4/Batch4_Package_Manifest.json": "df9e19c1c92c03e116f9e78dfa5c6cde69b66816fa6f818fb890239d79cbf5cd"
+  },
+  "previousSourcesArchived": "R1_Batch6/source_history/B5",
+  "assetFilesUnchanged": true,
+  "allOriginalArtsUnchanged": true,
+  "publicCommercialReleaseCleared": false
+}

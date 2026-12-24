@@ -1,0 +1,4 @@
+"""no pale marks around the brows: skin next to a brow is never lighter than the cheek tone"""
+from skinmap8 import *
+for k in CROP:
+    z=np.load(f's8_{k}.npz');v=z['v'].astype(float);G=B5.grid(k,v,z['p'],S1[k]['sc']).reshape(-1,3);P=at(v);dbr=cKDTree(G).query(P*np.where(P[:,:1]<0,MR,[1,1,1]))[0];m=W5E&(v[:,0]>0);ec=(v[m].min(0)+v[m].max(0))/2;f=f'map8_{k}.png';im=cv2.imread(f);I=s2l(im.reshape(-1,3)[IXT].astype(np.float32)/255);sel=SKT&(np.abs(P[:,0])>12)&(np.abs(P[:,0])<42)&(P[:,2]<-22)&(P[:,2]>-66);base=np.median(I[sel],axis=0);l=(I@LV)/(base@LV);zone=Sm_(16,8,dbr)*Sm_(ec[2]+6,ec[2]+12,P[:,2])*SKT;lim=.97;over=np.maximum(l/lim,1.);g=1+(1/over-1)*zone;ch=I/np.maximum(l,1e-3)[:,None];t=(zone*Sm_(.80,1.0,l))[:,None]*.8;o=(I*(1-t)+(base*l[:,None])*t)*g[:,None];q=im.reshape(-1,3).copy();q[IXT]=(np.clip(l2s(o),0,1)*255).astype(np.uint8);cv2.imwrite(f,q.reshape(im.shape));print(k,'softened',int((g<.98).sum()))

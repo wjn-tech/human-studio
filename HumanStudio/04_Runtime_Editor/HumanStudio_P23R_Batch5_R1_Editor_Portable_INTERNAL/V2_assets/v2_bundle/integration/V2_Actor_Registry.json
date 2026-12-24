@@ -1,0 +1,707 @@
+{
+  "schema": "humanstudio.v2.actor-registry.v1",
+  "sourceSHA256": "42c41aa6a0e8764a81ad337bf5c48dbfeb84660baf5c25b74e865d021ea18b34",
+  "actors": [
+    {
+      "id": "v2.head",
+      "objectName": "Head Canonical V2 | candidate | source-first",
+      "role": "canonical-head",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.head/mesh_spec.json"
+    },
+    {
+      "id": "v2.neck",
+      "objectName": "HS_V2_Neck | collar bridge",
+      "role": "neck-connector",
+      "type": "neck-interface",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.neck/mesh_spec.json"
+    },
+    {
+      "id": "v2.brow.l",
+      "objectName": "Brow_L | source eyebrow relief (not canonical skin)",
+      "role": "separate-eyebrow-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.brow.l/mesh_spec.json"
+    },
+    {
+      "id": "v2.brow.r",
+      "objectName": "Brow_R | source eyebrow relief (not canonical skin)",
+      "role": "separate-eyebrow-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.brow.r/mesh_spec.json"
+    },
+    {
+      "id": "v2.eye.l",
+      "objectName": "HS_V2_Eye_L | independent globe",
+      "role": "independent-globe",
+      "type": "eye",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.028866451233625412
+        ],
+        [
+          0.0,
+          0.9787585735321045,
+          -0.20501621067523956,
+          -0.056900784373283386
+        ],
+        [
+          0.0,
+          0.20501621067523956,
+          0.9787585735321045,
+          1.6002534627914429
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.eye.l/mesh_spec.json"
+    },
+    {
+      "id": "v2.eye.r",
+      "objectName": "HS_V2_Eye_R | independent globe",
+      "role": "independent-globe",
+      "type": "eye",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.029253186658024788
+        ],
+        [
+          0.0,
+          0.978289783000946,
+          -0.20724166929721832,
+          -0.05690288916230202
+        ],
+        [
+          0.0,
+          0.20724166929721832,
+          0.978289783000946,
+          1.600272297859192
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.eye.r/mesh_spec.json"
+    },
+    {
+      "id": "v2.lid.l",
+      "objectName": "HS_V2_LidInner_L | contact lining",
+      "role": "independent-lid-lining",
+      "type": "eye",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lid.l/mesh_spec.json"
+    },
+    {
+      "id": "v2.lid.r",
+      "objectName": "HS_V2_LidInner_R | contact lining",
+      "role": "independent-lid-lining",
+      "type": "eye",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lid.r/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.teeth.upper",
+      "objectName": "V2 | Upper dental arch | fixed",
+      "role": "dental-upper",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.teeth.upper/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.teeth.lower",
+      "objectName": "V2 | Lower dental arch | hinge",
+      "role": "dental-lower",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.teeth.lower/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.tongue",
+      "objectName": "V2 | Tongue | hinge",
+      "role": "tongue",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.tongue/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.lining",
+      "objectName": "V2 | inner lips and oral vestibule",
+      "role": "oral-lining",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.lining/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.gingiva.upper",
+      "objectName": "V2 | Gingiva upper",
+      "role": "gingiva-upper",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.gingiva.upper/mesh_spec.json"
+    },
+    {
+      "id": "v2.oral.gingiva.lower",
+      "objectName": "V2 | Gingiva lower",
+      "role": "gingiva-lower",
+      "type": "oral",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.oral.gingiva.lower/mesh_spec.json"
+    },
+    {
+      "id": "v2.nasal.l",
+      "objectName": "V2 | Nasal vestibule L",
+      "role": "nasal-vestibule",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.nasal.l/mesh_spec.json"
+    },
+    {
+      "id": "v2.nasal.r",
+      "objectName": "V2 | Nasal vestibule R",
+      "role": "nasal-vestibule",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.nasal.r/mesh_spec.json"
+    },
+    {
+      "id": "v2.lash.l.upper",
+      "objectName": "Eye_L upper | source lash relief (review)",
+      "role": "separate-eyelash-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lash.l.upper/mesh_spec.json"
+    },
+    {
+      "id": "v2.lash.l.lower",
+      "objectName": "Eye_L lower | source lash relief (review)",
+      "role": "separate-eyelash-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lash.l.lower/mesh_spec.json"
+    },
+    {
+      "id": "v2.lash.r.upper",
+      "objectName": "Eye_R upper | source lash relief (review)",
+      "role": "separate-eyelash-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lash.r.upper/mesh_spec.json"
+    },
+    {
+      "id": "v2.lash.r.lower",
+      "objectName": "Eye_R lower | source lash relief (review)",
+      "role": "separate-eyelash-relief",
+      "type": "head",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "meshSpecPath": "meshes/v2.lash.r.lower/mesh_spec.json"
+    },
+    {
+      "id": "v2.jaw.reference",
+      "objectName": "V2 | jaw reference (not bound)",
+      "role": "jaw-reference",
+      "type": "landmark",
+      "matrixWorldRest": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.01600000075995922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5520000457763672
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  ],
+  "bodyExcludedOriginalR1Used": true,
+  "bodyTopologySignature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+  "bodyBitwiseChecks": {
+    "mesh.positions": true,
+    "mesh.faceCounts": true,
+    "mesh.cornerIndices": true,
+    "mesh.uv": true
+  },
+  "licenses": "All assets internal-only, existing project sources. No source-derived texture included."
+}

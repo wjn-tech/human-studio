@@ -1,0 +1,15 @@
+{
+  "baselineUnchangedFiles": 1005,
+  "modifiedCopyFiles": [
+    "START_HERE_zh.md",
+    "PORTABLE_FILE_MANIFEST.json",
+    "R1_Batch5/launch.mjs",
+    "R1_Batch5/editor/app.mjs",
+    "R1_Batch5/editor/viewport.mjs",
+    "R1_Batch5/editor/export-current.mjs",
+    "R1_Batch5/editor/index.html",
+    "R1_Batch5/editor/controller.mjs"
+  ],
+  "removedOrRenamedCopyFiles": [],
+  "bodySourceUntouched": true
+}

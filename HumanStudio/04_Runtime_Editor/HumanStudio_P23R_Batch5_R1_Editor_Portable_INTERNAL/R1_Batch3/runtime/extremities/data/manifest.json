@@ -1,0 +1,1114 @@
+{
+  "format": "humanstudio.extremity.fields/1",
+  "count": 43642,
+  "sourceCanonicalSHA256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+  "sourcePositionsF64SHA256": "f5ac896e7e0372f379b63638da3a712aafd3bbed911b75f7a6bf49791548d05f",
+  "sourceNailsSHA256": "07e89a0013b2821d4ad867bd7afe3718c9db71232199b5bd0bb7c3119c45b976",
+  "sourceModules": {
+    "deformation.batch3_arm": "fc21a548f62c5bc6fa70c6c3ed139139be3efe52887850629d45d92c55904581",
+    "deformation.batch3_leg": "59c2e59475656d31e845e647b16b5f162e19f6c988ef3fa5c7cef1e4eaf6c996",
+    "deformation.batch4_hand": "5903ecc8f9c4c1c231af7785cbf5eccbadc0a616f9f41b1a44d0fa0a4e4b60af",
+    "deformation.batch4_foot": "ee17263a25dfabfcbe40a544117f163284982c871a094521e2933448b0613fc9",
+    "deformation.batch5_hand": "b1436159e419644559941700376d25874d3b8b10b0880c2974c6108450d71505",
+    "deformation.batch5_foot": "ed1e6e4f625424269ff19c7f901c9f4b236e2be86e9154665b57c545a4052704",
+    "deformation.batch5_joint": "8888291843293760d6868603df11b4f3199a54427a95ee215314671371e107aa"
+  },
+  "fieldGroups": {
+    "B3": {
+      "upper_arm_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_upper_arm_length.idx.u32",
+          "count": 7623,
+          "dtype": "<u4",
+          "sha256": "d08548115fb074005c23b6caa873be10eae10090ad7e662780b1dfda224fee61",
+          "bytes": 30492
+        },
+        "values": {
+          "path": "data/B3_upper_arm_length.val.f64",
+          "count": 7623,
+          "dtype": "<f8",
+          "sha256": "9a65d5998c47d2005423ec1720b5cd6e70370d96a20f3c87d52ad2a0e086d24b",
+          "bytes": 60984
+        }
+      },
+      "forearm_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_forearm_length.idx.u32",
+          "count": 6435,
+          "dtype": "<u4",
+          "sha256": "9eeae38fb8c53cedaad63d0ec645cf18787526fc043e6573b81d3f90bc9c6678",
+          "bytes": 25740
+        },
+        "values": {
+          "path": "data/B3_forearm_length.val.f64",
+          "count": 6435,
+          "dtype": "<f8",
+          "sha256": "8039eec1025d6f031b35e4f8f06e9e24a313dd70ed91443478fec797869e366c",
+          "bytes": 51480
+        }
+      },
+      "elbow_contour": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_elbow_contour.idx.u32",
+          "count": 1392,
+          "dtype": "<u4",
+          "sha256": "1b4fa4edd9838247c2c6cc6b333773f0f8117da240c9ed176cbea2b19e7ada64",
+          "bytes": 5568
+        },
+        "values": {
+          "path": "data/B3_elbow_contour.val.f64",
+          "count": 1392,
+          "dtype": "<f8",
+          "sha256": "9a2bd87672819135a6efa9489876c5ba8a27522000c8ac6119e48d77737368ef",
+          "bytes": 11136
+        }
+      },
+      "thigh_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_thigh_length.idx.u32",
+          "count": 17720,
+          "dtype": "<u4",
+          "sha256": "5c7508c44f01d3b2a31e8d036bd0a4ddf85b65e207e20048d12e0b36bf3994ef",
+          "bytes": 70880
+        },
+        "values": {
+          "path": "data/B3_thigh_length.val.f64",
+          "count": 17720,
+          "dtype": "<f8",
+          "sha256": "4849debc42ecbde33fca5f80dcb177f7518cac8f71009303e995065a356f7d35",
+          "bytes": 141760
+        }
+      },
+      "calf_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_calf_length.idx.u32",
+          "count": 21768,
+          "dtype": "<u4",
+          "sha256": "a9da8bc723a354f9443fe6d4e87e852d88b633d1a89a362e1e6882b5d3dc2d29",
+          "bytes": 87072
+        },
+        "values": {
+          "path": "data/B3_calf_length.val.f64",
+          "count": 21768,
+          "dtype": "<f8",
+          "sha256": "9ba1a5d9b5de17b5f0657c3dcdf319832724c63b3603c18ae76043e0fb925a0c",
+          "bytes": 174144
+        }
+      },
+      "knee_contour": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B3_knee_contour.idx.u32",
+          "count": 2593,
+          "dtype": "<u4",
+          "sha256": "73670013c998e8c1425ad0b8c006aff8b615997c88e71c37fb366886eb28d9d5",
+          "bytes": 10372
+        },
+        "values": {
+          "path": "data/B3_knee_contour.val.f64",
+          "count": 2593,
+          "dtype": "<f8",
+          "sha256": "4e53b8696ba6956ef0c4057645b68ee64bf4e5050279b9426f3528beed30f593",
+          "bytes": 20744
+        }
+      }
+    },
+    "B4": {
+      "palm_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_palm_length.idx.u32",
+          "count": 5127,
+          "dtype": "<u4",
+          "sha256": "abb3ab4d96bf8ce524893821e3111f8e33b5dad51e741aa7fca250006f25716c",
+          "bytes": 20508
+        },
+        "values": {
+          "path": "data/B4_palm_length.val.f64",
+          "count": 5127,
+          "dtype": "<f8",
+          "sha256": "68a7a5844ae5821534b1c3726a9bfee1e62b2f372e525c33ba18e76d9e165122",
+          "bytes": 41016
+        }
+      },
+      "palm_width": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_palm_width.idx.u32",
+          "count": 5127,
+          "dtype": "<u4",
+          "sha256": "c806d2b8160d51e1a9bff061f271078a18eae1cc05f23077298f7f5a2ce21147",
+          "bytes": 20508
+        },
+        "values": {
+          "path": "data/B4_palm_width.val.f64",
+          "count": 5127,
+          "dtype": "<f8",
+          "sha256": "b9c4ad507cc6087055acd0fe3dd143d3bcd53b9a84b5ee060cddf260cc5e59ce",
+          "bytes": 41016
+        }
+      },
+      "finger_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_finger_length.idx.u32",
+          "count": 3858,
+          "dtype": "<u4",
+          "sha256": "68ef8d45ef91999633475a725e4b3a45ddfb4bc17ae02067b62e89b64532431c",
+          "bytes": 15432
+        },
+        "values": {
+          "path": "data/B4_finger_length.val.f64",
+          "count": 3858,
+          "dtype": "<f8",
+          "sha256": "72f391ecb1605b08ac7b268040d6ac2ef5da65d1c473a28a7f807c1412c1c8e9",
+          "bytes": 30864
+        }
+      },
+      "finger_fan": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_finger_fan.idx.u32",
+          "count": 2881,
+          "dtype": "<u4",
+          "sha256": "e9bad9b2ce0e471f429a1a4e7506656850f83176f2a0b0054bb3f10a9811444e",
+          "bytes": 11524
+        },
+        "values": {
+          "path": "data/B4_finger_fan.val.f64",
+          "count": 2881,
+          "dtype": "<f8",
+          "sha256": "b853c6e68fe03520f65056f8d490db951fb1af969b05c957a7a4aa3345b8b6ad",
+          "bytes": 23048
+        }
+      },
+      "foot_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_foot_length.idx.u32",
+          "count": 21018,
+          "dtype": "<u4",
+          "sha256": "6c3f7f6343baf5f4ab0581dae45fddd590fcf93492887748e119df6be3597a60",
+          "bytes": 84072
+        },
+        "values": {
+          "path": "data/B4_foot_length.val.f64",
+          "count": 21018,
+          "dtype": "<f8",
+          "sha256": "b68927c7fee1b1a40e87aee457bcd2bfab6ad62acc9c1f938c42e2d57718e93e",
+          "bytes": 168144
+        }
+      },
+      "forefoot_width": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_forefoot_width.idx.u32",
+          "count": 19956,
+          "dtype": "<u4",
+          "sha256": "e671eea3fa13695f8b0f762ab7d2498d78a01bd56248d2f921ccb7b29e3a0b7b",
+          "bytes": 79824
+        },
+        "values": {
+          "path": "data/B4_forefoot_width.val.f64",
+          "count": 19956,
+          "dtype": "<f8",
+          "sha256": "c92ba5c3193f17831456b954feedc460e4d929f8fcd4b495d459056e9327fe14",
+          "bytes": 159648
+        }
+      },
+      "arch_height": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_arch_height.idx.u32",
+          "count": 994,
+          "dtype": "<u4",
+          "sha256": "c1dbd6d9ca1b2c2b1342231d512673518cd4e249a9c0c87f60e817b4b1ddbcb5",
+          "bytes": 3976
+        },
+        "values": {
+          "path": "data/B4_arch_height.val.f64",
+          "count": 994,
+          "dtype": "<f8",
+          "sha256": "52e32e19fb5a19b4e2260536a25b1fe97d120878934de011980b26e657c62d5d",
+          "bytes": 7952
+        }
+      },
+      "toe_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B4_toe_length.idx.u32",
+          "count": 18195,
+          "dtype": "<u4",
+          "sha256": "4948d764b271e770a09ec26b8b900bd2e6d12a9806a7177803a1fe1eb7ed565f",
+          "bytes": 72780
+        },
+        "values": {
+          "path": "data/B4_toe_length.val.f64",
+          "count": 18195,
+          "dtype": "<f8",
+          "sha256": "628a8d9b5b2c18a767dbc5d8a9d50ed84a42fefb09d5b4edc4cdb8cbeda6fc60",
+          "bytes": 145560
+        }
+      }
+    },
+    "B5_hand": {
+      "thumb_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_thumb_length.idx.u32",
+          "count": 830,
+          "dtype": "<u4",
+          "sha256": "2301889fe9c639abe94b19c72a47ba4a34f260442379cb00077f4176acdffb8f",
+          "bytes": 3320
+        },
+        "values": {
+          "path": "data/B5_hand_thumb_length.val.f64",
+          "count": 830,
+          "dtype": "<f8",
+          "sha256": "6490197d317a1844e9bf91686a5ea65cab1869efa0048c6d00b3cd785741dd58",
+          "bytes": 6640
+        }
+      },
+      "thumb_girth": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_thumb_girth.idx.u32",
+          "count": 642,
+          "dtype": "<u4",
+          "sha256": "7b47f3c31ff4b5a14a000783e0f24ba5c3be4bb383b6b988ed32ce3e80b605f6",
+          "bytes": 2568
+        },
+        "values": {
+          "path": "data/B5_hand_thumb_girth.val.f64",
+          "count": 642,
+          "dtype": "<f8",
+          "sha256": "6e42ce84a0ec7318931fed920bebafc3ef60e4778893a56342564c628743a3e1",
+          "bytes": 5136
+        }
+      },
+      "index_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_index_length.idx.u32",
+          "count": 456,
+          "dtype": "<u4",
+          "sha256": "6ff599dff83660c565711f6f8343deb255e7c3439f56cd2fece0a0ce58a42fe7",
+          "bytes": 1824
+        },
+        "values": {
+          "path": "data/B5_hand_index_length.val.f64",
+          "count": 456,
+          "dtype": "<f8",
+          "sha256": "62330e3e25c4d3267a9493138e28a3fbab2b90b8fa01103fb330e1ccfd0c3581",
+          "bytes": 3648
+        }
+      },
+      "index_girth": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_index_girth.idx.u32",
+          "count": 630,
+          "dtype": "<u4",
+          "sha256": "3c495e27c253417570605f09547e019caea30d50863922d5a0a1d3a6527382cb",
+          "bytes": 2520
+        },
+        "values": {
+          "path": "data/B5_hand_index_girth.val.f64",
+          "count": 630,
+          "dtype": "<f8",
+          "sha256": "d4384beb0be3834d560d01cde4557356a5112458508f6a8d55dee24b52d2289d",
+          "bytes": 5040
+        }
+      },
+      "middle_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_middle_length.idx.u32",
+          "count": 701,
+          "dtype": "<u4",
+          "sha256": "2921cc5fae049d6e4880789c35a7d52a91d8f12e0c39d5b583462de7a80102cb",
+          "bytes": 2804
+        },
+        "values": {
+          "path": "data/B5_hand_middle_length.val.f64",
+          "count": 701,
+          "dtype": "<f8",
+          "sha256": "cc3adebb20c9dd7f8d45346a9b2929ec86f2e141075a1dfb44de35e2d8e2ed52",
+          "bytes": 5608
+        }
+      },
+      "middle_girth": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_middle_girth.idx.u32",
+          "count": 972,
+          "dtype": "<u4",
+          "sha256": "f34112d944bf615fe66b299bab948cdd912cdfdedbeaebeabf4f5e02729b0354",
+          "bytes": 3888
+        },
+        "values": {
+          "path": "data/B5_hand_middle_girth.val.f64",
+          "count": 972,
+          "dtype": "<f8",
+          "sha256": "d071f988b1dbf55bdff40c5f5525562e31efc397bcb83b31a474f3784fc13ddb",
+          "bytes": 7776
+        }
+      },
+      "ring_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_ring_length.idx.u32",
+          "count": 592,
+          "dtype": "<u4",
+          "sha256": "aba2361033e1b82b6ec1e81d0fdff5073c21e4c456537e004bf9c86174cc289b",
+          "bytes": 2368
+        },
+        "values": {
+          "path": "data/B5_hand_ring_length.val.f64",
+          "count": 592,
+          "dtype": "<f8",
+          "sha256": "e6612707f53e774b4ae415eb4a07ff4c98a506f8c157d85723b84f1fccff0d1a",
+          "bytes": 4736
+        }
+      },
+      "ring_girth": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_ring_girth.idx.u32",
+          "count": 790,
+          "dtype": "<u4",
+          "sha256": "9aa8966822cbad0eb4bc57ddb34488904c61975fd5f5d4c4328a7c37806b6764",
+          "bytes": 3160
+        },
+        "values": {
+          "path": "data/B5_hand_ring_girth.val.f64",
+          "count": 790,
+          "dtype": "<f8",
+          "sha256": "babc66d74dd717ef0e82aabb242c5676e751f779bc16e1349aac4eae2faa7950",
+          "bytes": 6320
+        }
+      },
+      "pinky_length": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_pinky_length.idx.u32",
+          "count": 320,
+          "dtype": "<u4",
+          "sha256": "aac99e43e4ecb3db00e6f2502a0f6f00941851c2bf0e3523d93b69fe6eacd3c4",
+          "bytes": 1280
+        },
+        "values": {
+          "path": "data/B5_hand_pinky_length.val.f64",
+          "count": 320,
+          "dtype": "<f8",
+          "sha256": "7228cb46686da8a19673d0124c0d293c2d85f468c6a734fe2df30d521cca0bca",
+          "bytes": 2560
+        }
+      },
+      "pinky_girth": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_hand_pinky_girth.idx.u32",
+          "count": 384,
+          "dtype": "<u4",
+          "sha256": "39eb0d6a9466d113d32c140bbd422197f9b95ffd03a802d0e07666cda9e978a6",
+          "bytes": 1536
+        },
+        "values": {
+          "path": "data/B5_hand_pinky_girth.val.f64",
+          "count": 384,
+          "dtype": "<f8",
+          "sha256": "b04529e21c1fd592c7ac3aa1831d9d0e08c914f8be6e6ac2d1ec3a6cb02225bc",
+          "bytes": 3072
+        }
+      }
+    },
+    "B5_toe": {
+      "hallux_l": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_hallux_l.idx.u32",
+          "count": 2340,
+          "dtype": "<u4",
+          "sha256": "848efae91f611d0ce3eb4f98a7c828a8434c54cd8d182699190e88234bdfb148",
+          "bytes": 9360
+        },
+        "values": {
+          "path": "data/B5_toe_hallux_l.val.f64",
+          "count": 2340,
+          "dtype": "<f8",
+          "sha256": "b6972d571c90b422d3668246388624e827e979f9a10ea07e4f86f7114a5b28e6",
+          "bytes": 18720
+        }
+      },
+      "second_l": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_second_l.idx.u32",
+          "count": 2942,
+          "dtype": "<u4",
+          "sha256": "bb74622142a3976d05e465bb766f3c1f550e83929ad8fe799a269852581689ec",
+          "bytes": 11768
+        },
+        "values": {
+          "path": "data/B5_toe_second_l.val.f64",
+          "count": 2942,
+          "dtype": "<f8",
+          "sha256": "b68af55f71fbbe134a1ac676111a817772ff703769218dfc0046b86bf3979bad",
+          "bytes": 23536
+        }
+      },
+      "third_l": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_third_l.idx.u32",
+          "count": 2812,
+          "dtype": "<u4",
+          "sha256": "bd6771b1ffd21949423280340d5687b25cc8fa7c9f3c157cee3bd8225cb4edbf",
+          "bytes": 11248
+        },
+        "values": {
+          "path": "data/B5_toe_third_l.val.f64",
+          "count": 2812,
+          "dtype": "<f8",
+          "sha256": "046903be6d84351f827435f88a7daf8aa82849f729eea296f00be1093032c55c",
+          "bytes": 22496
+        }
+      },
+      "fourth_l": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_fourth_l.idx.u32",
+          "count": 2390,
+          "dtype": "<u4",
+          "sha256": "8c3a3847ea3b1821ffdc9501281b9857a0a0a27ee56476b6bf12ed14e2073d82",
+          "bytes": 9560
+        },
+        "values": {
+          "path": "data/B5_toe_fourth_l.val.f64",
+          "count": 2390,
+          "dtype": "<f8",
+          "sha256": "590ec563a634668378cc5cb3345fda4b17cbaf143b3fbce90039ddea4ea330b8",
+          "bytes": 19120
+        }
+      },
+      "fifth_l": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_fifth_l.idx.u32",
+          "count": 1759,
+          "dtype": "<u4",
+          "sha256": "b6f11ce67521253b4f47e6d4e54b17a6b2d663c28a2894213ee9d6b4a34ad301",
+          "bytes": 7036
+        },
+        "values": {
+          "path": "data/B5_toe_fifth_l.val.f64",
+          "count": 1759,
+          "dtype": "<f8",
+          "sha256": "5e419daa246355dba6d12eeac6fa55fa36529813771133e3c78b4a39afdbe5f6",
+          "bytes": 14072
+        }
+      },
+      "hallux_r": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_hallux_r.idx.u32",
+          "count": 2285,
+          "dtype": "<u4",
+          "sha256": "f50017d3e6bb0b074a772698789e7ff0e54f36f853da4f56087bea067ba016a7",
+          "bytes": 9140
+        },
+        "values": {
+          "path": "data/B5_toe_hallux_r.val.f64",
+          "count": 2285,
+          "dtype": "<f8",
+          "sha256": "5893ef77b17771c597c6daf8d00c87a17e19389cad712898fba881d880e14a30",
+          "bytes": 18280
+        }
+      },
+      "second_r": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_second_r.idx.u32",
+          "count": 2936,
+          "dtype": "<u4",
+          "sha256": "8e8730d1944938de987286f0639683d10221989036655ba34c24f87c735355e8",
+          "bytes": 11744
+        },
+        "values": {
+          "path": "data/B5_toe_second_r.val.f64",
+          "count": 2936,
+          "dtype": "<f8",
+          "sha256": "f8a0147b86820f1f26188a3340ee6205f4738a2a8f0ec0dd6c783b228e497814",
+          "bytes": 23488
+        }
+      },
+      "third_r": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_third_r.idx.u32",
+          "count": 2630,
+          "dtype": "<u4",
+          "sha256": "8ba5b17c3bc7601c3cb243d2fa03b38303cde0b984b5935798ecbefdf188cde3",
+          "bytes": 10520
+        },
+        "values": {
+          "path": "data/B5_toe_third_r.val.f64",
+          "count": 2630,
+          "dtype": "<f8",
+          "sha256": "4c922d2ac2b0b1da7d6c24afc781796f0bfcbfb6eb0a41909fbc181ed84b3315",
+          "bytes": 21040
+        }
+      },
+      "fourth_r": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_fourth_r.idx.u32",
+          "count": 2166,
+          "dtype": "<u4",
+          "sha256": "8d467cad4facb07f650ac719f1f02d13f9a7d41556430d1a5dd96a868ee6a608",
+          "bytes": 8664
+        },
+        "values": {
+          "path": "data/B5_toe_fourth_r.val.f64",
+          "count": 2166,
+          "dtype": "<f8",
+          "sha256": "f445c24965c1c6b16a3d0bab9eb609356ac39844fc3870dced73d0f4ac6e31df",
+          "bytes": 17328
+        }
+      },
+      "fifth_r": {
+        "length": 43642,
+        "indices": {
+          "path": "data/B5_toe_fifth_r.idx.u32",
+          "count": 1631,
+          "dtype": "<u4",
+          "sha256": "6dd6cdfb7ca8e6cb1359b8c5c18f74ece4bddd5c2a9dbe90bf2da2db6e389372",
+          "bytes": 6524
+        },
+        "values": {
+          "path": "data/B5_toe_fifth_r.val.f64",
+          "count": 1631,
+          "dtype": "<f8",
+          "sha256": "7b0b302da2d6a07e4f3d34978168a959f0927f75da37b62c3f6b56109b504206",
+          "bytes": 13048
+        }
+      }
+    },
+    "B5_joint": {
+      "elbow_profile": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_joint_elbow_profile.idx.u32",
+          "count": 245,
+          "dtype": "<u4",
+          "sha256": "3d6e723911e52bca8f44cab8c9dc3c4048d7688cf45804bec39e10d940dccdd5",
+          "bytes": 980
+        },
+        "values": {
+          "path": "data/B5_joint_elbow_profile.val.f64",
+          "count": 245,
+          "dtype": "<f8",
+          "sha256": "0cb0fd7544f14927edc2b3cfe7acc79e7932dafed11d81a0d761041cb6c48b08",
+          "bytes": 1960
+        }
+      },
+      "knee_profile": {
+        "length": 130926,
+        "indices": {
+          "path": "data/B5_joint_knee_profile.idx.u32",
+          "count": 342,
+          "dtype": "<u4",
+          "sha256": "95a63265b4223f52d1fd7e12297f0876733bfefcf900721e1bd03711f03b7fb7",
+          "bytes": 1368
+        },
+        "values": {
+          "path": "data/B5_joint_knee_profile.val.f64",
+          "count": 342,
+          "dtype": "<f8",
+          "sha256": "9d501abe9670b84c5454178b352a8b3fe0d555ce5ca089cc53b94e1be228bcce",
+          "bytes": 2736
+        }
+      }
+    }
+  },
+  "headZ": {
+    "thigh_length": 0.026,
+    "calf_length": 0.023
+  },
+  "nails": {
+    "HandNailPlate_L_01": {
+      "tri": {
+        "path": "data/HandNailPlate_L_01_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "013e07a968122f8df228e02f97513c9e56ea0ec566152706166b11a6581932b6",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_L_01_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "f42085e4f4065cae733ffeb5b76293992f3ae1c233aab2026d7135ee5fc8b268",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_L_01_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "caf9e9777c849d44d4861c6f56dd8d7dee9719e6ae08ee90a84d07b961e79a3b",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_L_02": {
+      "tri": {
+        "path": "data/HandNailPlate_L_02_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "0c46da165a21d6661e6ac41da3867cb6898644d476c73dcb5be6ca452114e15e",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_L_02_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "1663aada3da3bc6e4adfb704caae1819704732afeb783161d045ebe0ba11c705",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_L_02_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "2565070f383b0879b95af719a8ed8df16c10470ff7c8a3d669b919a442ca898d",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_L_03": {
+      "tri": {
+        "path": "data/HandNailPlate_L_03_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "cf120d3436706ceb888aa8fa27cbec4f0b7e7fda787bdba17c0cdc217712e774",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_L_03_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "8f6ec31ff772b83145078d93cac95dd16d85d2c81e96da04f2aa692ff2a9c3e7",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_L_03_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "a39fb5770b73382c6935c0c821e6d795e692d1e72fb89bfe9bf06b3d085ec819",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_L_04": {
+      "tri": {
+        "path": "data/HandNailPlate_L_04_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "450cfcda0ae5c15ec4621c883bc8aab367fc93bd3dcefa6d069762e4d89d40b4",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_L_04_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "702136aaa874563c7042952017294de20d4d27a9fbc6de63cfe7c219c2b4b299",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_L_04_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "fb33b7c1ec1d79b48f561d42a76e92e1d6ae85f03eba3d395883506e1b1d9f76",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_L_05": {
+      "tri": {
+        "path": "data/HandNailPlate_L_05_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "88ec12f1d0e70eadb518e07a785ce3df1bf999ec0fbd58f78a35aaa70673b593",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_L_05_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "6bedc8188ab9bd15e8ada228b77079a536871bf9f011379f5580556333bc3f60",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_L_05_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "df4e1836ca854945fe907fc925cc437fcbdafe66ba2bb363abf949a6741ac67e",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_R_01": {
+      "tri": {
+        "path": "data/HandNailPlate_R_01_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "23fda004763eead3a6b92eb1787e42465f0113868abac1e5f80c4547ec8bdcdf",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_R_01_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "3f88176d1b3bfe9f3223293d20cec96c17b3e38c230293b600a1c3cfc6deae5a",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_R_01_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "daf185f3aef1dd9c3f30819f89c62e6f316875998ab1065b0a4c9b146c80e487",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_R_02": {
+      "tri": {
+        "path": "data/HandNailPlate_R_02_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "3ef974217a776e3501f8b567e059354177f79b5b48983b81694cae031329de59",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_R_02_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "0e169347a4264a3efa04a52e8dab683c0fb043cce7bb89565375cf6da15d99f8",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_R_02_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "9b2d61c9b9cbceb9d4b9926b3ae8e7cfb9dc9b9e86baa6aa85ae48e6f05ac56e",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_R_03": {
+      "tri": {
+        "path": "data/HandNailPlate_R_03_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "60412a6bb4d86cd996fbea9e8205ca8cae2e7858cc1f370868807cf31495654a",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_R_03_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "8a0f98d89bcf213b15bed13b1b80d5a03dc8d83375d80c3e6f9380fbb0338722",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_R_03_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "9473e4c9ec4bfc464713b0907856a6f2a9178ab9b77c93e2247e112f70fa7eb1",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_R_04": {
+      "tri": {
+        "path": "data/HandNailPlate_R_04_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "217b9ae38a8d6e68bee09127cfc9c25b8296ca8ab0f52be6dcc129a4b546bb26",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_R_04_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "6b8d30c8b34798b402fd69396d84c6e6ff9e525791e0b7f066c933f5878a20fb",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_R_04_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "e72356f8970f3a80048e9b7da15901ebeafa0c436910c9e6e524e26f569a9426",
+        "bytes": 20784
+      }
+    },
+    "HandNailPlate_R_05": {
+      "tri": {
+        "path": "data/HandNailPlate_R_05_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "12b2204ba0b671dc57117b1da454b0f082d05cc4ffbcb9231ec459e7eb928127",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/HandNailPlate_R_05_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "4cd81233f1977b2b281149fe7a655773389c8fe20f13610102ce2850b0a3aef6",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/HandNailPlate_R_05_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "3f6ea7d0ce94c0eaaf60fb183958b392fb524e4993fd915e35cd18bc1e5b8946",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_L_01": {
+      "tri": {
+        "path": "data/NailPlate_L_01_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "2c6e9ce46439bc2efae6d37f35c5cad56bb1499afe3e909a7d0c63bb1161419c",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_L_01_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "fc8e8156dd28da67725fb2c5d6a7cc063c012a2b8abe9a9be64949f8a9978a1e",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_L_01_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "94c07ad8ecf6a82cc446f5191dd54d0609de1dfccbaf21c87bb28dbb8f65e36c",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_L_02": {
+      "tri": {
+        "path": "data/NailPlate_L_02_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "a72fb4bb4cd2596d378ed515b812813e0420103cff08d18a90bf6147807fe5ab",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_L_02_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "aeb7b72be3c9a2a19b71fc0ccfa9e54f1b92cb15791d60e123bb4967617548e0",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_L_02_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "1c5fe8c8bed07c53cfdc37ff42b861dd7dc43c9a243a63ae92c55128eb6d4133",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_L_03": {
+      "tri": {
+        "path": "data/NailPlate_L_03_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "bf0031bf05f13f55d44b79b5f8e9d7389174a5d0a2810cc6863074501694cac9",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_L_03_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "bc29bc9e6d112106029bea192158d7b430d9a6e8f29e847f17e8d2241e27d3a8",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_L_03_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "48409c2f7163da5e46e16ed3b13482bda41bc699fc8c6212f0cdbce12f2c636f",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_L_04": {
+      "tri": {
+        "path": "data/NailPlate_L_04_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "66f8d757b41a279827bbee6c02686325ab43c9aa272754f174e6e59b3f52e96d",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_L_04_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "5b4a77f60c38d62ad2a1633434475f53a5504dfa3b3ef1802757df3afa771810",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_L_04_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "0325e9b72826af721a8c35c1f205407717ebeda040b4621f29dc70f50392a173",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_L_05": {
+      "tri": {
+        "path": "data/NailPlate_L_05_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "4992611305af631b263084a26730f6a2cab12a3c0a89f8727cf40f73734f4e5b",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_L_05_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "d2d05b89a8958be492099a21e16d82e9deb0cf3ff41d1e64b08bd136de22dae6",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_L_05_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "20ff59e8deefd8d5ddc8655d74bd110f795f2103198594b681dc49a678fe046b",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_R_01": {
+      "tri": {
+        "path": "data/NailPlate_R_01_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "12f95bfc87c696144b20a7df5bdf1a4c5adc63b008bebf605e0cff6d8d16ed08",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_R_01_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "e8047e3dd775d7c4c2ee023428461cbac35d92a06d8cb12dc95771eacb3bd767",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_R_01_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "41baa6b1cee0bcaf0d06212b8fdfb169229e0fe677ced60e3881a7d93ef82eb5",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_R_02": {
+      "tri": {
+        "path": "data/NailPlate_R_02_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "ff69b9379599c10af65fca122058cf752dd1716dde28cf28f46c0feaf8c88b97",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_R_02_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "b3ee8776d3d660279c499dda0a8b423a91778773aff9b3345b5005823fdf18b2",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_R_02_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "a7bf30693482a44d2254b9609005e4df8fa64bae053e40ff6363c16c90833277",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_R_03": {
+      "tri": {
+        "path": "data/NailPlate_R_03_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "0213f9b34a3ad82ab9a048eb64ae847a4a1307545bfa5b18a90925e725a0a6a7",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_R_03_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "c4a65d62aed6974d93274b83557db13273b280800d2b09e219d6abacf31d2ce7",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_R_03_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "3cb4a0f294d67ba21b00e87520fb1c869ab9831d90f52932c81133fe419eb298",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_R_04": {
+      "tri": {
+        "path": "data/NailPlate_R_04_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "4cf9c0c04d1db76c6450a978afbf1850026f5ab87fe7dd7693ee0f20b2ac9d62",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_R_04_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "2dd9aebb330355ad01aa480fbe32faa45e7e808c28afa557e08ada5ea9aca8d3",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_R_04_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "8c93c138e0a7bb1dbb1968176ab093094512316366975122ebc48cb417d77d3f",
+        "bytes": 20784
+      }
+    },
+    "NailPlate_R_05": {
+      "tri": {
+        "path": "data/NailPlate_R_05_tri.u32",
+        "count": 2598,
+        "dtype": "<u4",
+        "sha256": "af3d1a5dba69eba21f4421eaf74990cd75fe1342983da0b4229af6552eda38e2",
+        "bytes": 10392
+      },
+      "bary": {
+        "path": "data/NailPlate_R_05_bary.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "be23c2c7125c3e20408253b5618ed922e06bae8dbce33c2051ae95aca1388707",
+        "bytes": 20784
+      },
+      "rest": {
+        "path": "data/NailPlate_R_05_rest.f64",
+        "count": 2598,
+        "dtype": "<f8",
+        "sha256": "11b4d50287abf103741d60f27eacc3a0460098fcc4cc0f9ad92e69e75ed5dbe3",
+        "bytes": 20784
+      }
+    }
+  },
+  "bodyRim": {
+    "path": "data/bodyRim.u32",
+    "count": 294,
+    "dtype": "<u4",
+    "sha256": "a2a67e5463830ccc40e67402465df4ba45ca35822466dc75504b906710748517",
+    "bytes": 1176
+  },
+  "extraction": "Exact static authored builder coefficient output. Zero elements omitted losslessly. No endpoint samples, fit, approximation or interpolation of generated shapes."
+}

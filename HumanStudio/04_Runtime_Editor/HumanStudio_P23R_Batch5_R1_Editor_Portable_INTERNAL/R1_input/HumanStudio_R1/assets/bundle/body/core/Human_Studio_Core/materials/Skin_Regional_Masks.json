@@ -1,0 +1,25 @@
+{
+  "coordinates": "rest scene position, metres; original seam pairs use identical points on both shells",
+  "attributes": {
+    "HS_Skin_Rest": {
+      "point_vector": "rest XYZ independent of current shape"
+    },
+    "HS_Skin_Masks": {
+      "R": "diffuse redness: cheeks, nose, ears, shoulders, elbows, knees, fingers and feet",
+      "G": "mute: lids, back, abdomen, knee",
+      "B": "lighter: forehead, abdomen, hand palm and plantar surfaces",
+      "A": "reserved 1"
+    },
+    "HS_Skin_Optics": {
+      "R": "glossier forehead/nose/cheek/torso proxy",
+      "G": "palmar/plantar and finger directional micro texture amount",
+      "B": "extra scattering art weight for cheeks, ear, skin patches",
+      "A": "reserved 1"
+    },
+    "HS_LipMask": {
+      "scalar": "painted/traced vermilion shape on existing head; front surface gate"
+    }
+  },
+  "continuity": "continuous smooth supports with bounded masks; not medical physiology",
+  "limits": "no biometric color reference or camera color calibration; artistic base"
+}

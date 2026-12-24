@@ -1,0 +1,103 @@
+{
+  "vertexCount": 785,
+  "faceCount": 784,
+  "cornerCount": 3024,
+  "signature": "474973d3c4305e6634a45fdc96609e2fb76498862495b0336ad9062bb1b59307",
+  "triangleCount": 1456,
+  "objectName": "V2 | inner lips and oral vestibule",
+  "role": "oral-lining",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Oral lining"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "f8332d38b46b5fe3d5086dd2b474ab1a0caaf7f13610bed113a2304348d5e7f2",
+  "topologySignature": "474973d3c4305e6634a45fdc96609e2fb76498862495b0336ad9062bb1b59307",
+  "activeUVSHA256": null,
+  "normalSHA256": "d0ca3ca4bff68bc0f061d8fc77966c92ee63596eb031b3f43f7dc76e1fb91473",
+  "cornerNormalsSHA256": "01b7913f65735d4f946cfe567ed1a2ba9d05d16c9e8802bb5a53b863a39a98e3",
+  "edgeCount": 1568,
+  "edgeFiles": {
+    "indices": "meshes/v2.oral.lining/edgeIndices.u32le",
+    "seams": "meshes/v2.oral.lining/edgeSeams.u8",
+    "sharp": "meshes/v2.oral.lining/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

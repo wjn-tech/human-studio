@@ -1,0 +1,27 @@
+{
+  "objectName": "NailPlate_L_05",
+  "vertexCount": 866,
+  "faceCount": 1728,
+  "cornerCount": 5184,
+  "triangleCount": 1728,
+  "signature": "dc278435829e24a0829ae1dc176b8c2d95378ef5227625ade8ad27aa084607d6",
+  "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+  "dataDomains": {
+    "positions": "vertex xyz f32 LE",
+    "faceCounts": "face u32 LE",
+    "cornerIndices": "corner u32 LE",
+    "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+    "normals": "vertex xyz f32 LE",
+    "cornerNormals": "corner xyz f32 LE",
+    "tangents": "corner xyzw f32 LE (w bitangent sign)",
+    "triangles": "triangle vertices u32 LE",
+    "triangleCorners": "triangle corner indices u32 LE"
+  },
+  "uvLayer": "Nail_Planar",
+  "materials": [
+    "Nail | natural neutral / editable PBR.002",
+    "Nail | subtle clean free edge.002"
+  ],
+  "attributes": {},
+  "vertexGroupCount": 0
+}

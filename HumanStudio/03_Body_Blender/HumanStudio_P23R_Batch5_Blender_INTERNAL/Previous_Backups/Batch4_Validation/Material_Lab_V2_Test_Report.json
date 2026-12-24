@@ -1,0 +1,41 @@
+{
+  "modes": [
+    {
+      "mode": "SKIN",
+      "status": "PASS"
+    },
+    {
+      "mode": "CLAY",
+      "status": "PASS"
+    },
+    {
+      "mode": "BASE_COLOR",
+      "status": "PASS"
+    },
+    {
+      "mode": "NORMAL",
+      "status": "PASS"
+    },
+    {
+      "mode": "ROUGHNESS",
+      "status": "PASS"
+    },
+    {
+      "mode": "SSS",
+      "status": "PASS"
+    },
+    {
+      "mode": "MASK",
+      "status": "PASS"
+    },
+    {
+      "mode": "UV",
+      "status": "PASS"
+    }
+  ],
+  "all_modes_passed": true,
+  "reset_material_slots_exact": true,
+  "mesh_geometry_uv_exact": true,
+  "scene_mesh_count": 47,
+  "shared_skin_master": true
+}

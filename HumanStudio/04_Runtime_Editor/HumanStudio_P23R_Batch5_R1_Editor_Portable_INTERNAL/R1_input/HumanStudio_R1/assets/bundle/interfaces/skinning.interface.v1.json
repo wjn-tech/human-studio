@@ -1,0 +1,5 @@
+{
+  "interface": "Topology signature, joint IDs, sparse weights and bind matrices; no production weights",
+  "assetExists": false,
+  "implementationStatus": "reserved; not loaded as geometry"
+}

@@ -1,0 +1,552 @@
+{
+  "method": "Trapezoid integral of 7 measured closed mesh slice areas through material-referenced slabs; aggregate volume estimate, not a tissue model. Supports are anatomical guide proxies; volume deliberately changes for certain parameters.",
+  "neutral_liters": {
+    "waist_and_abdomen": 2.4613736649403886,
+    "pelvis_and_glute": 4.921083028065738,
+    "paired_thighs": 5.2321884211462715,
+    "paired_calves": 2.4013615682754135
+  },
+  "zones_m_at_neutral": {
+    "waist_and_abdomen": [
+      1.086,
+      1.208,
+      [
+        "torso"
+      ]
+    ],
+    "pelvis_and_glute": [
+      0.884,
+      0.984,
+      [
+        "torso"
+      ]
+    ],
+    "paired_thighs": [
+      0.615,
+      0.801,
+      [
+        "negative",
+        "positive"
+      ]
+    ],
+    "paired_calves": [
+      0.244,
+      0.408,
+      [
+        "negative",
+        "positive"
+      ]
+    ]
+  },
+  "cases": {
+    "height_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.227616239787789,
+        "pelvis_and_glute": 4.817925320481331,
+        "paired_thighs": 4.9844547345636645,
+        "paired_calves": 2.23941144385905
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9050296879006134,
+        "pelvis_and_glute": 0.9790376006671537,
+        "paired_thighs": 0.9526519944156878,
+        "paired_calves": 0.9325590421051541
+      }
+    },
+    "height_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.695131253404486,
+        "pelvis_and_glute": 5.024240757015625,
+        "paired_thighs": 5.479922630709369,
+        "paired_calves": 2.5633116846428345
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0949703784491245,
+        "pelvis_and_glute": 1.020962403674468,
+        "paired_thighs": 1.0473481055387575,
+        "paired_calves": 1.0674409545430215
+      }
+    },
+    "shoulder_width_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "shoulder_width_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "rib_width_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.3430081810744583,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9519108026741657,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "rib_width_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.579739148806318,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.048089197325834,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "rib_depth_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.275998631108426,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9246863503610078,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "rib_depth_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.6467486987723507,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0753136496389921,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "bust_volume_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.462054632285843,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0002766615061964,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "bust_volume_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4633720020547316,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0008118788068658,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "waist_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 1.8617056067509126,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.7563685405710233,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "waist_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 3.1480345837579966,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.2789746752386084,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "pelvis_width_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736128518635,
+        "pelvis_and_glute": 4.452228428449045,
+        "paired_thighs": 5.211423607891424,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9999999788376199,
+        "pelvis_and_glute": 0.9047253222628558,
+        "paired_thighs": 0.9960313330515919,
+        "paired_calves": 1.0
+      }
+    },
+    "pelvis_width_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.461373717028913,
+        "pelvis_and_glute": 5.389937627682431,
+        "paired_thighs": 5.252953234401119,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0000000211623798,
+        "pelvis_and_glute": 1.0952746777371443,
+        "paired_thighs": 1.0039686669484083,
+        "paired_calves": 1.0
+      }
+    },
+    "glute_volume_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.387252581772155,
+        "paired_thighs": 5.230505978288936,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 0.8915217558311737,
+        "paired_thighs": 0.9996784437558602,
+        "paired_calves": 1.0
+      }
+    },
+    "glute_volume_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 5.4835393568830115,
+        "paired_thighs": 5.2338680862422935,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.1142952324944517,
+        "paired_thighs": 1.000321025345577,
+        "paired_calves": 1.0
+      }
+    },
+    "leg_length_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.8156694769574497,
+        "pelvis_and_glute": 4.92213922261954,
+        "paired_thighs": 5.052910177926763,
+        "paired_calves": 2.2124751864906584
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.1439423103706774,
+        "pelvis_and_glute": 1.0002146264445813,
+        "paired_thighs": 0.9657355147045273,
+        "paired_calves": 0.9213419652083432
+      }
+    },
+    "leg_length_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.107078367924317,
+        "pelvis_and_glute": 4.920026827209454,
+        "paired_thighs": 5.411466439297346,
+        "paired_calves": 2.5902479394929574
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.8560578988624824,
+        "pelvis_and_glute": 0.9997853722747087,
+        "paired_thighs": 1.0342644422793548,
+        "paired_calves": 1.0786580303911486
+      }
+    },
+    "arm_length_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "arm_length_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "thigh_circ_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 3.8048371412877176,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 0.7271980355122898,
+        "paired_calves": 1.0
+      }
+    },
+    "thigh_circ_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 6.887458331472147,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.3163628250916923,
+        "paired_calves": 1.0
+      }
+    },
+    "calf_circ_low": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 1.6223852666494984
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 0.6756105736357926
+      }
+    },
+    "calf_circ_high": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736649403886,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 3.333192532902181
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.388042757466124
+      }
+    },
+    "Tall_Narrow": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4606866490126147,
+        "pelvis_and_glute": 4.998451323004189,
+        "paired_thighs": 5.417989028473673,
+        "paired_calves": 2.5228241561382707
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9997208810927167,
+        "pelvis_and_glute": 1.0157218023953685,
+        "paired_thighs": 1.0355110696274765,
+        "paired_calves": 1.0505807161518321
+      }
+    },
+    "Short_Wide": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.317339203011752,
+        "pelvis_and_glute": 4.846809476189978,
+        "paired_thighs": 5.053820115300495,
+        "paired_calves": 2.284757479706366
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9414820821477649,
+        "pelvis_and_glute": 0.9849070719896076,
+        "paired_thighs": 0.9659094261351736,
+        "paired_calves": 0.9514425107366115
+      }
+    },
+    "LongLeg_ShortTorso": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.0733461293865085,
+        "pelvis_and_glute": 4.914080290708485,
+        "paired_thighs": 5.3553684708618805,
+        "paired_calves": 2.537087067962172
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.8423532594498294,
+        "pelvis_and_glute": 0.998576992642206,
+        "paired_thighs": 1.023542739634102,
+        "paired_calves": 1.0565202264747797
+      }
+    },
+    "ShortLeg_LongTorso": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.8138144789965986,
+        "pelvis_and_glute": 4.942475032512743,
+        "paired_thighs": 5.152654907739241,
+        "paired_calves": 2.2977534000341984
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.143188666993699,
+        "pelvis_and_glute": 1.0043470114860902,
+        "paired_thighs": 0.9847991878339875,
+        "paired_calves": 0.956854407262117
+      }
+    },
+    "WidePelvis_SmallWaist": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.049979040264355,
+        "pelvis_and_glute": 5.450692619895857,
+        "paired_thighs": 5.248067338440149,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.8328597439162099,
+        "pelvis_and_glute": 1.107620535725504,
+        "paired_thighs": 1.0030348519616956,
+        "paired_calves": 1.0
+      }
+    },
+    "StrongThigh_LongLeg": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.2806829932448127,
+        "pelvis_and_glute": 4.920544366421503,
+        "paired_thighs": 6.4436654277518635,
+        "paired_calves": 2.7810745650598196
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9265894998921458,
+        "pelvis_and_glute": 0.9998905400211372,
+        "paired_thighs": 1.2315430770247722,
+        "paired_calves": 1.1581240417106804
+      }
+    },
+    "WideRibs_FullBust": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.5784126851335865,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0475502853793768,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "BroadShoulder_LongArm": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.4613736594170774,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9999999977560046,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    },
+    "LeanRunner": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.021484717922305,
+        "pelvis_and_glute": 4.920681672487055,
+        "paired_thighs": 4.782621214024094,
+        "paired_calves": 2.8286219082611805
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.8212831504278173,
+        "pelvis_and_glute": 0.9999184416161251,
+        "paired_thighs": 0.91407664041585,
+        "paired_calves": 1.1779242016822202
+      }
+    },
+    "CompactAthlete": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.363195538559455,
+        "pelvis_and_glute": 5.012539810957357,
+        "paired_thighs": 6.0315736504965125,
+        "paired_calves": 2.502582250305253
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.960112465742453,
+        "pelvis_and_glute": 1.0185846860071301,
+        "paired_thighs": 1.1527821945630756,
+        "paired_calves": 1.0421513708585473
+      }
+    },
+    "LongTorso_AthleticHip": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.6691110902351958,
+        "pelvis_and_glute": 5.456855808103502,
+        "paired_thighs": 5.323498456198653,
+        "paired_calves": 2.4415897129679864
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 1.0843989794210456,
+        "pelvis_and_glute": 1.1088729405665716,
+        "paired_thighs": 1.0174515953369234,
+        "paired_calves": 1.0167522230821173
+      }
+    },
+    "SlimShoulder_DeepRib": {
+      "slabs_liters": {
+        "waist_and_abdomen": 2.3556382323921707,
+        "pelvis_and_glute": 4.921083028065738,
+        "paired_thighs": 5.2321884211462715,
+        "paired_calves": 2.4013615682754135
+      },
+      "reference_ratio": {
+        "waist_and_abdomen": 0.9570421045555557,
+        "pelvis_and_glute": 1.0,
+        "paired_thighs": 1.0,
+        "paired_calves": 1.0
+      }
+    }
+  },
+  "ratio_min_max": [
+    0.6756105736357926,
+    1.388042757466124
+  ],
+  "missing_slabs": 0
+}

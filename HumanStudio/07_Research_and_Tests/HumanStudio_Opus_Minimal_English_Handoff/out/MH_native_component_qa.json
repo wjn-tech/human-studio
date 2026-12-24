@@ -1,0 +1,222 @@
+{
+  "notes": "Static mesh contact counts; native proxy globe contact often intentional; helper teeth/tongue only, not final dental meshes; no physical motion guarantee.",
+  "contacts": {
+    "Default": {
+      "eye_L_triangle_pairs": 512,
+      "eye_R_triangle_pairs": 512,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 22,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "Fit": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "Native_01_SoftOval": {
+      "eye_L_triangle_pairs": 493,
+      "eye_R_triangle_pairs": 490,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 22,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "Native_02_Angular": {
+      "eye_L_triangle_pairs": 484,
+      "eye_R_triangle_pairs": 484,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 22,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "Native_03_Round": {
+      "eye_L_triangle_pairs": 367,
+      "eye_R_triangle_pairs": 367,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 24,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "Native_04_Long": {
+      "eye_L_triangle_pairs": 490,
+      "eye_R_triangle_pairs": 488,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 20,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeSpacing_-1.0": {
+      "eye_L_triangle_pairs": 333,
+      "eye_R_triangle_pairs": 331,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeSpacing_-0.5": {
+      "eye_L_triangle_pairs": 311,
+      "eye_R_triangle_pairs": 313,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeSpacing_+0.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeSpacing_+0.5": {
+      "eye_L_triangle_pairs": 361,
+      "eye_R_triangle_pairs": 357,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeSpacing_+1.0": {
+      "eye_L_triangle_pairs": 359,
+      "eye_R_triangle_pairs": 357,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeShape_-1.0": {
+      "eye_L_triangle_pairs": 367,
+      "eye_R_triangle_pairs": 373,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeShape_-0.5": {
+      "eye_L_triangle_pairs": 348,
+      "eye_R_triangle_pairs": 352,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeShape_+0.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeShape_+0.5": {
+      "eye_L_triangle_pairs": 368,
+      "eye_R_triangle_pairs": 374,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "EyeShape_+1.0": {
+      "eye_L_triangle_pairs": 372,
+      "eye_R_triangle_pairs": 378,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "NasalWing_-1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "NasalWing_-0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "NasalWing_+0.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "NasalWing_+0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "NasalWing_+1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "LipThickness_-1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "LipThickness_-0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "LipThickness_+0.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "LipThickness_+0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "LipThickness_+1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "JawWidth_-1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "JawWidth_-0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "JawWidth_+0.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "JawWidth_+0.5": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    },
+    "JawWidth_+1.0": {
+      "eye_L_triangle_pairs": 340,
+      "eye_R_triangle_pairs": 346,
+      "helper-upper-teeth_triangle_pairs": 0,
+      "helper-lower-teeth_triangle_pairs": 12,
+      "helper-tongue_triangle_pairs": 0
+    }
+  }
+}

@@ -1,0 +1,10 @@
+p22-single ok 9
+p22-coupled ok 8
+b1-single ok 6
+b1-coupled ok 7
+b2-single ok 8
+b3-single ok 8
+b4-single ok 10
+b5-active ok 6
+b5-coupled ok 7
+done 314 9

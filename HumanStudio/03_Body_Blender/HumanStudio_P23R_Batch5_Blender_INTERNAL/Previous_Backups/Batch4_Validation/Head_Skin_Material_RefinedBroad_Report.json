@@ -1,0 +1,246 @@
+{
+  "status": "procedural V2 head+bridge PBR master; internal review only, artistic acceptance pending",
+  "source": "/workspace/scratch/80bca6479b7f/Neck_R4/revised/Female_Integrated_Master_V2_NeckSeamRefined.blend",
+  "sourceSHA256": "9a5981f9e4f55920be3bafe5ee28b9470606663965bca1c0684621bdabaf672d",
+  "sourceSHA256Unchanged": true,
+  "protected_all_mesh_geometry_uv_exact": true,
+  "protected_mesh_count": 59,
+  "bodyShaderHashBefore": "9fc34706448af8518a875b281c1cceb8b29d40cf2c0438739c50ed9914ddbf22",
+  "bodyShaderHashAfter": "9fc34706448af8518a875b281c1cceb8b29d40cf2c0438739c50ed9914ddbf22",
+  "bodySkinAttributesUnchanged": true,
+  "bodySkinAttributesBefore": {
+    "HS_Skin_Rest": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+    "HS_Skin_Masks": "40578757461d3f6cd4b5d3c6844fb15e3ab1a174ac2e681509f7d629a5f4e80f",
+    "HS_Skin_Optics": "8a99645cc32c8c8b098b0c7bfbbe43e1c011a5d10d8e80f7bacd52bfb84a675b"
+  },
+  "bodySkinAttributesAfter": {
+    "HS_Skin_Rest": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+    "HS_Skin_Masks": "40578757461d3f6cd4b5d3c6844fb15e3ab1a174ac2e681509f7d629a5f4e80f",
+    "HS_Skin_Optics": "8a99645cc32c8c8b098b0c7bfbbe43e1c011a5d10d8e80f7bacd52bfb84a675b"
+  },
+  "headGeometry": {
+    "v": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64",
+    "topology": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+    "vertex_count": 19740,
+    "face_count": 19710,
+    "corner_count": 78302,
+    "uv": {
+      "HS_Head_V2_CandidateUV": "2d48ff2b664df576f1289f1947ea9c18bff3904e5be1326bc57cf4a8b5417528",
+      "HS_Head_V2_V10_Backup": "445527d988c91f08b6714a043eea9ca65bffc357a19f701ffc8fdacbc9141df1"
+    },
+    "active_uv": "HS_Head_V2_CandidateUV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "neckGeometry": {
+    "v": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a",
+    "topology": "1688d252edd4ac436d81bc54c3fa3ceab28730a9d511f342fa87597739a84064",
+    "vertex_count": 1304,
+    "face_count": 2144,
+    "corner_count": 6432,
+    "uv": {
+      "V2_Neck_Collar_UV": "be732895727b65a212daed1b0bff974d136d68a21de6056dbce8d1d64bf3e728"
+    },
+    "active_uv": "V2_Neck_Collar_UV",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "bodyGeometry": {
+    "v": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+    "topology": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+    "vertex_count": 43642,
+    "face_count": 54627,
+    "corner_count": 196242,
+    "uv": {
+      "Body_UV_v14": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a"
+    },
+    "active_uv": "Body_UV_v14",
+    "matrix_world": [
+      [
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    ]
+  },
+  "material": {
+    "body": "HS_Skin_Body",
+    "head_and_bridge_shared": "HS_Skin_Head",
+    "actual_shared_node_group": "Human Studio Skin Master V1.0",
+    "body_and_head_group_identical": true,
+    "material_lab_named_master": "HS_SKIN_MASTER",
+    "parameters": {
+      "Skin Tint": {
+        "body": [
+          0.5457244515419006,
+          0.28744083642959595,
+          0.20863686501979828,
+          1.0
+        ],
+        "head": [
+          0.5457244515419006,
+          0.28744083642959595,
+          0.20863686501979828,
+          1.0
+        ],
+        "equal": true
+      },
+      "Roughness Bias": {
+        "body": 0.0,
+        "head": 0.0,
+        "equal": true
+      },
+      "Scatter Strength": {
+        "body": 0.11500000208616257,
+        "head": 0.11500000208616257,
+        "equal": true
+      },
+      "Detail Strength": {
+        "body": 1.0,
+        "head": 1.0,
+        "equal": true
+      },
+      "Pore Scale": {
+        "body": 1.0,
+        "head": 1.0,
+        "equal": true
+      },
+      "Pore Diameter": {
+        "body": 0.11500000208616257,
+        "head": 0.11500000208616257,
+        "equal": true
+      },
+      "Pore Depth M": {
+        "body": 5.500000042957254e-05,
+        "head": 5.500000042957254e-05,
+        "equal": true
+      },
+      "Macro Normal Strength": {
+        "body": 0.0,
+        "head": 0.0,
+        "equal": true
+      }
+    },
+    "node_architecture": "Original P2.3M metrical base-color, roughness, SSS, micro-normal, separate optional macro V2 normal decode; no old face map, photo or displacement data linked"
+  },
+  "V2_masks": {
+    "head_vertices": 19740,
+    "semantic_npz": "P23R_B4/semantics/Head_Region_Weights_V2_RefinedBroad.npz",
+    "semantic_sha256": "e03b96596495edef611e3556ebe7759347ce0a48a31731de12a2fa4a7d9885de",
+    "lip_npz": "P23R_B4/semantics/Lip_Semantic_Masks_V2.npz",
+    "lip_sha256": "05235a5065eca80aa184e7824eaef3caa2b02db74fb19948cf3f2fecfef0f78e",
+    "lip_nonzero_count": 550,
+    "max_lip_weight": 0.7400000095367432,
+    "max_redness": 0.40026283264160156,
+    "max_muted": 0.22499999403953552,
+    "max_light": 0.11687754839658737,
+    "max_oil": 0.7200000286102295,
+    "max_scatter": 0.4835413992404938
+  },
+  "seam_material_input_exact": {
+    "body_to_bridge": {
+      "HS_Skin_Rest": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      },
+      "HS_Skin_Masks": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      },
+      "HS_Skin_Optics": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      }
+    },
+    "head_to_bridge": {
+      "HS_Skin_Rest": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      },
+      "HS_Skin_Masks": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      },
+      "HS_Skin_Optics": {
+        "max_abs": 0.0,
+        "bit_equal": true
+      }
+    }
+  },
+  "seam_geometry_error_m": {
+    "body_bridge": 0.0,
+    "head_bridge": 0.0
+  },
+  "seam_note": "Numerical equality of master group optical inputs and point attributes across both neutral seam pairs; this is not radiometric color/SSS equality under all geometry and motion, actual renders are visual evidence.",
+  "normal_bake_applied": false,
+  "normal_bake_descriptor": null,
+  "displacement_applied": false,
+  "license": "Original procedural shader architecture and new V2 authored masks; provided head geometry and any optional AI source-derived maps internal-only pending explicit commercial rights."
+}

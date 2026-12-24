@@ -1,0 +1,103 @@
+{
+  "vertexCount": 1440,
+  "faceCount": 1224,
+  "cornerCount": 5280,
+  "signature": "9ba7bf112b141717566a6e6ba3272ab9e4e39f932c54c91d6d38a9d68de1239e",
+  "triangleCount": 2832,
+  "objectName": "V2 | Upper dental arch | fixed",
+  "role": "dental-upper",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS P2.3M | Oral · enamel upper.001"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "a74461758ee477c6707a92c3084e27c0ae1cca6f9a7ef9de41f3465bfec98762",
+  "topologySignature": "9ba7bf112b141717566a6e6ba3272ab9e4e39f932c54c91d6d38a9d68de1239e",
+  "activeUVSHA256": null,
+  "normalSHA256": "fffe38567c08e63764de32ecd98db055a135ad1d22a7f0db0ebd4260b54bd957",
+  "cornerNormalsSHA256": "69453e5d4b5c3cf94dcb7d56be193c04bd0772e6e604b78ceeb0492991daa34f",
+  "edgeCount": 2640,
+  "edgeFiles": {
+    "indices": "meshes/v2.oral.teeth.upper/edgeIndices.u32le",
+    "seams": "meshes/v2.oral.teeth.upper/edgeSeams.u8",
+    "sharp": "meshes/v2.oral.teeth.upper/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805,
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

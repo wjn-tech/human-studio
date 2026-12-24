@@ -1,0 +1,1828 @@
+{
+  "status": "Batches 1–4 accepted; Batch 5 ranges pending art review",
+  "entries": {
+    "height": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "shoulder_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "bust_volume": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "waist": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "pelvis_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "glute_volume": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "leg_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "arm_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "thigh_circ": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "calf_circ": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "body_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "body_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "torso_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "shoulder_slope": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "pelvis_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "bust_upper_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "bust_lower_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "waist_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "abdomen_lower": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "glute_projection": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "glute_upper_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "upper_arm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "forearm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thigh_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "calf_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "elbow_contour": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "knee_contour": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "palm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "palm_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "finger_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "finger_fan": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "foot_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "forefoot_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "arch_height": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "knee_profile_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "elbow_profile_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "elbow_profile": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_girth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_third": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_length_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_length_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "elbow_profile_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_length_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fifth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_length_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_girth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_girth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fourth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_length_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_length_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_girth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_second_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_girth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fourth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_length_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_hallux": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "ring_length_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "pinky_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_girth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "knee_profile": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_length_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_second": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fifth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_hallux_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_second_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_hallux_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_girth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_third_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "index_girth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fourth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_length_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "middle_girth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_fifth_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "knee_profile_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thumb_girth_r": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length_third_l": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "conditional_rules": [
+    {
+      "first": "body_width",
+      "second": "rib_width",
+      "same_sign_l1_limit": 1.5
+    },
+    {
+      "first": "body_width",
+      "second": "shoulder_width",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "body_width",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.55
+    },
+    {
+      "first": "body_depth",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "body_depth",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "neck_width",
+      "second": "neck_depth",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "torso_length",
+      "second": "neck_length",
+      "same_sign_l1_limit": 1.49
+    },
+    {
+      "first": "torso_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.67
+    },
+    {
+      "first": "torso_length",
+      "second": "rib_length",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "shoulder_slope",
+      "second": "neck_length",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "rib_length",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.55
+    },
+    {
+      "first": "pelvis_depth",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "bust_lower_fill",
+      "same_sign_l1_limit": 1.42
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "bust_volume",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "bust_lower_fill",
+      "second": "bust_volume",
+      "same_sign_l1_limit": 1.44
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "bust_lower_fill",
+      "second": "rib_width",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "waist_width",
+      "second": "waist",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "waist_width",
+      "second": "body_width",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "waist_width",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "waist",
+      "same_sign_l1_limit": 1.6
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "body_depth",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.6
+    },
+    {
+      "first": "glute_projection",
+      "second": "glute_upper_fill",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "glute_projection",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.44
+    },
+    {
+      "first": "glute_upper_fill",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.49
+    },
+    {
+      "first": "glute_projection",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.53
+    },
+    {
+      "first": "glute_upper_fill",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "glute_projection",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.62
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "arm_length",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "forearm_length",
+      "second": "arm_length",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "shoulder_width",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "elbow_contour",
+      "second": "upper_arm_length",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "elbow_contour",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.62
+    },
+    {
+      "first": "thigh_length",
+      "second": "leg_length",
+      "same_sign_l1_limit": 1.43
+    },
+    {
+      "first": "calf_length",
+      "second": "leg_length",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "thigh_length",
+      "second": "calf_length",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "thigh_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.58
+    },
+    {
+      "first": "calf_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.59
+    },
+    {
+      "first": "thigh_length",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "calf_length",
+      "second": "calf_circ",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "knee_contour",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.61
+    },
+    {
+      "first": "knee_contour",
+      "second": "calf_circ",
+      "same_sign_l1_limit": 1.61
+    },
+    {
+      "first": "knee_contour",
+      "second": "thigh_length",
+      "same_sign_l1_limit": 1.7
+    },
+    {
+      "first": "palm_length",
+      "second": "finger_length",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "palm_width",
+      "second": "finger_fan",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "finger_length",
+      "second": "finger_fan",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "palm_length",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.67
+    },
+    {
+      "first": "foot_length",
+      "second": "toe_length",
+      "same_sign_l1_limit": 1.42
+    },
+    {
+      "first": "forefoot_width",
+      "second": "toe_length",
+      "same_sign_l1_limit": 1.58
+    },
+    {
+      "first": "arch_height",
+      "second": "forefoot_width",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "arch_height",
+      "second": "foot_length",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "foot_length",
+      "second": "calf_length",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "palm_width",
+      "second": "elbow_contour",
+      "same_sign_l1_limit": 1.73
+    }
+  ],
+  "enforcement": "Legacy rules retained; B5 effective side and conservative mixed bounds are rejected before updating geometry.",
+  "batch5_paired_ranges": {
+    "thumb_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "thumb_length_l",
+        "thumb_length_r"
+      ]
+    },
+    "thumb_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "thumb_girth_l",
+        "thumb_girth_r"
+      ]
+    },
+    "index_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "index_length_l",
+        "index_length_r"
+      ]
+    },
+    "index_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "index_girth_l",
+        "index_girth_r"
+      ]
+    },
+    "middle_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "middle_length_l",
+        "middle_length_r"
+      ]
+    },
+    "middle_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "middle_girth_l",
+        "middle_girth_r"
+      ]
+    },
+    "ring_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "ring_length_l",
+        "ring_length_r"
+      ]
+    },
+    "ring_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "ring_girth_l",
+        "ring_girth_r"
+      ]
+    },
+    "pinky_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "pinky_length_l",
+        "pinky_length_r"
+      ]
+    },
+    "pinky_girth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "pinky_girth_l",
+        "pinky_girth_r"
+      ]
+    },
+    "toe_length_hallux": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "toe_length_hallux_l",
+        "toe_length_hallux_r"
+      ]
+    },
+    "toe_length_second": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "toe_length_second_l",
+        "toe_length_second_r"
+      ]
+    },
+    "toe_length_third": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "toe_length_third_l",
+        "toe_length_third_r"
+      ]
+    },
+    "toe_length_fourth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "toe_length_fourth_l",
+        "toe_length_fourth_r"
+      ]
+    },
+    "toe_length_fifth": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "toe_length_fifth_l",
+        "toe_length_fifth_r"
+      ]
+    },
+    "elbow_profile": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "elbow_profile_l",
+        "elbow_profile_r"
+      ]
+    },
+    "knee_profile": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.55,
+        0.55
+      ],
+      "formula": "effective[side]=base+offset[side]",
+      "children": [
+        "knee_profile_l",
+        "knee_profile_r"
+      ]
+    }
+  }
+}

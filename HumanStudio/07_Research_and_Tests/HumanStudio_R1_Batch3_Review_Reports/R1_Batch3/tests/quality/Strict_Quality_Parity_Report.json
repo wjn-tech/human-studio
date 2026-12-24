@@ -1,0 +1,502 @@
+{
+  "scope": "Selected 19 original quality checks with Blender mathutils BVH; not continuous collision or V2 head assessment",
+  "count": 19,
+  "allDecisionsEquivalent": true,
+  "allNativePassed": true,
+  "cases": [
+    {
+      "id": "neutral",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "single_thumb_length_l_max",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "single_toe_length_fourth_r_min",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "combo_lhs_017",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "combo_lhs_049",
+      "vertexMaxDeltaM": 6.938893903907228e-18,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "combo_lhs_101",
+      "vertexMaxDeltaM": 1.3877787807814457e-17,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "corrective_rib_bust",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "corrective_pelvis_waist",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "corrective_leg_thigh",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "corrective_shoulder_arm",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "bust_negative",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "bust_positive",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "glute_rounding",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "asymmetry_hand",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "asymmetry_foot",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "asymmetry_joint",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "neck_coupling",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "extremity_transport",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    },
+    {
+      "id": "height_short",
+      "vertexMaxDeltaM": 0.0,
+      "pythonPass": true,
+      "nativePass": true,
+      "pythonFailures": [],
+      "nativeFailures": [],
+      "nativeWarnings": [],
+      "pythonNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeNewBVH": {
+        "status": "checked_BVH_same_fixed_triangulation",
+        "all_nonadjacent_candidates": 0,
+        "neutral_candidates": 0,
+        "new_nonadjacent_candidates": 0,
+        "sample_new_triangle_pairs": []
+      },
+      "nativeFlips": 0,
+      "nativeNewDegenerates": 0,
+      "nativeNeckGapMM": 0.0
+    }
+  ]
+}

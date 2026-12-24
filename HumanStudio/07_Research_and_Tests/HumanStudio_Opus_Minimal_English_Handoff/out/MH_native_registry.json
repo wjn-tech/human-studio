@@ -1,0 +1,1020 @@
+[
+  {
+    "name": "head-age:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-age-decr.target"
+    ],
+    "positive": [
+      "head/head-age-incr.target"
+    ]
+  },
+  {
+    "name": "head-angle:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-angle-in.target"
+    ],
+    "positive": [
+      "head/head-angle-out.target"
+    ]
+  },
+  {
+    "name": "head-fat:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-fat-decr.target"
+    ],
+    "positive": [
+      "head/head-fat-incr.target"
+    ]
+  },
+  {
+    "name": "head-oval",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-oval.target"
+    ]
+  },
+  {
+    "name": "head-round",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-round.target"
+    ]
+  },
+  {
+    "name": "head-rectangular",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-rectangular.target"
+    ]
+  },
+  {
+    "name": "head-square",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-square.target"
+    ]
+  },
+  {
+    "name": "head-triangular",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-triangular.target"
+    ]
+  },
+  {
+    "name": "head-invertedtriangular",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-invertedtriangular.target"
+    ]
+  },
+  {
+    "name": "head-diamond",
+    "original_min": 0,
+    "original_max": 1,
+    "negative": [],
+    "positive": [
+      "head/head-diamond.target"
+    ]
+  },
+  {
+    "name": "head-scale-depth:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-scale-depth-decr.target"
+    ],
+    "positive": [
+      "head/head-scale-depth-incr.target"
+    ]
+  },
+  {
+    "name": "head-scale-horiz:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-scale-horiz-decr.target"
+    ],
+    "positive": [
+      "head/head-scale-horiz-incr.target"
+    ]
+  },
+  {
+    "name": "head-scale-vert:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-scale-vert-decr.target"
+    ],
+    "positive": [
+      "head/head-scale-vert-incr.target"
+    ]
+  },
+  {
+    "name": "head-back-scale-depth:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "head/head-back-scale-depth-decr.target"
+    ],
+    "positive": [
+      "head/head-back-scale-depth-incr.target"
+    ]
+  },
+  {
+    "name": "forehead-trans:backward|forward",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "forehead/forehead-trans-backward.target"
+    ],
+    "positive": [
+      "forehead/forehead-trans-forward.target"
+    ]
+  },
+  {
+    "name": "forehead-scale-vert:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "forehead/forehead-scale-vert-decr.target"
+    ],
+    "positive": [
+      "forehead/forehead-scale-vert-incr.target"
+    ]
+  },
+  {
+    "name": "forehead-nubian:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "forehead/forehead-nubian-decr.target"
+    ],
+    "positive": [
+      "forehead/forehead-nubian-incr.target"
+    ]
+  },
+  {
+    "name": "forehead-temple:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "forehead/forehead-temple-decr.target"
+    ],
+    "positive": [
+      "forehead/forehead-temple-incr.target"
+    ]
+  },
+  {
+    "name": "eyebrows-trans:backward|forward",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyebrows/eyebrows-trans-backward.target"
+    ],
+    "positive": [
+      "eyebrows/eyebrows-trans-forward.target"
+    ]
+  },
+  {
+    "name": "eyebrows-angle:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyebrows/eyebrows-angle-down.target"
+    ],
+    "positive": [
+      "eyebrows/eyebrows-angle-up.target"
+    ]
+  },
+  {
+    "name": "eyebrows-trans:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyebrows/eyebrows-trans-down.target"
+    ],
+    "positive": [
+      "eyebrows/eyebrows-trans-up.target"
+    ]
+  },
+  {
+    "name": "eye-bag:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-bag-decr.target",
+      "eyes/l-eye-bag-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-bag-incr.target",
+      "eyes/l-eye-bag-incr.target"
+    ]
+  },
+  {
+    "name": "eye-bag:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-bag-in.target",
+      "eyes/l-eye-bag-in.target"
+    ],
+    "positive": [
+      "eyes/r-eye-bag-out.target",
+      "eyes/l-eye-bag-out.target"
+    ]
+  },
+  {
+    "name": "eye-bag-height:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-bag-height-decr.target",
+      "eyes/l-eye-bag-height-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-bag-height-incr.target",
+      "eyes/l-eye-bag-height-incr.target"
+    ]
+  },
+  {
+    "name": "eye-eyefold-angle:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-eyefold-angle-down.target",
+      "eyes/l-eye-eyefold-angle-down.target"
+    ],
+    "positive": [
+      "eyes/r-eye-eyefold-angle-up.target",
+      "eyes/l-eye-eyefold-angle-up.target"
+    ]
+  },
+  {
+    "name": "eye-epicanthus:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-epicanthus-in.target",
+      "eyes/l-eye-epicanthus-in.target"
+    ],
+    "positive": [
+      "eyes/r-eye-epicanthus-out.target",
+      "eyes/l-eye-epicanthus-out.target"
+    ]
+  },
+  {
+    "name": "eye-eyefold:concave|convex",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-eyefold-concave.target",
+      "eyes/l-eye-eyefold-concave.target"
+    ],
+    "positive": [
+      "eyes/r-eye-eyefold-convex.target",
+      "eyes/l-eye-eyefold-convex.target"
+    ]
+  },
+  {
+    "name": "eye-eyefold:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-eyefold-down.target",
+      "eyes/l-eye-eyefold-down.target"
+    ],
+    "positive": [
+      "eyes/r-eye-eyefold-up.target",
+      "eyes/l-eye-eyefold-up.target"
+    ]
+  },
+  {
+    "name": "eye-height1:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-height1-decr.target",
+      "eyes/l-eye-height1-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-height1-incr.target",
+      "eyes/l-eye-height1-incr.target"
+    ]
+  },
+  {
+    "name": "eye-height2:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-height2-decr.target",
+      "eyes/l-eye-height2-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-height2-incr.target",
+      "eyes/l-eye-height2-incr.target"
+    ]
+  },
+  {
+    "name": "eye-height3:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-height3-decr.target",
+      "eyes/l-eye-height3-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-height3-incr.target",
+      "eyes/l-eye-height3-incr.target"
+    ]
+  },
+  {
+    "name": "eye-push1:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-push1-in.target",
+      "eyes/l-eye-push1-in.target"
+    ],
+    "positive": [
+      "eyes/r-eye-push1-out.target",
+      "eyes/l-eye-push1-out.target"
+    ]
+  },
+  {
+    "name": "eye-push2:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-push2-in.target",
+      "eyes/l-eye-push2-in.target"
+    ],
+    "positive": [
+      "eyes/r-eye-push2-out.target",
+      "eyes/l-eye-push2-out.target"
+    ]
+  },
+  {
+    "name": "eye-trans:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-trans-in.target",
+      "eyes/l-eye-trans-in.target"
+    ],
+    "positive": [
+      "eyes/r-eye-trans-out.target",
+      "eyes/l-eye-trans-out.target"
+    ]
+  },
+  {
+    "name": "eye-trans:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-trans-down.target",
+      "eyes/l-eye-trans-down.target"
+    ],
+    "positive": [
+      "eyes/r-eye-trans-up.target",
+      "eyes/l-eye-trans-up.target"
+    ]
+  },
+  {
+    "name": "eye-scale:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-scale-decr.target",
+      "eyes/l-eye-scale-decr.target"
+    ],
+    "positive": [
+      "eyes/r-eye-scale-incr.target",
+      "eyes/l-eye-scale-incr.target"
+    ]
+  },
+  {
+    "name": "eye-corner1:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-corner1-down.target",
+      "eyes/l-eye-corner1-down.target"
+    ],
+    "positive": [
+      "eyes/r-eye-corner1-up.target",
+      "eyes/l-eye-corner1-up.target"
+    ]
+  },
+  {
+    "name": "eye-corner2:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "eyes/r-eye-corner2-down.target",
+      "eyes/l-eye-corner2-down.target"
+    ],
+    "positive": [
+      "eyes/r-eye-corner2-up.target",
+      "eyes/l-eye-corner2-up.target"
+    ]
+  },
+  {
+    "name": "nose-trans:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-trans-down.target"
+    ],
+    "positive": [
+      "nose/nose-trans-up.target"
+    ]
+  },
+  {
+    "name": "nose-trans:backward|forward",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-trans-backward.target"
+    ],
+    "positive": [
+      "nose/nose-trans-forward.target"
+    ]
+  },
+  {
+    "name": "nose-scale-vert:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-scale-vert-decr.target"
+    ],
+    "positive": [
+      "nose/nose-scale-vert-incr.target"
+    ]
+  },
+  {
+    "name": "nose-scale-horiz:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-scale-horiz-decr.target"
+    ],
+    "positive": [
+      "nose/nose-scale-horiz-incr.target"
+    ]
+  },
+  {
+    "name": "nose-scale-depth:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-scale-depth-decr.target"
+    ],
+    "positive": [
+      "nose/nose-scale-depth-incr.target"
+    ]
+  },
+  {
+    "name": "nose-nostrils-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-nostrils-width-decr.target"
+    ],
+    "positive": [
+      "nose/nose-nostrils-width-incr.target"
+    ]
+  },
+  {
+    "name": "nose-point-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-point-width-decr.target"
+    ],
+    "positive": [
+      "nose/nose-point-width-incr.target"
+    ]
+  },
+  {
+    "name": "nose-base:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-base-down.target"
+    ],
+    "positive": [
+      "nose/nose-base-up.target"
+    ]
+  },
+  {
+    "name": "nose-width1:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-width1-decr.target"
+    ],
+    "positive": [
+      "nose/nose-width1-incr.target"
+    ]
+  },
+  {
+    "name": "nose-width2:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-width2-decr.target"
+    ],
+    "positive": [
+      "nose/nose-width2-incr.target"
+    ]
+  },
+  {
+    "name": "nose-width3:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-width3-decr.target"
+    ],
+    "positive": [
+      "nose/nose-width3-incr.target"
+    ]
+  },
+  {
+    "name": "nose-compression:compress|uncompress",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-compression-compress.target"
+    ],
+    "positive": [
+      "nose/nose-compression-uncompress.target"
+    ]
+  },
+  {
+    "name": "nose-curve:concave|convex",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-curve-concave.target"
+    ],
+    "positive": [
+      "nose/nose-curve-convex.target"
+    ]
+  },
+  {
+    "name": "nose-greek:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-greek-decr.target"
+    ],
+    "positive": [
+      "nose/nose-greek-incr.target"
+    ]
+  },
+  {
+    "name": "nose-hump:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-hump-decr.target"
+    ],
+    "positive": [
+      "nose/nose-hump-incr.target"
+    ]
+  },
+  {
+    "name": "nose-volume:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-volume-decr.target"
+    ],
+    "positive": [
+      "nose/nose-volume-incr.target"
+    ]
+  },
+  {
+    "name": "nose-nostrils-angle:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-nostrils-angle-down.target"
+    ],
+    "positive": [
+      "nose/nose-nostrils-angle-up.target"
+    ]
+  },
+  {
+    "name": "nose-point:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-point-down.target"
+    ],
+    "positive": [
+      "nose/nose-point-up.target"
+    ]
+  },
+  {
+    "name": "nose-septumangle:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-septumangle-decr.target"
+    ],
+    "positive": [
+      "nose/nose-septumangle-incr.target"
+    ]
+  },
+  {
+    "name": "nose-flaring:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "nose/nose-flaring-decr.target"
+    ],
+    "positive": [
+      "nose/nose-flaring-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-scale-horiz:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-scale-horiz-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-scale-horiz-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-scale-vert:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-scale-vert-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-scale-vert-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-scale-depth:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-scale-depth-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-scale-depth-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-trans:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-trans-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-trans-up.target"
+    ]
+  },
+  {
+    "name": "mouth-trans:backward|forward",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-trans-backward.target"
+    ],
+    "positive": [
+      "mouth/mouth-trans-forward.target"
+    ]
+  },
+  {
+    "name": "mouth-lowerlip-height:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-lowerlip-height-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-lowerlip-height-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-lowerlip-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-lowerlip-width-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-lowerlip-width-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-upperlip-height:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-upperlip-height-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-upperlip-height-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-upperlip-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-upperlip-width-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-upperlip-width-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-cupidsbow-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-cupidsbow-width-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-cupidsbow-width-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-dimples:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-dimples-in.target"
+    ],
+    "positive": [
+      "mouth/mouth-dimples-out.target"
+    ]
+  },
+  {
+    "name": "mouth-laugh-lines:in|out",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-laugh-lines-in.target"
+    ],
+    "positive": [
+      "mouth/mouth-laugh-lines-out.target"
+    ]
+  },
+  {
+    "name": "mouth-lowerlip-ext:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-lowerlip-ext-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-lowerlip-ext-up.target"
+    ]
+  },
+  {
+    "name": "mouth-angles:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-angles-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-angles-up.target"
+    ]
+  },
+  {
+    "name": "mouth-lowerlip-middle:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-lowerlip-middle-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-lowerlip-middle-up.target"
+    ]
+  },
+  {
+    "name": "mouth-lowerlip-volume:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-lowerlip-volume-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-lowerlip-volume-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-philtrum-volume:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-philtrum-volume-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-philtrum-volume-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-upperlip-volume:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-upperlip-volume-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-upperlip-volume-incr.target"
+    ]
+  },
+  {
+    "name": "mouth-upperlip-ext:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-upperlip-ext-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-upperlip-ext-up.target"
+    ]
+  },
+  {
+    "name": "mouth-upperlip-middle:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-upperlip-middle-down.target"
+    ],
+    "positive": [
+      "mouth/mouth-upperlip-middle-up.target"
+    ]
+  },
+  {
+    "name": "mouth-cupidsbow:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "mouth/mouth-cupidsbow-decr.target"
+    ],
+    "positive": [
+      "mouth/mouth-cupidsbow-incr.target"
+    ]
+  },
+  {
+    "name": "chin-jaw-drop:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-jaw-drop-decr.target"
+    ],
+    "positive": [
+      "chin/chin-jaw-drop-incr.target"
+    ]
+  },
+  {
+    "name": "chin-cleft:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-cleft-decr.target"
+    ],
+    "positive": [
+      "chin/chin-cleft-incr.target"
+    ]
+  },
+  {
+    "name": "chin-prominent:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-prominent-decr.target"
+    ],
+    "positive": [
+      "chin/chin-prominent-incr.target"
+    ]
+  },
+  {
+    "name": "chin-width:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-width-decr.target"
+    ],
+    "positive": [
+      "chin/chin-width-incr.target"
+    ]
+  },
+  {
+    "name": "chin-height:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-height-decr.target"
+    ],
+    "positive": [
+      "chin/chin-height-incr.target"
+    ]
+  },
+  {
+    "name": "chin-bones:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-bones-decr.target"
+    ],
+    "positive": [
+      "chin/chin-bones-incr.target"
+    ]
+  },
+  {
+    "name": "chin-prognathism:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "chin/chin-prognathism-decr.target"
+    ],
+    "positive": [
+      "chin/chin-prognathism-incr.target"
+    ]
+  },
+  {
+    "name": "cheek-volume:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "cheek/r-cheek-volume-decr.target",
+      "cheek/l-cheek-volume-decr.target"
+    ],
+    "positive": [
+      "cheek/r-cheek-volume-incr.target",
+      "cheek/l-cheek-volume-incr.target"
+    ]
+  },
+  {
+    "name": "cheek-bones:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "cheek/r-cheek-bones-decr.target",
+      "cheek/l-cheek-bones-decr.target"
+    ],
+    "positive": [
+      "cheek/r-cheek-bones-incr.target",
+      "cheek/l-cheek-bones-incr.target"
+    ]
+  },
+  {
+    "name": "cheek-inner:decr|incr",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "cheek/r-cheek-inner-decr.target",
+      "cheek/l-cheek-inner-decr.target"
+    ],
+    "positive": [
+      "cheek/r-cheek-inner-incr.target",
+      "cheek/l-cheek-inner-incr.target"
+    ]
+  },
+  {
+    "name": "cheek-trans:down|up",
+    "original_min": -1,
+    "original_max": 1,
+    "negative": [
+      "cheek/r-cheek-trans-down.target",
+      "cheek/l-cheek-trans-down.target"
+    ],
+    "positive": [
+      "cheek/r-cheek-trans-up.target",
+      "cheek/l-cheek-trans-up.target"
+    ]
+  }
+]

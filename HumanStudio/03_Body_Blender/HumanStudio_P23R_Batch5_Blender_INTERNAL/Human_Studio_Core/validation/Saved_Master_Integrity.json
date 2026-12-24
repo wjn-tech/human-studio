@@ -1,0 +1,9 @@
+{
+  "all_mesh_vertex_coordinates_and_object_transforms_byte_identical_to_v14": true,
+  "scene_mesh_objects_preserved": 34,
+  "body_face_corners_sha256_matches": true,
+  "body_face_counts_sha256_matches": true,
+  "body_uv_sha256_matches": true,
+  "native_art_master_object": "Body Art Master | R9 final axilla",
+  "saved_and_reopened_manual_neutral_art_asset_hashes_exact": true
+}

@@ -1,0 +1,211 @@
+{
+  "schema": "humanstudio.head.semantic-interface.v2",
+  "vertexCount": 19740,
+  "topologySignature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+  "status": "static_data_ready_review_required",
+  "coordinateSystem": {
+    "up": "Z",
+    "forward": "-Y",
+    "handedness": "right",
+    "unit": "m"
+  },
+  "data": {
+    "landmarks": "Head_Landmarks_V2.json",
+    "regions": "Head_Region_Weights_V2.npz",
+    "regionWeightsSHA256": "e03b96596495edef611e3556ebe7759347ce0a48a31731de12a2fa4a7d9885de",
+    "regionSpec": "Head_Region_Weights_Spec_V2.json",
+    "symmetry": "Head_Symmetry_Map_V2.json",
+    "neckMapping": "Head_Neck_Mapping_V2.json",
+    "componentReferences": "Head_Landmarks_V2.json#componentReferences"
+  },
+  "interfaces": {
+    "identityMorph": {
+      "status": "reserved",
+      "requiredCanonicalTopologySignature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+      "positions": "future Nx3 displacements in metres, baseline canonical indices stable",
+      "actualMorphsCreated": false
+    },
+    "localParameter": {
+      "status": "reserved",
+      "regionWeights": "semantic vertex masks, not production displacement coefficients"
+    },
+    "expression": {
+      "status": "reserved",
+      "landmarks": "actual traced loops plus explicitly uncertain surface proxies",
+      "eyeOralSync": "requires validated shape-specific contact and component transformations"
+    },
+    "symmetry": {
+      "status": "provisional",
+      "map": "involutive source-index pairing with confidence; -1 unmatched; neutral asymmetry never overwritten",
+      "trustedPolicy": "high confidence only candidates; visual/topological review still required"
+    },
+    "neck": {
+      "status": "existing_approved_static_interface",
+      "mapping": "exact 170 head / 294 body donor-to-connector indices, no new geometry"
+    },
+    "ocular": {
+      "status": "existing_independent_static_components",
+      "references": {
+        "eye_L": {
+          "sourceObject": "HS_V2_Eye_L | independent globe",
+          "positionWorldM": [
+            0.028866451233625412,
+            -0.056900784373283386,
+            1.6002534627914429
+          ],
+          "radiusM": 0.01147434196472168,
+          "localToWorld": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.028866451233625412
+            ],
+            [
+              0.0,
+              0.9787585735321045,
+              -0.20501621067523956,
+              -0.056900784373283386
+            ],
+            [
+              0.0,
+              0.20501621067523956,
+              0.9787585735321045,
+              1.6002534627914429
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "axes": {
+            "right": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "forward": [
+              -0.0,
+              -0.9787585735321045,
+              -0.20501621067523956
+            ],
+            "up": [
+              0.0,
+              -0.20501621067523956,
+              0.9787585735321045
+            ]
+          },
+          "topologySignature": "f30df5a2adf865dc19464d5dcc788d302ba29ea6ae8f760ee6f5890d9117c2dd",
+          "confidence": "actual component transform; no new rig"
+        },
+        "eye_R": {
+          "sourceObject": "HS_V2_Eye_R | independent globe",
+          "positionWorldM": [
+            -0.029253186658024788,
+            -0.05690288916230202,
+            1.600272297859192
+          ],
+          "radiusM": 0.011434429740905762,
+          "localToWorld": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              -0.029253186658024788
+            ],
+            [
+              0.0,
+              0.978289783000946,
+              -0.20724166929721832,
+              -0.05690288916230202
+            ],
+            [
+              0.0,
+              0.20724166929721832,
+              0.978289783000946,
+              1.600272297859192
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "axes": {
+            "right": [
+              1.0,
+              0.0,
+              0.0
+            ],
+            "forward": [
+              -0.0,
+              -0.978289783000946,
+              -0.20724166929721832
+            ],
+            "up": [
+              0.0,
+              -0.20724166929721832,
+              0.978289783000946
+            ]
+          },
+          "topologySignature": "3a63a43a205db07b6f16ba966a4f2e0e33184fdcf7f19412bee5fb1ffeb235c3",
+          "confidence": "actual component transform; no new rig"
+        },
+        "jaw": {
+          "sourceObject": "V2 | jaw reference (not bound)",
+          "positionWorldM": [
+            0.0,
+            0.01600000075995922,
+            1.5520000457763672
+          ],
+          "localToWorld": [
+            [
+              1.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              1.0,
+              0.0,
+              0.01600000075995922
+            ],
+            [
+              0.0,
+              0.0,
+              1.0,
+              1.5520000457763672
+            ],
+            [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          ],
+          "confidence": "existing authored jaw reference EMPTY, approximate; no skeleton or hinge validated"
+        }
+      },
+      "note": "No new rig or blink; eye and jaw references remain as approved source engineering transforms"
+    },
+    "softTissue": {
+      "status": "static_art_data_only",
+      "fields": [
+        "tissue_mobility_art",
+        "tissue_fat_distribution_art",
+        "tissue_attachment_art",
+        "tissue_stiffness_art",
+        "tissue_damping_art",
+        "tissue_volume_constraint_art",
+        "tissue_collision_reference"
+      ],
+      "units": "normalized artistic weights, no physics units",
+      "future": "separate low-resolution proxy/FEM/XPBD, bind to canonical stable indices; no solver, no true tissue thickness or medical properties claimed"
+    }
+  },
+  "commercialPolicy": "inherited internal-only project assets; no new third-party geometry or clinical database"
+}

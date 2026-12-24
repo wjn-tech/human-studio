@@ -1,0 +1,849 @@
+{
+  "height": {
+    "metric": "height",
+    "default_m": 1.6999366430172813,
+    "solo_physical_range_m": [
+      1.6279366430172812,
+      1.7719366430172814
+    ]
+  },
+  "shoulder_width": {
+    "metric": "shoulder_width",
+    "default_m": 0.36694830656051636,
+    "solo_physical_range_m": [
+      0.3335633452490129,
+      0.40033326787201984
+    ]
+  },
+  "rib_width": {
+    "metric": "rib_width",
+    "default_m": 0.19974414894179637,
+    "solo_physical_range_m": [
+      0.17174263273500248,
+      0.22774566514859024
+    ]
+  },
+  "rib_depth": {
+    "metric": "rib_depth",
+    "default_m": 0.1597307501493107,
+    "solo_physical_range_m": [
+      0.12466790255555958,
+      0.19479359774306185
+    ]
+  },
+  "bust_volume": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "waist": {
+    "metric": "waist_circ",
+    "default_m": 0.48598688833217274,
+    "solo_physical_range_m": [
+      0.4160490153686053,
+      0.5559248630401967
+    ]
+  },
+  "pelvis_width": {
+    "metric": "pelvis_width",
+    "default_m": 0.32201506700351745,
+    "solo_physical_range_m": [
+      0.2910125888964368,
+      0.3530175451105981
+    ]
+  },
+  "glute_volume": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "leg_length": {
+    "metric": "leg_length",
+    "default_m": 0.8754146245846641,
+    "solo_physical_range_m": [
+      0.8334146245846641,
+      0.9174146245846642
+    ]
+  },
+  "arm_length": {
+    "metric": "arm_length",
+    "default_m": 0.45198367826018604,
+    "solo_physical_range_m": [
+      0.41803100026579887,
+      0.4859427133180714
+    ]
+  },
+  "thigh_circ": {
+    "metric": "thigh_circ",
+    "default_m": 0.4732309507058471,
+    "solo_physical_range_m": [
+      0.40233623792363776,
+      0.5444454261678682
+    ]
+  },
+  "calf_circ": {
+    "metric": "calf_circ",
+    "default_m": 0.34431059861536895,
+    "solo_physical_range_m": [
+      0.2807709382462821,
+      0.40787803606307294
+    ]
+  },
+  "body_width": {
+    "metric": "body_width",
+    "default_m": 0.18135727755859993,
+    "solo_physical_range_m": [
+      0.16684869535391195,
+      0.19586585976328796
+    ]
+  },
+  "body_depth": {
+    "metric": "body_depth",
+    "default_m": 0.1436864807639891,
+    "solo_physical_range_m": [
+      0.13506529191814973,
+      0.15230766960982842
+    ]
+  },
+  "torso_length": {
+    "metric": "torso_length",
+    "default_m": 0.5323535203933716,
+    "solo_physical_range_m": [
+      0.5183535203933716,
+      0.5463535203933716
+    ]
+  },
+  "neck_length": {
+    "metric": "neck_length",
+    "default_m": 0.08016848564147949,
+    "solo_physical_range_m": [
+      0.07221903708108601,
+      0.08811793420187275
+    ]
+  },
+  "neck_width": {
+    "metric": "neck_width",
+    "default_m": 0.09462244791785807,
+    "solo_physical_range_m": [
+      0.08658288426011579,
+      0.10266201157560031
+    ]
+  },
+  "neck_depth": {
+    "metric": "neck_depth",
+    "default_m": 0.08586031829243988,
+    "solo_physical_range_m": [
+      0.07919742194420981,
+      0.09252321464066995
+    ]
+  },
+  "shoulder_slope": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "rib_length": {
+    "metric": "rib_length",
+    "default_m": 0.161285400390625,
+    "solo_physical_range_m": [
+      0.1498904285963092,
+      0.1726803721849408
+    ]
+  },
+  "pelvis_depth": {
+    "metric": "pelvis_depth",
+    "default_m": 0.1793484864349624,
+    "solo_physical_range_m": [
+      0.16051689535929137,
+      0.19818007751063343
+    ]
+  },
+  "bust_upper_fill": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "bust_lower_fill": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "waist_width": {
+    "metric": "waist_width",
+    "default_m": 0.1712096963541025,
+    "solo_physical_range_m": [
+      0.1588097571933485,
+      0.18360963551485654
+    ]
+  },
+  "abdomen_lower": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "glute_projection": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "glute_upper_fill": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "upper_arm_length": {
+    "metric": "upper_arm_length",
+    "default_m": 0.2162257983321091,
+    "solo_physical_range_m": [
+      0.2022379560053937,
+      0.2302151193053117
+    ]
+  },
+  "forearm_length": {
+    "metric": "forearm_length",
+    "default_m": 0.23575787992807695,
+    "solo_physical_range_m": [
+      0.2207864143001783,
+      0.25073275581252374
+    ]
+  },
+  "thigh_length": {
+    "metric": "thigh_length",
+    "default_m": 0.34546118123456354,
+    "solo_physical_range_m": [
+      0.319498713197932,
+      0.37142889998470197
+    ]
+  },
+  "calf_length": {
+    "metric": "calf_length",
+    "default_m": 0.40603614381660125,
+    "solo_physical_range_m": [
+      0.3830983556132095,
+      0.4289805940779953
+    ]
+  },
+  "elbow_contour": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "knee_contour": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "palm_length": {
+    "metric": "palm_length",
+    "default_m": 0.09041264320082004,
+    "solo_physical_range_m": [
+      0.08291264320082287,
+      0.09791264320082033
+    ]
+  },
+  "palm_width": {
+    "metric": "palm_width",
+    "default_m": 0.06221981029508412,
+    "solo_physical_range_m": [
+      0.056371148127346206,
+      0.06806847246282202
+    ]
+  },
+  "finger_length": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "finger_fan": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "foot_length": {
+    "metric": "foot_length",
+    "default_m": 0.20623478665947914,
+    "solo_physical_range_m": [
+      0.19773478665947913,
+      0.21473478665947915
+    ]
+  },
+  "forefoot_width": {
+    "metric": "forefoot_width",
+    "default_m": 0.0768738232388996,
+    "solo_physical_range_m": [
+      0.06926332863613205,
+      0.08448431784166716
+    ]
+  },
+  "arch_height": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "toe_length": {
+    "metric": null,
+    "normalized": true,
+    "reason": "art shape only; not an invertible single physical dimension"
+  },
+  "thumb_length": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.1997755885544206,
+      "positive": 2.1997755885544206
+    }
+  },
+  "thumb_length_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.1997755885544206,
+      "positive": 2.1997755885544206
+    }
+  },
+  "thumb_length_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.1997755885544206,
+      "positive": 2.1997755885544206
+    }
+  },
+  "thumb_girth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 0.2412658244947135,
+      "positive": 0.2412658244947135
+    }
+  },
+  "thumb_girth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 0.2412658244947135,
+      "positive": 0.2412658244947135
+    }
+  },
+  "thumb_girth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 0.18620964779817073,
+      "positive": 0.18620964779817073
+    }
+  },
+  "index_length": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.8000000000000247,
+      "positive": 2.8000000000000247
+    }
+  },
+  "index_length_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.8000000000000247,
+      "positive": 2.8000000000000247
+    }
+  },
+  "index_length_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.8000000000000247,
+      "positive": 2.8000000000000247
+    }
+  },
+  "index_girth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 0.27287150229999657,
+      "positive": 0.27287150229999657
+    }
+  },
+  "index_girth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 0.2700170888484053,
+      "positive": 0.2700170888484053
+    }
+  },
+  "index_girth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 0.27287150229999657,
+      "positive": 0.27287150229999657
+    }
+  },
+  "middle_length": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 3.1999999999999806,
+      "positive": 3.1999999999999806
+    }
+  },
+  "middle_length_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 3.1999999999999806,
+      "positive": 3.1999999999999806
+    }
+  },
+  "middle_length_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 3.1999999999999806,
+      "positive": 3.1999999999999806
+    }
+  },
+  "middle_girth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 0.3259530410561432,
+      "positive": 0.3259530410561432
+    }
+  },
+  "middle_girth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 0.3259530410561432,
+      "positive": 0.3259530410561432
+    }
+  },
+  "middle_girth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 0.3223886929077977,
+      "positive": 0.3223886929077977
+    }
+  },
+  "ring_length": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 3.0999999999999917,
+      "positive": 3.0999999999999917
+    }
+  },
+  "ring_length_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 3.0999999999999917,
+      "positive": 3.0999999999999917
+    }
+  },
+  "ring_length_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 3.0999999999999917,
+      "positive": 3.0999999999999917
+    }
+  },
+  "ring_girth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 0.3029886028623178,
+      "positive": 0.3029886028623178
+    }
+  },
+  "ring_girth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 0.3023400926241586,
+      "positive": 0.3023400926241586
+    }
+  },
+  "ring_girth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 0.3029886028623178,
+      "positive": 0.3029886028623178
+    }
+  },
+  "pinky_length": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.3999999999999577,
+      "positive": 2.3999999999999577
+    }
+  },
+  "pinky_length_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.3999999999999577,
+      "positive": 2.3999999999999577
+    }
+  },
+  "pinky_length_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.3999999999999577,
+      "positive": 2.3999999999999577
+    }
+  },
+  "pinky_girth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 0.21848202357011054,
+      "positive": 0.21848202357011054
+    }
+  },
+  "pinky_girth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 0.21848202357011054,
+      "positive": 0.21848202357011054
+    }
+  },
+  "pinky_girth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 0.21748652986727607,
+      "positive": 0.21748652986727607
+    }
+  },
+  "toe_length_hallux": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.799999999999997,
+      "positive": 2.799999999999997
+    }
+  },
+  "toe_length_hallux_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.799999999999997,
+      "positive": 2.799999999999997
+    }
+  },
+  "toe_length_hallux_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.799999999999997,
+      "positive": 2.799999999999997
+    }
+  },
+  "toe_length_second": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.599999999999991,
+      "positive": 2.599999999999991
+    }
+  },
+  "toe_length_second_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.599999999999991,
+      "positive": 2.599999999999991
+    }
+  },
+  "toe_length_second_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.599999999999991,
+      "positive": 2.599999999999991
+    }
+  },
+  "toe_length_third": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.4000000000000132,
+      "positive": 2.4000000000000132
+    }
+  },
+  "toe_length_third_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.4000000000000132,
+      "positive": 2.4000000000000132
+    }
+  },
+  "toe_length_third_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.4000000000000132,
+      "positive": 2.4000000000000132
+    }
+  },
+  "toe_length_fourth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 2.1999999999999935,
+      "positive": 2.2000000000000073
+    }
+  },
+  "toe_length_fourth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 2.1999999999999935,
+      "positive": 2.2000000000000073
+    }
+  },
+  "toe_length_fourth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 2.1999999999999935,
+      "positive": 2.2000000000000073
+    }
+  },
+  "toe_length_fifth": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 1.899999999999999,
+      "positive": 1.899999999999999
+    }
+  },
+  "toe_length_fifth_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 1.899999999999999,
+      "positive": 1.899999999999999
+    }
+  },
+  "toe_length_fifth_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 1.899999999999999,
+      "positive": 1.899999999999999
+    }
+  },
+  "elbow_profile": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 1.349999999999997,
+      "positive": 1.349999999999997
+    }
+  },
+  "elbow_profile_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 1.349999999999997,
+      "positive": 1.349999999999997
+    }
+  },
+  "elbow_profile_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 1.349999999999997,
+      "positive": 1.349999999999997
+    }
+  },
+  "knee_profile": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "paired",
+    "endpoint_displacement_mm": {
+      "negative": 1.5999999999999972,
+      "positive": 1.5999999999999972
+    }
+  },
+  "knee_profile_l": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "L",
+    "endpoint_displacement_mm": {
+      "negative": 1.5999999999999972,
+      "positive": 1.5999999999999972
+    }
+  },
+  "knee_profile_r": {
+    "metric": null,
+    "normalized": true,
+    "mode": "static fine surface",
+    "local_display_unit": null,
+    "base_or_offset": "R",
+    "endpoint_displacement_mm": {
+      "negative": 1.5999999999999972,
+      "positive": 1.5999999999999972
+    }
+  }
+}

@@ -1,0 +1,1899 @@
+{
+  "status": "PASS",
+  "vertexCount": 43642,
+  "cases": 122,
+  "baseStages": "actual legacy P22 input to native B1/B2 via source Python reference",
+  "nativeParameters": [
+    "body_width",
+    "body_depth",
+    "torso_length",
+    "neck_length",
+    "neck_width",
+    "neck_depth",
+    "shoulder_slope",
+    "rib_length",
+    "pelvis_depth",
+    "bust_upper_fill",
+    "bust_lower_fill",
+    "waist_width",
+    "abdomen_lower",
+    "glute_projection",
+    "glute_upper_fill"
+  ],
+  "maxErrorMm": 1.3877787807814457e-14,
+  "maxRimErrorMm": 1.0408340855860843e-13,
+  "maxHeadOffsetErrorMm": 0,
+  "exactReset": true,
+  "thresholdMm": 0.000001,
+  "casesDetails": [
+    {
+      "caseId": 0,
+      "sliders": {},
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 1,
+      "sliders": {
+        "body_width": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 2,
+      "sliders": {
+        "body_width": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 3,
+      "sliders": {
+        "body_width": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 4,
+      "sliders": {
+        "body_width": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 5,
+      "sliders": {
+        "body_width": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 6,
+      "sliders": {
+        "body_width": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 7,
+      "sliders": {
+        "body_depth": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 8,
+      "sliders": {
+        "body_depth": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 9,
+      "sliders": {
+        "body_depth": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 10,
+      "sliders": {
+        "body_depth": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 11,
+      "sliders": {
+        "body_depth": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 12,
+      "sliders": {
+        "body_depth": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 13,
+      "sliders": {
+        "torso_length": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.214306433183765e-14
+    },
+    {
+      "caseId": 14,
+      "sliders": {
+        "torso_length": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.683753385137379e-14
+    },
+    {
+      "caseId": 15,
+      "sliders": {
+        "torso_length": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 5.854691731421724e-14
+    },
+    {
+      "caseId": 16,
+      "sliders": {
+        "torso_length": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 5.854691731421724e-14
+    },
+    {
+      "caseId": 17,
+      "sliders": {
+        "torso_length": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.683753385137379e-14
+    },
+    {
+      "caseId": 18,
+      "sliders": {
+        "torso_length": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.214306433183765e-14
+    },
+    {
+      "caseId": 19,
+      "sliders": {
+        "neck_length": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.938893903907228e-15
+    },
+    {
+      "caseId": 20,
+      "sliders": {
+        "neck_length": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 5.204170427930421e-15
+    },
+    {
+      "caseId": 21,
+      "sliders": {
+        "neck_length": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.734723475976807e-15
+    },
+    {
+      "caseId": 22,
+      "sliders": {
+        "neck_length": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.734723475976807e-15
+    },
+    {
+      "caseId": 23,
+      "sliders": {
+        "neck_length": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 5.204170427930421e-15
+    },
+    {
+      "caseId": 24,
+      "sliders": {
+        "neck_length": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.938893903907228e-15
+    },
+    {
+      "caseId": 25,
+      "sliders": {
+        "neck_width": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 26,
+      "sliders": {
+        "neck_width": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 27,
+      "sliders": {
+        "neck_width": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 28,
+      "sliders": {
+        "neck_width": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 29,
+      "sliders": {
+        "neck_width": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 30,
+      "sliders": {
+        "neck_width": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 31,
+      "sliders": {
+        "neck_depth": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 32,
+      "sliders": {
+        "neck_depth": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 33,
+      "sliders": {
+        "neck_depth": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 34,
+      "sliders": {
+        "neck_depth": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 35,
+      "sliders": {
+        "neck_depth": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 36,
+      "sliders": {
+        "neck_depth": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 37,
+      "sliders": {
+        "shoulder_slope": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 38,
+      "sliders": {
+        "shoulder_slope": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 39,
+      "sliders": {
+        "shoulder_slope": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 40,
+      "sliders": {
+        "shoulder_slope": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 41,
+      "sliders": {
+        "shoulder_slope": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 42,
+      "sliders": {
+        "shoulder_slope": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 43,
+      "sliders": {
+        "rib_length": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 44,
+      "sliders": {
+        "rib_length": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 45,
+      "sliders": {
+        "rib_length": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 46,
+      "sliders": {
+        "rib_length": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 47,
+      "sliders": {
+        "rib_length": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 48,
+      "sliders": {
+        "rib_length": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 49,
+      "sliders": {
+        "pelvis_depth": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 50,
+      "sliders": {
+        "pelvis_depth": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 51,
+      "sliders": {
+        "pelvis_depth": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 52,
+      "sliders": {
+        "pelvis_depth": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 53,
+      "sliders": {
+        "pelvis_depth": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 54,
+      "sliders": {
+        "pelvis_depth": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 55,
+      "sliders": {
+        "bust_upper_fill": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 56,
+      "sliders": {
+        "bust_upper_fill": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 57,
+      "sliders": {
+        "bust_upper_fill": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 58,
+      "sliders": {
+        "bust_upper_fill": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 59,
+      "sliders": {
+        "bust_upper_fill": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 60,
+      "sliders": {
+        "bust_upper_fill": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 61,
+      "sliders": {
+        "bust_lower_fill": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 62,
+      "sliders": {
+        "bust_lower_fill": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 63,
+      "sliders": {
+        "bust_lower_fill": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 64,
+      "sliders": {
+        "bust_lower_fill": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 65,
+      "sliders": {
+        "bust_lower_fill": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 66,
+      "sliders": {
+        "bust_lower_fill": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 67,
+      "sliders": {
+        "waist_width": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 68,
+      "sliders": {
+        "waist_width": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 69,
+      "sliders": {
+        "waist_width": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 70,
+      "sliders": {
+        "waist_width": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 71,
+      "sliders": {
+        "waist_width": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 72,
+      "sliders": {
+        "waist_width": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 73,
+      "sliders": {
+        "abdomen_lower": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 74,
+      "sliders": {
+        "abdomen_lower": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 75,
+      "sliders": {
+        "abdomen_lower": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 76,
+      "sliders": {
+        "abdomen_lower": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 77,
+      "sliders": {
+        "abdomen_lower": 0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 78,
+      "sliders": {
+        "abdomen_lower": 1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 79,
+      "sliders": {
+        "glute_projection": -1
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 80,
+      "sliders": {
+        "glute_projection": -0.75
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 81,
+      "sliders": {
+        "glute_projection": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 82,
+      "sliders": {
+        "glute_projection": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 83,
+      "sliders": {
+        "glute_projection": 0.75
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 84,
+      "sliders": {
+        "glute_projection": 1
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 85,
+      "sliders": {
+        "glute_upper_fill": -1
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.5221153722566692e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 86,
+      "sliders": {
+        "glute_upper_fill": -0.75
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 87,
+      "sliders": {
+        "glute_upper_fill": -0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 88,
+      "sliders": {
+        "glute_upper_fill": 0.25
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 89,
+      "sliders": {
+        "glute_upper_fill": 0.75
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 90,
+      "sliders": {
+        "glute_upper_fill": 1
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.4854325028213672e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 91,
+      "sliders": {
+        "height": -0.4190442305998052,
+        "shoulder_width": -0.2181943998573615,
+        "rib_width": -0.42248515673962583,
+        "rib_depth": 0.14518479654283767,
+        "bust_volume": 0.4809433354544922,
+        "waist": -0.2635629902926347,
+        "pelvis_width": -0.23399783183004935,
+        "glute_volume": 0.3128979120853136,
+        "leg_length": 0.3500971153876088,
+        "arm_length": 0.10953357583787482,
+        "thigh_circ": -0.3115074658439121,
+        "calf_circ": -0.09090273170995644,
+        "body_width": -0.2435029471766077,
+        "body_depth": -0.22496115885735413,
+        "torso_length": 0.5467753028507983,
+        "neck_length": 0.6028378468969292,
+        "neck_width": 0.03867814338673203,
+        "neck_depth": -0.5313225641403871,
+        "shoulder_slope": -0.1972252593534447,
+        "rib_length": -0.015964726373310256,
+        "pelvis_depth": 0.14986988264913392,
+        "bust_upper_fill": -0.47182967993792746,
+        "bust_lower_fill": -0.6176289832395853,
+        "waist_width": -0.263280073310667,
+        "abdomen_lower": 0.6322662680393828,
+        "glute_projection": -0.4298581752291002,
+        "glute_upper_fill": -0.15961852989874076
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 8.326672684688674e-14
+    },
+    {
+      "caseId": 92,
+      "sliders": {
+        "height": -0.00760623251075776,
+        "shoulder_width": -0.08731406331432423,
+        "rib_width": 0.39517289809773926,
+        "rib_depth": 0.13178604885123812,
+        "bust_volume": 0.20223775118805942,
+        "waist": 0.24111284856327309,
+        "pelvis_width": 0.09926256811177281,
+        "glute_volume": 0.5594055046059349,
+        "leg_length": 0.008049749524718486,
+        "arm_length": -0.21997769945796347,
+        "thigh_circ": -0.05179544909500633,
+        "calf_circ": -0.20852546442970965,
+        "body_width": -0.09256387496636764,
+        "body_depth": -0.08820214441976237,
+        "torso_length": -0.16687338289016546,
+        "neck_length": -0.25545200276254487,
+        "neck_width": -0.23308978420266596,
+        "neck_depth": 0.028114619655589035,
+        "shoulder_slope": 0.28526406488006373,
+        "rib_length": -0.04857884084339348,
+        "pelvis_depth": -0.397003000126494,
+        "bust_upper_fill": -0.5313795743604904,
+        "bust_lower_fill": -0.10743681019653961,
+        "waist_width": 0.5690767053890314,
+        "abdomen_lower": -0.25229187195132424,
+        "glute_projection": 0.6040300024464965,
+        "glute_upper_fill": 0.45577621621544495
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 8.326672684688674e-14
+    },
+    {
+      "caseId": 93,
+      "sliders": {
+        "height": 0.4265281636457049,
+        "shoulder_width": -0.31260456937287606,
+        "rib_width": -0.1445197227034326,
+        "rib_depth": -0.5238607181746164,
+        "bust_volume": 0.6213980096273063,
+        "waist": -0.5302786489398655,
+        "pelvis_width": 0.44207000079916836,
+        "glute_volume": -0.2944911174166492,
+        "leg_length": -0.16101179279248184,
+        "arm_length": -0.5522917449510094,
+        "thigh_circ": -0.26823796777045256,
+        "calf_circ": -0.4190214191813748,
+        "body_width": 0.618258560689693,
+        "body_depth": 0.4549549498675193,
+        "torso_length": -0.2521721011706174,
+        "neck_length": -0.4485910010807701,
+        "neck_width": 0.6306822642771314,
+        "neck_depth": -0.09337490094660339,
+        "shoulder_slope": -0.24380962446065874,
+        "rib_length": 0.0952374038478655,
+        "pelvis_depth": -0.2576523948797935,
+        "bust_upper_fill": 0.09218736937856808,
+        "bust_lower_fill": -0.2682159357919718,
+        "waist_width": 0.5824334985669325,
+        "abdomen_lower": 0.3749910140355138,
+        "glute_projection": 0.46260464061752204,
+        "glute_upper_fill": -0.09416290204824418
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 3.8163916471489756e-14
+    },
+    {
+      "caseId": 94,
+      "sliders": {
+        "height": -0.3379756065948886,
+        "shoulder_width": 0.053061503502276675,
+        "rib_width": 0.537726667808449,
+        "rib_depth": 0.03489466443177003,
+        "bust_volume": 0.41015974663482335,
+        "waist": 0.03173462549219408,
+        "pelvis_width": -0.5200351932527304,
+        "glute_volume": 0.5579537637184803,
+        "leg_length": 0.27483477788516697,
+        "arm_length": 0.2246435390568281,
+        "thigh_circ": -0.37057276584893856,
+        "calf_circ": -0.0936960351813736,
+        "body_width": -0.42389278628779387,
+        "body_depth": -0.2862089419490454,
+        "torso_length": -0.5828409690314906,
+        "neck_length": 0.14057236136167617,
+        "neck_width": 0.5263722536992107,
+        "neck_depth": -0.45857060908397285,
+        "shoulder_slope": -0.10762664423383606,
+        "rib_length": -0.07919785875737773,
+        "pelvis_depth": 0.12748192973665673,
+        "bust_upper_fill": -0.42041898727463634,
+        "bust_lower_fill": 0.2754144184496744,
+        "waist_width": -0.4592873678953582,
+        "abdomen_lower": 0.18104614145666065,
+        "glute_projection": -0.5283009292376157,
+        "glute_upper_fill": 0.593851003382153
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 9.020562075079397e-14
+    },
+    {
+      "caseId": 95,
+      "sliders": {
+        "height": 0.6224220690544854,
+        "shoulder_width": 0.5744440810699972,
+        "rib_width": 0.07429334999081982,
+        "rib_depth": -0.6302336357809167,
+        "bust_volume": -0.3876965798990645,
+        "waist": -0.3159618359500148,
+        "pelvis_width": -0.11245401776577169,
+        "glute_volume": -0.10477168033155626,
+        "leg_length": -0.14984735319000675,
+        "arm_length": 0.10604189996112601,
+        "thigh_circ": -0.3823711325287809,
+        "calf_circ": 0.6137846034223807,
+        "body_width": 0.4074256391373895,
+        "body_depth": 0.11725333599392929,
+        "torso_length": 0.058128289774013187,
+        "neck_length": 0.19568509351825103,
+        "neck_width": -0.5529305383449886,
+        "neck_depth": 0.5203526396875401,
+        "shoulder_slope": -0.1926823933439557,
+        "rib_length": 0.573444721446099,
+        "pelvis_depth": -0.28628135577673397,
+        "bust_upper_fill": -0.20931917764160046,
+        "bust_lower_fill": 0.5111469804729164,
+        "waist_width": -0.273570041565605,
+        "abdomen_lower": -0.12239676866272475,
+        "glute_projection": 0.4348761742904953,
+        "glute_upper_fill": 0.16656358359197343
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.245004513516506e-14
+    },
+    {
+      "caseId": 96,
+      "sliders": {
+        "height": 0.43357012610202983,
+        "shoulder_width": -0.010313853576407905,
+        "rib_width": 0.2563948893271064,
+        "rib_depth": -0.38950846547637763,
+        "bust_volume": -0.34267027494951197,
+        "waist": 0.15755127339863462,
+        "pelvis_width": -0.3419900562062837,
+        "glute_volume": 0.5256250348382215,
+        "leg_length": 0.12569353035836883,
+        "arm_length": 0.12499597672430496,
+        "thigh_circ": 0.1957264535616161,
+        "calf_circ": 0.354716308364032,
+        "body_width": -0.36682744550488405,
+        "body_depth": 0.003850155919222109,
+        "torso_length": 0.6330894579207652,
+        "neck_length": -0.3822438232113291,
+        "neck_width": -0.5286466387744975,
+        "neck_depth": 0.3267084482293885,
+        "shoulder_slope": -0.3756913651043818,
+        "rib_length": 0.6461880084109727,
+        "pelvis_depth": 0.3690819547020877,
+        "bust_upper_fill": -0.36759194547369073,
+        "bust_lower_fill": -0.1167841289553796,
+        "waist_width": -0.42421423853963314,
+        "abdomen_lower": 0.338294871160437,
+        "glute_projection": -0.3504051359564119,
+        "glute_upper_fill": -0.05586801675835129
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 2.7755575615628914e-14
+    },
+    {
+      "caseId": 97,
+      "sliders": {
+        "height": 0.15398200408923912,
+        "shoulder_width": -0.2352989548742882,
+        "rib_width": -0.08687484105953713,
+        "rib_depth": 0.391937194708723,
+        "bust_volume": -0.24209917921464563,
+        "waist": 0.25950006200226006,
+        "pelvis_width": 0.5115417994811532,
+        "glute_volume": -0.6058736920645545,
+        "leg_length": -0.1870529041019921,
+        "arm_length": 0.04801305971949921,
+        "thigh_circ": -0.5009827422784393,
+        "calf_circ": 0.5381270568464364,
+        "body_width": -0.2292388348151972,
+        "body_depth": 0.02364973348735222,
+        "torso_length": 0.27256258319976445,
+        "neck_length": 0.5018817449100191,
+        "neck_width": -0.41506316093360013,
+        "neck_depth": -0.15789369481009552,
+        "shoulder_slope": 0.6374796339656402,
+        "rib_length": -0.2926188383079207,
+        "pelvis_depth": 0.47795198556818874,
+        "bust_upper_fill": 0.18410891237050941,
+        "bust_lower_fill": 0.24675831698404693,
+        "waist_width": -0.13408578984749642,
+        "abdomen_lower": -0.33389084916340506,
+        "glute_projection": 0.050448506511563185,
+        "glute_upper_fill": -0.32555244617001694
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 7.427162514106836e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.5102810375396984e-14
+    },
+    {
+      "caseId": 98,
+      "sliders": {
+        "height": -0.557338120492701,
+        "shoulder_width": 0.1096121885821616,
+        "rib_width": 0.42052641705990534,
+        "rib_depth": -0.24538544195690232,
+        "bust_volume": -0.0066668872882368335,
+        "waist": -0.42184480701934635,
+        "pelvis_width": 0.3129051858006683,
+        "glute_volume": -0.4225072288338302,
+        "leg_length": -0.6097184629189154,
+        "arm_length": -0.242165082501963,
+        "thigh_circ": -0.2767087362995424,
+        "calf_circ": -0.12816181752953826,
+        "body_width": 0.03405857237758203,
+        "body_depth": -0.018003548226825594,
+        "torso_length": -0.39536575113038813,
+        "neck_length": -0.15490186274807483,
+        "neck_width": 0.02456625109981847,
+        "neck_depth": 0.12809166335622424,
+        "shoulder_slope": 0.3612128459897007,
+        "rib_length": 0.08275821253035598,
+        "pelvis_depth": 0.4039474088459284,
+        "bust_upper_fill": -0.20408540598758917,
+        "bust_lower_fill": 0.6136824274003286,
+        "waist_width": 0.004185661714038447,
+        "abdomen_lower": 0.03170512994175578,
+        "glute_projection": 0.36569164515516317,
+        "glute_upper_fill": 0.14927858530274762
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.938893903907228e-14
+    },
+    {
+      "caseId": 99,
+      "sliders": {
+        "height": -0.455703062989415,
+        "shoulder_width": -0.3723545108930239,
+        "rib_width": 0.32356143661726966,
+        "rib_depth": -0.38762085597775564,
+        "bust_volume": -0.5314939127384531,
+        "waist": 0.08657647402816415,
+        "pelvis_width": 0.6304265540245909,
+        "glute_volume": 0.33515215806468046,
+        "leg_length": -0.26282810558206443,
+        "arm_length": -0.11587472262673926,
+        "thigh_circ": 0.02789001054796969,
+        "calf_circ": 0.22674070589599948,
+        "body_width": -0.4393135381926261,
+        "body_depth": -0.3378480281033469,
+        "torso_length": 0.6136948665216063,
+        "neck_length": -0.5100443645419213,
+        "neck_width": -0.0737406115372976,
+        "neck_depth": 0.15822431607460907,
+        "shoulder_slope": -0.4445433494263408,
+        "rib_length": -0.4547274707705504,
+        "pelvis_depth": 0.1896169696644806,
+        "bust_upper_fill": 0.47767750883467774,
+        "bust_lower_fill": -0.29843341100449483,
+        "waist_width": -0.4861236738385978,
+        "abdomen_lower": -0.6249391838901404,
+        "glute_projection": -0.17679748041949334,
+        "glute_upper_fill": 0.5998851398552237
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 2.7755575615628914e-14
+    },
+    {
+      "caseId": 100,
+      "sliders": {
+        "height": 0.19733344866938074,
+        "shoulder_width": -0.5991590170576603,
+        "rib_width": 0.3960848493716419,
+        "rib_depth": -0.2088286183626693,
+        "bust_volume": -0.5183145729344573,
+        "waist": 0.38774636581337296,
+        "pelvis_width": -0.5592581045362524,
+        "glute_volume": 0.14982382465980937,
+        "leg_length": 0.2794675139310262,
+        "arm_length": -0.1229891947391899,
+        "thigh_circ": -0.1512371923516801,
+        "calf_circ": -0.5255781110123887,
+        "body_width": 0.41997426225597534,
+        "body_depth": -0.2249397794911604,
+        "torso_length": 0.3540826613538851,
+        "neck_length": 0.5393860297611751,
+        "neck_width": 0.09442181248194803,
+        "neck_depth": 0.19640486191610673,
+        "shoulder_slope": 0.2132952115800113,
+        "rib_length": -0.5229903601758024,
+        "pelvis_depth": 0.021780192862998704,
+        "bust_upper_fill": -0.3346216155216388,
+        "bust_lower_fill": -0.19697735114740922,
+        "waist_width": -0.27645851765854407,
+        "abdomen_lower": 0.5144506949032955,
+        "glute_projection": 0.10503013611098322,
+        "glute_upper_fill": 0.49583941470664683
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 9.71445146547012e-14
+    },
+    {
+      "caseId": 101,
+      "sliders": {
+        "height": 0.22526383368711678,
+        "shoulder_width": -0.5638792278154128,
+        "rib_width": -0.2073742733999358,
+        "rib_depth": -0.13547022618861704,
+        "bust_volume": 0.1155160130155577,
+        "waist": 0.26873446700914194,
+        "pelvis_width": 0.09470949789690963,
+        "glute_volume": 0.05732688825377674,
+        "leg_length": -0.2631354262745228,
+        "arm_length": -0.631049215585803,
+        "thigh_circ": 0.2696238404700382,
+        "calf_circ": 0.41047641534963974,
+        "body_width": 0.4607084248869254,
+        "body_depth": 0.1042846995936807,
+        "torso_length": -0.2150026589703139,
+        "neck_length": -0.10158141390311637,
+        "neck_width": 0.20020779392302712,
+        "neck_depth": 0.3238398465615484,
+        "shoulder_slope": 0.39951673703576474,
+        "rib_length": 0.45429321637752296,
+        "pelvis_depth": -0.21184193015954544,
+        "bust_upper_fill": 0.37141450998316883,
+        "bust_lower_fill": 0.148057197933963,
+        "waist_width": 0.5430944865049628,
+        "abdomen_lower": 0.6178538550394864,
+        "glute_projection": 0.5176960931470681,
+        "glute_upper_fill": -0.2254666828599276
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 3.2959746043559335e-14
+    },
+    {
+      "caseId": 102,
+      "sliders": {
+        "height": -0.07970768907360437,
+        "shoulder_width": 0.2470978847189521,
+        "rib_width": -0.2601970137384492,
+        "rib_depth": 0.20193943454693175,
+        "bust_volume": 0.48364636550629914,
+        "waist": -0.43050518093582246,
+        "pelvis_width": 0.11754070900160551,
+        "glute_volume": -0.17712301733795266,
+        "leg_length": 0.0741526483614039,
+        "arm_length": -0.07082015960963006,
+        "thigh_circ": -0.21648438945668735,
+        "calf_circ": -0.6193018942623674,
+        "body_width": -0.23616736072627842,
+        "body_depth": -0.5541367214666402,
+        "torso_length": 0.24001188738258494,
+        "neck_length": -0.45004780200757244,
+        "neck_width": -0.32582663168416476,
+        "neck_depth": 0.17817904189707257,
+        "shoulder_slope": 0.19859326379846842,
+        "rib_length": 0.417154576137187,
+        "pelvis_depth": -0.13096114324567099,
+        "bust_upper_fill": 0.11886401147600256,
+        "bust_lower_fill": 0.02541165972353787,
+        "waist_width": -0.14580972429275918,
+        "abdomen_lower": -0.026809151032318956,
+        "glute_projection": -0.3327570078258201,
+        "glute_upper_fill": -0.03406976639710546
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 3.9898639947466563e-14
+    },
+    {
+      "caseId": 103,
+      "sliders": {
+        "height": 0.5485672608908069,
+        "shoulder_width": 0.5421172219164397,
+        "rib_width": -0.5679834322586322,
+        "rib_depth": -0.03219661252385819,
+        "bust_volume": -0.12822787005799186,
+        "waist": 0.3275845336066634,
+        "pelvis_width": 0.41357075869262994,
+        "glute_volume": 0.31787279747434205,
+        "leg_length": -0.05711813187967396,
+        "arm_length": 0.06763113087229944,
+        "thigh_circ": -0.6047876641153009,
+        "calf_circ": 0.3346805003120351,
+        "body_width": -0.23266367422363105,
+        "body_depth": 0.6377993852299279,
+        "torso_length": 0.6272181350671745,
+        "neck_length": 0.553518527782738,
+        "neck_width": -0.49597255488578595,
+        "neck_depth": 0.37191222812135394,
+        "shoulder_slope": -0.07712643872473257,
+        "rib_length": -0.15150169855025614,
+        "pelvis_depth": -0.6275988399194835,
+        "bust_upper_fill": 0.262376727993482,
+        "bust_lower_fill": -0.572529799210523,
+        "waist_width": -0.5454049468858989,
+        "abdomen_lower": -0.3180452682877549,
+        "glute_projection": -0.3879723555981407,
+        "glute_upper_fill": 0.08857727545590965
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.938893903907228e-15
+    },
+    {
+      "caseId": 104,
+      "sliders": {
+        "height": 0.4079540078798173,
+        "shoulder_width": 0.3100199729384914,
+        "rib_width": -0.2937991184321182,
+        "rib_depth": -0.6377658459932778,
+        "bust_volume": 0.0826356342989899,
+        "waist": -0.39279996834224135,
+        "pelvis_width": -0.6266776325937556,
+        "glute_volume": -0.6066446966249223,
+        "leg_length": 0.47405510356384994,
+        "arm_length": 0.14946297698447264,
+        "thigh_circ": 0.4321322306733538,
+        "calf_circ": 0.13212380337919616,
+        "body_width": 0.07126550617850314,
+        "body_depth": 0.11988394933881474,
+        "torso_length": 0.42871346086835127,
+        "neck_length": -0.34628940372922346,
+        "neck_width": 0.5057261215251599,
+        "neck_depth": -0.011344962693314198,
+        "shoulder_slope": 0.6042769093479315,
+        "rib_length": -0.0028047328797337068,
+        "pelvis_depth": 0.5827062322167204,
+        "bust_upper_fill": 0.26517201792177747,
+        "bust_lower_fill": -0.4159167847885924,
+        "waist_width": 0.5199318282466264,
+        "abdomen_lower": -0.09080610928046495,
+        "glute_projection": 0.5371039747923475,
+        "glute_upper_fill": -0.024102035071726147
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.0408340855860843e-13
+    },
+    {
+      "caseId": 105,
+      "sliders": {
+        "height": 0.07504385107265021,
+        "shoulder_width": -0.13612877895963016,
+        "rib_width": 0.10722218191822042,
+        "rib_depth": -0.5500945736309404,
+        "bust_volume": -0.5490980667429923,
+        "waist": 0.4993713873045741,
+        "pelvis_width": -0.21556908027046195,
+        "glute_volume": 0.1713342566355338,
+        "leg_length": -0.5407938271134332,
+        "arm_length": 0.14416944067780135,
+        "thigh_circ": 0.01576906146018009,
+        "calf_circ": 0.28961320052884887,
+        "body_width": 0.17099280652134585,
+        "body_depth": -0.09305429582073499,
+        "torso_length": -0.28943587750089883,
+        "neck_length": -0.46798422934009654,
+        "neck_width": 0.26008111118875243,
+        "neck_depth": 0.1295062133406064,
+        "shoulder_slope": -0.0036255069469853796,
+        "rib_length": 0.060486819321248775,
+        "pelvis_depth": -0.5991815279359173,
+        "bust_upper_fill": -0.022783373294916753,
+        "bust_lower_fill": 0.13399373606141884,
+        "waist_width": 0.5275130959938129,
+        "abdomen_lower": -0.1915192954880114,
+        "glute_projection": -0.13134534377283946,
+        "glute_upper_fill": 0.566947012250483
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.32861122091849e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.0061396160665481e-13
+    },
+    {
+      "caseId": 106,
+      "sliders": {
+        "height": 0.0076140000940639885,
+        "shoulder_width": 0.23103368185843542,
+        "rib_width": -0.06939928414074725,
+        "rib_depth": -0.3001868678986039,
+        "bust_volume": 0.11715844678289655,
+        "waist": 0.02145994072503654,
+        "pelvis_width": -0.23565071808847965,
+        "glute_volume": -0.04992584033795866,
+        "leg_length": 0.4759872362054608,
+        "arm_length": -0.6222874359259246,
+        "thigh_circ": 0.6355766885145598,
+        "calf_circ": 0.5000298056610183,
+        "body_width": -0.49637732070039475,
+        "body_depth": -0.1354042931483268,
+        "torso_length": 0.1978632755301728,
+        "neck_length": -0.10403581392676431,
+        "neck_width": -0.45163965820445373,
+        "neck_depth": -0.3182018465753134,
+        "shoulder_slope": -0.14717300700917124,
+        "rib_length": -0.03237166657576873,
+        "pelvis_depth": 0.10113045282304267,
+        "bust_upper_fill": -0.4869523390138886,
+        "bust_lower_fill": 0.03181666422029539,
+        "waist_width": 0.5832824714041672,
+        "abdomen_lower": -0.40799517208986813,
+        "glute_projection": 0.6491101866883319,
+        "glute_upper_fill": 0.3982115678724235
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 9.497611030973019e-14
+    },
+    {
+      "caseId": 107,
+      "sliders": {
+        "height": 0.5179233505782458,
+        "shoulder_width": -0.014086137794180331,
+        "rib_width": -0.6137245730484119,
+        "rib_depth": -0.6388347743493121,
+        "bust_volume": 0.256488484332583,
+        "waist": -0.019216439230073434,
+        "pelvis_width": 0.48389121366388366,
+        "glute_volume": -0.14873710235238902,
+        "leg_length": -0.2587997507704264,
+        "arm_length": 0.4749557037705153,
+        "thigh_circ": 0.33850915957664074,
+        "calf_circ": 0.3599652676611237,
+        "body_width": -0.09172215284211915,
+        "body_depth": -0.24356336022097408,
+        "torso_length": 0.17887709373457672,
+        "neck_length": -0.42697604166305647,
+        "neck_width": 0.22617699051598428,
+        "neck_depth": -0.18641588556069527,
+        "shoulder_slope": -0.06444844682330175,
+        "rib_length": 0.48059751472028844,
+        "pelvis_depth": -0.37126647684815545,
+        "bust_upper_fill": -0.5753143287776402,
+        "bust_lower_fill": -0.6107303217120039,
+        "waist_width": -0.24474260658978786,
+        "abdomen_lower": 0.1062470871461566,
+        "glute_projection": -0.2481236735988267,
+        "glute_upper_fill": -0.5749141938418977
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.163336342344337e-14
+    },
+    {
+      "caseId": 108,
+      "sliders": {
+        "height": -0.3426073797416068,
+        "shoulder_width": -0.2457667302336532,
+        "rib_width": 0.29956339818846,
+        "rib_depth": -0.19938863566092152,
+        "bust_volume": -0.27422647491983326,
+        "waist": -0.2944115987447684,
+        "pelvis_width": 0.11387294923013158,
+        "glute_volume": 0.0034822470972101227,
+        "leg_length": -0.22069481931428758,
+        "arm_length": -0.49955642468394157,
+        "thigh_circ": 0.08400391098471827,
+        "calf_circ": -0.3484849284209499,
+        "body_width": 0.5643440015453277,
+        "body_depth": -0.6311991336435648,
+        "torso_length": 0.5434688958024841,
+        "neck_length": -0.23370088963666852,
+        "neck_width": -0.5844954779605468,
+        "neck_depth": -0.591636177870122,
+        "shoulder_slope": 0.644044380640609,
+        "rib_length": 0.4297421849979356,
+        "pelvis_depth": -0.243437964514446,
+        "bust_upper_fill": 0.6484186253430296,
+        "bust_lower_fill": 0.5355568760242028,
+        "waist_width": 0.017122332980634036,
+        "abdomen_lower": 0.1979666770437417,
+        "glute_projection": 0.37345915447175926,
+        "glute_upper_fill": 0.37479121977772467
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 7.979727989493313e-14
+    },
+    {
+      "caseId": 109,
+      "sliders": {
+        "height": 0.13473516355334425,
+        "shoulder_width": -0.24417837052892327,
+        "rib_width": 0.16490971084094452,
+        "rib_depth": 0.4008458985049209,
+        "bust_volume": -0.3811579071932602,
+        "waist": -0.5459100061296248,
+        "pelvis_width": 0.1313678005408604,
+        "glute_volume": 0.3110518733222758,
+        "leg_length": 0.33144723951393107,
+        "arm_length": 0.30702720454569454,
+        "thigh_circ": -0.1373141174616176,
+        "calf_circ": 0.04775367664987007,
+        "body_width": -0.07972300774017416,
+        "body_depth": 0.2773777793879961,
+        "torso_length": 0.04333479168172538,
+        "neck_length": -0.5803761680340949,
+        "neck_width": -0.6468669132633725,
+        "neck_depth": -0.49093172677849906,
+        "shoulder_slope": -0.3232291816467869,
+        "rib_length": -0.21022038711098284,
+        "pelvis_depth": 0.06749597392445472,
+        "bust_upper_fill": 0.06867572960660884,
+        "bust_lower_fill": -0.02274423358118116,
+        "waist_width": 0.42390648059915204,
+        "abdomen_lower": 0.4137252763148501,
+        "glute_projection": 0.6210331336718952,
+        "glute_upper_fill": -0.1737091935180271
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 9.107298248878237e-14
+    },
+    {
+      "caseId": 110,
+      "sliders": {
+        "height": -0.04923610206358475,
+        "shoulder_width": -0.4908583333942613,
+        "rib_width": 0.4652258687347982,
+        "rib_depth": 0.13269848011828322,
+        "bust_volume": 0.5123450183469035,
+        "waist": 0.10811824860257302,
+        "pelvis_width": 0.3929950505626606,
+        "glute_volume": -0.03624547637132414,
+        "leg_length": -0.6157713197687774,
+        "arm_length": -0.47368520753268434,
+        "thigh_circ": 0.39177756490141935,
+        "calf_circ": -0.22634243199448068,
+        "body_width": -0.6351220306421823,
+        "body_depth": -0.5372380537326005,
+        "torso_length": 0.27102639751969304,
+        "neck_length": 0.2917375096517294,
+        "neck_width": -0.03447888828755297,
+        "neck_depth": 0.565621134525936,
+        "shoulder_slope": -0.5507380755970985,
+        "rib_length": 0.5282991238131133,
+        "pelvis_depth": 0.07726285047213699,
+        "bust_upper_fill": 0.461020594842536,
+        "bust_lower_fill": 0.522840399568642,
+        "waist_width": 0.0564050131654964,
+        "abdomen_lower": 0.5413540287254425,
+        "glute_projection": 0.5425115473836261,
+        "glute_upper_fill": 0.015310585184331482
+      },
+      "maxErrorMm": 6.938893903907228e-15,
+      "rmsErrorMm": 3.321528052296225e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.0766001685454967e-14
+    },
+    {
+      "caseId": 111,
+      "sliders": {
+        "height": -0.07189292645760581,
+        "shoulder_width": 0.11326943002843703,
+        "rib_width": -0.611560494674165,
+        "rib_depth": 0.4225507787828958,
+        "bust_volume": -0.07185035956164165,
+        "waist": 0.19075779462017306,
+        "pelvis_width": -0.037457690425742096,
+        "glute_volume": -0.05188100539653062,
+        "leg_length": 0.41064079814779186,
+        "arm_length": -0.4528531204931537,
+        "thigh_circ": 0.5692274350585235,
+        "calf_circ": 0.4572848886213242,
+        "body_width": 0.035511371522409574,
+        "body_depth": 0.31901250071941056,
+        "torso_length": 0.22173185305706566,
+        "neck_length": 0.3953250272958285,
+        "neck_width": 0.24038916770163732,
+        "neck_depth": 0.08977610132720315,
+        "shoulder_slope": 0.4745585794315007,
+        "rib_length": -0.007275575565733994,
+        "pelvis_depth": -0.035100051358555207,
+        "bust_upper_fill": 0.3134667130625457,
+        "bust_lower_fill": -0.5418027910687521,
+        "waist_width": -0.29684259116696404,
+        "abdomen_lower": -0.06773941270513739,
+        "glute_projection": 0.342600944638321,
+        "glute_upper_fill": 0.5019275055143372
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 1.1506110690684714e-16,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 1.5178830414797062e-14
+    },
+    {
+      "caseId": 112,
+      "sliders": {
+        "height": 0.2524216272898363,
+        "shoulder_width": 0.40979668540989855,
+        "rib_width": -0.08256192944448126,
+        "rib_depth": 0.5038582557972336,
+        "bust_volume": 0.08879231048675273,
+        "waist": -0.5263670124692326,
+        "pelvis_width": -0.19637212613590127,
+        "glute_volume": 0.01668153625567792,
+        "leg_length": -0.27915072106331723,
+        "arm_length": 0.6084300030039967,
+        "thigh_circ": 0.5900122714856585,
+        "calf_circ": 0.034514346956962316,
+        "body_width": 0.09974669187657614,
+        "body_depth": -0.16039014149979663,
+        "torso_length": -0.02426715257091816,
+        "neck_length": 0.007165414810023862,
+        "neck_width": -0.03441281034763144,
+        "neck_depth": 0.5654206355188326,
+        "shoulder_slope": -0.35934586762370463,
+        "rib_length": -0.37133942522530994,
+        "pelvis_depth": 0.05473103819314862,
+        "bust_upper_fill": -0.503023534680739,
+        "bust_lower_fill": 0.03800566522515181,
+        "waist_width": 0.1531643082894586,
+        "abdomen_lower": -0.5621363573550189,
+        "glute_projection": -0.29627283027743223,
+        "glute_upper_fill": -0.07975406075054725
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 9.020562075079397e-14
+    },
+    {
+      "caseId": 113,
+      "sliders": {
+        "height": 0.3299264461805771,
+        "shoulder_width": 0.24350990707812004,
+        "rib_width": 0.2517762492782827,
+        "rib_depth": -0.49625171221590747,
+        "bust_volume": 0.5166258709854078,
+        "waist": -0.05920399628787609,
+        "pelvis_width": -0.08509169460698351,
+        "glute_volume": -0.12428342718991792,
+        "leg_length": -0.4500516090580112,
+        "arm_length": -0.0865080270146199,
+        "thigh_circ": 0.6142033592983897,
+        "calf_circ": -0.1817132525989011,
+        "body_width": -0.3484853324060109,
+        "body_depth": -0.4426845256089549,
+        "torso_length": -0.48341163829486367,
+        "neck_length": -0.09600831887906158,
+        "neck_width": -0.5772796707876422,
+        "neck_depth": -0.06734097907942227,
+        "shoulder_slope": -0.2617314803430814,
+        "rib_length": -0.525300896696768,
+        "pelvis_depth": 0.39945248272839684,
+        "bust_upper_fill": -0.5017379299860579,
+        "bust_lower_fill": 0.09183746226739631,
+        "waist_width": -0.14863826878431496,
+        "abdomen_lower": 0.42538684415294303,
+        "glute_projection": -0.14564904099320053,
+        "glute_upper_fill": -0.11630335116710289
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 7.979727989493313e-14
+    },
+    {
+      "caseId": 114,
+      "sliders": {
+        "height": 0.15630546259209577,
+        "shoulder_width": -0.012877442500877079,
+        "rib_width": -0.15061446246643423,
+        "rib_depth": -0.16539487978104905,
+        "bust_volume": -0.6216579039905055,
+        "waist": -0.10341504836524384,
+        "pelvis_width": 0.08503403240129237,
+        "glute_volume": 0.5108874966862572,
+        "leg_length": -0.05943158850455399,
+        "arm_length": -0.510917753402165,
+        "thigh_circ": -0.4315971606405123,
+        "calf_circ": 0.587709095782606,
+        "body_width": -0.3615814219881655,
+        "body_depth": -0.645072692060188,
+        "torso_length": -0.3127343821827501,
+        "neck_length": -0.2793375666774263,
+        "neck_width": -0.6359680851042022,
+        "neck_depth": -0.2577912884151113,
+        "shoulder_slope": -0.34613482571545523,
+        "rib_length": -0.5076174979560654,
+        "pelvis_depth": -0.3442299378887716,
+        "bust_upper_fill": 0.2764522087138448,
+        "bust_lower_fill": 0.42374501976540413,
+        "waist_width": 0.532965612449476,
+        "abdomen_lower": -0.5788525924473373,
+        "glute_projection": 0.055939717732714445,
+        "glute_upper_fill": -0.38747407460069777
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 9.394700038720026e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 4.163336342344337e-14
+    },
+    {
+      "caseId": 115,
+      "sliders": {
+        "bust_upper_fill": 0.35,
+        "bust_lower_fill": -0.96,
+        "rib_width": 0.22,
+        "rib_depth": 0.5,
+        "body_width": -0.24,
+        "rib_length": 0.6
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 116,
+      "sliders": {
+        "glute_projection": -0.98,
+        "glute_upper_fill": 0.25,
+        "glute_volume": 0.38,
+        "pelvis_depth": 0.44,
+        "body_width": 0.22
+      },
+      "maxErrorMm": 1.3877787807814457e-14,
+      "rmsErrorMm": 6.64305610459245e-17,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 117,
+      "sliders": {
+        "glute_projection": -0.79,
+        "glute_upper_fill": -0.3,
+        "glute_volume": -0.44,
+        "pelvis_depth": 0.6
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 118,
+      "sliders": {
+        "bust_lower_fill": -0.61,
+        "bust_volume": -0.4,
+        "rib_depth": 0.5
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 119,
+      "sliders": {
+        "bust_lower_fill": -0.6,
+        "bust_volume": 0.4,
+        "rib_depth": -0.4
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 120,
+      "sliders": {
+        "glute_projection": -0.61,
+        "glute_volume": 0.4,
+        "pelvis_depth": -0.4
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 0
+    },
+    {
+      "caseId": 121,
+      "sliders": {
+        "body_depth": 0.68,
+        "pelvis_depth": 0.69,
+        "torso_length": 0.61,
+        "rib_length": 0.73,
+        "neck_length": 0.51,
+        "height": 0.44,
+        "body_width": 0.59,
+        "shoulder_width": 0.54,
+        "waist_width": -0.8,
+        "glute_projection": -0.87
+      },
+      "maxErrorMm": 0,
+      "rmsErrorMm": 0,
+      "headOffsetErrorMm": 0,
+      "rimErrorMm": 6.938893903907228e-15
+    }
+  ]
+}

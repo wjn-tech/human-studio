@@ -1,0 +1,37 @@
+Python range comparisons: 28888
+Python validation cases: 318
+replayed 9 measured callbacks; max coefficient difference 0
+replayed 8 measured callbacks; max coefficient difference 1.1102230246251565e-16
+replayed 7 measured callbacks; max coefficient difference 0
+replayed 8 measured callbacks; max coefficient difference 0
+replayed 8 measured callbacks; max coefficient difference 0
+replayed 7 measured callbacks; max coefficient difference 0
+replayed 8 measured callbacks; max coefficient difference 0
+replayed 7 measured callbacks; max coefficient difference 0
+replayed 8 measured callbacks; max coefficient difference 5.551115123125783e-17
+✔ all actual 92 IDs, 17 paired and 34 side offsets, inherited aliases (2.572543ms)
+✔ all Python range fixtures across actual 92 parameters and warning IDs (345.411681ms)
+✔ original Python slider valid/reject parity (14.604942ms)
+✔ Python actual solver callback replay p22-single (1.59907ms)
+✔ Python actual solver callback replay p22-coupled (1.00899ms)
+✔ Python actual solver callback replay b1-single (0.39702ms)
+✔ Python actual solver callback replay b1-coupled (0.872856ms)
+✔ Python actual solver callback replay b2-single (0.509409ms)
+✔ Python actual solver callback replay b3-single (0.810279ms)
+✔ Python actual solver callback replay b4-single (1.387736ms)
+✔ Python actual solver callback replay b5-active (2.567985ms)
+✔ Python actual solver callback replay b5-coupled (1.96423ms)
+✔ transactional symmetry and side edits, undo and redo, reset (18.110082ms)
+✔ reject conditional conflicts atomically, preserve redo (10.304143ms)
+✔ all inherited built-in presets reload, exact float32 panel values and identity (36.517379ms)
+✔ preserve legacy preset inference for unlocked sides (2.13092ms)
+✔ dimension target solver rejects invalid and unreachable target, alias duplicates (0.724871ms)
+✔ CPython random seeds reproduce 4000 exact random outputs, preserve side offsets and fail transactionally (16.746172ms)
+ℹ tests 18
+ℹ suites 0
+ℹ pass 18
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 675.265267

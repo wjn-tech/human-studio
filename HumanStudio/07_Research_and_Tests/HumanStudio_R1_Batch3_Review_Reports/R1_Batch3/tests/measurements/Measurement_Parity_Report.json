@@ -1,0 +1,143 @@
+{
+  "states": 14,
+  "totalMetricsCompared": 938,
+  "missingCompared": 0,
+  "pathLengthsCompared": 652,
+  "pathCoordinatesCompared": 72495,
+  "maxPathCoordinateErrorM": 1.1719791803699309e-14,
+  "maxAbsoluteErrorSI": 3.3573144264664734e-13,
+  "largestError": {
+    "state": "p22_1",
+    "key": "head_ratio"
+  },
+  "failures": [],
+  "results": [
+    {
+      "state": "p22_0",
+      "stage": "p22",
+      "metrics": 38,
+      "paths": 30,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 53.212136
+    },
+    {
+      "state": "p22_1",
+      "stage": "p22",
+      "metrics": 38,
+      "paths": 30,
+      "maxAbsoluteError": 3.3573144264664734e-13,
+      "largestErrorKey": "head_ratio",
+      "ms": 29.616029999999995
+    },
+    {
+      "state": "b1_0",
+      "stage": "b1",
+      "metrics": 58,
+      "paths": 41,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 38.281093
+    },
+    {
+      "state": "b1_1",
+      "stage": "b1",
+      "metrics": 58,
+      "paths": 41,
+      "maxAbsoluteError": 2.2382096176443156e-13,
+      "largestErrorKey": "head_ratio",
+      "ms": 25.326801999999986
+    },
+    {
+      "state": "b2_0",
+      "stage": "b2",
+      "metrics": 58,
+      "paths": 41,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 19.591992000000005
+    },
+    {
+      "state": "b2_1",
+      "stage": "b2",
+      "metrics": 58,
+      "paths": 41,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "chest_circ",
+      "ms": 19.359758999999997
+    },
+    {
+      "state": "b3_0",
+      "stage": "b3",
+      "metrics": 72,
+      "paths": 49,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 21.362524000000008
+    },
+    {
+      "state": "b3_1",
+      "stage": "b3",
+      "metrics": 72,
+      "paths": 49,
+      "maxAbsoluteError": 3.3573144264664734e-13,
+      "largestErrorKey": "head_ratio",
+      "ms": 20.31759500000004
+    },
+    {
+      "state": "b4_0",
+      "stage": "b4",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 21.32012400000002
+    },
+    {
+      "state": "b4_1",
+      "stage": "b4",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 21.18571400000002
+    },
+    {
+      "state": "b4_2",
+      "stage": "b4",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 6.750155989720952e-14,
+      "largestErrorKey": "head_ratio",
+      "ms": 19.992177999999967
+    },
+    {
+      "state": "b5_0",
+      "stage": "b5",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 18.696733999999992
+    },
+    {
+      "state": "b5_1",
+      "stage": "b5",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 4.440892098500626e-16,
+      "largestErrorKey": "underbust_circ",
+      "ms": 19.405034
+    },
+    {
+      "state": "b5_2",
+      "stage": "b5",
+      "metrics": 81,
+      "paths": 55,
+      "maxAbsoluteError": 1.3677947663381929e-13,
+      "largestErrorKey": "head_ratio",
+      "ms": 18.707193000000018
+    }
+  ],
+  "timingScope": "Node measurement with paths; no deformation; includes actual triangle sections"
+}

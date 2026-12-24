@@ -1,0 +1,116 @@
+{
+  "schema_version": "1.0.0",
+  "asset_id": "human-studio-female-p22-v14-tissue-layout",
+  "stage": "authoring_data_only",
+  "reference": "Female_Parametric_Master_v011.blend (neutral; v14 body + accepted P1.8 head)",
+  "space": "canonical local metres, +Z up, -Y forward, +X character left",
+  "meshes": {
+    "body": {
+      "object_name": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+      "vertex_count": 43642,
+      "polygon_count": 54627,
+      "triangle_count": 86988,
+      "topology_sha256": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+      "canonical_points_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "uv_sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "triangles_sha256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d"
+    },
+    "head": {
+      "object_name": "P1.8 head | frozen, no scaling",
+      "vertex_count": 25453,
+      "polygon_count": 48448,
+      "triangle_count": 50336,
+      "topology_sha256": "194139c9939b0046f7fbe551f649a807fa146264a74e6d626266e7dc096a74d6",
+      "canonical_points_sha256": "f0207069294cfa2cbb262b6b0b27e365e7b2b9f106e96f1bf0743428ccd8baa6",
+      "uv_sha256": null,
+      "triangles_sha256": "cd7dfe73bd4ab54698ecf99415fa461e6878b3ae6bfcdf00ab60878d4bea7236"
+    }
+  },
+  "correspondence": {
+    "pairs": 294,
+    "index_keys": [
+      "body_rim",
+      "head_rim"
+    ],
+    "neutral_geometry_gap_m": 0.0,
+    "hard_simulation_pin": true
+  },
+  "maps": {
+    "format": "NPZ",
+    "dtype": "float32 little-endian",
+    "range": [
+      0,
+      1
+    ],
+    "canonical_index_domain": "point",
+    "key_format": "{body|head}__{field}",
+    "core_fields": [
+      "fat_weight",
+      "mobility",
+      "attachment",
+      "stiffness_art",
+      "damping_art",
+      "volume_hold",
+      "collision_mask",
+      "simulation_mask",
+      "thickness_art",
+      "interface_pin"
+    ],
+    "region_fields": [
+      "region_bust",
+      "region_abdomen",
+      "region_glute",
+      "region_thigh",
+      "region_upper_arm",
+      "region_shoulder",
+      "region_cheek",
+      "region_neck"
+    ],
+    "muscle_fields": [
+      "muscle_pectoralis",
+      "muscle_abdominal_wall",
+      "muscle_gluteal_group",
+      "muscle_quadriceps",
+      "muscle_hamstrings",
+      "muscle_upper_arm_flexor",
+      "muscle_upper_arm_extensor",
+      "muscle_deltoid",
+      "muscle_cheek_support",
+      "muscle_cervical_support"
+    ],
+    "collision_fields": [
+      "collision_torso",
+      "collision_pelvis",
+      "collision_upper_arm",
+      "collision_thigh",
+      "collision_head",
+      "collision_neck"
+    ],
+    "normalization": "Independent overlapping fields; no global normalization or medical interpretation.",
+    "archive_sha256": "5ca9fdfd7c24c56b31d39300959cde9270872c01806d1cfadeeae00605a13008",
+    "index_archive_sha256": "19885c3e969071c8f2c9abe74bc5ec6769c07677165c1c54afb2ee7aa7ab7afd"
+  },
+  "exclusions": [
+    "eyes",
+    "teeth",
+    "oral lining",
+    "tongue",
+    "nails",
+    "clothes",
+    "art master",
+    "no face/eye/lip dynamic implementation"
+  ],
+  "identity": "sha256 little-endian int32 polygon counts concatenated with flattened polygon vertex indices; polygon order and winding included",
+  "static_morph_tissue_rule": "Read static endpoints as unvalidated art profiles; v01.1 bust extremes explicitly not accepted, not calibration targets.",
+  "primitive_interfaces": [
+    "static_morph",
+    "skeletal_deformation",
+    "pose_corrective",
+    "muscle_deformation",
+    "soft_tissue_simulation",
+    "skin_deformation",
+    "clothing_interaction"
+  ],
+  "runtime_contract": "tissue_runtime.py + stage_contracts.py",
+  "solver_enabled": false
+}

@@ -1,0 +1,16 @@
+{
+  "rendered": "actual Blender Cycles images; same 45 angle/ortho/camera/light/samples=40/seed=42; no imagegen or per-image corrections",
+  "default_file": "V2_Skin_ProceduralDefault.png",
+  "optional_file": "V2_Skin_OptionalInternalNormal.png",
+  "resolution": [
+    760,
+    760
+  ],
+  "sha256s": {
+    "V2_Skin_ProceduralDefault.png": "68529b3861b1d327826d5cddb9df9d36c50b89cda36a9004fda5df61a73e1f12",
+    "V2_Skin_OptionalInternalNormal.png": "74d6cdf5e1eeb200f4b1937036c0ea411eb5120f9375c132667cfe389a798d71"
+  },
+  "mean_absolute_display_rgb_delta": 0.00031010896782390773,
+  "rms_display_rgb_delta": 0.001726708491332829,
+  "note": "Rendered pixel difference includes path-tracing stochastic effects and material responses; not a production geometry or perceptual validation metric. Optional branch for internal art review only."
+}

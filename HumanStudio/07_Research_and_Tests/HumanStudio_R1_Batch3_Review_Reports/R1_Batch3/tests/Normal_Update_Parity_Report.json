@@ -1,0 +1,256 @@
+{
+  "scope": "Blender 4.3.2 custom normals recalc on copied unchanged source mesh; original NumPy morph coordinates",
+  "cases": [
+    {
+      "label": "neutral",
+      "sliders": {},
+      "h": 0,
+      "vertex": {
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "p99Deg": 0,
+        "maxDeg": 0,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "p99Deg": 0,
+        "maxDeg": 0,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 4.292459000000008
+    },
+    {
+      "label": "height",
+      "sliders": {
+        "height": 0.8
+      },
+      "h": 0.0576,
+      "vertex": {
+        "medianDeg": 0.000018354949260912697,
+        "p95Deg": 0.00013103611135637454,
+        "p99Deg": 0.0002946869546269291,
+        "maxDeg": 0.018238697395333448,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 5.638617715863481e-7,
+        "p95Deg": 0.000005888281996672223,
+        "p99Deg": 0.000015138043344219162,
+        "maxDeg": 0.00033160017664241736,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 182.97787400000004
+    },
+    {
+      "label": "waist-pelvis",
+      "sliders": {
+        "waist": -0.8,
+        "pelvis_width": 0.6
+      },
+      "h": 0,
+      "vertex": {
+        "medianDeg": 0.000018524540268377763,
+        "p95Deg": 0.00013132433678652837,
+        "p99Deg": 0.00029360777470353953,
+        "maxDeg": 0.0184528567266465,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 0,
+        "p95Deg": 0.00000480221648957291,
+        "p99Deg": 0.000018409987672834356,
+        "maxDeg": 0.00020828620947844055,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 153.28539999999998
+    },
+    {
+      "label": "bust-rib",
+      "sliders": {
+        "bust_volume": 0.7,
+        "rib_width": 0.55
+      },
+      "h": 0,
+      "vertex": {
+        "medianDeg": 0.000018498243584149783,
+        "p95Deg": 0.0001317180224995826,
+        "p99Deg": 0.0002948664288826479,
+        "maxDeg": 0.0184528567266465,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 0,
+        "p95Deg": 0.0000022157192510595696,
+        "p99Deg": 0.000021836509609989027,
+        "maxDeg": 0.0004328192739711272,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 186.77748999999994
+    },
+    {
+      "label": "arms-shoulders",
+      "sliders": {
+        "arm_length": 0.6,
+        "shoulder_width": -0.5
+      },
+      "h": 0,
+      "vertex": {
+        "medianDeg": 0.00001834185105318314,
+        "p95Deg": 0.00013129134142484845,
+        "p99Deg": 0.00029472196604121855,
+        "maxDeg": 0.018501862962934844,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 0,
+        "p95Deg": 0.0000029571267983364504,
+        "p99Deg": 0.000007619935262397055,
+        "maxDeg": 0.0002737473611985535,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 166.24356699999998
+    },
+    {
+      "label": "foot-arch-toes",
+      "sliders": {
+        "arch_height": 0.5,
+        "toe_length": 0.3
+      },
+      "h": 0,
+      "vertex": {
+        "medianDeg": 0.000018333734103813886,
+        "p95Deg": 0.0001309364722463311,
+        "p99Deg": 0.0002932045177847867,
+        "maxDeg": 0.024094141107873113,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 7.922604760434158e-7,
+        "p95Deg": 0.000012497799371461496,
+        "p99Deg": 0.00003375998084755365,
+        "maxDeg": 0.005883395113455347,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 184.46331299999997
+    },
+    {
+      "label": "legs-neck",
+      "sliders": {
+        "leg_length": 0.6,
+        "thigh_length": 0.3,
+        "neck_length": 0.4
+      },
+      "h": 0.011,
+      "vertex": {
+        "medianDeg": 0.00001838867646241704,
+        "p95Deg": 0.000130983097744099,
+        "p99Deg": 0.00029484922818156275,
+        "maxDeg": 0.018026184814368573,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 5.686384105160867e-7,
+        "p95Deg": 0.0000071348754955027825,
+        "p99Deg": 0.000020963690880447838,
+        "maxDeg": 0.00046751458039152757,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 156.60970300000008
+    },
+    {
+      "label": "mixed",
+      "sliders": {
+        "height": -0.4,
+        "forearm_length": 0.3,
+        "bust_upper_fill": 0.4,
+        "glute_projection": -0.65,
+        "body_width": 0.35,
+        "calf_circ": 0.5
+      },
+      "h": -0.0288,
+      "vertex": {
+        "medianDeg": 0.00001844838822549056,
+        "p95Deg": 0.00013173071081710872,
+        "p99Deg": 0.00029538072475738126,
+        "maxDeg": 0.018000183807439424,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "corner": {
+        "medianDeg": 6.202583366437437e-7,
+        "p95Deg": 0.000007459684444537801,
+        "p99Deg": 0.00002094420159461039,
+        "maxDeg": 0.0005653599283508444,
+        "greater1Deg": 0,
+        "greater5Deg": 0
+      },
+      "timeMs": 159.67298299999993
+    }
+  ],
+  "source": {
+    "format": "humanstudio.normal-fans",
+    "version": "1.0.0",
+    "vertexCount": 43642,
+    "faceCount": 54627,
+    "cornerCount": 196242,
+    "edgeCount": 98268,
+    "sourceHasCustomNormals": true,
+    "sharpEdges": 134,
+    "flatFaces": 0,
+    "fanCount": 43772,
+    "topologySignature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+    "sourceBlendSHA256": "b6475e6e9c3dd2531db89719b1cf2d93e4942a862412f85cb4f00eb4a3409083",
+    "files": {
+      "fanCorners": {
+        "path": "fanCorners.u32",
+        "bytes": 784968,
+        "sha256": "f376c5864961a9beed1789cd9b5cb67221ce0c9e7161d6789949b20fc1ae9c4b",
+        "count": 196242
+      },
+      "fanOffsets": {
+        "path": "fanOffsets.u32",
+        "bytes": 175092,
+        "sha256": "acae9a51ae59826bd71fa98de1150f976dad8e477cbb25cbddbdf72bf9a5439f",
+        "count": 43773
+      },
+      "sharpEdge": {
+        "path": "sharpEdge.u8",
+        "bytes": 98268,
+        "sha256": "eabcf954ea732923b4a00d05231e5a0117816261716e619943ccd770de060a1d",
+        "count": 98268
+      },
+      "cornerEdges": {
+        "path": "cornerEdges.u32",
+        "bytes": 784968,
+        "sha256": "d4f5cbcdd5b8d0065ed1b59ca8b7340bc368bd71230ccb080c0bef01b98241dd",
+        "count": 196242
+      },
+      "faceSmooth": {
+        "path": "faceSmooth.u8",
+        "bytes": 54627,
+        "sha256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+        "count": 54627
+      }
+    },
+    "method": "Oriented smooth-fan partition from Blender source sharp edges, flat faces, edge manifold and winding. Custom loop normal short2 inaccessible via public Python API; runtime reconstructs relative direction from exact provided corner normals and geometry."
+  },
+  "resetExact": true,
+  "invalidRestFanCorners": 0,
+  "method": "Newell polygon normals with float32 vertex/cross accumulation; corner angle weighting; explicit sharp smooth fans; reconstruct custom angular coefficients from exact rest normal and local fan geometry; raw Blender custom shorts not exposed; approximation, not exact."
+}

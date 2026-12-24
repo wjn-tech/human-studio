@@ -1,0 +1,22 @@
+neutral True True 0.0
+single_thumb_length_l_max True True 0.0
+single_toe_length_fourth_r_min True True 0.0
+combo_lhs_017 True True 0.0
+combo_lhs_049 True True 6.938893903907228e-18
+combo_lhs_101 True True 1.3877787807814457e-17
+corrective_rib_bust True True 0.0
+corrective_pelvis_waist True True 0.0
+corrective_leg_thigh True True 0.0
+corrective_shoulder_arm True True 0.0
+bust_negative True True 0.0
+bust_positive True True 0.0
+glute_rounding True True 0.0
+asymmetry_hand True True 0.0
+asymmetry_foot True True 0.0
+asymmetry_joint True True 0.0
+neck_coupling True True 0.0
+extremity_transport True True 0.0
+height_short True True 0.0
+Blender 4.3.2
+
+Blender quit

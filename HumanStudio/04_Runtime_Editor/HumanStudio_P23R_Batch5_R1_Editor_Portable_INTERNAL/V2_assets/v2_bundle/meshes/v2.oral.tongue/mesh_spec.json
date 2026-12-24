@@ -1,0 +1,103 @@
+{
+  "vertexCount": 912,
+  "faceCount": 866,
+  "cornerCount": 3552,
+  "signature": "881b95870f4812c72db79639ea439da6045a5a10746e43ab30ddb0e6be869942",
+  "triangleCount": 1820,
+  "objectName": "V2 | Tongue | hinge",
+  "role": "tongue",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS P2.3M | Oral · warm tongue.001"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "90ef40aff57b70eeb193c85d9216a2bdd7f9efaaaf9d0fcad4cd396a5fa09209",
+  "topologySignature": "881b95870f4812c72db79639ea439da6045a5a10746e43ab30ddb0e6be869942",
+  "activeUVSHA256": null,
+  "normalSHA256": "d16e294a233964e5daacd40f7a6728d64b419937502be08ad55ec436681d070f",
+  "cornerNormalsSHA256": "cb353c0da52cd88ba18141f854163c1db64c28d4cf7941ebf88845fe5d7e00d5",
+  "edgeCount": 1776,
+  "edgeFiles": {
+    "indices": "meshes/v2.oral.tongue/edgeIndices.u32le",
+    "seams": "meshes/v2.oral.tongue/edgeSeams.u8",
+    "sharp": "meshes/v2.oral.tongue/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.004000000189989805,
+      0.0,
+      0.0,
+      1.0,
+      0.006000000052154064,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

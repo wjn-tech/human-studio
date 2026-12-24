@@ -1,0 +1,215 @@
+{
+  "status": "A/B internal sculpt study; not art-approved; do not enter C or D",
+  "reference_board": "女性基础人体参考图工作板.png，原正/左/背及四分之三展示图。不是校准照片，保留参考图自带的灯光、衣物与姿态。",
+  "commercial_asset_status": "AI origin not verified; internal review only. Open-source tools and no Wrap.",
+  "regions": {
+    "后颈及胸锁乳突肌": {
+      "preserved": "保留原外壳上颈、下颌下方和后颅基部的连续高密度过渡。P1.8 全部面部和上颈已验收几何不变。",
+      "work": "本轮用原高模从锁骨、斜方肌到上颈整片替换旧 hm08 过渡；不是只调整旧接圈。",
+      "remaining": "请人工检查后颈 C7 / 斜方肌体块与胸锁乳突肌止点是否过锐；不能以 0 mm 接缝代替轮廓验收。",
+      "vertices_in_region": 6954,
+      "inferred_under_clothes_count": 1460
+    },
+    "锁骨与肩臂": {
+      "preserved": "原肩宽、胸背接近肩部的主要体块。",
+      "work": "从三视图与源轮廓分段校正臂长，局部收束过强的上臂与前臂凸起。",
+      "remaining": "三角肌、三头肌和腋窝仍有明显重建造成的硬折；需要人工重塑结构和骨点。",
+      "vertices_in_region": 36966,
+      "inferred_under_clothes_count": 10854
+    },
+    "胸廓与胸背": {
+      "preserved": "原衣物外壳提供胸廓宽度和软组织大形，不覆盖轮廓去迁就模板。",
+      "work": "依据原纹理识别训练服，以较宽局部带处理领缘和腋缘，构造有限内缩的粗人表。",
+      "remaining": "胸廓、肩胛、胸下折、腋胸过渡要人工雕刻；服装下的形体不是可从源模型直接恢复的。",
+      "vertices_in_region": 32179,
+      "inferred_under_clothes_count": 24625
+    },
+    "腰腹与骨盆": {
+      "preserved": "保留主要腰线、臀部侧面和胯宽。",
+      "work": "移除两块封闭内壳；原服装边缘局部曲面处理，内缩仅约 1–2 mm。",
+      "remaining": "髂嵴、腹股沟、臀沟与骨盆截面必须专业重建，当前不能当作无服装解剖母版。",
+      "vertices_in_region": 56644,
+      "inferred_under_clothes_count": 26888
+    },
+    "膝与小腿": {
+      "preserved": "保留双腿间距、外侧腿形与主要肌肉轮廓。",
+      "work": "在局部膝部限定带降低 AI 几何尖峰。",
+      "remaining": "髌骨、内外关节线与相邻肌腱仍有粘连般转折，需要重塑，而不是再次全局平滑。",
+      "vertices_in_region": 38347,
+      "inferred_under_clothes_count": 0
+    },
+    "腕手与足趾": {
+      "preserved": "沿用源手掌、指尖和足部大形，避免换成默认手脚掩盖问题。",
+      "work": "腕部位置和手臂长度关系已校正；未重建手指分支；脚底位置不动。",
+      "remaining": "手背视图可分辨五指，但指根、指节体块与小指比例仍像重建壳；需要人工修指缝、关节、甲床和脚趾。",
+      "vertices_in_region": 43511,
+      "inferred_under_clothes_count": 0
+    }
+  },
+  "guides": {
+    "C7": {
+      "surface_m": [
+        -0.0011164097668032412,
+        0.07428740951121696,
+        1.4146986747822723
+      ],
+      "vertex_id": 127354,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 4.852388769381608
+    },
+    "sternal notch": {
+      "surface_m": [
+        0.0003385186951802629,
+        -0.04299777333436258,
+        1.3971264973887096
+      ],
+      "vertex_id": 126277,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 0.9368066379767616
+    },
+    "left clavicle": {
+      "surface_m": [
+        0.10401834304424591,
+        -0.0035969233446896186,
+        1.407563245118513
+      ],
+      "vertex_id": 201339,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 19.081818830069167
+    },
+    "right clavicle": {
+      "surface_m": [
+        -0.10396697940524052,
+        -0.0038031946835600243,
+        1.4076896850927085
+      ],
+      "vertex_id": 78514,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 18.853469872413438
+    },
+    "left iliac crest": {
+      "surface_m": [
+        0.1296023512326022,
+        -0.04569800143227603,
+        1.0132932314145917
+      ],
+      "vertex_id": 179396,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 9.325906514020534
+    },
+    "right iliac crest": {
+      "surface_m": [
+        -0.12938654148303835,
+        -0.04545718544557205,
+        1.0134704777471326
+      ],
+      "vertex_id": 95066,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 9.542507112855816
+    },
+    "left wrist": {
+      "surface_m": [
+        0.6546579547352529,
+        0.017591087841540582,
+        1.4043524721037777
+      ],
+      "vertex_id": 215024,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 14.614971733449329
+    },
+    "right wrist": {
+      "surface_m": [
+        -0.6551134992393239,
+        0.017734432127577446,
+        1.4043688948585022
+      ],
+      "vertex_id": 6225,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 14.57339427991735
+    },
+    "left patella": {
+      "surface_m": [
+        0.12289567551622808,
+        -0.026609250256234018,
+        0.5198260453387817
+      ],
+      "vertex_id": 158892,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 10.517936658453532
+    },
+    "right patella": {
+      "surface_m": [
+        -0.12220377038108726,
+        -0.027277830416138172,
+        0.5196828124953852
+      ],
+      "vertex_id": 44076,
+      "approx_guide_only": true,
+      "offset_to_hint_mm": 10.33506705892506
+    }
+  },
+  "wardrobe": "Static outer source cutout from clothing texture region; for silhouette review only, not a wearable or fit system. No simulation or weights.",
+  "B_anatomical_comparator": [
+    [
+      0.95,
+      [
+        327.09,
+        182.95
+      ],
+      [
+        327.09,
+        179.66
+      ],
+      [
+        319.74,
+        220.09
+      ]
+    ],
+    [
+      1.04,
+      [
+        268.94,
+        167.88
+      ],
+      [
+        266.31,
+        164.66
+      ],
+      [
+        262.16,
+        183.1
+      ]
+    ],
+    [
+      1.13,
+      [
+        180.54,
+        129.85
+      ],
+      [
+        176.8,
+        126.26
+      ],
+      [
+        246.06,
+        194.77
+      ]
+    ],
+    [
+      1.2,
+      [
+        192.58,
+        154.75
+      ],
+      [
+        188.44,
+        150.44
+      ],
+      [
+        274.02,
+        215.28
+      ]
+    ]
+  ],
+  "B_use": "Official CC0 realistic female cross-section reference, the sole topology/vertex source is the art GLB except accepted P1.8 head and prior internals. No B triangles put into the body. Hands remain unresolved."
+}

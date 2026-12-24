@@ -1,0 +1,188 @@
+{
+  "package": "Human Studio complete Opus handoff",
+  "scope": "Current working face, approved body, matching editor, source and art references, selected reproduction and research records. Original nested archives unchanged; old localized content retained.",
+  "files": [
+    {
+      "path": "01_Face_R8/Opus_R8_Customizer.zip",
+      "bytes": 22370953,
+      "sha256": "b59e3f6d552a0ce94cf2aed3b39bd9a2177fbee5a8db06e4e46804252c1dc137",
+      "nested_entries": 6,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "02_Art_References/HumanStudio_Approved_Multiview_References.zip",
+      "bytes": 22568404,
+      "sha256": "0a99a8165e2d377626c12751f12fabe82a26128379bdae9e068f763fa198895b",
+      "nested_entries": 14,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL.zip",
+      "bytes": 101992969,
+      "sha256": "a18de411e136f96dc555d35c9dc1d1a11988a9c2eedb40d8df34d70536cd417a",
+      "nested_entries": 306,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL.zip",
+      "bytes": 166426467,
+      "sha256": "45b1657e685175c77b089240ac07c530fc4ad3e848cbcc7705ab2283587ef4cb",
+      "nested_entries": 1390,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "05_Art_Master_Backups/Human_Studio_R9_Axilla_Final_INTERNAL.zip",
+      "bytes": 25280822,
+      "sha256": "cc069eabc84ba39f449e8d98078cb5627bc8f18495406676fcc0b9c0e3bcfe3b",
+      "nested_entries": 19,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "05_Art_Master_Backups/Human_Studio_P21_v14_Toe_Long_Arcs_INTERNAL.zip",
+      "bytes": 43189950,
+      "sha256": "b9a8b4b2d78abd7c96079e9957949e6d79867c6f6101399c09909fea45c4d8f3",
+      "nested_entries": 32,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "05_Art_Master_Backups/Human_Studio_P20R2_ArtMaster_INTERNAL.zip",
+      "bytes": 36286305,
+      "sha256": "a8594c8cb65486b6b7c337dded0f19a2c089ecb156a12afcad6b9ddad1a4ddbd",
+      "nested_entries": 18,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "05_Art_Master_Backups/Original_Female_Source.glb",
+      "bytes": 26731700,
+      "sha256": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de"
+    },
+    {
+      "path": "07_Research_and_Tests/HumanStudio_Opus_Minimal_English_Handoff.zip",
+      "bytes": 19720078,
+      "sha256": "9ca05339288de556feecba73f853c1f69b06c4b43b3a6d5c414d5d1b48f6d50b",
+      "nested_entries": 81,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "07_Research_and_Tests/HumanStudio_R0_Humanoit_Audit_Reports.zip",
+      "bytes": 781788,
+      "sha256": "fe9deaa69a4573e58a8e801491f7daa5181220d4c9744d1be6f224baf5c66c0a",
+      "nested_entries": 31,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "07_Research_and_Tests/HumanStudio_R1_Batch3_Review_Reports.zip",
+      "bytes": 343522,
+      "sha256": "dd4789069e3e5b054dc1619d58438d33cf1b0c51dada52ccccca34e23cff6a4e",
+      "nested_entries": 47,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction.zip",
+      "bytes": 3160344,
+      "sha256": "4818fb3674bd52aada90f099e7a1cfaacdd93455e8624b396823c49e9c459144",
+      "nested_entries": 115,
+      "nested_crc_verified": true
+    },
+    {
+      "path": "07_Research_and_Tests/HumanStudio_Asset_Spec_V1.md",
+      "bytes": 12181,
+      "sha256": "f605a57078d1e04922a917b212bbdc97ceac64dab9c6cd0c4540b7709ff59818"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/Body_BakeConfidence_Manifest.json",
+      "bytes": 3126,
+      "sha256": "18fdd56a598b6c3db3af008cde8836827f5de2ac144c99cd4080a5f52906b5dd"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/Body_Bake_UDIM_QA.jpg",
+      "bytes": 504091,
+      "sha256": "08de8468953b6c514b87f5163286e50e767601005ee8cb65801622bac73be2da"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/Texture_Baking_Report.json",
+      "bytes": 70207,
+      "sha256": "4a12890c714336bcd3362bdd4232221d98aaa964460b626834a92837d97b2288"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/Texture_Registry.json",
+      "bytes": 40410,
+      "sha256": "0616fff7f5a27f4da2d4e5e152a3ed31244dab28cf9303aef821e098a2e8f22e"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/Female_Optional_Baked_Body_P23M.blend",
+      "bytes": 24789770,
+      "sha256": "9aa6b8cb2820bdbf688d1e9948e08addf5956f4107cdfcbf57bee7dc2c06c5ec"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/Baked_Variant_Wiring.json",
+      "bytes": 797,
+      "sha256": "3198edf55ea6d9ab7d56fdef62e52a1abba4ddc8405db4f8b8b1acc93c7eb09a"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/Optional_Bake_Blend_QA.json",
+      "bytes": 653,
+      "sha256": "4c3c0332f03fd7c308d3c4679dbd84a2056fdfa9686ee9fb8d9d369e0d127cf1"
+    },
+    {
+      "path": "06_Materials_Supplement/Body_Bakes/QA/check_optional_bake.py",
+      "bytes": 1222,
+      "sha256": "5180637aa480fd19b276fd44f3041c67cc81f8e771082309d094e0857bcbe709"
+    },
+    {
+      "path": "06_Materials_Supplement/Surface_Textures/QA/Surface_RegionalMasks_Bake.json",
+      "bytes": 680,
+      "sha256": "bb054e7f67a94f4040ade7b2606e46aada9f0d5e75299a284debf6737a282d10"
+    },
+    {
+      "path": "06_Materials_Supplement/Surface_Textures/QA/Surface_Roughness_Bake.json",
+      "bytes": 632,
+      "sha256": "872326a46eb50a4a2ab3fd36e08a79f904cddd4973c24a36c042242228b95a36"
+    },
+    {
+      "path": "06_Materials_Supplement/Surface_Textures/QA/Texture_Registry.json",
+      "bytes": 40410,
+      "sha256": "0616fff7f5a27f4da2d4e5e152a3ed31244dab28cf9303aef821e098a2e8f22e"
+    },
+    {
+      "path": "06_Materials_Supplement/Surface_Textures/QA/Surface_BaseColor_Bake.json",
+      "bytes": 627,
+      "sha256": "896d0b101eb10a82708bf0169543c9167ed0507ac0c7305768020a1aac6b7182"
+    },
+    {
+      "path": "06_Materials_Supplement/Surface_Textures/Human_Studio_Core/textures/procedural/Micro_Tile_Registry.json",
+      "bytes": 1462,
+      "sha256": "5ce8d5404c6dee7f0935a2c43b3efe3a4825e3abad1c94e86e914574fe0824f4"
+    },
+    {
+      "path": "docs/ENGINEERING_HANDOFF.md",
+      "bytes": 8210,
+      "sha256": "6a9c30faeef45b0a1c93f3e214bcb94d51c6aabd82f7be5558df9b5699036211"
+    },
+    {
+      "path": "docs/MASTER_ROADMAP.md",
+      "bytes": 6712,
+      "sha256": "41aeddaed047dd49e62a647d7ca587c13bcaad52edacc49475ee796143dddf48"
+    },
+    {
+      "path": "docs/OPUS_NEXT_TASK_R9.md",
+      "bytes": 4118,
+      "sha256": "87fc6a65ba06a805a00d88e74a673b994a6be2f7dd2b840b1de8cace6e0f7213"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 3071,
+      "sha256": "381d3de7c90c4f5413c50a55fcea0bca3f790344597055b9235ef503cc5cf708"
+    },
+    {
+      "path": "verification/editor_verify.json",
+      "bytes": 857,
+      "sha256": "5bbe9788c1b415853eb1b262eba84eec9c4cf26c2f2163b33664db25547cf98e"
+    },
+    {
+      "path": "verification/body_blender_inventory.json",
+      "bytes": 9494,
+      "sha256": "bb78cf79e1458f960abf9198a14fad5e7046305ea33f0fbd74a06a7d11de972c"
+    }
+  ]
+}

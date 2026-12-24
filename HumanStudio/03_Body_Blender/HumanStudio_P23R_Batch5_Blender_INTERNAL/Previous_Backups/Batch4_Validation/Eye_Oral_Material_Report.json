@@ -1,0 +1,68 @@
+{
+  "status": "static optical material prototype, art approval pending",
+  "new_original_images": [
+    "Iris_V2_blue_gray.png",
+    "Iris_V2_hazel_brown.png"
+  ],
+  "iris_variant_default": 0.0,
+  "iris_palette": "blue-gray",
+  "source_iris_color_observed": "Original internal projection shows pale icy blue. Authored rather than copied map.",
+  "geometry_uv_exact": true,
+  "assignments": {
+    "Eye_R upper | source lash relief (review)": [
+      "HS V2 | Natural eyelash fibers"
+    ],
+    "Eye_R lower | source lash relief (review)": [
+      "HS V2 | Natural eyelash fibers"
+    ],
+    "Eye_L upper | source lash relief (review)": [
+      "HS V2 | Natural eyelash fibers"
+    ],
+    "Eye_L lower | source lash relief (review)": [
+      "HS V2 | Natural eyelash fibers"
+    ],
+    "Brow_R | source eyebrow relief (not canonical skin)": [
+      "HS V2 | Natural eyebrow fibers"
+    ],
+    "Brow_L | source eyebrow relief (not canonical skin)": [
+      "HS V2 | Natural eyebrow fibers"
+    ],
+    "HS_V2_Eye_L | independent globe": [
+      "HS V2 | Optical sclera",
+      "HS V2 | Optical iris",
+      "HS V2 | Optical pupil"
+    ],
+    "HS_V2_LidInner_L | contact lining": [
+      "HS V2 | Lid margin transition",
+      "HS V2 | Wet conjunctiva",
+      "HS V2 | Lacrimal caruncle"
+    ],
+    "HS_V2_Eye_R | independent globe": [
+      "HS V2 | Optical sclera",
+      "HS V2 | Optical iris",
+      "HS V2 | Optical pupil"
+    ],
+    "HS_V2_LidInner_R | contact lining": [
+      "HS V2 | Lid margin transition",
+      "HS V2 | Wet conjunctiva",
+      "HS V2 | Lacrimal caruncle"
+    ],
+    "V2 | inner lips and oral vestibule": [
+      "HS V2 | Oral lining"
+    ],
+    "V2 | Gingiva upper": [
+      "HS V2 | Gingiva"
+    ],
+    "V2 | Gingiva lower": [
+      "HS V2 | Gingiva"
+    ],
+    "V2 | Nasal vestibule L": [
+      "HS V2 | Nasal inner tissue"
+    ],
+    "V2 | Nasal vestibule R": [
+      "HS V2 | Nasal inner tissue"
+    ]
+  },
+  "old_tooth_tongue_optics_retained": true,
+  "limitations": "Single-surface globe approximation with coating. No separate optical cornea, tear film geometry or animation. Existing review eyebrow/lash source relief retained; materials only."
+}

@@ -1,0 +1,374 @@
+{
+  "default": {
+    "heldout_target_to_native_mm": {
+      "n": 1013,
+      "median": 2.259765863418579,
+      "p95": 4.713648891448974,
+      "max": 5.663354396820068
+    },
+    "all_trusted_target_to_native_mm": {
+      "n": 5067,
+      "median": 2.29944109916687,
+      "p95": 4.711705589294433,
+      "max": 5.663354396820068
+    },
+    "native_to_trusted_target_mm_gate_xy_2p5": {
+      "n": 1954,
+      "median": 2.5141758918762207,
+      "p95": 4.306994533538817,
+      "max": 11.853263854980469
+    },
+    "regions_heldout_mm": {
+      "forehead": {
+        "n": 161,
+        "median": 3.8485865592956543,
+        "p95": 5.256247520446777,
+        "max": 5.663354396820068
+      },
+      "orbit_surface": {
+        "n": 168,
+        "median": 2.6296268701553345,
+        "p95": 4.834651517868042,
+        "max": 5.499941349029541
+      },
+      "nose": {
+        "n": 225,
+        "median": 1.6816011667251587,
+        "p95": 3.1448935508728026,
+        "max": 4.4416184425354
+      },
+      "cheeks": {
+        "n": 274,
+        "median": 2.0011433959007263,
+        "p95": 4.6912519216537465,
+        "max": 4.955833911895752
+      },
+      "mouth": {
+        "n": 72,
+        "median": 2.326042890548706,
+        "p95": 3.336042380332947,
+        "max": 4.072216033935547
+      },
+      "chin_jaw": {
+        "n": 93,
+        "median": 1.6507881879806519,
+        "p95": 3.8307100296020504,
+        "max": 4.481184482574463
+      },
+      "center_profile": {
+        "n": 77,
+        "median": 2.266667127609253,
+        "p95": 4.421274280548095,
+        "max": 4.501980304718018
+      }
+    }
+  },
+  "fit": {
+    "heldout_target_to_native_mm": {
+      "n": 1013,
+      "median": 0.4066934883594513,
+      "p95": 1.3622381448745726,
+      "max": 3.307337522506714
+    },
+    "all_trusted_target_to_native_mm": {
+      "n": 5067,
+      "median": 0.4234144985675812,
+      "p95": 1.3777915477752685,
+      "max": 3.3126537799835205
+    },
+    "native_to_trusted_target_mm_gate_xy_2p5": {
+      "n": 2570,
+      "median": 0.5732345879077911,
+      "p95": 2.4741250276565547,
+      "max": 4.977814197540283
+    },
+    "regions_heldout_mm": {
+      "forehead": {
+        "n": 161,
+        "median": 0.7403467893600464,
+        "p95": 2.6385281085968018,
+        "max": 3.307337522506714
+      },
+      "orbit_surface": {
+        "n": 168,
+        "median": 0.4563482701778412,
+        "p95": 1.3564657688140869,
+        "max": 2.057769775390625
+      },
+      "nose": {
+        "n": 225,
+        "median": 0.38808876276016235,
+        "p95": 0.9950351715087886,
+        "max": 1.3678998947143555
+      },
+      "cheeks": {
+        "n": 274,
+        "median": 0.2954818606376648,
+        "p95": 0.7507263660430906,
+        "max": 0.8821060657501221
+      },
+      "mouth": {
+        "n": 72,
+        "median": 0.24814162403345108,
+        "p95": 0.8126471549272538,
+        "max": 1.6601524353027344
+      },
+      "chin_jaw": {
+        "n": 93,
+        "median": 0.3807406425476074,
+        "p95": 1.0373846292495725,
+        "max": 1.6920068264007568
+      },
+      "center_profile": {
+        "n": 77,
+        "median": 0.4790627956390381,
+        "p95": 0.9175099015235901,
+        "max": 1.4793745279312134
+      }
+    }
+  },
+  "default_contacts": 0,
+  "fit_contacts": 0,
+  "shape_quality": [
+    {
+      "label": "Fit",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "Native_01_SoftOval",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 34,
+      "new_vs_fit_nonadjacent_pairs": 34,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "Native_02_Angular",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "Native_03_Round",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "Native_04_Long",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeSpacing_-1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeSpacing_-0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 0,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeSpacing_+0.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeSpacing_+0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeSpacing_+1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeShape_-1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeShape_-0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeShape_+0.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeShape_+0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "EyeShape_+1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "NasalWing_-1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 3,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "NasalWing_-0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "NasalWing_+0.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "NasalWing_+0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "NasalWing_+1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 2,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "LipThickness_-1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "LipThickness_-0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "LipThickness_+0.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "LipThickness_+0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "LipThickness_+1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "JawWidth_-1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "JawWidth_-0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "JawWidth_+0.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "JawWidth_+0.5",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    },
+    {
+      "label": "JawWidth_+1.0",
+      "native_bounds_ok": true,
+      "new_vs_default_nonadjacent_pairs": 0,
+      "new_vs_fit_nonadjacent_pairs": 0,
+      "normal_over90_proxy_vs_default": 1,
+      "tiny_triangles": 0
+    }
+  ]
+}

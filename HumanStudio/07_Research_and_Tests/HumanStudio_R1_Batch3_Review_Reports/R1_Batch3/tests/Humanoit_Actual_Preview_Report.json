@@ -1,0 +1,45 @@
+{
+  "scope": "Optional pinned original Float32 sparse preview only on mathematically applicable affine modes; not authoritative, nonlinear/corrective and inverse paths use native exact HS",
+  "upstreamCommit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "tests": [
+    {
+      "p": {},
+      "maxVertexErrorM": 0
+    },
+    {
+      "p": {
+        "height": 0.5
+      },
+      "maxVertexErrorM": 6.145916975341947e-8
+    },
+    {
+      "p": {
+        "shoulder_width": 0.35
+      },
+      "maxVertexErrorM": 2.9087066644173376e-8
+    },
+    {
+      "p": {
+        "waist": -0.4
+      },
+      "maxVertexErrorM": 7.390443620166822e-9
+    },
+    {
+      "p": {
+        "leg_length": 0.6
+      },
+      "maxVertexErrorM": 6.052884238272327e-8
+    },
+    {
+      "p": {
+        "height": 0.3,
+        "shoulder_width": -0.35,
+        "waist": 0.2,
+        "leg_length": -0.3
+      },
+      "maxVertexErrorM": 6.782852262920624e-8
+    }
+  ],
+  "aliasRejected": true,
+  "totalSparseRows": 80911
+}

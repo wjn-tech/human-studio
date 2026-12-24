@@ -1,0 +1,146 @@
+{
+  "body": {
+    "render_vertices_expected": 53320,
+    "render_vertices_reimported": 53320,
+    "triangle_count_expected": 86988,
+    "triangle_count_reimported": 86988,
+    "nearest_position_max_mm": 0.0,
+    "direct_position_order_preserved": true,
+    "direct_index_triangles_equal": true,
+    "triangle_geometry_multiset_equal_quantized_1um": true,
+    "uv_direct_corner_max_error": 2.9802322387695312e-08,
+    "uv_vflip_corner_max_error": 1.6319608688354492,
+    "canonical_id_channel_exact": true,
+    "mesh_attributes": [
+      [
+        "__HS_CANONICAL_ID",
+        "POINT",
+        "FLOAT"
+      ],
+      [
+        "position",
+        "POINT",
+        "FLOAT_VECTOR"
+      ],
+      [
+        ".select_vert",
+        "POINT",
+        "BOOLEAN"
+      ],
+      [
+        ".edge_verts",
+        "EDGE",
+        "INT32_2D"
+      ],
+      [
+        "sharp_edge",
+        "EDGE",
+        "BOOLEAN"
+      ],
+      [
+        "material_index",
+        "FACE",
+        "INT"
+      ],
+      [
+        ".select_poly",
+        "FACE",
+        "BOOLEAN"
+      ],
+      [
+        "sharp_face",
+        "FACE",
+        "BOOLEAN"
+      ],
+      [
+        ".corner_vert",
+        "CORNER",
+        "INT"
+      ],
+      [
+        ".corner_edge",
+        "CORNER",
+        "INT"
+      ],
+      [
+        "UVMap",
+        "CORNER",
+        "FLOAT2"
+      ]
+    ],
+    "native_canonical_vertices": 43642,
+    "note": "GLB triangulates surfaces and duplicates UV seam vertices; original canonical files/indices remain unchanged"
+  },
+  "head": {
+    "render_vertices_expected": 20544,
+    "render_vertices_reimported": 20544,
+    "triangle_count_expected": 38882,
+    "triangle_count_reimported": 38882,
+    "nearest_position_max_mm": 0.0,
+    "direct_position_order_preserved": true,
+    "direct_index_triangles_equal": true,
+    "triangle_geometry_multiset_equal_quantized_1um": true,
+    "uv_direct_corner_max_error": 2.9802322387695312e-08,
+    "uv_vflip_corner_max_error": 0.98828125,
+    "canonical_id_channel_exact": true,
+    "mesh_attributes": [
+      [
+        "__HS_CANONICAL_ID",
+        "POINT",
+        "FLOAT"
+      ],
+      [
+        "position",
+        "POINT",
+        "FLOAT_VECTOR"
+      ],
+      [
+        ".select_vert",
+        "POINT",
+        "BOOLEAN"
+      ],
+      [
+        ".edge_verts",
+        "EDGE",
+        "INT32_2D"
+      ],
+      [
+        "sharp_edge",
+        "EDGE",
+        "BOOLEAN"
+      ],
+      [
+        "material_index",
+        "FACE",
+        "INT"
+      ],
+      [
+        ".select_poly",
+        "FACE",
+        "BOOLEAN"
+      ],
+      [
+        "sharp_face",
+        "FACE",
+        "BOOLEAN"
+      ],
+      [
+        ".corner_vert",
+        "CORNER",
+        "INT"
+      ],
+      [
+        ".corner_edge",
+        "CORNER",
+        "INT"
+      ],
+      [
+        "UVMap",
+        "CORNER",
+        "FLOAT2"
+      ]
+    ],
+    "native_canonical_vertices": 19740,
+    "note": "GLB triangulates surfaces and duplicates UV seam vertices; original canonical files/indices remain unchanged"
+  }
+}

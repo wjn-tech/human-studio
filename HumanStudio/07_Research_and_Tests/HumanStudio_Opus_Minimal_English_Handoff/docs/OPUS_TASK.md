@@ -1,0 +1,30 @@
+# Assignment: make Human Studio's parametric face system genuinely useful
+
+## Project goal
+
+A commercially usable, independently controlled AAA-quality character generation pipeline for a game. Blender remains the professional asset-production backend; a standalone runtime consumes stable mesh/component/parameter data. The immediate milestone is an attractive and stable adult female identity space, capable of genuinely distinct facial structures, fine local controls, natural anatomy, valid animation topology, coherent eyes/eyelids and oral components, reversible edits, and a compatible neck interface.
+
+The owner has repeatedly rejected generic MakeHuman-like faces, masculine-looking coarse features, overlong lower faces, hollow cheeks, distorted eyelids, angular or irregular contours, and implausible folds. Do not conflate art quality with polygon counts, low distances, or slider counts.
+
+## First task: one target, not a new giant library
+
+1. Assess the **native shape-space art ceiling before fitting**. Inspect all references and previous actual native renders. Investigate which legitimately licensed mature heads can generate attractive adult female identities with substantial structural variations. MakeHuman/MPFB provides CC0 authored local morphs, but its native aesthetic is inadequate in tested cases. ICT Light provides MIT scan-derived PCA and a more detailed component topology, but has generic mean-face aesthetics and weak independent local control. FLAME 2023 Open, CharMorph Vitruvian and other legitimate options may be audited, but never claim unavailable model data has been tested. You may propose a different technique or asset foundation, with concrete evidence.
+2. Establish a single aesthetically compelling native candidate under uniform gray clay material, also showing neutral skin/eye materials for readable eye shape. No cosmetic, special light or hairstyle tricks. Show front, side, and 45-degree views. It must exhibit the desired quality and natural adult proportions through geometry itself. If its original native space cannot make an attractive face, identify the missing structure and stop forcing that candidate.
+3. If the native candidate demonstrates sufficient quality, use the actual Gold reconstruction as the first internal target. Solve only lawful pre-existing native shape coefficients and a global similarity alignment. Preserve native topology, UV and original authored shape data. Use accurate semantic curves/landmarks (eyelid contours and canthi, brow bone vs hair, nose wing/tip, lip vermilion and seam, chin/jaw), robust bidirectional surface residual, surface normals, genuinely visible silhouettes, priors and legal bounds. Reject occluded hair, fused eyelids/teeth and unreliable scan geometry. Do not treat the source scan as a clean engineering head.
+4. Test AFTER fitting: eye spacing, eye shape, nasal wings, lip thickness, jaw width, and chin. Show low/mid/high and combinations around the solved identity. Maintain natural shape, intact topology and eye/globe/rim/inner-lid/brow/lip/teeth/inner-mouth relationships. Separate identity from expression. If a local slider changes unrelated features significantly, report the coupling. Do not claim zero collisions alone means natural.
+5. Only once Gold passes owner art review, test the other three identity directions in the SAME reliable shape space. Produce meaningful differences in head shape, eye position/shape, nose, lips, cheeks/jaw, not hair/skin/makeup variation. The ultimate production identity library must be original and licensable; the four game-derived faces are internal reference benchmarks.
+
+## Strict constraints
+
+- Preserve accepted body shape, stable body vertex order, UV, morph and measurement systems. Preserve original heads and all prior experiments. Work in a separate test project. No main-project replacement, rigging/animation/clothing, or new neck adapter until the face art gate passes.
+- No blind free-vertex optimization of the scan, global Shrinkwrap or nearest-surface projection, automatic remesh passed off as professional topology, unsupported global smoothing, invented thousands of unvalidated morphs, overshooting native ranges, or forcing the new model to resemble the failed old V2 face.
+- Keep code license, asset license and training data rights separate. Free/open or explicitly commercially usable assets only; no dependence on paid Wrap or other software. No private Humanoit CharacterRuntime or Epic DNA/MetaHuman assets without separate clearance. Neither game screenshot-derived target nor restored image has confirmed production rights; internal research only. Do not ship them or use them as commercial training data.
+- Never report artistic success solely from surface distances, topology, or self-intersection counts. Visual approval is the gate.
+
+## Required first deliverable
+
+Return actual native-shape evaluation; target/default/fitted three-view gray and neutral skin renders with identical camera; local eye/nose/mouth/jaw closeups and wireframes; trustworthy source masks; full coefficient vector and native topology/UV check; actual quality metrics with scope/exclusions; post-fit controls and component checks; and an honest artistic verdict. If the candidate fails, diagnose whether input anatomy, correspondences, objective, native bounds, limited manifold or licensed assets are blocking. Do not simply rerun R3I with different weights and claim a lower scalar error.
+
+Answer: Can an attractive native face be established? Can the existing space reach the reference families with distinct structure and remain manipulable? Which source assets are ethically/legal-to-use and truly mature? Which precise authored local shapes or artist work are missing? Is continued autonomous implementation worth it, or is a better professionally authored licensed native base necessary?
+
+Deliver a real Blender prototype and renders, not generated portrait mockups. Propose actionable, evidence-backed alternatives if blocked.

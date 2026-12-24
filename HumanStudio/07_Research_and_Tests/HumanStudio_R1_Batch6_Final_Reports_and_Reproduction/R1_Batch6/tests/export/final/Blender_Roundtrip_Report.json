@@ -1,0 +1,133 @@
+{
+  "passed": true,
+  "blender": "4.3.2",
+  "importer": "Blender standard bpy.ops.import_scene.gltf, merge_vertices=False, no patch",
+  "downloadProof": "Actual browser-downloaded GLB and independently calculated native B3/current V2 oracle arrays. Unmodified B4 audited scalar custom attributes.",
+  "scope": "Static separate shells, no head integration, no rig, no Morph or P23M material equivalence. GLB/imported triangles are not replacement canonical topology. World surface positions verified by exact original corner/vertex IDs, no nearest-neighbor association.",
+  "results": [
+    {
+      "name": "HumanStudio_BODY_current_STATIC_INTERNAL",
+      "sourceGLBSha256": "9358640bad5602b4c835f446e5bc6f2e4bee5ab0e625242b6f8c3b9d4bc6dc9b",
+      "blenderImportedVertices": 196242,
+      "blenderImportedTriangles": 86988,
+      "blenderImportedCorners": 260964,
+      "sourceCanonicalVertices": 43642,
+      "sourceCanonicalCorners": 196242,
+      "canonicalVertexCornerIDsExact": true,
+      "triangleCornerOrderExact": true,
+      "orientedTriangleMultisetExact": true,
+      "worldPositionMaxComponentErrorM": 0.0,
+      "surfaceVertexErrorM": {
+        "max": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "rawUVExact": true,
+      "standardUVMaxError": 2.9802322387695312e-08,
+      "rawNormalExact": true,
+      "importedCustomNormalsPresent": true,
+      "importedCornerNormalAngleErrorDeg": {
+        "median": 0.0013890821135350874,
+        "p95": 0.003154395637599681,
+        "p99": 0.0037323497103654898,
+        "max": 0.5301900032346658
+      },
+      "normalNote": "Exact source normals carried as scalar custom payload; Blender official importer re-encodes corner normals on triangular seam-expanded mesh; angular quantization reported separately.",
+      "outputBlend": "preset_TallNarrow__HumanStudio_BODY_current_STATIC_INTERNAL_BlenderRoundTrip.blend",
+      "outputBlendSha256": "80fc1e67fd6e22bd370d6336f25549cfcceca1395510a128c979282f4e890b1e"
+    },
+    {
+      "name": "HumanStudio_BODY_current_STATIC_INTERNAL",
+      "sourceGLBSha256": "6a13fd1c125e354d198f41cfb5815dbd4373071bd551dc35c821abc97ca84de6",
+      "blenderImportedVertices": 196242,
+      "blenderImportedTriangles": 86988,
+      "blenderImportedCorners": 260964,
+      "sourceCanonicalVertices": 43642,
+      "sourceCanonicalCorners": 196242,
+      "canonicalVertexCornerIDsExact": true,
+      "triangleCornerOrderExact": true,
+      "orientedTriangleMultisetExact": true,
+      "worldPositionMaxComponentErrorM": 0.0,
+      "surfaceVertexErrorM": {
+        "max": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "rawUVExact": true,
+      "standardUVMaxError": 2.9802322387695312e-08,
+      "rawNormalExact": true,
+      "importedCustomNormalsPresent": true,
+      "importedCornerNormalAngleErrorDeg": {
+        "median": 0.0013898283787499106,
+        "p95": 0.00315111602764129,
+        "p99": 0.0037282246526692342,
+        "max": 0.5688522029640778
+      },
+      "normalNote": "Exact source normals carried as scalar custom payload; Blender official importer re-encodes corner normals on triangular seam-expanded mesh; angular quantization reported separately.",
+      "outputBlend": "asymmetric_digits__HumanStudio_BODY_current_STATIC_INTERNAL_BlenderRoundTrip.blend",
+      "outputBlendSha256": "df960c715e4f5e6fb39cd768c084183ae01769c3d1a0c1313c887c1792430a0a"
+    },
+    {
+      "name": "HumanStudio_BODY_current_STATIC_INTERNAL",
+      "sourceGLBSha256": "49cc2a914797c11f242f0496c604aa3e8d528a3389c7c44e7ba2e085de5fbf31",
+      "blenderImportedVertices": 196242,
+      "blenderImportedTriangles": 86988,
+      "blenderImportedCorners": 260964,
+      "sourceCanonicalVertices": 43642,
+      "sourceCanonicalCorners": 196242,
+      "canonicalVertexCornerIDsExact": true,
+      "triangleCornerOrderExact": true,
+      "orientedTriangleMultisetExact": true,
+      "worldPositionMaxComponentErrorM": 0.0,
+      "surfaceVertexErrorM": {
+        "max": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "rawUVExact": true,
+      "standardUVMaxError": 2.9802322387695312e-08,
+      "rawNormalExact": true,
+      "importedCustomNormalsPresent": true,
+      "importedCornerNormalAngleErrorDeg": {
+        "median": 0.001392228399393285,
+        "p95": 0.003152634964294941,
+        "p99": 0.0037237280574916485,
+        "max": 0.5041564140762221
+      },
+      "normalNote": "Exact source normals carried as scalar custom payload; Blender official importer re-encodes corner normals on triangular seam-expanded mesh; angular quantization reported separately.",
+      "outputBlend": "solve_height_undo__HumanStudio_BODY_current_STATIC_INTERNAL_BlenderRoundTrip.blend",
+      "outputBlendSha256": "1ff94d66178be10f354d8f5fa1da17be34f268646d05a1494706bc03affef4b2"
+    },
+    {
+      "name": "HumanStudio_HEAD_V2_independent_STATIC_INTERNAL",
+      "sourceGLBSha256": "7378129e35fba3a8fc5fcd83cd88d612fd26cf4cc40694e0633c5588502cea7e",
+      "blenderImportedVertices": 78302,
+      "blenderImportedTriangles": 38882,
+      "blenderImportedCorners": 116646,
+      "sourceCanonicalVertices": 19740,
+      "sourceCanonicalCorners": 78302,
+      "canonicalVertexCornerIDsExact": true,
+      "triangleCornerOrderExact": true,
+      "orientedTriangleMultisetExact": true,
+      "worldPositionMaxComponentErrorM": 0.0,
+      "surfaceVertexErrorM": {
+        "max": 0.0,
+        "median": 0.0,
+        "p95": 0.0
+      },
+      "rawUVExact": true,
+      "standardUVMaxError": 2.9802322387695312e-08,
+      "rawNormalExact": true,
+      "importedCustomNormalsPresent": true,
+      "importedCornerNormalAngleErrorDeg": {
+        "median": 0.0009826374618291582,
+        "p95": 0.002985335384487069,
+        "p99": 0.0037674296248481763,
+        "max": 0.6418970343179605
+      },
+      "normalNote": "Exact source normals carried as scalar custom payload; Blender official importer re-encodes corner normals on triangular seam-expanded mesh; angular quantization reported separately.",
+      "outputBlend": "independent_V2__HumanStudio_HEAD_V2_independent_STATIC_INTERNAL_BlenderRoundTrip.blend",
+      "outputBlendSha256": "0a00392829ae3964826b92e8b405e80451e13dd78f7f6945642b8ce70e617a1d"
+    }
+  ]
+}

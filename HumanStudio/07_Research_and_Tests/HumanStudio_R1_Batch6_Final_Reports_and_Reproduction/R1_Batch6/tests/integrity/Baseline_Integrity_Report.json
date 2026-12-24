@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "baselineArchiveSHA256": "8de3cb1a16bae69c42a86720f2f7d131dc4d58c89713aafc6511ea006b0a387a",
+  "baselineManifestSHA256": "07ab2c4beac5753386a04d1fc715929a208cc8d030e9353c91f981c58603775a",
+  "archiveEntryCount": 991,
+  "portablePayloadCount": 990,
+  "allArchiveEntryHashesMatch": true,
+  "allExtractedFileHashesMatch": true,
+  "sourceManifestSHA256": "e9eaa529928c37e92a2e60e1a507453269792d102450b2dda7f950e835b3cc46",
+  "assetCount": 45,
+  "assetPayloadCount": 752,
+  "assetPayloadBytes": 179040418,
+  "allSourceAssetsInternalOnly": true,
+  "sourceAssetStatusCounts": {
+    "available": 9,
+    "provisional": 27,
+    "interface-only": 9
+  },
+  "sourceAssetTopology": {
+    "body.canonical.v14": {
+      "signature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+      "vertexCount": 43642,
+      "faceCount": 54627,
+      "cornerCount": 196242
+    },
+    "head.canonical.v2": {
+      "signature": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
+      "vertexCount": 19740,
+      "faceCount": 19710,
+      "cornerCount": 78302
+    }
+  },
+  "sourceFilesImmutable": true,
+  "unmanifestedLocalQACachesExcluded": [
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/anatomy/__pycache__/fields.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/anatomy/__pycache__/landmarks.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/correctives/__pycache__/engine.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/anatomic_batch1.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch2_abdomen.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch2_bust.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch2_endpoint_rounding.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch2_glute.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch3_arm.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch3_leg.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch4_foot.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch4_hand.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch5_foot.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch5_hand.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/batch5_joint.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/bust_sculpt.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine_batch1.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine_batch2.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine_batch3.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine_batch4.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/deformation/__pycache__/engine_p22.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/measurements/__pycache__/batch1.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/measurements/__pycache__/batch3.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/measurements/__pycache__/batch4.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/measurements/__pycache__/engine.cpython-313.pyc",
+    "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/validation/__pycache__/quality.cpython-313.pyc"
+  ]
+}

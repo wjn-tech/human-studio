@@ -1,0 +1,1452 @@
+{
+  "materials": [
+    {
+      "name": "HS P2.3M | Oral · enamel lower.001",
+      "diffuseColor": [
+        0.6869999766349792,
+        0.5929999947547913,
+        0.4699999988079071,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.30000001192092896,
+        "IOR": 1.5,
+        "Alpha": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.06499999761581421,
+        "Subsurface Radius": [
+          1.0,
+          0.4300000071525574,
+          0.2199999988079071
+        ],
+        "Subsurface Scale": 0.0017999999690800905,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.1899999976158142,
+        "Coat Roughness": 0.17100000381469727,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS P2.3M | Oral · enamel upper.001",
+      "diffuseColor": [
+        0.6869999766349792,
+        0.5929999947547913,
+        0.4699999988079071,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.30000001192092896,
+        "IOR": 1.5,
+        "Alpha": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.06499999761581421,
+        "Subsurface Radius": [
+          1.0,
+          0.4300000071525574,
+          0.2199999988079071
+        ],
+        "Subsurface Scale": 0.0017999999690800905,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.1899999976158142,
+        "Coat Roughness": 0.17100000381469727,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS P2.3M | Oral · warm tongue.001",
+      "diffuseColor": [
+        0.36000001430511475,
+        0.10499999672174454,
+        0.09200000017881393,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.4000000059604645,
+        "IOR": 1.5,
+        "Alpha": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.06300000101327896,
+        "Subsurface Radius": [
+          1.0,
+          0.4300000071525574,
+          0.2199999988079071
+        ],
+        "Subsurface Scale": 0.0017999999690800905,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.1599999964237213,
+        "Coat Roughness": 0.2280000001192093,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Gingiva",
+      "diffuseColor": [
+        0.33034372329711914,
+        0.06838485598564148,
+        0.07828831672668457,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.3400000035762787,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.08500000089406967,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.1599999964237213,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Lacrimal caruncle",
+      "diffuseColor": [
+        0.36724647879600525,
+        0.09462962299585342,
+        0.09462962299585342,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Base Color": [
+          0.36724647879600525,
+          0.09462962299585342,
+          0.09462962299585342,
+          1.0
+        ],
+        "Metallic": 0.0,
+        "Roughness": 0.25999999046325684,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.07500000298023224,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.30000001192092896,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Lid margin transition",
+      "diffuseColor": [
+        0.4338795244693756,
+        0.1873166710138321,
+        0.15487249195575714,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.4099999964237213,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.06499999761581421,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.11999999731779099,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Nasal inner tissue",
+      "diffuseColor": [
+        0.10048151016235352,
+        0.02451501414179802,
+        0.021980946883559227,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Base Color": [
+          0.10048151016235352,
+          0.02451501414179802,
+          0.021980946883559227,
+          1.0
+        ],
+        "Metallic": 0.0,
+        "Roughness": 0.4699999988079071,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.04500000178813934,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.07000000029802322,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Natural eyebrow fibers",
+      "diffuseColor": [
+        0.1259673833847046,
+        0.07323895394802094,
+        0.05087608844041824,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.6000000238418579,
+        "IOR": 1.4299999475479126,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.0,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.019999999552965164,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Natural eyelash fibers",
+      "diffuseColor": [
+        0.043233636766672134,
+        0.021980946883559227,
+        0.015325203537940979,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.5799999833106995,
+        "IOR": 1.4299999475479126,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.0,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.02500000037252903,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Optical iris",
+      "diffuseColor": [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.44999998807907104,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "HS_V2_OPTICSInputs": {
+        "Iris Variant": 0.0
+      }
+    },
+    {
+      "name": "HS V2 | Optical pupil",
+      "diffuseColor": [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.44999998807907104,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "HS_V2_OPTICSInputs": {
+        "Iris Variant": 0.0
+      }
+    },
+    {
+      "name": "HS V2 | Optical sclera",
+      "diffuseColor": [
+        0.30000001192092896,
+        0.4000000059604645,
+        0.44999998807907104,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "HS_V2_OPTICSInputs": {
+        "Iris Variant": 0.0
+      }
+    },
+    {
+      "name": "HS V2 | Oral lining",
+      "diffuseColor": [
+        0.10653922706842422,
+        0.017389101907610893,
+        0.021980946883559227,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.3199999928474426,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.06499999761581421,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.23999999463558197,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS V2 | Wet conjunctiva",
+      "diffuseColor": [
+        0.38005632162094116,
+        0.10653922706842422,
+        0.10048151016235352,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "principledDefaults": {
+        "Metallic": 0.0,
+        "Roughness": 0.2800000011920929,
+        "IOR": 1.4299999475479126,
+        "Alpha": 1.0,
+        "Weight": 0.0,
+        "Diffuse Roughness": 0.0,
+        "Subsurface Weight": 0.09000000357627869,
+        "Subsurface Radius": [
+          1.0,
+          0.3499999940395355,
+          0.20000000298023224
+        ],
+        "Subsurface Scale": 0.0005499999970197678,
+        "Subsurface IOR": 1.399999976158142,
+        "Subsurface Anisotropy": 0.0,
+        "Specular IOR Level": 0.5,
+        "Specular Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Anisotropic": 0.0,
+        "Anisotropic Rotation": 0.0,
+        "Tangent": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Transmission Weight": 0.0,
+        "Coat Weight": 0.2800000011920929,
+        "Coat Roughness": 0.15000000596046448,
+        "Coat IOR": 1.5,
+        "Coat Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Coat Normal": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "Sheen Weight": 0.0,
+        "Sheen Roughness": 0.5,
+        "Sheen Tint": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Color": [
+          1.0,
+          1.0,
+          1.0,
+          1.0
+        ],
+        "Emission Strength": 0.0,
+        "Thin Film Thickness": 0.0,
+        "Thin Film IOR": 1.3300000429153442
+      }
+    },
+    {
+      "name": "HS_Skin_Head",
+      "diffuseColor": [
+        0.5457244515419006,
+        0.28744083642959595,
+        0.20863686501979828,
+        1.0
+      ],
+      "roughness": 0.4000000059604645,
+      "metallic": 0.0,
+      "nodeTree": "Shader Nodetree",
+      "HS_SKIN_MASTERInputs": {
+        "Skin Tint": [
+          0.5457244515419006,
+          0.28744083642959595,
+          0.20863686501979828,
+          1.0
+        ],
+        "Roughness Bias": 0.0,
+        "Scatter Strength": 0.11500000208616257,
+        "Detail Strength": 1.0,
+        "Pore Scale": 1.0,
+        "Pore Diameter": 0.11500000208616257,
+        "Pore Depth M": 5.500000042957254e-05,
+        "UV Tangent Normal": [
+          0.5,
+          0.5,
+          1.0,
+          1.0
+        ],
+        "Macro Normal Strength": 0.0,
+        "Displacement Data M": 0.0
+      }
+    }
+  ],
+  "nodeGraphs": {
+    "Shader Nodetree": {
+      "nodes": [
+        {
+          "name": "Surface",
+          "type": "ShaderNodeBsdfPrincipled",
+          "inputs": [
+            {
+              "name": "Base Color",
+              "identifier": "Base Color",
+              "linked": true,
+              "default": [
+                0.6869999766349792,
+                0.5929999947547913,
+                0.4699999988079071,
+                1.0
+              ]
+            },
+            {
+              "name": "Metallic",
+              "identifier": "Metallic",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Roughness",
+              "identifier": "Roughness",
+              "linked": false,
+              "default": 0.30000001192092896
+            },
+            {
+              "name": "IOR",
+              "identifier": "IOR",
+              "linked": false,
+              "default": 1.5
+            },
+            {
+              "name": "Alpha",
+              "identifier": "Alpha",
+              "linked": false,
+              "default": 1.0
+            },
+            {
+              "name": "Normal",
+              "identifier": "Normal",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Weight",
+              "identifier": "Weight",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Diffuse Roughness",
+              "identifier": "Diffuse Roughness",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Subsurface Weight",
+              "identifier": "Subsurface Weight",
+              "linked": false,
+              "default": 0.06499999761581421
+            },
+            {
+              "name": "Subsurface Radius",
+              "identifier": "Subsurface Radius",
+              "linked": false,
+              "default": [
+                1.0,
+                0.4300000071525574,
+                0.2199999988079071
+              ]
+            },
+            {
+              "name": "Subsurface Scale",
+              "identifier": "Subsurface Scale",
+              "linked": false,
+              "default": 0.0017999999690800905
+            },
+            {
+              "name": "Subsurface IOR",
+              "identifier": "Subsurface IOR",
+              "linked": false,
+              "default": 1.399999976158142
+            },
+            {
+              "name": "Subsurface Anisotropy",
+              "identifier": "Subsurface Anisotropy",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Specular IOR Level",
+              "identifier": "Specular IOR Level",
+              "linked": false,
+              "default": 0.5
+            },
+            {
+              "name": "Specular Tint",
+              "identifier": "Specular Tint",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Anisotropic",
+              "identifier": "Anisotropic",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Anisotropic Rotation",
+              "identifier": "Anisotropic Rotation",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Tangent",
+              "identifier": "Tangent",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Transmission Weight",
+              "identifier": "Transmission Weight",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Coat Weight",
+              "identifier": "Coat Weight",
+              "linked": false,
+              "default": 0.1899999976158142
+            },
+            {
+              "name": "Coat Roughness",
+              "identifier": "Coat Roughness",
+              "linked": false,
+              "default": 0.17100000381469727
+            },
+            {
+              "name": "Coat IOR",
+              "identifier": "Coat IOR",
+              "linked": false,
+              "default": 1.5
+            },
+            {
+              "name": "Coat Tint",
+              "identifier": "Coat Tint",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Coat Normal",
+              "identifier": "Coat Normal",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Sheen Weight",
+              "identifier": "Sheen Weight",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Sheen Roughness",
+              "identifier": "Sheen Roughness",
+              "linked": false,
+              "default": 0.5
+            },
+            {
+              "name": "Sheen Tint",
+              "identifier": "Sheen Tint",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Emission Color",
+              "identifier": "Emission Color",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Emission Strength",
+              "identifier": "Emission Strength",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Thin Film Thickness",
+              "identifier": "Thin Film Thickness",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "Thin Film IOR",
+              "identifier": "Thin Film IOR",
+              "linked": false,
+              "default": 1.3300000429153442
+            }
+          ]
+        },
+        {
+          "name": "Material Output",
+          "type": "ShaderNodeOutputMaterial",
+          "inputs": [
+            {
+              "name": "Surface",
+              "identifier": "Surface",
+              "linked": true,
+              "default": null
+            },
+            {
+              "name": "Volume",
+              "identifier": "Volume",
+              "linked": false,
+              "default": null
+            },
+            {
+              "name": "Displacement",
+              "identifier": "Displacement",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "Thickness",
+              "identifier": "Thickness",
+              "linked": false,
+              "default": 0.0
+            }
+          ]
+        },
+        {
+          "name": "Texture Coordinate",
+          "type": "ShaderNodeTexCoord",
+          "inputs": []
+        },
+        {
+          "name": "Separate XYZ",
+          "type": "ShaderNodeSeparateXYZ",
+          "inputs": [
+            {
+              "name": "Vector",
+              "identifier": "Vector",
+              "linked": true,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Map Range",
+          "type": "ShaderNodeMapRange",
+          "inputs": [
+            {
+              "name": "Value",
+              "identifier": "Value",
+              "linked": true,
+              "default": 1.0
+            },
+            {
+              "name": "From Min",
+              "identifier": "From Min",
+              "linked": false,
+              "default": 0.14000000059604645
+            },
+            {
+              "name": "From Max",
+              "identifier": "From Max",
+              "linked": false,
+              "default": 0.8700000047683716
+            },
+            {
+              "name": "To Min",
+              "identifier": "To Min",
+              "linked": false,
+              "default": 0.0
+            },
+            {
+              "name": "To Max",
+              "identifier": "To Max",
+              "linked": false,
+              "default": 1.0
+            },
+            {
+              "name": "Steps",
+              "identifier": "Steps",
+              "linked": false,
+              "default": 4.0
+            },
+            {
+              "name": "Vector",
+              "identifier": "Vector",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "From Min",
+              "identifier": "From_Min_FLOAT3",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "From Max",
+              "identifier": "From_Max_FLOAT3",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "To Min",
+              "identifier": "To_Min_FLOAT3",
+              "linked": false,
+              "default": [
+                0.0,
+                0.0,
+                0.0
+              ]
+            },
+            {
+              "name": "To Max",
+              "identifier": "To_Max_FLOAT3",
+              "linked": false,
+              "default": [
+                1.0,
+                1.0,
+                1.0
+              ]
+            },
+            {
+              "name": "Steps",
+              "identifier": "Steps_FLOAT3",
+              "linked": false,
+              "default": [
+                4.0,
+                4.0,
+                4.0
+              ]
+            }
+          ],
+          "interpolation_type": "SMOOTHERSTEP",
+          "clamp": true
+        },
+        {
+          "name": "Mix (Legacy)",
+          "type": "ShaderNodeMixRGB",
+          "inputs": [
+            {
+              "name": "Fac",
+              "identifier": "Fac",
+              "linked": true,
+              "default": 0.5
+            },
+            {
+              "name": "Color1",
+              "identifier": "Color1",
+              "linked": false,
+              "default": [
+                0.5899999737739563,
+                0.46000000834465027,
+                0.3400000035762787,
+                1.0
+              ]
+            },
+            {
+              "name": "Color2",
+              "identifier": "Color2",
+              "linked": false,
+              "default": [
+                0.7699999809265137,
+                0.6769999861717224,
+                0.5540000200271606,
+                1.0
+              ]
+            }
+          ],
+          "blend_type": "MIX",
+          "use_clamp": false
+        }
+      ],
+      "links": [
+        {
+          "fromNode": "Surface",
+          "fromSocket": "BSDF",
+          "fromIdentifier": "BSDF",
+          "toNode": "Material Output",
+          "toSocket": "Surface",
+          "toIdentifier": "Surface"
+        },
+        {
+          "fromNode": "Texture Coordinate",
+          "fromSocket": "Generated",
+          "fromIdentifier": "Generated",
+          "toNode": "Separate XYZ",
+          "toSocket": "Vector",
+          "toIdentifier": "Vector"
+        },
+        {
+          "fromNode": "Separate XYZ",
+          "fromSocket": "Z",
+          "fromIdentifier": "Z",
+          "toNode": "Map Range",
+          "toSocket": "Value",
+          "toIdentifier": "Value"
+        },
+        {
+          "fromNode": "Map Range",
+          "fromSocket": "Result",
+          "fromIdentifier": "Result",
+          "toNode": "Mix (Legacy)",
+          "toSocket": "Fac",
+          "toIdentifier": "Fac"
+        },
+        {
+          "fromNode": "Mix (Legacy)",
+          "fromSocket": "Color",
+          "fromIdentifier": "Color",
+          "toNode": "Surface",
+          "toSocket": "Base Color",
+          "toIdentifier": "Base Color"
+        }
+      ]
+    }
+  },
+  "note": "Blender source graph reference; frontend conversion is explicitly approximate unless separately equivalence-tested. Source-derived optional internal maps not loaded/exported.",
+  "opticProjection": {
+    "coordinate": "Generated normalized local bounds; no eye UV exists",
+    "irisUV": "(x-0.5,z-0.5)*2.16+0.5",
+    "frontGateSmootherstep": [
+      0.22,
+      0.48
+    ],
+    "irisRadialSmootherstep": [
+      0.2255,
+      0.239
+    ],
+    "pupilRadialSmootherstep": [
+      0.086,
+      0.096
+    ],
+    "defaultVariant": 0,
+    "variants": [
+      "v2.texture.iris.blue_gray",
+      "v2.texture.iris.hazel_brown"
+    ],
+    "roughness": 0.19,
+    "ior": 1.376,
+    "coatWeight": 0.46,
+    "coatRoughness": 0.075
+  },
+  "skinAttributes": [
+    "HS_Skin_Rest",
+    "HS_Skin_Masks",
+    "HS_Skin_Optics",
+    "HS_LipMask",
+    "HS_V2_MacroNormalWeight"
+  ]
+}

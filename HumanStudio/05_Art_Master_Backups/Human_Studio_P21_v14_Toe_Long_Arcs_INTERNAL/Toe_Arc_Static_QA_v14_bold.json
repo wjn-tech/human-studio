@@ -1,0 +1,248 @@
+{
+  "geometry_mode": "bold",
+  "v13_vertices_preserved_exact": 35777,
+  "local_web_vertices_moved": 3051,
+  "max_web_displacement_mm": 1.681104302406311,
+  "v13_untouched_face_count": 49447,
+  "new_body_vertices": 4814,
+  "faces_by_arity": {
+    "4": 32361,
+    "3": 22266
+  },
+  "static_nonadjacent_BVH_intersection_candidates": 0,
+  "neck_rest_gap_mm": 0.0,
+  "new_toe_nail_checks": {
+    "NailPlate_L_02": {
+      "nail_surface_projected": 433,
+      "width_mm": 7.094100117683411,
+      "length_mm": 4.839912056922913,
+      "top_clearance_mm_median_min_max": [
+        0.2633030719426088,
+        -0.02890332573488763,
+        0.3933631654211194
+      ]
+    },
+    "NailPlate_L_03": {
+      "nail_surface_projected": 433,
+      "width_mm": 6.545454263687134,
+      "length_mm": 4.271358251571641,
+      "top_clearance_mm_median_min_max": [
+        0.29467193157962157,
+        -0.01770811764760616,
+        0.5976893700466857
+      ]
+    },
+    "NailPlate_L_04": {
+      "nail_surface_projected": 433,
+      "width_mm": 5.000010132789612,
+      "length_mm": 4.300005733966827,
+      "top_clearance_mm_median_min_max": [
+        0.24094444082266797,
+        0.0971951831918485,
+        0.2800005170360098
+      ]
+    },
+    "NailPlate_L_05": {
+      "nail_surface_projected": 433,
+      "width_mm": 4.15000319480896,
+      "length_mm": 3.650002181529999,
+      "top_clearance_mm_median_min_max": [
+        0.2479662169067236,
+        0.17177050965129048,
+        0.2860926643534576
+      ]
+    },
+    "NailPlate_R_02": {
+      "nail_surface_projected": 433,
+      "width_mm": 8.449286222457886,
+      "length_mm": 5.884319543838501,
+      "top_clearance_mm_median_min_max": [
+        0.35305513451227455,
+        0.05580154794709635,
+        0.6956010664873666
+      ]
+    },
+    "NailPlate_R_03": {
+      "nail_surface_projected": 433,
+      "width_mm": 6.958693265914917,
+      "length_mm": 4.544004797935472,
+      "top_clearance_mm_median_min_max": [
+        0.2983974224889039,
+        0.05656850354129794,
+        0.6417767851159049
+      ]
+    },
+    "NailPlate_R_04": {
+      "nail_surface_projected": 433,
+      "width_mm": 5.000010132789612,
+      "length_mm": 4.300005733966827,
+      "top_clearance_mm_median_min_max": [
+        0.23772502208692714,
+        0.1093637417086839,
+        0.2824336265525389
+      ]
+    },
+    "NailPlate_R_05": {
+      "nail_surface_projected": 433,
+      "width_mm": 4.15000319480896,
+      "length_mm": 3.650002181529999,
+      "top_clearance_mm_median_min_max": [
+        0.24701811048666045,
+        0.1739322325996273,
+        0.28652958359635505
+      ]
+    }
+  },
+  "unchanged_uv_corner_samples": 176632,
+  "note": "Body component and only 8 independent toenails updated; no rig animation, shape freeze or commercial clearance.",
+  "open_gap_static_orthographic_ray_tests": {
+    "R": {
+      "v13": {
+        "1_2": {
+          "average_x_gap_mm": 3.85,
+          "min_x_gap_mm_of_3_slices": 3.57
+        },
+        "2_3": {
+          "average_x_gap_mm": 2.64,
+          "min_x_gap_mm_of_3_slices": 2.59
+        },
+        "3_4": {
+          "average_x_gap_mm": 1.73,
+          "min_x_gap_mm_of_3_slices": 1.54
+        },
+        "4_5": {
+          "average_x_gap_mm": 1.12,
+          "min_x_gap_mm_of_3_slices": 1.05
+        }
+      },
+      "v14": {
+        "1_2": {
+          "average_x_gap_mm": 4.74,
+          "min_x_gap_mm_of_3_slices": 4.34
+        },
+        "2_3": {
+          "average_x_gap_mm": 3.17,
+          "min_x_gap_mm_of_3_slices": 3.08
+        },
+        "3_4": {
+          "average_x_gap_mm": 1.54,
+          "min_x_gap_mm_of_3_slices": 1.4
+        },
+        "4_5": {
+          "average_x_gap_mm": 0.84,
+          "min_x_gap_mm_of_3_slices": 0.77
+        }
+      }
+    },
+    "L": {
+      "v13": {
+        "1_2": {
+          "average_x_gap_mm": 3.73,
+          "min_x_gap_mm_of_3_slices": 3.43
+        },
+        "2_3": {
+          "average_x_gap_mm": 2.57,
+          "min_x_gap_mm_of_3_slices": 2.45
+        },
+        "3_4": {
+          "average_x_gap_mm": 1.96,
+          "min_x_gap_mm_of_3_slices": 1.68
+        },
+        "4_5": {
+          "average_x_gap_mm": 1.68,
+          "min_x_gap_mm_of_3_slices": 1.61
+        }
+      },
+      "v14": {
+        "1_2": {
+          "average_x_gap_mm": 4.81,
+          "min_x_gap_mm_of_3_slices": 4.41
+        },
+        "2_3": {
+          "average_x_gap_mm": 3.06,
+          "min_x_gap_mm_of_3_slices": 2.94
+        },
+        "3_4": {
+          "average_x_gap_mm": 1.7,
+          "min_x_gap_mm_of_3_slices": 1.47
+        },
+        "4_5": {
+          "average_x_gap_mm": 1.38,
+          "min_x_gap_mm_of_3_slices": 1.33
+        }
+      }
+    }
+  },
+  "new_cap_UV_tile": 1011,
+  "UV_positive_area_overlaps": 0,
+  "UV_flips_or_degenerate_triangles": 0,
+  "outside_new_charts_original_UV_retained": true,
+  "global_static_BVH_intersection_candidates": 0,
+  "exact_v13_source_sha256": "0f5bf9c572b8c6ed37215f29827505bf9615d8c1f24c94473b616204343f382d",
+  "measured_tip_geometry": {
+    "R_02": {
+      "cut_y_mm": -128.87826937389374,
+      "tip_y_mm": -137.84126937389374,
+      "base_xz_mm": [
+        133.79053698011523,
+        9.313400277484996
+      ],
+      "tip_xz_mm": [
+        133.91166570225826,
+        6.722716983639568
+      ],
+      "base_half_width_mm": 6.73227924092005,
+      "base_half_height_mm": 8.635610979484762,
+      "welded_attach_ring_vertices": 98,
+      "distal_arc_power": 2.65
+    },
+    "R_03": {
+      "cut_y_mm": -121.63239754390716,
+      "tip_y_mm": -130.39539754390717,
+      "base_xz_mm": [
+        147.70260189622292,
+        9.929310908422853
+      ],
+      "tip_xz_mm": [
+        147.56668376996285,
+        7.271619182043134
+      ],
+      "base_half_width_mm": 5.441691976076427,
+      "base_half_height_mm": 8.85897242126573,
+      "welded_attach_ring_vertices": 87,
+      "distal_arc_power": 2.62
+    },
+    "L_02": {
+      "cut_y_mm": -128.8604475851059,
+      "tip_y_mm": -137.8234475851059,
+      "base_xz_mm": [
+        134.00113583119665,
+        9.414434872768357
+      ],
+      "tip_xz_mm": [
+        134.01110161097432,
+        6.786880595660291
+      ],
+      "base_half_width_mm": 6.787297502370393,
+      "base_half_height_mm": 8.758514257026889,
+      "welded_attach_ring_vertices": 98,
+      "distal_arc_power": 2.65
+    },
+    "L_03": {
+      "cut_y_mm": -121.66482247066497,
+      "tip_y_mm": -130.42782247066498,
+      "base_xz_mm": [
+        147.74907966599136,
+        10.029920965393838
+      ],
+      "tip_xz_mm": [
+        147.57685707789835,
+        7.352790366551538
+      ],
+      "base_half_width_mm": 5.468105781012881,
+      "base_half_height_mm": 8.923768662807667,
+      "welded_attach_ring_vertices": 87,
+      "distal_arc_power": 2.62
+    }
+  }
+}

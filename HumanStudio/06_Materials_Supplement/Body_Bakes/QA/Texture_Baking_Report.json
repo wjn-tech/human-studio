@@ -1,0 +1,2256 @@
+{
+  "stage": "P2.3M",
+  "scope": "Actual neutral high-to-low body projection and independently retained AO. No scan detail synthesized.",
+  "source": {
+    "master": "Female_Parametric_Master_v02b5.blend",
+    "sha256": "7d1527b5016083f64c3db75d2d1c146010146d3a18bd9ccb608767e5973c85f6",
+    "immutable_body_file": "Female_Body_ArtMaster_HighPoly.blend",
+    "immutable_sha256": "5e854211c43e71ed5b082a80be106cc41b7728dd11a20676fbe02adfc1bc2b1a",
+    "high_object": "Body Art Master | R9 final axilla",
+    "vertices": 218576,
+    "polygons": 436888,
+    "source_type": "project-owned geometry; no external texture supplied to bake"
+  },
+  "target": {
+    "object": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+    "vertices": 43642,
+    "polygons": 54627,
+    "triangles": 86988,
+    "uv_layer": "Body_UV_v14",
+    "uv_hash": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+    "preserved_production_topology_uv": true,
+    "occupied_udim": [
+      1001,
+      1002,
+      1003,
+      1004,
+      1005,
+      1006,
+      1007,
+      1008,
+      1009,
+      1010,
+      1011
+    ],
+    "cross_tile_triangles": 0,
+    "method": "Original production polygon/corner data copied to temporary per-tile objects. Integer tile offsets applied only to scratch copies. The deliverable/master input blend was not overwritten."
+  },
+  "evidence_scale": {
+    "body_normal_per_tile": [
+      2048,
+      2048
+    ],
+    "body_AO_displacement_confidence_per_tile": [
+      1024,
+      1024
+    ],
+    "note": "11 original UDIMs. Intentional pilot resolution rather than unverified upsampling. 4K\u20138K per tile is not claimed."
+  },
+  "cycles": {
+    "version": "Blender 4.3.2 Cycles CPU",
+    "use_selected_to_active": true,
+    "cage_extrusion_m": 0.006,
+    "max_ray_m": 0.013,
+    "normal_tangent_channels": [
+      "+X",
+      "+Y",
+      "+Z"
+    ],
+    "normal_padding_px": 12,
+    "ao_padding_px": 8,
+    "normal_samples": 1,
+    "ao_samples": 24,
+    "sequential_reason": "Simultaneous 11\u00d72048 tiled bake was killed by memory limit; sequential same-UV subset bake completed with low memory.",
+    "normal_jobs": {
+      "1001": {
+        "source_faces": 4481,
+        "corner_count": 17788,
+        "resolution": 2048,
+        "elapsed_s": 6.67703783800016,
+        "bytes": 5091856
+      },
+      "1002": {
+        "source_faces": 4458,
+        "corner_count": 17701,
+        "resolution": 2048,
+        "elapsed_s": 8.695209557999988,
+        "bytes": 5992179
+      },
+      "1003": {
+        "source_faces": 3980,
+        "corner_count": 15881,
+        "resolution": 2048,
+        "elapsed_s": 7.282339938000177,
+        "bytes": 6261525
+      },
+      "1004": {
+        "source_faces": 2665,
+        "corner_count": 10516,
+        "resolution": 2048,
+        "elapsed_s": 9.188246031000062,
+        "bytes": 6308024
+      },
+      "1005": {
+        "source_faces": 2456,
+        "corner_count": 9240,
+        "resolution": 2048,
+        "elapsed_s": 8.810874824999928,
+        "bytes": 4809213
+      },
+      "1006": {
+        "source_faces": 3648,
+        "corner_count": 13654,
+        "resolution": 2048,
+        "elapsed_s": 15.128414721999889,
+        "bytes": 6896183
+      },
+      "1007": {
+        "source_faces": 3738,
+        "corner_count": 13671,
+        "resolution": 2048,
+        "elapsed_s": 9.833143889999974,
+        "bytes": 7635715
+      },
+      "1008": {
+        "source_faces": 19687,
+        "corner_count": 61401,
+        "resolution": 2048,
+        "elapsed_s": 13.162620495000056,
+        "bytes": 9234133
+      },
+      "1009": {
+        "source_faces": 3725,
+        "corner_count": 14583,
+        "resolution": 2048,
+        "elapsed_s": 5.755006559999856,
+        "bytes": 1750531
+      },
+      "1010": {
+        "source_faces": 979,
+        "corner_count": 2937,
+        "resolution": 2048,
+        "elapsed_s": 5.648152235999987,
+        "bytes": 1192620
+      },
+      "1011": {
+        "source_faces": 4810,
+        "corner_count": 18870,
+        "resolution": 2048,
+        "elapsed_s": 5.315691057000095,
+        "bytes": 1865984
+      }
+    },
+    "ao_jobs": {
+      "1001": {
+        "source_faces": 4481,
+        "corner_count": 17788,
+        "resolution": 1024,
+        "elapsed_s": 13.932642544999908,
+        "bytes": 493402
+      },
+      "1002": {
+        "source_faces": 4458,
+        "corner_count": 17701,
+        "resolution": 1024,
+        "elapsed_s": 16.69511456700002,
+        "bytes": 643702
+      },
+      "1003": {
+        "source_faces": 3980,
+        "corner_count": 15881,
+        "resolution": 1024,
+        "elapsed_s": 17.593144420999806,
+        "bytes": 648432
+      },
+      "1004": {
+        "source_faces": 2665,
+        "corner_count": 10516,
+        "resolution": 1024,
+        "elapsed_s": 29.981379486999913,
+        "bytes": 967024
+      },
+      "1005": {
+        "source_faces": 2456,
+        "corner_count": 9240,
+        "resolution": 1024,
+        "elapsed_s": 16.505384333000165,
+        "bytes": 537130
+      },
+      "1006": {
+        "source_faces": 3648,
+        "corner_count": 13654,
+        "resolution": 1024,
+        "elapsed_s": 17.940135620000092,
+        "bytes": 917774
+      },
+      "1007": {
+        "source_faces": 3738,
+        "corner_count": 13671,
+        "resolution": 1024,
+        "elapsed_s": 13.68143256899998,
+        "bytes": 1035101
+      },
+      "1008": {
+        "source_faces": 19687,
+        "corner_count": 61401,
+        "resolution": 1024,
+        "elapsed_s": 16.382148126000175,
+        "bytes": 1260940
+      },
+      "1009": {
+        "source_faces": 3725,
+        "corner_count": 14583,
+        "resolution": 1024,
+        "elapsed_s": 5.6578829890002,
+        "bytes": 148001
+      },
+      "1010": {
+        "source_faces": 979,
+        "corner_count": 2937,
+        "resolution": 1024,
+        "elapsed_s": 4.83982458100013,
+        "bytes": 133755
+      },
+      "1011": {
+        "source_faces": 4810,
+        "corner_count": 18870,
+        "resolution": 1024,
+        "elapsed_s": 4.075719790999983,
+        "bytes": 157105
+      }
+    }
+  },
+  "ray_geometry_QA": {
+    "sample_resolution_each_tile": 1024,
+    "atlas_sample_points": 3859305,
+    "accepted_bidirectional_normal_ray_samples": 3762439,
+    "misses": 96866,
+    "hit_pct": 97.49006621658563,
+    "sampled_overlap_texels": 0,
+    "zones": {
+      "neck_boundary": {
+        "eligible_texels": 33355,
+        "valid_texels": 32286,
+        "hit_pct": 96.79508319592264
+      },
+      "hands": {
+        "eligible_texels": 419982,
+        "valid_texels": 413139,
+        "hit_pct": 98.37064445619097
+      },
+      "feet": {
+        "eligible_texels": 869871,
+        "valid_texels": 810151,
+        "hit_pct": 93.13461421291203
+      },
+      "axilla_sides": {
+        "eligible_texels": 306050,
+        "valid_texels": 303435,
+        "hit_pct": 99.14556445025323
+      },
+      "torso": {
+        "eligible_texels": 1277826,
+        "valid_texels": 1259686,
+        "hit_pct": 98.58040140050367
+      },
+      "legs": {
+        "eligible_texels": 785646,
+        "valid_texels": 776806,
+        "hit_pct": 98.87481130178223
+      }
+    },
+    "distance_limit_m": 0.006,
+    "face_normal_dot_cutoff": 0.55,
+    "note": "Independent signed ray probe is a conservative geometric gate, not a claim to reconstruct the exact Cycles ray per texel. Could not rule out all same-direction cross-projections. More severe risks at thin axilla/feet and open neck.",
+    "tile_breakdown": [
+      {
+        "atlas_filled": 328047,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 8826,
+        "tile": 1001,
+        "resolution": 1024,
+        "eligible_texels": 328047,
+        "valid_texels": 323294,
+        "miss_texels": 4753,
+        "valid_pct": 98.5511222477267,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.828320503234863,
+          -0.5255086529254913,
+          -0.10043877065181729,
+          0.10640809312462807,
+          0.42410102039575576,
+          0.6972107452154161,
+          1.9279125928878784
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.002000042935833335,
+          0.003419909067451954,
+          0.009515025280416013,
+          0.12263906747102737,
+          0.46108956933021517,
+          0.8298516839742661,
+          5.828320503234863
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 10359,
+            "valid_texels": 9987,
+            "hit_pct": 96.40891977990154,
+            "signed_mm_q": [
+              -0.4791995584964752,
+              -0.23213630467653273,
+              -0.13534080684185026,
+              0.18006588518619537,
+              0.7544922590255736,
+              1.147189228534698,
+              1.532289743423462
+            ]
+          },
+          "hands": {
+            "eligible_texels": 6484,
+            "valid_texels": 6440,
+            "hit_pct": 99.32140653917335,
+            "signed_mm_q": [
+              -0.9086021184921265,
+              -0.25538810968399045,
+              0.009989434480667117,
+              0.15929576754570007,
+              0.3628497108817099,
+              0.7374660927057174,
+              1.837754249572754
+            ]
+          },
+          "feet": {
+            "eligible_texels": 1130,
+            "valid_texels": 1021,
+            "hit_pct": 90.35398230088495,
+            "signed_mm_q": [
+              -1.4323084354400635,
+              -1.166220784187317,
+              -0.20260658860206604,
+              0.028598660603165627,
+              0.37174829840660095,
+              0.6611528992652891,
+              0.7572710514068604
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 37279,
+            "valid_texels": 37034,
+            "hit_pct": 99.34279352986937,
+            "signed_mm_q": [
+              -0.9975395202636719,
+              -0.10166476659476757,
+              -0.013902940740808844,
+              0.16040627658367157,
+              0.4249611899256705,
+              0.6012854343652715,
+              1.2906112670898438
+            ]
+          },
+          "torso": {
+            "eligible_texels": 160551,
+            "valid_texels": 157517,
+            "hit_pct": 98.11025779970228,
+            "signed_mm_q": [
+              -5.828320503234863,
+              -0.8238846635818481,
+              -0.16108936667442322,
+              0.053664352744817734,
+              0.41353404521942094,
+              0.6722005271911617,
+              1.9279125928878784
+            ]
+          },
+          "legs": {
+            "eligible_texels": 50563,
+            "valid_texels": 49942,
+            "hit_pct": 98.77182920317227,
+            "signed_mm_q": [
+              -0.7095076441764832,
+              -0.15793543055653572,
+              -0.02858540341258049,
+              0.09713184088468552,
+              0.30481041818857174,
+              0.4318283876776676,
+              0.7759506702423096
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 414626,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 8785,
+        "tile": 1002,
+        "resolution": 1024,
+        "eligible_texels": 414626,
+        "valid_texels": 411352,
+        "miss_texels": 3274,
+        "valid_pct": 99.21037272144054,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.8836188316345215,
+          -0.577926424741745,
+          -0.0684700563549995,
+          0.16378407180309296,
+          0.4967583909630774,
+          0.8147186040878288,
+          4.184579849243164
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020005397964268923,
+          0.004728475459851325,
+          0.01565715027973056,
+          0.17575140297412872,
+          0.5255880653858181,
+          1.0474957990646347,
+          5.8836188316345215
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 1257,
+            "valid_texels": 1236,
+            "hit_pct": 98.32935560859188,
+            "signed_mm_q": [
+              -0.24533109366893768,
+              -0.2033708870410919,
+              -0.15580934658646584,
+              0.07675550878047943,
+              0.5079652965068817,
+              0.6981789380311975,
+              0.9606642723083496
+            ]
+          },
+          "hands": {
+            "eligible_texels": 18292,
+            "valid_texels": 18042,
+            "hit_pct": 98.63328230920621,
+            "signed_mm_q": [
+              -1.165651798248291,
+              -0.25639812111854554,
+              -0.031674796529114244,
+              0.13600317388772964,
+              0.35961285978555685,
+              0.433782017827034,
+              1.462688684463501
+            ]
+          },
+          "feet": {
+            "eligible_texels": 915,
+            "valid_texels": 822,
+            "hit_pct": 89.8360655737705,
+            "signed_mm_q": [
+              -3.184264898300171,
+              -2.5502142000198362,
+              -0.8221569299697875,
+              0.05862640216946602,
+              0.2791635453701017,
+              0.706018112301825,
+              1.3861017227172852
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 53108,
+            "valid_texels": 52836,
+            "hit_pct": 99.48783610755441,
+            "signed_mm_q": [
+              -5.8836188316345215,
+              -1.67570019364357,
+              -0.6976369172334671,
+              0.19553671032190323,
+              0.9610759764909744,
+              1.880878525972369,
+              4.184579849243164
+            ]
+          },
+          "torso": {
+            "eligible_texels": 228615,
+            "valid_texels": 226366,
+            "hit_pct": 99.01625002733854,
+            "signed_mm_q": [
+              -5.8836188316345215,
+              -0.8320908427238465,
+              -0.11048412695527077,
+              0.12681708484888077,
+              0.5052079409360886,
+              1.0520708560943643,
+              4.184579849243164
+            ]
+          },
+          "legs": {
+            "eligible_texels": 53484,
+            "valid_texels": 53268,
+            "hit_pct": 99.59614090195198,
+            "signed_mm_q": [
+              -1.575940489768982,
+              -0.24967435106635094,
+              0.010795787116512657,
+              0.1773860678076744,
+              0.33812638074159623,
+              0.40945565909147263,
+              0.9367290735244751
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 465393,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 7921,
+        "tile": 1003,
+        "resolution": 1024,
+        "eligible_texels": 465393,
+        "valid_texels": 461341,
+        "miss_texels": 4052,
+        "valid_pct": 99.1293380003567,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.974208354949951,
+          -0.23253682553768157,
+          -0.02617132104933262,
+          0.12069304287433624,
+          0.37119752168655396,
+          0.5244029283523558,
+          1.7534204721450806
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.002000520471483469,
+          0.004380911588668823,
+          0.013940706849098206,
+          0.1253734976053238,
+          0.38766634464263916,
+          0.5784611344337454,
+          5.974208354949951
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 1612,
+            "valid_texels": 1595,
+            "hit_pct": 98.9454094292804,
+            "signed_mm_q": [
+              -0.2913251519203186,
+              -0.20942190408706665,
+              -0.08497149348258971,
+              0.12711234390735626,
+              0.38403820693492885,
+              0.4285636192560196,
+              0.4808412194252014
+            ]
+          },
+          "hands": {
+            "eligible_texels": 41817,
+            "valid_texels": 41202,
+            "hit_pct": 98.52930626300308,
+            "signed_mm_q": [
+              -1.6159803867340088,
+              -0.2370034511387348,
+              -0.07181887477636337,
+              0.09043623879551888,
+              0.31242645233869537,
+              0.4629021635651585,
+              1.7534204721450806
+            ]
+          },
+          "feet": {
+            "eligible_texels": 9453,
+            "valid_texels": 9200,
+            "hit_pct": 97.32360097323601,
+            "signed_mm_q": [
+              -2.32675838470459,
+              -0.15515571385622023,
+              -0.05059266053140163,
+              0.04725524038076401,
+              0.2546331033110615,
+              0.3845866456627846,
+              0.4240262508392334
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 34378,
+            "valid_texels": 34218,
+            "hit_pct": 99.53458607248822,
+            "signed_mm_q": [
+              -0.43923404812812805,
+              -0.13793620824813843,
+              0.004789246758446103,
+              0.23838922381401062,
+              0.5486017793416977,
+              0.6465827429294595,
+              1.2108001708984375
+            ]
+          },
+          "torso": {
+            "eligible_texels": 76374,
+            "valid_texels": 75840,
+            "hit_pct": 99.30080917589756,
+            "signed_mm_q": [
+              -5.974208354949951,
+              -1.9583214223384857,
+              -0.11798311807215212,
+              0.1390448436141014,
+              0.4050817489624024,
+              0.6161641943454743,
+              1.2865642309188843
+            ]
+          },
+          "legs": {
+            "eligible_texels": 260524,
+            "valid_texels": 258075,
+            "hit_pct": 99.0599714421704,
+            "signed_mm_q": [
+              -1.2400075197219849,
+              -0.12602098941802978,
+              -0.013840714190155265,
+              0.10733187943696976,
+              0.24214445203542703,
+              0.34136806488037136,
+              0.8625698089599609
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 566132,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 5186,
+        "tile": 1004,
+        "resolution": 1024,
+        "eligible_texels": 566132,
+        "valid_texels": 558331,
+        "miss_texels": 7801,
+        "valid_pct": 98.62205280747246,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.993723392486572,
+          -0.3936035007238388,
+          -0.04919443652033806,
+          0.0969635397195816,
+          0.3654979020357132,
+          0.6201232671737669,
+          2.5264077186584473
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020001977682113647,
+          0.0034339475678279996,
+          0.009444621857255697,
+          0.10521204769611359,
+          0.3958885222673416,
+          0.7584432005882209,
+          5.993723392486572
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "hands": {
+            "eligible_texels": 28315,
+            "valid_texels": 27633,
+            "hit_pct": 97.59138265936782,
+            "signed_mm_q": [
+              -0.7881603240966797,
+              -0.13766901135444642,
+              -0.062449480593204494,
+              0.06964020431041718,
+              0.2701652526855466,
+              0.3694124138355256,
+              1.2055989503860474
+            ]
+          },
+          "feet": {
+            "eligible_texels": 8518,
+            "valid_texels": 8178,
+            "hit_pct": 96.00845268842451,
+            "signed_mm_q": [
+              -0.5766767263412476,
+              -0.05884841065853834,
+              -0.026187395676970482,
+              0.04260258562862873,
+              0.1813538148999214,
+              0.49642965525388705,
+              0.7870513796806335
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 30561,
+            "valid_texels": 30359,
+            "hit_pct": 99.33902686430417,
+            "signed_mm_q": [
+              -1.2908910512924194,
+              -0.971246337890625,
+              -0.5942821621894836,
+              0.22843356430530548,
+              0.9808671116828899,
+              1.8695574307441707,
+              2.5264077186584473
+            ]
+          },
+          "torso": {
+            "eligible_texels": 141752,
+            "valid_texels": 140289,
+            "hit_pct": 98.96791579660251,
+            "signed_mm_q": [
+              -5.993723392486572,
+              -0.7733538055419921,
+              -0.16254067122936244,
+              0.10299264639616013,
+              0.4621709048748016,
+              1.014826579093933,
+              2.5264077186584473
+            ]
+          },
+          "legs": {
+            "eligible_texels": 304591,
+            "valid_texels": 299887,
+            "hit_pct": 98.45563394847517,
+            "signed_mm_q": [
+              -1.8344231843948364,
+              -0.09993134930729866,
+              -0.025796908512711523,
+              0.08465839922428131,
+              0.24489869624376298,
+              0.31447300493717195,
+              0.8512449860572815
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 363997,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 4328,
+        "tile": 1005,
+        "resolution": 1024,
+        "eligible_texels": 363997,
+        "valid_texels": 358279,
+        "miss_texels": 5718,
+        "valid_pct": 98.42910793220824,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -3.586724281311035,
+          -0.20988142430782317,
+          -0.05560624226927757,
+          0.09008371829986572,
+          0.38888507485389706,
+          0.638769955635069,
+          2.702199697494507
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020003002136945724,
+          0.0033082924690097573,
+          0.008897219784557821,
+          0.09936323016881943,
+          0.39958608150482167,
+          0.7090583896636959,
+          3.586724281311035
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "hands": {
+            "eligible_texels": 81471,
+            "valid_texels": 79293,
+            "hit_pct": 97.32665611076334,
+            "signed_mm_q": [
+              -3.586724281311035,
+              -0.263031712770462,
+              -0.03671788200736045,
+              0.08923397213220596,
+              0.32390591502189625,
+              0.40167901158332825,
+              1.1485989093780518
+            ]
+          },
+          "feet": {
+            "eligible_texels": 50546,
+            "valid_texels": 50162,
+            "hit_pct": 99.24029596802912,
+            "signed_mm_q": [
+              -1.3972653150558472,
+              -0.7841356927156449,
+              -0.19108038917183875,
+              0.12008599191904068,
+              0.3844264760613441,
+              0.6109697753190992,
+              0.8396417498588562
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 58969,
+            "valid_texels": 58492,
+            "hit_pct": 99.19110040868931,
+            "signed_mm_q": [
+              -0.2430269718170166,
+              -0.077368478551507,
+              -0.02083055777475238,
+              0.15790560841560364,
+              0.5359640657901762,
+              1.0936648976802825,
+              2.702199697494507
+            ]
+          },
+          "torso": {
+            "eligible_texels": 183098,
+            "valid_texels": 180110,
+            "hit_pct": 98.36808703535812,
+            "signed_mm_q": [
+              -0.31755250692367554,
+              -0.12017776027321815,
+              -0.05008944496512413,
+              0.06579970568418503,
+              0.3439643904566756,
+              0.6548233717679979,
+              2.702199697494507
+            ]
+          },
+          "legs": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 505886,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 6358,
+        "tile": 1006,
+        "resolution": 1024,
+        "eligible_texels": 505886,
+        "valid_texels": 498722,
+        "miss_texels": 7164,
+        "valid_pct": 98.58387067442071,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.2282304763793945,
+          -0.7725138592720032,
+          -0.19836554080247865,
+          0.07733660191297531,
+          0.36140850186347956,
+          0.6322659236192694,
+          2.649087429046631
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020002592355012894,
+          0.003444315679371357,
+          0.009344827104359868,
+          0.09862921759486198,
+          0.4575072243809696,
+          0.8910019248723976,
+          5.2282304763793945
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 87,
+            "valid_texels": 86,
+            "hit_pct": 98.85057471264368,
+            "signed_mm_q": [
+              -0.11262986063957214,
+              -0.11075207106769085,
+              -0.1086666714400053,
+              -0.07177147269248962,
+              -0.006334872799925506,
+              0.0039691211655736545,
+              0.012584914453327656
+            ]
+          },
+          "hands": {
+            "eligible_texels": 147358,
+            "valid_texels": 145528,
+            "hit_pct": 98.75812646751449,
+            "signed_mm_q": [
+              -3.5009634494781494,
+              -0.25676879346370696,
+              -0.04443713501095771,
+              0.11699669063091278,
+              0.433816447854042,
+              0.7555825161933921,
+              1.8871160745620728
+            ]
+          },
+          "feet": {
+            "eligible_texels": 17354,
+            "valid_texels": 17221,
+            "hit_pct": 99.23360608505244,
+            "signed_mm_q": [
+              -3.3263514041900635,
+              -0.9698614239692688,
+              -0.3146878778934479,
+              0.16323089599609375,
+              0.49622398614883423,
+              1.021576285362243,
+              2.649087429046631
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 33987,
+            "valid_texels": 33577,
+            "hit_pct": 98.79365639803454,
+            "signed_mm_q": [
+              -1.2605667114257812,
+              -0.9205145621299744,
+              -0.5926751852035522,
+              0.03561971336603165,
+              0.31838427186012264,
+              0.5440724992752074,
+              1.0389732122421265
+            ]
+          },
+          "torso": {
+            "eligible_texels": 295073,
+            "valid_texels": 290123,
+            "hit_pct": 98.3224490210897,
+            "signed_mm_q": [
+              -5.2282304763793945,
+              -0.9430016493797302,
+              -0.3400058656930923,
+              0.050636034458875656,
+              0.2946085095405578,
+              0.5111147964000701,
+              1.247442603111267
+            ]
+          },
+          "legs": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 524830,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 6195,
+        "tile": 1007,
+        "resolution": 1024,
+        "eligible_texels": 524830,
+        "valid_texels": 516237,
+        "miss_texels": 8593,
+        "valid_pct": 98.36270792447078,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -4.167860507965088,
+          -0.6450770926475525,
+          -0.2337179750204086,
+          0.07337839901447296,
+          0.46117711663246147,
+          0.7972670912742615,
+          2.4583492279052734
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020001172088086605,
+          0.0034035519883036615,
+          0.009166947565972807,
+          0.10644672811031342,
+          0.5370183706283567,
+          0.8936256289482118,
+          4.167860507965088
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 3223,
+            "valid_texels": 3033,
+            "hit_pct": 94.10487123797704,
+            "signed_mm_q": [
+              -0.12933939695358276,
+              -0.08993878811597825,
+              -0.04731446579098701,
+              0.0024256128817796707,
+              0.29864844679832464,
+              0.4142961525917051,
+              0.5088091492652893
+            ]
+          },
+          "hands": {
+            "eligible_texels": 29380,
+            "valid_texels": 29143,
+            "hit_pct": 99.19332879509871,
+            "signed_mm_q": [
+              -4.167860507965088,
+              -0.47624054074287414,
+              -0.07180883437395094,
+              0.12180349975824356,
+              0.4319762527942653,
+              0.6946828687191008,
+              1.546454906463623
+            ]
+          },
+          "feet": {
+            "eligible_texels": 301351,
+            "valid_texels": 295535,
+            "hit_pct": 98.07002465563413,
+            "signed_mm_q": [
+              -3.8423664569854736,
+              -0.5050441241264343,
+              -0.1466072380542755,
+              0.06677931547164917,
+              0.41710285246372214,
+              0.7857421708106975,
+              2.4583492279052734
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 53383,
+            "valid_texels": 52866,
+            "hit_pct": 99.03152689058314,
+            "signed_mm_q": [
+              -1.357370138168335,
+              -0.9161515325307846,
+              -0.5497648566961288,
+              0.028114194981753826,
+              0.4986595958471298,
+              0.6755567401647566,
+              0.9224565029144287
+            ]
+          },
+          "torso": {
+            "eligible_texels": 129854,
+            "valid_texels": 128022,
+            "hit_pct": 98.58918477674928,
+            "signed_mm_q": [
+              -1.357370138168335,
+              -0.732731859087944,
+              -0.3951014056801796,
+              0.05427836254239082,
+              0.578866171836853,
+              0.8624153876304614,
+              1.5804578065872192
+            ]
+          },
+          "legs": {
+            "eligible_texels": 57864,
+            "valid_texels": 57355,
+            "hit_pct": 99.1203511682566,
+            "signed_mm_q": [
+              -0.36616915464401245,
+              -0.2200018608570099,
+              -0.07031774669885635,
+              0.11023515462875366,
+              0.29075582623481744,
+              0.38777437448501567,
+              0.574741542339325
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 463429,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 22027,
+        "tile": 1008,
+        "resolution": 1024,
+        "eligible_texels": 463429,
+        "valid_texels": 449930,
+        "miss_texels": 13499,
+        "valid_pct": 97.08714819314285,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.980511665344238,
+          -1.3832386004924775,
+          -0.27198593616485595,
+          0.09911010786890984,
+          0.5516715288162227,
+          1.2803521275520375,
+          5.999382972717285
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020005563274025917,
+          0.003983403453603387,
+          0.012044032104313374,
+          0.12824110686779022,
+          0.727407184243202,
+          2.0338629698753365,
+          5.999382972717285
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 16817,
+            "valid_texels": 16349,
+            "hit_pct": 97.2171017422846,
+            "signed_mm_q": [
+              -0.2697485089302063,
+              -0.20783447861671447,
+              -0.12924470007419583,
+              0.015782248228788376,
+              0.37233726382255494,
+              0.4860124194622041,
+              0.575374960899353
+            ]
+          },
+          "hands": {
+            "eligible_texels": 66865,
+            "valid_texels": 65858,
+            "hit_pct": 98.49398040828535,
+            "signed_mm_q": [
+              -2.5830135345458984,
+              -0.4091197207570076,
+              -0.11210446134209631,
+              0.09351794794201851,
+              0.5403916597366327,
+              0.9023347002267837,
+              2.1802639961242676
+            ]
+          },
+          "feet": {
+            "eligible_texels": 253639,
+            "valid_texels": 243059,
+            "hit_pct": 95.82871719254531,
+            "signed_mm_q": [
+              -3.9479918479919434,
+              -1.1059515357017518,
+              -0.22719827145338056,
+              0.10654885321855545,
+              0.61915167570114,
+              1.6143619990348812,
+              5.999382972717285
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 4385,
+            "valid_texels": 4053,
+            "hit_pct": 92.42873432155073,
+            "signed_mm_q": [
+              -5.980511665344238,
+              -5.817115840911865,
+              -5.06972370147705,
+              -0.2757279574871063,
+              0.677836644649505,
+              0.8203832149505615,
+              0.8888177871704102
+            ]
+          },
+          "torso": {
+            "eligible_texels": 62509,
+            "valid_texels": 61419,
+            "hit_pct": 98.25625109984162,
+            "signed_mm_q": [
+              -5.980511665344238,
+              -4.006189613342285,
+              -1.1500619173049926,
+              0.04240879416465759,
+              0.4815752059221266,
+              1.0938696122169496,
+              2.0024373531341553
+            ]
+          },
+          "legs": {
+            "eligible_texels": 58620,
+            "valid_texels": 58279,
+            "hit_pct": 99.41828727396793,
+            "signed_mm_q": [
+              -0.720305860042572,
+              -0.3072566705942154,
+              -0.10337546691298483,
+              0.12570227682590485,
+              0.359391987323761,
+              0.5486371779441833,
+              0.7307881712913513
+            ]
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 80584,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 7133,
+        "tile": 1009,
+        "resolution": 1024,
+        "eligible_texels": 80584,
+        "valid_texels": 54914,
+        "miss_texels": 25670,
+        "valid_pct": 68.1450411992455,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -6.001840591430664,
+          -5.8695919227600095,
+          -5.19251561164856,
+          -0.5463385879993439,
+          3.944833290576934,
+          5.4635314178466805,
+          6.000279903411865
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.002068915171548724,
+          0.025593528524041176,
+          0.1167560823261738,
+          1.7626343965530396,
+          5.498638486862182,
+          5.890757851600647,
+          6.001840591430664
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "hands": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "feet": {
+            "eligible_texels": 80584,
+            "valid_texels": 54914,
+            "hit_pct": 68.14504119924551,
+            "signed_mm_q": [
+              -6.001840591430664,
+              -5.8695919227600095,
+              -5.19251561164856,
+              -0.5463385879993439,
+              3.944833290576934,
+              5.4635314178466805,
+              6.000279903411865
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "torso": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "legs": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 49433,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 979,
+        "tile": 1010,
+        "resolution": 1024,
+        "eligible_texels": 49433,
+        "valid_texels": 42674,
+        "miss_texels": 6759,
+        "valid_pct": 86.32694758562094,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -5.933461666107178,
+          -3.98317494392395,
+          -3.2308441400527954,
+          0.5205048024654388,
+          4.890752792358398,
+          5.82134847164154,
+          6.001520156860352
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.002208451274782419,
+          0.023490051850676538,
+          0.1094497099518776,
+          1.3419700860977173,
+          4.904039764404295,
+          5.8235817432403545,
+          6.001520156860352
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "hands": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "feet": {
+            "eligible_texels": 49433,
+            "valid_texels": 42674,
+            "hit_pct": 86.32694758562094,
+            "signed_mm_q": [
+              -5.933461666107178,
+              -3.98317494392395,
+              -3.2308441400527954,
+              0.5205048024654388,
+              4.890752792358398,
+              5.82134847164154,
+              6.001520156860352
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "torso": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "legs": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      },
+      {
+        "atlas_filled": 96948,
+        "overlap_texels": 0,
+        "degenerate_uv_tri": 0,
+        "out_of_01_tri": 0,
+        "tris": 9250,
+        "tile": 1011,
+        "resolution": 1024,
+        "eligible_texels": 96948,
+        "valid_texels": 87365,
+        "miss_texels": 9583,
+        "valid_pct": 90.11531955274992,
+        "signed_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          -0.9619478583335876,
+          -0.5645082664489746,
+          -0.12328349947929385,
+          0.8956332206726074,
+          2.400415372848511,
+          3.007501382827759,
+          4.231139659881592
+        ],
+        "absolute_displacement_mm_q0_q01_q05_q50_q95_q99_q100": [
+          0.0020121082197874784,
+          0.033306002616882324,
+          0.14332459568977354,
+          0.8968805074691772,
+          2.400415372848511,
+          3.007501382827759,
+          4.231139659881592
+        ],
+        "zones": {
+          "neck_boundary": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "hands": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "feet": {
+            "eligible_texels": 96948,
+            "valid_texels": 87365,
+            "hit_pct": 90.11531955274992,
+            "signed_mm_q": [
+              -0.9619478583335876,
+              -0.5645082664489746,
+              -0.12328349947929385,
+              0.8956332206726074,
+              2.400415372848511,
+              3.007501382827759,
+              4.231139659881592
+            ]
+          },
+          "axilla_sides": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "torso": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          },
+          "legs": {
+            "eligible_texels": 0,
+            "valid_texels": 0,
+            "hit_pct": 0.0,
+            "signed_mm_q": []
+          }
+        },
+        "normal_dot_threshold": 0.55,
+        "radius_m": 0.006,
+        "uv_sha256_float32_le": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+        "mesh": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+        "high": "Body Art Master | R9 final axilla"
+      }
+    ]
+  },
+  "viewport_normal": {
+    "status": "pre-gated optional; default disabled until art review",
+    "source_decode": "Raw 16-bit Cycles tangent OpenGL; normalize after weighted mix toward (0,0,1).",
+    "confidence": "Ray not found / signed<-2 mm / signed>+2 mm /UV ambiguity = zero. Smooth fade 1-2 mm displacement; nearest invalid/UV-island edge attenuation over 0.9\u20134.4 texels at 1K. Additionally attenuate raw z tangent value between .15 and .67 and suspicious vector norms; negative-Z raw components do not reach viewport output.",
+    "forced_flat_tiles": [
+      1009,
+      1010,
+      1011
+    ],
+    "reason": "Distal remodeled foot-only tiles, high disagreement and missed rays; use existing geometric shape and procedural micro detail there.",
+    "runtime_limits": "Non-Color. Optional. Initial Strength 0.25 and an extra independent rest-Z neck fade to zero by rim recommended. Real-time export contract OpenGL +Y; invert G for +Y\u2192-Y tangent convention if needed. No displacement from this map alone.",
+    "normal_qa": {
+      "1001": {
+        "raw_sha256": "4fcbaf397b8a28fbb1d035b1ec5794b058df3b3a8dba5d1b1710e045a78edb16",
+        "viewport_sha256": "a1c374cc56d6392b076d52941adb541b37f914634c188c8680a45e6af4ca5970",
+        "angular_gate_texels": 1304040,
+        "raw_below_z_half_among_geometric_confidence": 415,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 3603984,
+        "bytes_raw": 5091856
+      },
+      "1002": {
+        "raw_sha256": "13d856aad288ba5a852f83fb53d00df0edf8d512687a1ba06e117a92e2d1a592",
+        "viewport_sha256": "546a02a62a8414b31ede8871458758c5101e3dde758267c0e0db697163bd0f5b",
+        "angular_gate_texels": 1652054,
+        "raw_below_z_half_among_geometric_confidence": 67,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 4309007,
+        "bytes_raw": 5992179
+      },
+      "1003": {
+        "raw_sha256": "f7961d319e625daa9c3a04aa0d60f45e7b836e7c8021f25a2530c6a321d4613a",
+        "viewport_sha256": "bbc84c6cac3ac456ca9ed503f65e622d1a51290984d9fc468bc0daccb88fb0fe",
+        "angular_gate_texels": 1837951,
+        "raw_below_z_half_among_geometric_confidence": 14504,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 4533610,
+        "bytes_raw": 6261525
+      },
+      "1004": {
+        "raw_sha256": "fec0020578b10befa2bb9417bafe99224261e9c09c65ae533212c7a6eea6f38c",
+        "viewport_sha256": "943914df23a737ff1d078e2ffc0976727680a4586aad92fa67e65d24080916c8",
+        "angular_gate_texels": 2242951,
+        "raw_below_z_half_among_geometric_confidence": 3273,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 4864956,
+        "bytes_raw": 6308024
+      },
+      "1005": {
+        "raw_sha256": "c685c22ba5a07089b2629fc313e58dd6d392cbc7548040a861384a0ad3fbd82c",
+        "viewport_sha256": "c6676fc52951f9f1d1bd04989cd9ae8834a31b53a674202fc4daf4e50b66ed59",
+        "angular_gate_texels": 1427288,
+        "raw_below_z_half_among_geometric_confidence": 17546,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 3511003,
+        "bytes_raw": 4809213
+      },
+      "1006": {
+        "raw_sha256": "0a28208f9ee0ab64b6901b9ab87ef081679b9f1cf934ab8909d9f0324a7ac777",
+        "viewport_sha256": "95cd43ce0aef9cff5bd74a2536714863934114fe74e695b538b8eec896d94f15",
+        "angular_gate_texels": 1981545,
+        "raw_below_z_half_among_geometric_confidence": 24477,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 4847414,
+        "bytes_raw": 6896183
+      },
+      "1007": {
+        "raw_sha256": "48fde3c747d1c134323827e149f52cadd7945ae3672ca4b8fff268134a474789",
+        "viewport_sha256": "b674007636611220139b0345e087f5cc1eb33fb2083044d39265dec42120beee",
+        "angular_gate_texels": 2070784,
+        "raw_below_z_half_among_geometric_confidence": 11266,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 5611864,
+        "bytes_raw": 7635715
+      },
+      "1008": {
+        "raw_sha256": "1d8c723bb0575a19380adb7852464dece1562cd5a17c0a34d805bc42880882fb",
+        "viewport_sha256": "59f92ff6543b4868eab27c4692ef21da51d53064f10f43e1585651ec2038bee4",
+        "angular_gate_texels": 1747589,
+        "raw_below_z_half_among_geometric_confidence": 38615,
+        "source_foot_tile_gated_off": false,
+        "bytes_viewport": 5207303,
+        "bytes_raw": 9234133
+      },
+      "1009": {
+        "raw_sha256": "7466b453191e52f6d1bffd9eade44e8b6e0f0aeabfad71fd76e8d867f36bd9a3",
+        "viewport_sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+        "angular_gate_texels": 0,
+        "raw_below_z_half_among_geometric_confidence": 11530,
+        "source_foot_tile_gated_off": true,
+        "bytes_viewport": 29405,
+        "bytes_raw": 1750531
+      },
+      "1010": {
+        "raw_sha256": "304f3f956df012e4f08387cd54a76f71675dde787dc3c64499a4ca7413422cb7",
+        "viewport_sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+        "angular_gate_texels": 0,
+        "raw_below_z_half_among_geometric_confidence": 0,
+        "source_foot_tile_gated_off": true,
+        "bytes_viewport": 29405,
+        "bytes_raw": 1192620
+      },
+      "1011": {
+        "raw_sha256": "7f89017ff070c9b96fcf82b734689647b59713ec9225fbd0eba20d290ac990e3",
+        "viewport_sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765",
+        "angular_gate_texels": 0,
+        "raw_below_z_half_among_geometric_confidence": 4932,
+        "source_foot_tile_gated_off": true,
+        "bytes_viewport": 29405,
+        "bytes_raw": 1865984
+      }
+    }
+  },
+  "signed_displacement": {
+    "status": "diagnostic; not connected by default",
+    "color_space": "Non-Color",
+    "neutral": 0.5,
+    "linear_total_scale_m": 0.004,
+    "physical_equation": "(encoded/65535 - .5)*.004 m",
+    "fill": "Invalid samples and >2 mm offsets set to neutral rather than guessed geometry. 16-bit unorm. Separate confidence map recommended; no geometry modifier invoked.",
+    "confidence_manifest": {
+      "settings": {
+        "resolution": 1024,
+        "declared_signed_scale_m": 0.004,
+        "signed_midlevel": 0.5,
+        "threshold_abs_m": 0.002,
+        "uv": "Body_UV_v14",
+        "png_orientation": "UDIM raster Y flipped to top-row-first PNG"
+      },
+      "tiles": {
+        "1001": {
+          "atlas_texels": 328047,
+          "accepted_bidirectional_rays": 323294,
+          "signed_output_texels": 323275,
+          "discarded_abs_over_2mm": 19,
+          "usable_confidence_nonzero_texels": 323232,
+          "confidence_at_least_half": 253913
+        },
+        "1002": {
+          "atlas_texels": 414626,
+          "accepted_bidirectional_rays": 411352,
+          "signed_output_texels": 410638,
+          "discarded_abs_over_2mm": 714,
+          "usable_confidence_nonzero_texels": 410294,
+          "confidence_at_least_half": 345226
+        },
+        "1003": {
+          "atlas_texels": 465393,
+          "accepted_bidirectional_rays": 461341,
+          "signed_output_texels": 460610,
+          "discarded_abs_over_2mm": 731,
+          "usable_confidence_nonzero_texels": 460360,
+          "confidence_at_least_half": 383937
+        },
+        "1004": {
+          "atlas_texels": 566132,
+          "accepted_bidirectional_rays": 558331,
+          "signed_output_texels": 557936,
+          "discarded_abs_over_2mm": 395,
+          "usable_confidence_nonzero_texels": 557781,
+          "confidence_at_least_half": 469186
+        },
+        "1005": {
+          "atlas_texels": 363997,
+          "accepted_bidirectional_rays": 358279,
+          "signed_output_texels": 358147,
+          "discarded_abs_over_2mm": 132,
+          "usable_confidence_nonzero_texels": 358047,
+          "confidence_at_least_half": 281819
+        },
+        "1006": {
+          "atlas_texels": 505886,
+          "accepted_bidirectional_rays": 498722,
+          "signed_output_texels": 498053,
+          "discarded_abs_over_2mm": 669,
+          "usable_confidence_nonzero_texels": 497810,
+          "confidence_at_least_half": 395080
+        },
+        "1007": {
+          "atlas_texels": 524830,
+          "accepted_bidirectional_rays": 516237,
+          "signed_output_texels": 515922,
+          "discarded_abs_over_2mm": 315,
+          "usable_confidence_nonzero_texels": 515694,
+          "confidence_at_least_half": 402262
+        },
+        "1008": {
+          "atlas_texels": 463429,
+          "accepted_bidirectional_rays": 449930,
+          "signed_output_texels": 445313,
+          "discarded_abs_over_2mm": 4617,
+          "usable_confidence_nonzero_texels": 443937,
+          "confidence_at_least_half": 329459
+        },
+        "1009": {
+          "atlas_texels": 80584,
+          "accepted_bidirectional_rays": 54914,
+          "signed_output_texels": 29528,
+          "discarded_abs_over_2mm": 25386,
+          "usable_confidence_nonzero_texels": 28059,
+          "confidence_at_least_half": 19547
+        },
+        "1010": {
+          "atlas_texels": 49433,
+          "accepted_bidirectional_rays": 42674,
+          "signed_output_texels": 27344,
+          "discarded_abs_over_2mm": 15330,
+          "usable_confidence_nonzero_texels": 26351,
+          "confidence_at_least_half": 19348
+        },
+        "1011": {
+          "atlas_texels": 96948,
+          "accepted_bidirectional_rays": 87365,
+          "signed_output_texels": 76294,
+          "discarded_abs_over_2mm": 11071,
+          "usable_confidence_nonzero_texels": 74724,
+          "confidence_at_least_half": 60304
+        }
+      }
+    }
+  },
+  "ambient_occlusion": {
+    "status": "baked high source; independent reference, not base color",
+    "color_space": "Non-Color",
+    "source_options": "Selected actual high body only. No scene art shadow, training suit, head, nails, or cavity geometry contributed. Do not multiply into skin Base Color or claim dynamic AO under deformation."
+  },
+  "curvature_mask": {
+    "status": "No curvature from unavailable finer scan; projection coverage documented by real confidence maps. Runtime regional procedural masks are a different asset."
+  },
+  "head": {
+    "status": "blocked for texture-space high-to-low bake",
+    "standard_name": "P1.8 head | frozen, no scaling",
+    "vertices": 25453,
+    "polygons": 48448,
+    "reason": "No UV on preserved head. Immutable file contains identical head, not separate higher-resolution sculpt. Other eye/oral surfaces lack a usable common UV atlas. Do not unwrap or change geometry under phase constraints, or mislabel procedural pores as a scan. Optional live head shader is separate."
+  },
+  "verified_files": {
+    "viewport_normal": [
+      {
+        "file": "Body_TangentNormal_OpenGL.1001.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "a1c374cc56d6392b076d52941adb541b37f914634c188c8680a45e6af4ca5970"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1002.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "546a02a62a8414b31ede8871458758c5101e3dde758267c0e0db697163bd0f5b"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1003.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "bbc84c6cac3ac456ca9ed503f65e622d1a51290984d9fc468bc0daccb88fb0fe"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1004.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "943914df23a737ff1d078e2ffc0976727680a4586aad92fa67e65d24080916c8"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1005.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "c6676fc52951f9f1d1bd04989cd9ae8834a31b53a674202fc4daf4e50b66ed59"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1006.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "95cd43ce0aef9cff5bd74a2536714863934114fe74e695b538b8eec896d94f15"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1007.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "b674007636611220139b0345e087f5cc1eb33fb2083044d39265dec42120beee"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1008.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "59f92ff6543b4868eab27c4692ef21da51d53064f10f43e1585651ec2038bee4"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1009.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1010.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765"
+      },
+      {
+        "file": "Body_TangentNormal_OpenGL.1011.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "6f54f9a387f9c8b2ef0ad382d0bff3e19ca9b5145c7f1f393276b29250a6a765"
+      }
+    ],
+    "raw_normal": [
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1001.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "4fcbaf397b8a28fbb1d035b1ec5794b058df3b3a8dba5d1b1710e045a78edb16"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1002.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "13d856aad288ba5a852f83fb53d00df0edf8d512687a1ba06e117a92e2d1a592"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1003.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "f7961d319e625daa9c3a04aa0d60f45e7b836e7c8021f25a2530c6a321d4613a"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1004.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "fec0020578b10befa2bb9417bafe99224261e9c09c65ae533212c7a6eea6f38c"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1005.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "c685c22ba5a07089b2629fc313e58dd6d392cbc7548040a861384a0ad3fbd82c"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1006.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "0a28208f9ee0ab64b6901b9ab87ef081679b9f1cf934ab8909d9f0324a7ac777"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1007.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "48fde3c747d1c134323827e149f52cadd7945ae3672ca4b8fff268134a474789"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1008.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "1d8c723bb0575a19380adb7852464dece1562cd5a17c0a34d805bc42880882fb"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1009.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "7466b453191e52f6d1bffd9eade44e8b6e0f0aeabfad71fd76e8d867f36bd9a3"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1010.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "304f3f956df012e4f08387cd54a76f71675dde787dc3c64499a4ca7413422cb7"
+      },
+      {
+        "file": "raw_normal/Body_TangentNormal_Raw_Cycles.1011.png",
+        "size": [
+          2048,
+          2048
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "7f89017ff070c9b96fcf82b734689647b59713ec9225fbd0eba20d290ac990e3"
+      }
+    ],
+    "signed_displacement": [
+      {
+        "file": "Body_Displacement_Signed_MM.1001.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "a046cd5369fd0ae0ba1436ddad35762cec115fb0b8c25aece63604bb6eb0fc54"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1002.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "86926aecf5370d96835b6cfe56b3ae4ad9f868f13fa2b19dcfefeb368aaf6f7d"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1003.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "d351b975a3009dc065c14728a5a34c78a93db275c577871bd2ce6b0a16f5844f"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1004.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "a51a4daf6ccdba0692e7cbc6d5483691b09ae3975b9581ed3ab49018096315ad"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1005.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "5ab5c71d36e2d9f285d8716e486d3983418c142ed70eca7f32a35b59ec1ca04e"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1006.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "8d2f9b7e695befc934674c69c34e6ddb64dad018fe141b8e8fe9d04ff2d73745"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1007.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "28c146e808498570c6f53de2f6808fca9861ee60a15742719dec238cdd651716"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1008.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "7985d8c6bd518d55301a4c5dadbc02e1e22a81516f1766b2329e7f51d57fc591"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1009.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "67345bb45b218c935d06a513184463f3eff92e08db120fc503ba7ff18bed7e61"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1010.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "619ecd7bc82e1d62f7d63350cd57546b003167b2d952ee6b94895c8598d59944"
+      },
+      {
+        "file": "Body_Displacement_Signed_MM.1011.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 0,
+        "sha256": "c18d3d14c31b5d57e149feb256c2fdddcc16ffc93a6af12c5206ae437d78d8fe"
+      }
+    ],
+    "projection_confidence": [
+      {
+        "file": "Body_BakeConfidence.1001.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "6a66479ccb65c1e9ab78d2fc7b1527247a90bea307f60b98271aedab608796f1"
+      },
+      {
+        "file": "Body_BakeConfidence.1002.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "bd309e533ed4e679be22912b96f2dc0886c37c20fd7d99d42027599621662258"
+      },
+      {
+        "file": "Body_BakeConfidence.1003.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "8443c9ec0dd9c0a9941309c3073104f53c5242092a6f4dfc762fc20386b65ab5"
+      },
+      {
+        "file": "Body_BakeConfidence.1004.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "c6baa69c13fb309359b823039fd90e45c8b48068a946fa16c696359bb528626e"
+      },
+      {
+        "file": "Body_BakeConfidence.1005.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "ca430ab49aebfe456d87ed087a8d8620dfe51bd2ba0d0cf151d33d2f480f9bbe"
+      },
+      {
+        "file": "Body_BakeConfidence.1006.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "d9cafa1b9070b3b230cf2a807be5d4c5c7e4a578b3b2bdc7297e886084e01633"
+      },
+      {
+        "file": "Body_BakeConfidence.1007.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "b9644bc762185cf55cf5d4ee5b42d49e97f6a43ccf19c54a35f47a899914d171"
+      },
+      {
+        "file": "Body_BakeConfidence.1008.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "fd0828e254d9e3f6f40e3bbae8d9256c6591ad8d474e180bf44c3a308718c9f1"
+      },
+      {
+        "file": "Body_BakeConfidence.1009.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "fc4d03cef29be7373599fc55852dcadeab0e95bbc28b9e2ffafaf168050e0cb6"
+      },
+      {
+        "file": "Body_BakeConfidence.1010.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "5b0b16cf7d54e4be1f25423b319986b8f5dfcbb6d25bbf796a566cd370a18939"
+      },
+      {
+        "file": "Body_BakeConfidence.1011.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 8,
+        "png_color_type": 0,
+        "sha256": "10d7cdb8297a4920d3edc614ac3a7979fc62c58793a8f54cea4c79c7346ab9ae"
+      }
+    ],
+    "ambient_occlusion": [
+      {
+        "file": "Body_AO.1001.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "518cd8132ef1d0e6f96db5c18154a051fa29704920b31bf1a2c9a91a8a823887"
+      },
+      {
+        "file": "Body_AO.1002.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "9ff29407f2f8e7ecee04b88931cdc651f731a89255cfc5bdaf2c73629012f5d9"
+      },
+      {
+        "file": "Body_AO.1003.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "1723a8210b17774db441339ec05c70a2c7e85b7bb0418c9a206648896a369a64"
+      },
+      {
+        "file": "Body_AO.1004.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "7abdb94b1cbe8daf1f90af9fbea38b48c9e232791932aa9b6cb4ca2565dcab65"
+      },
+      {
+        "file": "Body_AO.1005.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "4ae9ca7c0d722d016d514926a2fe9fec555938fe470067a54b9d0a75fda337eb"
+      },
+      {
+        "file": "Body_AO.1006.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "45626c81eb1b1e933b790677071134db851e24bb7eae9ba47e32f9a0b5c94b7d"
+      },
+      {
+        "file": "Body_AO.1007.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "6d7c5ccc772b0b43ed954de32f51edd72a29c2f85b19e4836dbecab4067019bb"
+      },
+      {
+        "file": "Body_AO.1008.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "6d6d1038d31164c69a93f54e1915e2c9b7b1baf5e588c9d3eed1ccac89101378"
+      },
+      {
+        "file": "Body_AO.1009.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "0785b12037623f2baba89aa10e633495b1f33f2474b8b649927f21b2e6f75fcf"
+      },
+      {
+        "file": "Body_AO.1010.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "0756a2b6f1648a64a8d9eb6b026342770a0b2121d1ef838a7f9b33cd3e7eb342"
+      },
+      {
+        "file": "Body_AO.1011.png",
+        "size": [
+          1024,
+          1024
+        ],
+        "depth_bits": 16,
+        "png_color_type": 2,
+        "sha256": "aa03d4323fc93f474fd154a4481936021206cae19af2cba6aff46d670cc5fa45"
+      }
+    ]
+  }
+}

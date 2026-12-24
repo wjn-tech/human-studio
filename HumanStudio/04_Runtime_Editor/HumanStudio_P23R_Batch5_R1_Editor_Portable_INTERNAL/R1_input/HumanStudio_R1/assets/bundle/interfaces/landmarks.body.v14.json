@@ -1,0 +1,7 @@
+{
+  "sourceAsset": "body.engine.v02b5",
+  "payloadPath": "body/core/Human_Studio_Core/anatomy/Body_Landmarks.json",
+  "payloadSHA256": "c6df9a399c52d41b4a929402b7f189fbe736ed25ecae78dc660c399c6b08c12e",
+  "note": "Referenced immutable payload already verified by source asset, not duplicated.",
+  "semantics": "Existing P2.3 body landmark definitions only."
+}

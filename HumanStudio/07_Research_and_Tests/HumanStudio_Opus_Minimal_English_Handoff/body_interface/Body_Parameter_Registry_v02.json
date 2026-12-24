@@ -1,0 +1,2422 @@
+{
+  "height": {
+    "id": "height",
+    "en": "Height",
+    "metric": "height",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.072,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 1,
+    "group": "Overall proportions",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "shoulder_width": {
+    "id": "shoulder_width",
+    "en": "Shoulder Width",
+    "metric": "shoulder_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.02,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Neck and shoulders",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "rib_width": {
+    "id": "rib_width",
+    "en": "Rib Cage Width",
+    "metric": "rib_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.015,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Rib cage",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "rib_depth": {
+    "id": "rib_depth",
+    "en": "Rib Cage Depth",
+    "metric": "rib_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.018,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Rib cage",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "bust_volume": {
+    "id": "bust_volume",
+    "en": "Bust Fullness",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "method": "C1 shared tangent + independently authored endpoint fields; deformation/bust_sculpt.py",
+    "level": 3,
+    "group": "Bust soft tissue",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "waist": {
+    "id": "waist",
+    "en": "Waist Girth",
+    "metric": "waist_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.013,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "Waist and abdomen",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "pelvis_width": {
+    "id": "pelvis_width",
+    "en": "Pelvis Width",
+    "metric": "pelvis_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.016,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Pelvis",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "glute_volume": {
+    "id": "glute_volume",
+    "en": "Glute Fullness",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.024,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "Gluteal soft tissue",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "leg_length": {
+    "id": "leg_length",
+    "en": "Leg Length",
+    "metric": "leg_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.042,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Overall proportions",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "arm_length": {
+    "id": "arm_length",
+    "en": "Arm Length",
+    "metric": "arm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.034,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "Overall proportions",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "thigh_circ": {
+    "id": "thigh_circ",
+    "en": "Thigh Girth",
+    "metric": "thigh_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.012,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "Lower limbs",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "calf_circ": {
+    "id": "calf_circ",
+    "en": "Calf Girth",
+    "metric": "calf_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.01,
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "Lower limbs",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "body_width": {
+    "id": "body_width",
+    "en": "Overall Torso Width",
+    "level": 1,
+    "group": "Overall proportions",
+    "metric": "body_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.08,
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "body_depth": {
+    "id": "body_depth",
+    "en": "Overall Torso Depth",
+    "level": 1,
+    "group": "Overall proportions",
+    "metric": "body_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.06,
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "torso_length": {
+    "id": "torso_length",
+    "en": "Torso Length",
+    "level": 2,
+    "group": "Overall proportions",
+    "metric": "torso_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.014,
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_length": {
+    "id": "neck_length",
+    "en": "Neck Length",
+    "level": 2,
+    "group": "Neck and shoulders",
+    "metric": "neck_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.008,
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_width": {
+    "id": "neck_width",
+    "en": "Neck Width",
+    "level": 2,
+    "group": "Neck and shoulders",
+    "metric": "neck_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.085,
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_depth": {
+    "id": "neck_depth",
+    "en": "Neck Depth",
+    "level": 2,
+    "group": "Neck and shoulders",
+    "metric": "neck_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.078,
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "shoulder_slope": {
+    "id": "shoulder_slope",
+    "en": "Shoulder Slope",
+    "level": 2,
+    "group": "Neck and shoulders",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.012,
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "rib_length": {
+    "id": "rib_length",
+    "en": "Rib Cage Length",
+    "level": 2,
+    "group": "Rib cage",
+    "metric": "rib_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.012,
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "pelvis_depth": {
+    "id": "pelvis_depth",
+    "en": "Pelvis Depth",
+    "level": 2,
+    "group": "Pelvis",
+    "metric": "pelvis_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.105,
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "bust_upper_fill": {
+    "id": "bust_upper_fill",
+    "en": "Upper Bust Fullness",
+    "group": "Bust soft tissue",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "bust_lower_fill": {
+    "id": "bust_lower_fill",
+    "en": "Lower Bust Fullness",
+    "group": "Bust soft tissue",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "waist_width": {
+    "id": "waist_width",
+    "en": "Waist Width",
+    "group": "Waist and abdomen",
+    "level": 3,
+    "advanced": false,
+    "metric": "waist_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "abdomen_lower": {
+    "id": "abdomen_lower",
+    "en": "Lower Abdomen Projection",
+    "group": "Waist and abdomen",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "glute_projection": {
+    "id": "glute_projection",
+    "en": "Gluteal Projection",
+    "group": "Gluteal soft tissue",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "glute_upper_fill": {
+    "id": "glute_upper_fill",
+    "en": "Upper Gluteal Fullness",
+    "group": "Gluteal soft tissue",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "upper_arm_length": {
+    "id": "upper_arm_length",
+    "en": "Upper Arm Length",
+    "group": "Arms",
+    "level": 2,
+    "advanced": false,
+    "metric": "upper_arm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "forearm_length": {
+    "id": "forearm_length",
+    "en": "Forearm Length",
+    "group": "Arms",
+    "level": 2,
+    "advanced": false,
+    "metric": "forearm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "thigh_length": {
+    "id": "thigh_length",
+    "en": "Thigh Length",
+    "group": "Lower limbs",
+    "level": 2,
+    "advanced": false,
+    "metric": "thigh_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "calf_length": {
+    "id": "calf_length",
+    "en": "Lower Leg Length",
+    "group": "Lower limbs",
+    "level": 2,
+    "advanced": false,
+    "metric": "calf_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "elbow_contour": {
+    "id": "elbow_contour",
+    "en": "Elbow Contour",
+    "group": "Arms",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "knee_contour": {
+    "id": "knee_contour",
+    "en": "Knee Contour",
+    "group": "Lower limbs",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch3_accepted",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "palm_length": {
+    "id": "palm_length",
+    "en": "Palm Length",
+    "group": "Hands",
+    "level": 4,
+    "advanced": false,
+    "metric": "palm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "palm_width": {
+    "id": "palm_width",
+    "en": "Palm Width",
+    "group": "Hands",
+    "level": 4,
+    "advanced": false,
+    "metric": "palm_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "finger_length": {
+    "id": "finger_length",
+    "en": "Finger Length",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "finger_fan": {
+    "id": "finger_fan",
+    "en": "Finger Fan",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "foot_length": {
+    "id": "foot_length",
+    "en": "Foot Length",
+    "group": "Feet",
+    "level": 4,
+    "advanced": false,
+    "metric": "foot_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "forefoot_width": {
+    "id": "forefoot_width",
+    "en": "Forefoot Width",
+    "group": "Feet",
+    "level": 4,
+    "advanced": false,
+    "metric": "forefoot_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "arch_height": {
+    "id": "arch_height",
+    "en": "Arch Height",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "toe_length": {
+    "id": "toe_length",
+    "en": "Toe Length",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch4_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "paired bilateral on original asymmetry"
+  },
+  "thumb_length": {
+    "id": "thumb_length",
+    "en": "Thumb length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "thumb_length_l": {
+    "id": "thumb_length_l",
+    "en": "Left Offset · Thumb length",
+    "parent": "thumb_length",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "thumb_length_r": {
+    "id": "thumb_length_r",
+    "en": "Right Offset · Thumb length",
+    "parent": "thumb_length",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "thumb_girth": {
+    "id": "thumb_girth",
+    "en": "Thumb girth",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "thumb_girth_l": {
+    "id": "thumb_girth_l",
+    "en": "Left Offset · Thumb girth",
+    "parent": "thumb_girth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "thumb_girth_r": {
+    "id": "thumb_girth_r",
+    "en": "Right Offset · Thumb girth",
+    "parent": "thumb_girth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_length": {
+    "id": "index_length",
+    "en": "Index finger length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_length_l": {
+    "id": "index_length_l",
+    "en": "Left Offset · Index finger length",
+    "parent": "index_length",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_length_r": {
+    "id": "index_length_r",
+    "en": "Right Offset · Index finger length",
+    "parent": "index_length",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_girth": {
+    "id": "index_girth",
+    "en": "Index finger girth",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_girth_l": {
+    "id": "index_girth_l",
+    "en": "Left Offset · Index finger girth",
+    "parent": "index_girth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "index_girth_r": {
+    "id": "index_girth_r",
+    "en": "Right Offset · Index finger girth",
+    "parent": "index_girth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_length": {
+    "id": "middle_length",
+    "en": "Middle finger length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_length_l": {
+    "id": "middle_length_l",
+    "en": "Left Offset · Middle finger length",
+    "parent": "middle_length",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_length_r": {
+    "id": "middle_length_r",
+    "en": "Right Offset · Middle finger length",
+    "parent": "middle_length",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_girth": {
+    "id": "middle_girth",
+    "en": "Middle finger girth",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_girth_l": {
+    "id": "middle_girth_l",
+    "en": "Left Offset · Middle finger girth",
+    "parent": "middle_girth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "middle_girth_r": {
+    "id": "middle_girth_r",
+    "en": "Right Offset · Middle finger girth",
+    "parent": "middle_girth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_length": {
+    "id": "ring_length",
+    "en": "Ring finger length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_length_l": {
+    "id": "ring_length_l",
+    "en": "Left Offset · Ring finger length",
+    "parent": "ring_length",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_length_r": {
+    "id": "ring_length_r",
+    "en": "Right Offset · Ring finger length",
+    "parent": "ring_length",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_girth": {
+    "id": "ring_girth",
+    "en": "Ring finger girth",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_girth_l": {
+    "id": "ring_girth_l",
+    "en": "Left Offset · Ring finger girth",
+    "parent": "ring_girth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "ring_girth_r": {
+    "id": "ring_girth_r",
+    "en": "Right Offset · Ring finger girth",
+    "parent": "ring_girth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_length": {
+    "id": "pinky_length",
+    "en": "Little finger length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_length_l": {
+    "id": "pinky_length_l",
+    "en": "Left Offset · Little finger length",
+    "parent": "pinky_length",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_length_r": {
+    "id": "pinky_length_r",
+    "en": "Right Offset · Little finger length",
+    "parent": "pinky_length",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_girth": {
+    "id": "pinky_girth",
+    "en": "Little finger girth",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_girth_l": {
+    "id": "pinky_girth_l",
+    "en": "Left Offset · Little finger girth",
+    "parent": "pinky_girth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "pinky_girth_r": {
+    "id": "pinky_girth_r",
+    "en": "Right Offset · Little finger girth",
+    "parent": "pinky_girth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Hands",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_hallux": {
+    "id": "toe_length_hallux",
+    "en": "Big toe length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_hallux_l": {
+    "id": "toe_length_hallux_l",
+    "en": "Left Offset · Big toe length",
+    "parent": "toe_length_hallux",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_hallux_r": {
+    "id": "toe_length_hallux_r",
+    "en": "Right Offset · Big toe length",
+    "parent": "toe_length_hallux",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_second": {
+    "id": "toe_length_second",
+    "en": "Second toe length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_second_l": {
+    "id": "toe_length_second_l",
+    "en": "Left Offset · Second toe length",
+    "parent": "toe_length_second",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_second_r": {
+    "id": "toe_length_second_r",
+    "en": "Right Offset · Second toe length",
+    "parent": "toe_length_second",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_third": {
+    "id": "toe_length_third",
+    "en": "Third toe length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_third_l": {
+    "id": "toe_length_third_l",
+    "en": "Left Offset · Third toe length",
+    "parent": "toe_length_third",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_third_r": {
+    "id": "toe_length_third_r",
+    "en": "Right Offset · Third toe length",
+    "parent": "toe_length_third",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fourth": {
+    "id": "toe_length_fourth",
+    "en": "Fourth toe length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fourth_l": {
+    "id": "toe_length_fourth_l",
+    "en": "Left Offset · Fourth toe length",
+    "parent": "toe_length_fourth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fourth_r": {
+    "id": "toe_length_fourth_r",
+    "en": "Right Offset · Fourth toe length",
+    "parent": "toe_length_fourth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fifth": {
+    "id": "toe_length_fifth",
+    "en": "Fifth toe length",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fifth_l": {
+    "id": "toe_length_fifth_l",
+    "en": "Left Offset · Fifth toe length",
+    "parent": "toe_length_fifth",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "toe_length_fifth_r": {
+    "id": "toe_length_fifth_r",
+    "en": "Right Offset · Fifth toe length",
+    "parent": "toe_length_fifth",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Feet",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": null
+  },
+  "elbow_profile": {
+    "id": "elbow_profile",
+    "en": "Elbow Point Profile",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Arms",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.00135
+  },
+  "elbow_profile_l": {
+    "id": "elbow_profile_l",
+    "en": "Left Offset · Elbow Point Profile",
+    "parent": "elbow_profile",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Arms",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.00135
+  },
+  "elbow_profile_r": {
+    "id": "elbow_profile_r",
+    "en": "Right Offset · Elbow Point Profile",
+    "parent": "elbow_profile",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Arms",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.00135
+  },
+  "knee_profile": {
+    "id": "knee_profile",
+    "en": "Front Knee Profile",
+    "paired": true,
+    "symmetry": "paired base; L/R offsets independent",
+    "group": "Legs",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.0016
+  },
+  "knee_profile_l": {
+    "id": "knee_profile_l",
+    "en": "Left Offset · Front Knee Profile",
+    "parent": "knee_profile",
+    "side": "L",
+    "symmetry": "independent offset",
+    "group": "Legs",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.0016
+  },
+  "knee_profile_r": {
+    "id": "knee_profile_r",
+    "en": "Right Offset · Front Knee Profile",
+    "parent": "knee_profile",
+    "side": "R",
+    "symmetry": "independent offset",
+    "group": "Legs",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch5_art_review",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "min": -1.0,
+    "max": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.55,
+      0.55
+    ],
+    "amplitude_m": 0.0016
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "Female_Head_Canonical_V2_UV_Refined.blend": {
+    "library_id": "libfile_fde3_f-1f9de06048cc81919a98e14b49e29183_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+    "size": 57600385
+  },
+  "Female_Head_ArtMaster_V2.blend": {
+    "library_id": "libfile_fde3_f-4f662cf735388191b24a5c1b004f6096_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "a69037c600ec6261b82ed92429490c54755fbfeaec9e8c857302dec2e8faa7d0",
+    "size": 56183930
+  },
+  "Human_Studio_P23M_Core_INTERNAL.zip": {
+    "library_id": "libfile_fde3_f-d960dc16629881918712656070f6155b_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "f8d8f21bd0c1ad95c4c258f5df5c846efcf415fba11e81cbe0e8ccb654d6a290",
+    "size": 79072923
+  },
+  "Human_Studio_P23R_Head_UV_Review_and_Scripts.zip": {
+    "library_id": "libfile_fde3_f-1342ce64c3b48191a29fd2d0d5e212c7_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "bdef49fb1d0f17830c59e2570ac5986be4149b1ec35ba0418320edadfa81a741",
+    "size": 14186306
+  },
+  "Human_Studio_P23R_Batch2_V10_Review_and_Scripts.zip": {
+    "library_id": "libfile_fde3_f-9595ef5d29588191a4072038a50603fe_e0bdaaea1c6c819181fa1d31399cc7a1",
+    "sha256": "3ff02259d1062f6a6ee8c2f18d1482af6a3df918dabd01476087b379c6004c13",
+    "size": 19459786
+  }
+}

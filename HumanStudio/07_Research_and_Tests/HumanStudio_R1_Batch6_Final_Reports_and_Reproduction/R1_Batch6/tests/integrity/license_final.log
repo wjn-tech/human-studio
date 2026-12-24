@@ -1,0 +1,10 @@
+{
+  "status": "PASS",
+  "assetRecords": 45,
+  "assetPayloads": 752,
+  "humanoitOriginalCodeFiles": 8,
+  "derivedExport": 1,
+  "threeFiles": 6,
+  "testOnlyNpm": 3,
+  "productionCleared": false
+}

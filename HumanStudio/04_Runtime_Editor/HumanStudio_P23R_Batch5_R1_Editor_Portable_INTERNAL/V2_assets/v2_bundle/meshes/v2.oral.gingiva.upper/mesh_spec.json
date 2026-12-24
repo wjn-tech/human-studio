@@ -1,0 +1,103 @@
+{
+  "vertexCount": 492,
+  "faceCount": 482,
+  "cornerCount": 1944,
+  "signature": "33a21d145481ca66c65ccae0d4d975ac3d40b83f7337b3c8ed50deddb907043b",
+  "triangleCount": 980,
+  "objectName": "V2 | Gingiva upper",
+  "role": "gingiva-upper",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Gingiva"
+  ],
+  "attributes": {},
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "b1fb6322f50d8b30ea2e98fffb39cac7e44355c406165d231099251e381b84bd",
+  "topologySignature": "33a21d145481ca66c65ccae0d4d975ac3d40b83f7337b3c8ed50deddb907043b",
+  "activeUVSHA256": null,
+  "normalSHA256": "0c6755338f2bf008e2c8ed99635060f498b4fda09b07f26fabc2c0a82ef55489",
+  "cornerNormalsSHA256": "90eacb360ba92f223eb1f8e5f5a6271a8e147c9f1da58b47fc33f0494364c489",
+  "edgeCount": 972,
+  "edgeFiles": {
+    "indices": "meshes/v2.oral.gingiva.upper/edgeIndices.u32le",
+    "seams": "meshes/v2.oral.gingiva.upper/edgeSeams.u8",
+    "sharp": "meshes/v2.oral.gingiva.upper/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

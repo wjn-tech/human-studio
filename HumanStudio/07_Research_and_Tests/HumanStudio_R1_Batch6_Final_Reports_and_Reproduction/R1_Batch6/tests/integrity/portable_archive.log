@@ -1,0 +1,11 @@
+{
+  "status": "PASS",
+  "zip": "/workspace/scratch/80bca6479b7f/R1_Batch6_delivery/HumanStudio_R1_Batch6_Editor_Portable_INTERNAL.zip",
+  "bytes": 156647363,
+  "sha256": "1c13a134d00eb3d44dfadd4c97aeb96cb3e4eabdbd995384ca9850ca61f7308c",
+  "entries": 1013,
+  "assetCount": 45,
+  "assetPayloadCount": 752,
+  "allArchiveHashesAndCRCMatchPortableManifest": true,
+  "excludedLocalQACaches": []
+}

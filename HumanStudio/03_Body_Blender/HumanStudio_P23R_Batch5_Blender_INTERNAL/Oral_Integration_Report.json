@@ -1,0 +1,50 @@
+{
+  "liner_triangle_self_intersection_pairs": [],
+  "liner_nonadjacent_self_intersection_pairs": 0,
+  "front_visibility_ray_hits": {
+    "Head Canonical V2 | candidate | source-first": 15149,
+    "V2 | inner lips and oral vestibule": 102
+  },
+  "head_liner_face_pairs": [
+    [
+      16264,
+      10
+    ]
+  ],
+  "assets": [
+    "V2 | Upper dental arch | fixed",
+    "V2 | Lower dental arch | hinge",
+    "V2 | Tongue | hinge",
+    "V2 | inner lips and oral vestibule",
+    "V2 | Gingiva upper",
+    "V2 | Gingiva lower",
+    "V2 | jaw reference (not bound)"
+  ],
+  "rim_vertices": 112,
+  "rim_attachment_error_mm": 0.0,
+  "overlaps": {
+    "Head Canonical V2 | candidate | source-first vs V2 | inner lips and oral vestibule": 1,
+    "Head Canonical V2 | candidate | source-first vs V2 | Upper dental arch | fixed": 0,
+    "Head Canonical V2 | candidate | source-first vs V2 | Lower dental arch | hinge": 0,
+    "Head Canonical V2 | candidate | source-first vs V2 | Tongue | hinge": 0,
+    "Head Canonical V2 | candidate | source-first vs V2 | Gingiva upper": 0,
+    "Head Canonical V2 | candidate | source-first vs V2 | Gingiva lower": 0,
+    "V2 | inner lips and oral vestibule vs V2 | Upper dental arch | fixed": 0,
+    "V2 | inner lips and oral vestibule vs V2 | Lower dental arch | hinge": 0,
+    "V2 | inner lips and oral vestibule vs V2 | Tongue | hinge": 0,
+    "V2 | inner lips and oral vestibule vs V2 | Gingiva upper": 0,
+    "V2 | inner lips and oral vestibule vs V2 | Gingiva lower": 0,
+    "V2 | Upper dental arch | fixed vs V2 | Lower dental arch | hinge": 0,
+    "V2 | Upper dental arch | fixed vs V2 | Tongue | hinge": 0,
+    "V2 | Upper dental arch | fixed vs V2 | Gingiva upper": 472,
+    "V2 | Upper dental arch | fixed vs V2 | Gingiva lower": 0,
+    "V2 | Lower dental arch | hinge vs V2 | Tongue | hinge": 0,
+    "V2 | Lower dental arch | hinge vs V2 | Gingiva upper": 0,
+    "V2 | Lower dental arch | hinge vs V2 | Gingiva lower": 426,
+    "V2 | Tongue | hinge vs V2 | Gingiva upper": 0,
+    "V2 | Tongue | hinge vs V2 | Gingiva lower": 0,
+    "V2 | Gingiva upper vs V2 | Gingiva lower": 0
+  },
+  "oral_pose": "neutral static only",
+  "note": "Original facial asset not re-saved. Initial touching rim overlap is intentionally seated. Gum-tooth unions are intended; geometric collision data not medical occlusion."
+}

@@ -1,0 +1,69 @@
+{
+  "scope": "Local Node CPU microbench; not actual GPU/deployment FPS; final optimization R1 Batch6",
+  "node": "v24.24.0",
+  "hardware": {
+    "platform": "linux",
+    "arch": "x64",
+    "cpu": "AMD EPYC 7763 64-Core Processor",
+    "logicalCpus": 9,
+    "memBytes": 10451402752
+  },
+  "loadMs": 647.665197,
+  "geomSingle": {
+    "n": 150,
+    "medianMs": 4.55262300000004,
+    "p95Ms": 7.521363999999949,
+    "maxMs": 22.560607000000118
+  },
+  "geomCombination": {
+    "n": 150,
+    "medianMs": 6.128619999999955,
+    "p95Ms": 10.268303999999716,
+    "maxMs": 121.4622179999999
+  },
+  "measured": {
+    "n": 60,
+    "medianMs": 27.820741999999882,
+    "p95Ms": 42.939960999999585,
+    "maxMs": 71.43853000000036
+  },
+  "normal": {
+    "n": 20,
+    "medianMs": 170.08995799999957,
+    "p95Ms": 229.54962699999942,
+    "maxMs": 260.2767389999999
+  },
+  "normalsRender": {
+    "n": 20,
+    "medianMs": 187.1194770000002,
+    "p95Ms": 268.2409690000004,
+    "maxMs": 280.5704019999994
+  },
+  "cached": {
+    "n": 120,
+    "medianMs": 0.17690000000038708,
+    "p95Ms": 0.8110720000004221,
+    "maxMs": 3.586972999999489
+  },
+  "cacheStats": {
+    "hits": 120,
+    "misses": 1,
+    "size": 1
+  },
+  "renderMapped": true,
+  "neutralExact": true,
+  "memoryBefore": {
+    "rss": 43913216,
+    "heapTotal": 14389248,
+    "heapUsed": 11051192,
+    "external": 4671867,
+    "arrayBuffers": 146903
+  },
+  "memoryAfter": {
+    "rss": 197111808,
+    "heapTotal": 45846528,
+    "heapUsed": 21221000,
+    "external": 107925062,
+    "arrayBuffers": 72561619
+  }
+}

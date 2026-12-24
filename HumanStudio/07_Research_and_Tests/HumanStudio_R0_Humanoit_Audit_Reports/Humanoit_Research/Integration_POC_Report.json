@@ -1,0 +1,974 @@
+{
+  "version": "R0",
+  "upstream_commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "summary": {
+    "tests_attempted": 9,
+    "scope_pass_tests": [
+      1,
+      2,
+      3,
+      4,
+      7,
+      9
+    ],
+    "partial_tests": [
+      5,
+      6,
+      8
+    ],
+    "native_full_editor": "BLOCKED missing private CharacterRuntime and fixed asset coupling",
+    "no_full_production_tests_claimed": true,
+    "no_external_user_asset_upload": true,
+    "no_main_project_change": true,
+    "native_stage_actual_error": {
+      "status": "blocked",
+      "error": "Error: Local character data unavailable",
+      "detail": "No proprietary package supplied. The independent rendering test uses upstream generic modules without the full character loader."
+    }
+  },
+  "tests": [
+    {
+      "id": 1,
+      "name": "自有标准身体加载",
+      "status": "PASS_ADAPTER_RENDER",
+      "result": {
+        "vertices": 43642,
+        "triangles": 86988,
+        "topology_offsets": 43643,
+        "renderer": "WebKit WebGL"
+      },
+      "evidence": [
+        "poc/core/R0_Adapter_Neutral.png",
+        "poc/core/R0_Adapter_Combined_Wire.png",
+        "poc/core/Browser_Adapter_Report.json"
+      ],
+      "upstream": [
+        "src/math/mesh.js:normals,topology",
+        "src/studio/rig-light.js:makeLight",
+        "src/studio/wire.js:createWire"
+      ],
+      "limitation": "真实 Chromium WebGL2 独立 adapter 渲染成功；完整 createStage 未通过：Local character data unavailable。诊断遮罩非衣服，不修改几何。"
+    },
+    {
+      "id": 2,
+      "name": "新头部加载",
+      "status": "PASS_ADAPTER_RENDER",
+      "result": {
+        "vertices": 19740,
+        "triangles": 38882,
+        "topology_offsets": 19741,
+        "renderer": "WebKit WebGL"
+      },
+      "review_components": {
+        "vertices": 16586,
+        "triangles": 27958,
+        "scope": "read-only exact V10 independent brow/lash relief and provisional caps; not included in canonical/export/rig test, only visual preview",
+        "exactSourceParts": [
+          {
+            "name": "Eye_R | PREVIEW CAP (not independent anatomy)",
+            "vertices": 865,
+            "triangles": 1620
+          },
+          {
+            "name": "Eye_L | PREVIEW CAP (not independent anatomy)",
+            "vertices": 865,
+            "triangles": 1620
+          },
+          {
+            "name": "Nostril_R | PREVIEW CAP (not independent anatomy)",
+            "vertices": 217,
+            "triangles": 378
+          },
+          {
+            "name": "Nostril_L | PREVIEW CAP (not independent anatomy)",
+            "vertices": 217,
+            "triangles": 378
+          },
+          {
+            "name": "Brow_R | source eyebrow relief (not canonical skin)",
+            "vertices": 4208,
+            "triangles": 7670
+          },
+          {
+            "name": "Brow_L | source eyebrow relief (not canonical skin)",
+            "vertices": 4218,
+            "triangles": 7684
+          },
+          {
+            "name": "Eye_R upper | source lash relief (review)",
+            "vertices": 1935,
+            "triangles": 2808
+          },
+          {
+            "name": "Eye_R lower | source lash relief (review)",
+            "vertices": 1107,
+            "triangles": 1554
+          },
+          {
+            "name": "Eye_L upper | source lash relief (review)",
+            "vertices": 1845,
+            "triangles": 2650
+          },
+          {
+            "name": "Eye_L lower | source lash relief (review)",
+            "vertices": 1109,
+            "triangles": 1596
+          }
+        ]
+      },
+      "evidence": [
+        "poc/core/R0_Adapter_Neutral.png",
+        "poc/assets/Head_Readonly_Manifest.json"
+      ],
+      "limitation": "真实源 canonical 独立头，保留旧 UV 和坐标；预览眉睫与眼盖片只用于截图，未进行头颈接缝、真正眼球和口腔集成。完整 native stage blocked。"
+    },
+    {
+      "id": 3,
+      "name": "已拥有三项身体参数",
+      "status": "PASS_ADAPTED_ALGORITHM",
+      "result": {
+        "implementation": "Exact upstream src/character/morph.js:morph, src/math/mesh.js:normals,topology",
+        "source": "Human Studio native sampled body engine basis (positive/negative endpoints ±0.5), Y-up mapped; true nonlinear original engine remains authoritative",
+        "tests": [
+          {
+            "param": "shoulder_width",
+            "value": -0.5,
+            "max_mm": 0,
+            "rms_mm": 0,
+            "native_reference": "shoulder_width_neg",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "shoulder_width",
+            "value": 0.5,
+            "max_mm": 0,
+            "rms_mm": 0,
+            "native_reference": "shoulder_width_pos",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "shoulder_width",
+            "value": 0.25,
+            "max_mm": 2.9802322387695312e-05,
+            "rms_mm": 1.2699815783396608e-06,
+            "native_reference": "shoulder_width_mid",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "waist",
+            "value": -0.5,
+            "max_mm": 1.1641532182693481e-07,
+            "rms_mm": 2.0086254469225086e-09,
+            "native_reference": "waist_neg",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "waist",
+            "value": 0.5,
+            "max_mm": 2.3283064365386963e-07,
+            "rms_mm": 2.6734323997753786e-09,
+            "native_reference": "waist_pos",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "waist",
+            "value": 0.25,
+            "max_mm": 1.501712528671799e-05,
+            "rms_mm": 9.2206211225562e-07,
+            "native_reference": "waist_mid",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "leg_length",
+            "value": -0.5,
+            "max_mm": 0,
+            "rms_mm": 0,
+            "native_reference": "leg_length_neg",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "leg_length",
+            "value": 0.5,
+            "max_mm": 0,
+            "rms_mm": 0,
+            "native_reference": "leg_length_pos",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "leg_length",
+            "value": 0.25,
+            "max_mm": 0.00011920928955078125,
+            "rms_mm": 3.344768665327246e-05,
+            "native_reference": "leg_length_mid",
+            "finite": true,
+            "count": 43642
+          },
+          {
+            "param": "combination",
+            "value": {
+              "shoulder_width": 0.35,
+              "waist": -0.3,
+              "leg_length": 0.25
+            },
+            "max_mm": 0.00013328003749250113,
+            "rms_mm": 4.005389665202418e-05,
+            "note": "sampled sparse approximation to nonlinear engine, not equivalent to original combination solver"
+          }
+        ],
+        "neutral_reset": {
+          "max_mm": 0,
+          "rms_mm": 0
+        },
+        "passed_endpoints": 6,
+        "native_body_vertices": 43642,
+        "native_head_vertices": 19740,
+        "body_normals_all_finite": true,
+        "head_normals_all_finite": true,
+        "body_adjacency_offsets": 43643,
+        "head_adjacency_offsets": 19741
+      },
+      "evidence": [
+        "poc/core/test_morph.mjs",
+        "poc/core/Morph_POC_Report.json",
+        "poc/core/R0_Adapter_shoulder_width.png",
+        "poc/core/R0_Adapter_waist.png",
+        "poc/core/R0_Adapter_leg_length.png"
+      ],
+      "limitation": "仅三个参数在限定范围[-0.5,+0.5]以自有 native engine 采样并通过 upstream morph()；非全92参数或原生 Humanoit solver/测量验证。"
+    },
+    {
+      "id": 4,
+      "name": "三面部标志点编辑",
+      "status": "PASS_ADAPTED_ALGORITHM",
+      "result": {
+        "status": "PASS_ADAPTED_ALGORITHM",
+        "direct_upstream": "src/head/sculpt.js:createSculpt (unmodified), src/head/sculpt.js:pinnedVertices; src/math/mesh.js:normals",
+        "adapter": "Synthetic compact-support 9-mode basis authored from HumanStudio indices; no Humanoit PCA, DNA, face archive, or UI; upstream factor/solve used directly. Default compensate handles mm->cm.",
+        "reset_hash_exact": true,
+        "same_connectivity": true,
+        "cases": [
+          {
+            "subset": [
+              "nose_tip"
+            ],
+            "errors": [
+              {
+                "name": "nose_tip",
+                "vertex": 8030,
+                "target_mm": [
+                  0,
+                  0,
+                  1
+                ],
+                "actual_mm": [
+                  0,
+                  0,
+                  0.9990036487579346
+                ],
+                "absolute_error_mm": 0.0009963512420654297
+              }
+            ],
+            "pin_max_displacement_mm": 0,
+            "neck_max_displacement_mm": 0,
+            "changed_vertices": 394,
+            "baseline_degenerate_triangles": 0,
+            "new_degenerate_triangles": 0,
+            "normal_dot_negative_triangles": 0,
+            "edge_ratio_p01": 1,
+            "edge_ratio_p99": 1.0175254810108674,
+            "edge_ratio_min": 0.9980667893373526,
+            "edge_ratio_max": 1.0858458764406915
+          },
+          {
+            "subset": [
+              "mouth_corner_left"
+            ],
+            "errors": [
+              {
+                "name": "mouth_corner_left",
+                "vertex": 17304,
+                "target_mm": [
+                  1,
+                  0.45,
+                  0
+                ],
+                "actual_mm": [
+                  0.9990017861127853,
+                  0.4495382308959961,
+                  0
+                ],
+                "absolute_error_mm": 0.0010998462029032895
+              }
+            ],
+            "pin_max_displacement_mm": 0,
+            "neck_max_displacement_mm": 0,
+            "changed_vertices": 298,
+            "baseline_degenerate_triangles": 0,
+            "new_degenerate_triangles": 0,
+            "normal_dot_negative_triangles": 0,
+            "edge_ratio_p01": 1,
+            "edge_ratio_p99": 1,
+            "edge_ratio_min": 0.8901005451679089,
+            "edge_ratio_max": 1.117983211875873
+          },
+          {
+            "subset": [
+              "cheek_right_proxy"
+            ],
+            "errors": [
+              {
+                "name": "cheek_right_proxy",
+                "vertex": 8321,
+                "target_mm": [
+                  -0.9,
+                  0.5,
+                  0
+                ],
+                "actual_mm": [
+                  -0.8991025388240814,
+                  0.49948692321777344,
+                  0
+                ],
+                "absolute_error_mm": 0.0010337719026657485
+              }
+            ],
+            "pin_max_displacement_mm": 0,
+            "neck_max_displacement_mm": 0,
+            "changed_vertices": 404,
+            "baseline_degenerate_triangles": 0,
+            "new_degenerate_triangles": 0,
+            "normal_dot_negative_triangles": 0,
+            "edge_ratio_p01": 1,
+            "edge_ratio_p99": 1.000690147923583,
+            "edge_ratio_min": 0.9468093808237351,
+            "edge_ratio_max": 1.065994772125462
+          },
+          {
+            "subset": [
+              "nose_tip",
+              "mouth_corner_left",
+              "cheek_right_proxy"
+            ],
+            "errors": [
+              {
+                "name": "nose_tip",
+                "vertex": 8030,
+                "target_mm": [
+                  0,
+                  0,
+                  1
+                ],
+                "actual_mm": [
+                  0,
+                  0,
+                  0.9990036487579346
+                ],
+                "absolute_error_mm": 0.0009963512420654297
+              },
+              {
+                "name": "mouth_corner_left",
+                "vertex": 17304,
+                "target_mm": [
+                  1,
+                  0.45,
+                  0
+                ],
+                "actual_mm": [
+                  0.9990017861127853,
+                  0.4495382308959961,
+                  0
+                ],
+                "absolute_error_mm": 0.0010998462029032895
+              },
+              {
+                "name": "cheek_right_proxy",
+                "vertex": 8321,
+                "target_mm": [
+                  -0.9,
+                  0.5,
+                  0
+                ],
+                "actual_mm": [
+                  -0.8991025388240814,
+                  0.49948692321777344,
+                  0
+                ],
+                "absolute_error_mm": 0.0010337719026657485
+              }
+            ],
+            "pin_max_displacement_mm": 0,
+            "neck_max_displacement_mm": 0,
+            "changed_vertices": 1096,
+            "baseline_degenerate_triangles": 0,
+            "new_degenerate_triangles": 0,
+            "normal_dot_negative_triangles": 0,
+            "edge_ratio_p01": 0.998845009677319,
+            "edge_ratio_p99": 1.0362738455301956,
+            "edge_ratio_min": 0.8901005451679089,
+            "edge_ratio_max": 1.117983211875873
+          }
+        ],
+        "native_face_conform_rejects_source": "Invalid head points. Check the template units.",
+        "native_ui_status": "BLOCKED: readHead fixed HEAD=24049 and precomputed 22 regional models; full identity and expression rig not adapted."
+      },
+      "evidence": [
+        "poc/face_rig/run_poc.mjs",
+        "poc/face_rig/Face_Rig_POC_Report.json",
+        "poc/face_rig/renders/landmark_review.png"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "眼球与眼睑适配",
+      "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
+      "result": {
+        "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
+        "direct_upstream": "src/portrait/lid-surface.js:lidSurface/fit (unmodified)",
+        "adapter": "27 point ordered upper/lower outer and inner arcs from each own semantic ring, original provisional least squares sphere; no fixed DNA IDs.",
+        "neutral": {
+          "shell_vertices": 594,
+          "tear_vertices": 432,
+          "shell_triangles": 1000,
+          "tear_triangles": 624,
+          "max_outer_edge_seam_mm": 0
+        },
+        "globe_1mm_forward": {
+          "shell_vertices": 594,
+          "tear_vertices": 432,
+          "shell_triangles": 1000,
+          "tear_triangles": 624,
+          "max_outer_edge_seam_mm": 0
+        },
+        "max_shell_response_to_globe_shift_mm": 0.05877902502392087,
+        "closure_test": {
+          "shell_vertices": 594,
+          "tear_vertices": 432,
+          "shell_triangles": 1000,
+          "tear_triangles": 624,
+          "max_outer_edge_seam_mm": 0
+        },
+        "neutral_mid_gap_mm": [
+          10.90265403467777,
+          10.864125586618348
+        ],
+        "closed_mid_gap_mm": [
+          4.361120166430456,
+          4.34570538030295
+        ],
+        "provisional_globe_fit": {
+          "left": {
+            "center_m": [
+              0.02875383956648074,
+              1.6005415622270063,
+              0.05536433003531759
+            ],
+            "radius_m": 0.013445927320758324,
+            "inner_rim_sphere_residual_mm": {
+              "min": -0.8084343904862372,
+              "max": 1.6476339643431253,
+              "rms": 0.49866024632387285
+            },
+            "fit": "original least-squares provisional sphere; V10 lacks production eyeball; not native fitEyes"
+          },
+          "right": {
+            "center_m": [
+              -0.029159934481238457,
+              1.6004538204312868,
+              0.05601538670568468
+            ],
+            "radius_m": 0.01290268119490279,
+            "inner_rim_sphere_residual_mm": {
+              "min": -0.7411768817672382,
+              "max": 1.438923605045174,
+              "rms": 0.46421388422299115
+            },
+            "fit": "original least-squares provisional sphere; V10 lacks production eyeball; not native fitEyes"
+          }
+        },
+        "missing_curve_rejected": "Incomplete eyelid curves.",
+        "limitations": [
+          "No complete ocular rig, unmodified fitEyes requires sparse template anchors and vertex maps; ocularFit hard-codes HEAD/LEFT/RIGHT/LIDS and nominal socket curves.",
+          "Provisional globe fits have residuals; signed error is not collision certification. LidSurface shell represents an occlusion surface/tear film; no eyeball rotation, full lid skin contact, or expression ANIMATION claims.",
+          "Simulated closure changes sampled anchors only, deliberately not whole skin mesh."
+        ]
+      },
+      "evidence": [
+        "poc/face_rig/Face_Rig_POC_Report.json",
+        "poc/face_rig/renders/eye_follower_front.png",
+        "poc/face_rig/renders/eye_follower_45.png"
+      ]
+    },
+    {
+      "id": 6,
+      "name": "骨骼系统适配",
+      "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
+      "result": {
+        "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
+        "direct_upstream": "src/math/mesh.js:applySkin4,src/rig/game.js:gameRigProfiles/reduceGameRig (unmodified)",
+        "adapter": "Generated original temporary skeleton from own Body_Landmarks surface proxies, region weights, finger PCA. Six nearest/anatomically gated candidate weights then actual Humanoit four-influence conversion; actual Three SkinnedMesh; no skin weights or joints from Epic. Separate head remains own mesh.",
+        "before_bones": 57,
+        "after_bones": 52,
+        "output_profile": {
+          "preset": "game",
+          "profile": "godot",
+          "naming": "Godot Humanoid",
+          "up": "Y",
+          "joints": 52,
+          "body": 52,
+          "face": 0,
+          "shared": 0,
+          "limitations": [
+            "Retarget animation to the fitted A-pose",
+            "Facial animation uses blendshapes only",
+            "No independent Mouth Close pose",
+            "No tongueRoll channel"
+          ]
+        },
+        "before_weights": {
+          "body": {
+            "max_weight_sum_error": 4.516914486885071e-08,
+            "min_sum": 0.9999999552965164,
+            "nonzero_influences": 174568
+          },
+          "head": {
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "min_sum": 0.9999999701976776,
+            "nonzero_influences": 27931
+          }
+        },
+        "after_weights": {
+          "body": {
+            "max_weight_sum_error": 6.705522537231445e-08,
+            "min_sum": 0.9999999403953552,
+            "nonzero_influences": 165369
+          },
+          "head": {
+            "max_weight_sum_error": 2.9802322387695312e-08,
+            "min_sum": 0.9999999701976776,
+            "nonzero_influences": 27931
+          }
+        },
+        "rest_error_before_mm": {
+          "body": 0.00013329305248569582,
+          "head": 0
+        },
+        "rest_error_after_mm": {
+          "body": 0.0001201947465904182,
+          "head": 0
+        },
+        "pose_test": {
+          "joint": "LeftLowerArm",
+          "angle_deg": 20,
+          "max_body_displacement_mm": 147.2120689571285,
+          "left_forearm_proxy_displacement_mm": 21.634017482521926,
+          "right_forearm_proxy_displacement_mm": 0,
+          "head_max_displacement_mm": 0,
+          "reset_error_mm": {
+            "body": 0.0001201947465904182,
+            "head": 0
+          }
+        },
+        "geometry_indices_exact": true,
+        "native_validateRig_rejects_custom_engine": "Unsupported local rig settings.",
+        "limitations": [
+          "Skeleton generation and weights were original research adapter, not Humanoit buildRig or production rig. Native buildRig/identity/posedRig requires epic engine and native 342/870 joint structures.",
+          "No full joint topology stress test, retargeted animation, pose correctives, skin collision, or alignment of new 170-head-rim and old 294-body-rim; separate head/body on shared temporary rig only.",
+          "No HumanStudio canonical mesh or authored parameter changes."
+        ]
+      },
+      "evidence": [
+        "poc/face_rig/Face_Rig_POC_Report.json",
+        "poc/face_rig/renders/rig_arm_pose_review.png"
+      ]
+    },
+    {
+      "id": 7,
+      "name": "合法原创毛发编辑",
+      "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
+      "result": {
+        "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
+        "scope": "Procedural HS-rooted strand asset encoded and decoded by Humanoit; actual guide fit/comb and follower scissors edits, polar scalp projection, JS guide XPBD steps. No full hosted editor or production hair render/physics.",
+        "sourceFiles": [
+          "src/hair-studio/curves.js:linkFibers,style,children,validateGroom",
+          "src/hair-studio/import.js:encodeAsset,decodeAsset,validateGroomAsset",
+          "src/hair-studio/fit-shape.js:fitShape",
+          "src/hair-studio/trim.js:commitTrim,trimFibers",
+          "src/hair-studio/scalp-field.js:scalpField",
+          "src/hair-studio/dynamics.js:simulate"
+        ],
+        "guide_count": 480,
+        "follower_count": 20000,
+        "samples_per_curve": 24,
+        "archive_bytes": 6018260,
+        "roundtrip_source_sha256": {
+          "src": "5203c452d3f49c06c64a0e54f2f4a9dbe29a6b7deeed5b17b955d779548c23d3",
+          "fibers": "fb56a25b89c89f43df0f3c6c18886f32ad78d74d0ea6259ed53b69c57cb249cf"
+        },
+        "neutral_max_error_m": 0,
+        "changed_guide_ids": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          10,
+          11
+        ],
+        "root_max_error_after_edit_m": 0,
+        "trim_end_original_station": {
+          "25": 12,
+          "26": 9,
+          "27": 17.5
+        },
+        "root_triangle_distance_m_stats": {
+          "min": 4.841640669321784e-12,
+          "median": 1.1658487930673218e-08,
+          "p95": 4.522077360296464e-08,
+          "max": 5.75796156979528e-08
+        },
+        "polar_scalp_cells_nonzero": 13814,
+        "projection_vertices_changed": 42432,
+        "projection_max_m": 0.05997454242608506,
+        "simulation_steps": 48,
+        "simulation_root_error_m": 0,
+        "simulation_max_guide_delta_m": 0.12657198728993535,
+        "elapsed_ms": 1418.388058,
+        "limitations": [
+          "HAI5 format enforces exactly 480 guides, 20000 followers, 24 samples; cannot assume arbitrary asset shape without resampling.",
+          "Humanoit scalp field uses portrait center (0,1.61,.01) m, fixed grid and max 24049 indices; standalone HS head falls within this bound but other topology/scale needs standard adapter.",
+          "This is a synthetic short groom proof, not AAA hairstyle. Browser Hair Studio, hair cards, tangent bake, hair/body/garment full collision and final physically simulated styling not certified.",
+          "No SAFE-Hair, AI/photo assets, private downloaded hairstyles, or vendor character assets used."
+        ]
+      },
+      "evidence": [
+        "poc/hair_cloth/Hair_Cloth_POC_Report.json",
+        "poc/hair_cloth/POC_Review_Board.jpg",
+        "tools_test/HS_Hair_Native_POC.json"
+      ],
+      "limitation": "模块级；原生 exporter 对 custom strand-only 默认 research-only，原创来源需另建正确许可流程，未声称生产可分发。"
+    },
+    {
+      "id": 8,
+      "name": "裁片创建、缝合与适配",
+      "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
+      "result": {
+        "status": "PASS_GEOMETRIC_PATTERN_AND_HS_BODY_FIT_PARTIAL_NATIVE_PHYSICS_UNTESTED",
+        "sourceFiles": [
+          "src/clothing/pattern.js:validatePattern",
+          "src/clothing/draft-tools.js:transformPanel,panelBounds",
+          "src/clothing/pattern-mesh.js:meshPattern (constrained triangulation, stitch samples)",
+          "src/clothing/pattern-fit.js:arrangement,sections,attachAnchors,updateAnchors,waistHeight",
+          "src/clothing/pattern-weld.js:weld",
+          "src/clothing/cloth-contact.js:bodyColliders"
+        ],
+        "waist_height_m": 1.149999976158142,
+        "waist_circumference_cm": 48.59868775363557,
+        "triangulated_vertices": 1306,
+        "triangles": 2422,
+        "panel_count": 2,
+        "seam_count_authored": 18,
+        "paired_seam_vertex_constraints": 46,
+        "pre_solver_seam_gap_m": {
+          "min": 0,
+          "median": 0,
+          "p95": 0.0015331537673972735,
+          "max": 0.002186404205475558
+        },
+        "pinned_vertices": 38,
+        "pins_barycentric_attached": 38,
+        "welded_solver_vertices": 1260,
+        "actual_vs_fallback_max_axis_distance_m": 0.07097284868359566,
+        "contact_signed_gap_m": {
+          "min": 0.012401702400882418,
+          "median": 0.023500103041540356,
+          "p95": 0.07992157716461795,
+          "max": 0.12186152608036677
+        },
+        "vertices_negative_gap_over_1mm": 0,
+        "enclosed_vertex_count": 0,
+        "edited_vertices": 1502,
+        "edited_triangles": 2800,
+        "translated_skin_pin_anchor_max_error_m": 1.9073486328541334e-08,
+        "elapsed_ms": 352.77580999999986,
+        "limitations": [
+          "Pattern-generated rest preview on actual HS body with nearest-surface collision projection and barycentric pins. A seam graph weld is not a dynamic simulation; measure pre-solver seam mismatch explicitly.",
+          "Pattern-fit.js has Humanoit stature/waist/nominal-block constants, hardcoded frame.values[4] in cm, frame.samples[4] barycentrics and optional semantic arm regions. Adapter constructed from HS actual measurements, not private rig.",
+          "No garment NeDO/Warp solver or CUDA/Metal run in this test; this system currently lacks warp and native setup was not attempted without dependency licensing verification. No drape, stress, moving collision or cloth-to-body pressure certification.",
+          "Original two-panel simple test design only, NOT a vendor garment mesh or preset asset."
+        ]
+      },
+      "native_cpu_probe": {
+        "status": "BLOCKED_NOT_RUN_SIMULATION",
+        "command": "python -B scripts/cloth-bake/garment.py --probe --backend cpu",
+        "exit": 1,
+        "observed_error": "ModuleNotFoundError: No module named 'warp'",
+        "log": "native_cpu_probe.log",
+        "other_known_source_dependencies": [
+          "nedo_sim",
+          "nedo_metal",
+          "NeDO weights"
+        ],
+        "caveat": "Subsequent dependencies/licenses/runtime not validated. No cloth simulation claim."
+      },
+      "evidence": [
+        "poc/hair_cloth/Hair_Cloth_POC_Report.json",
+        "poc/hair_cloth/Hair_Cloth_Blender_POC.blend",
+        "tools_test/HS_Pattern_Native_POC.json"
+      ],
+      "limitation": "实际自主身材纸样与锚点预摆放；Warp/NeDO未配置，未跑完整动态布料或连续穿模测试。"
+    },
+    {
+      "id": 9,
+      "name": "GLB 导出并 Blender 回导",
+      "status": "PASS_STATIC_SURFACE_ROUNDTRIP",
+      "result": {
+        "native_export": {
+          "export_method": "Three GLTFExporter + actual Humanoit normals/expand; tried full native rig-export and exportGeometry separately; not a rigged production export",
+          "results": [
+            {
+              "mesh": "body",
+              "geometry_function": "actual Humanoit exportGeometry"
+            },
+            {
+              "mesh": "body",
+              "original_vertices": 43642,
+              "export_vertices": 53320,
+              "triangles": 86988,
+              "uv_count": 53320,
+              "canonical_id_retained": true
+            },
+            {
+              "mesh": "head",
+              "geometry_function": "actual Humanoit exportGeometry"
+            },
+            {
+              "mesh": "head",
+              "original_vertices": 19740,
+              "export_vertices": 20544,
+              "triangles": 38882,
+              "uv_count": 20544,
+              "canonical_id_retained": true
+            },
+            {
+              "mesh": 0,
+              "glb_positions_bit_exact": true,
+              "glb_indices_exact": true,
+              "uv_vflip_max_error": 1.6319608688354492,
+              "uv_same_or_vflip_within_tol": true
+            },
+            {
+              "mesh": 1,
+              "glb_positions_bit_exact": true,
+              "glb_indices_exact": true,
+              "uv_vflip_max_error": 0.98828125,
+              "uv_same_or_vflip_within_tol": true
+            }
+          ],
+          "native_exportGeometry_import": "success",
+          "native_rig_export_import": "blocked: Error: ENOENT: no such file or directory, lstat '/home/agent/Humanoit'",
+          "glb": {
+            "magic": true,
+            "version": 2,
+            "bytes": 4173776,
+            "meshes": 2,
+            "primitives": [
+              [
+                {
+                  "attributes": {
+                    "POSITION": 0,
+                    "NORMAL": 1,
+                    "TEXCOORD_0": 2,
+                    "__HS_CANONICAL_ID": 3
+                  },
+                  "indices": 4,
+                  "vertex_count": 53320,
+                  "triangle_count": 86988
+                }
+              ],
+              [
+                {
+                  "attributes": {
+                    "POSITION": 5,
+                    "NORMAL": 6,
+                    "TEXCOORD_0": 7,
+                    "__HS_CANONICAL_ID": 8
+                  },
+                  "indices": 9,
+                  "vertex_count": 20544,
+                  "triangle_count": 38882
+                }
+              ]
+            ],
+            "contains_skin": false,
+            "contains_animation": false,
+            "surface_roundtrip_binary_exact": true
+          }
+        },
+        "blender_reimport": {
+          "body": {
+            "render_vertices_expected": 53320,
+            "render_vertices_reimported": 53320,
+            "triangle_count_expected": 86988,
+            "triangle_count_reimported": 86988,
+            "nearest_position_max_mm": 0.0,
+            "direct_position_order_preserved": true,
+            "direct_index_triangles_equal": true,
+            "triangle_geometry_multiset_equal_quantized_1um": true,
+            "uv_direct_corner_max_error": 2.9802322387695312e-08,
+            "uv_vflip_corner_max_error": 1.6319608688354492,
+            "canonical_id_channel_exact": true,
+            "mesh_attributes": [
+              [
+                "__HS_CANONICAL_ID",
+                "POINT",
+                "FLOAT"
+              ],
+              [
+                "position",
+                "POINT",
+                "FLOAT_VECTOR"
+              ],
+              [
+                ".select_vert",
+                "POINT",
+                "BOOLEAN"
+              ],
+              [
+                ".edge_verts",
+                "EDGE",
+                "INT32_2D"
+              ],
+              [
+                "sharp_edge",
+                "EDGE",
+                "BOOLEAN"
+              ],
+              [
+                "material_index",
+                "FACE",
+                "INT"
+              ],
+              [
+                ".select_poly",
+                "FACE",
+                "BOOLEAN"
+              ],
+              [
+                "sharp_face",
+                "FACE",
+                "BOOLEAN"
+              ],
+              [
+                ".corner_vert",
+                "CORNER",
+                "INT"
+              ],
+              [
+                ".corner_edge",
+                "CORNER",
+                "INT"
+              ],
+              [
+                "UVMap",
+                "CORNER",
+                "FLOAT2"
+              ]
+            ],
+            "native_canonical_vertices": 43642,
+            "note": "GLB triangulates surfaces and duplicates UV seam vertices; original canonical files/indices remain unchanged"
+          },
+          "head": {
+            "render_vertices_expected": 20544,
+            "render_vertices_reimported": 20544,
+            "triangle_count_expected": 38882,
+            "triangle_count_reimported": 38882,
+            "nearest_position_max_mm": 0.0,
+            "direct_position_order_preserved": true,
+            "direct_index_triangles_equal": true,
+            "triangle_geometry_multiset_equal_quantized_1um": true,
+            "uv_direct_corner_max_error": 2.9802322387695312e-08,
+            "uv_vflip_corner_max_error": 0.98828125,
+            "canonical_id_channel_exact": true,
+            "mesh_attributes": [
+              [
+                "__HS_CANONICAL_ID",
+                "POINT",
+                "FLOAT"
+              ],
+              [
+                "position",
+                "POINT",
+                "FLOAT_VECTOR"
+              ],
+              [
+                ".select_vert",
+                "POINT",
+                "BOOLEAN"
+              ],
+              [
+                ".edge_verts",
+                "EDGE",
+                "INT32_2D"
+              ],
+              [
+                "sharp_edge",
+                "EDGE",
+                "BOOLEAN"
+              ],
+              [
+                "material_index",
+                "FACE",
+                "INT"
+              ],
+              [
+                ".select_poly",
+                "FACE",
+                "BOOLEAN"
+              ],
+              [
+                "sharp_face",
+                "FACE",
+                "BOOLEAN"
+              ],
+              [
+                ".corner_vert",
+                "CORNER",
+                "INT"
+              ],
+              [
+                ".corner_edge",
+                "CORNER",
+                "INT"
+              ],
+              [
+                "UVMap",
+                "CORNER",
+                "FLOAT2"
+              ]
+            ],
+            "native_canonical_vertices": 19740,
+            "note": "GLB triangulates surfaces and duplicates UV seam vertices; original canonical files/indices remain unchanged"
+          }
+        }
+      },
+      "evidence": [
+        "poc/core/HumanStudio_R0_Independent_Surface.glb",
+        "poc/core/HumanStudio_R0_Independent_Surface.obj",
+        "poc/core/HumanStudio_R0_GLTF_Reimport.blend",
+        "poc/core/export_glb.mjs",
+        "poc/core/blender_roundtrip.py"
+      ],
+      "limitation": "实际使用原版 exportGeometry + 同款 Three GLTFExporter；原生整套 rig-export blocked 缺私有表。静态表面导出，未制作生产骨骼、贴图或动画。"
+    }
+  ],
+  "protected_geometry": "HumanStudio_Frozen_Baseline_R0.json"
+}

@@ -1,0 +1,88 @@
+{
+  "object": "Head Canonical V2 | candidate | source-first",
+  "mesh": "V2 source anatomy v10",
+  "sourceBlend": "Female_Head_Canonical_V2_UV_Refined.blend",
+  "sourceSha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+  "originalWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "exportedWorldMatrix": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinatesBaked": true,
+  "semantics": "V10 refined candidate; review clay only; not topology frozen; no new eye/oral/neck adaptation yet",
+  "hideRender": false,
+  "hideViewport": false,
+  "uvLayer": "HS_Head_V2_CandidateUV",
+  "sourceUVLayers": [
+    "HS_Head_V2_CandidateUV",
+    "HS_Head_V2_V10_Backup"
+  ],
+  "tangentStatus": "Blender calculated tangent XYZ + bitangent sign; corner domain",
+  "triangleCount": 38882,
+  "coordinateSystem": "right-handed,Z up,-Y front,meters",
+  "bounds": {
+    "min": [
+      -0.07456538081169128,
+      -0.09975369274616241,
+      1.4880000352859497
+    ],
+    "max": [
+      0.07415613532066345,
+      0.0852520763874054,
+      1.7000000476837158
+    ]
+  },
+  "vertexNormalDomain": "vertex",
+  "cornerNormalDomain": "corner",
+  "faceMaterialIndexDomain": "face",
+  "shapeKeyNames": [],
+  "modifiers": [],
+  "note": "Raw original mesh, not dependency-graph evaluated. Canonical vertex IDs preserved; loop triangle vertices use canonical vertex IDs, triangleCorners map UV and split normals."
+}

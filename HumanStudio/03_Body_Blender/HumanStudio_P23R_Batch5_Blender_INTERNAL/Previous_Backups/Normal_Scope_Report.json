@@ -1,0 +1,6 @@
+{
+  "body_corner_normals_exact": true,
+  "head_corner_normal_difference_max_outside_band": 0.010159078054130077,
+  "head_corner_normal_difference_max_inside_band": 0.21977131068706512,
+  "note": "Difference in unit normal vector, not angular error; outside band small automatic normal variation can occur adjacent to repaired vertices."
+}

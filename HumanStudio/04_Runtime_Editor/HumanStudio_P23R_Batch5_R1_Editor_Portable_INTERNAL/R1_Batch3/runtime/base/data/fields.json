@@ -1,0 +1,387 @@
+{
+  "format": "humanstudio.p22.invariant-fields",
+  "version": "1.0.0",
+  "vertexCount": 43642,
+  "coordinateSystem": {
+    "up": "Z",
+    "forward": "-Y",
+    "handedness": "right"
+  },
+  "unit": "m",
+  "ids": [
+    "height",
+    "shoulder_width",
+    "rib_width",
+    "rib_depth",
+    "bust_volume",
+    "waist",
+    "pelvis_width",
+    "glute_volume",
+    "leg_length",
+    "arm_length",
+    "thigh_circ",
+    "calf_circ"
+  ],
+  "heightAmplitude": 0.072,
+  "headTop": 1.7000000476837158,
+  "params": {
+    "height": {
+      "id": "height",
+      "zh": "身高",
+      "en": "Height",
+      "metric": "height",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.072,
+      "regions": [
+        "全身、头颈"
+      ],
+      "definition": "从足底到颅顶；头部仅竖直平移，脚掌不移动。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "shoulder_width": {
+      "id": "shoulder_width",
+      "zh": "肩宽",
+      "en": "Shoulder Width",
+      "metric": "shoulder_width",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.02,
+      "regions": [
+        "肩峰、锁骨、三角肌"
+      ],
+      "definition": "每侧肩峰外移；整条手臂渐变跟随，臂展会改变。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "rib_width": {
+      "id": "rib_width",
+      "zh": "胸廓宽度",
+      "en": "Rib Cage Width",
+      "metric": "rib_width",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.015,
+      "regions": [
+        "胸廓、背部"
+      ],
+      "definition": "胸廓参考截面的横向宽度；与胸围和胸部形态耦合。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "rib_depth": {
+      "id": "rib_depth",
+      "zh": "胸廓厚度",
+      "en": "Rib Cage Depth",
+      "metric": "rib_depth",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.018,
+      "regions": [
+        "胸廓、胸椎"
+      ],
+      "definition": "胸廓参考截面的前后径；不等于胸围。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "bust_volume": {
+      "id": "bust_volume",
+      "zh": "胸部体积",
+      "en": "Bust Fullness",
+      "metric": null,
+      "unit": "normalized",
+      "physical_display_unit": null,
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": null,
+      "regions": [
+        "胸前软组织"
+      ],
+      "definition": "两端独立的胸部外形护栏：小档减上部投影、保持躯干根部；大档侧向展开和向下转移饱满度。只做静态美术调整，范围以灰模审片为准。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+      "method": "C1 shared tangent + independently authored endpoint fields; deformation/bust_sculpt.py"
+    },
+    "waist": {
+      "id": "waist",
+      "zh": "腰围",
+      "en": "Waist Girth",
+      "metric": "waist_circ",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.013,
+      "regions": [
+        "腰腹、腰背"
+      ],
+      "definition": "实际腰部闭合截面围度；上下过渡到胸廓和骨盆。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "pelvis_width": {
+      "id": "pelvis_width",
+      "zh": "骨盆宽度",
+      "en": "Pelvis Width",
+      "metric": "pelvis_width",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.016,
+      "regions": [
+        "髂嵴区、侧髋"
+      ],
+      "definition": "软组织外部宽度代理，不推断骨性髂嵴位置。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "glute_volume": {
+      "id": "glute_volume",
+      "zh": "臀部体积",
+      "en": "Glute Fullness",
+      "metric": null,
+      "unit": "normalized",
+      "physical_display_unit": null,
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.024,
+      "regions": [
+        "臀部软组织"
+      ],
+      "definition": "归一化后侧丰满度；非医学体积。报告对臀围的实际影响。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "leg_length": {
+      "id": "leg_length",
+      "zh": "腿长",
+      "en": "Leg Length",
+      "metric": "leg_length",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.042,
+      "regions": [
+        "骨盆、腿部"
+      ],
+      "definition": "足底至髋侧解剖代理。与身高分离，保持颈环高度并相应调整躯干分配。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "arm_length": {
+      "id": "arm_length",
+      "zh": "臂长",
+      "en": "Arm Length",
+      "metric": "arm_length",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.034,
+      "regions": [
+        "上臂、前臂"
+      ],
+      "definition": "每侧肩峰至腕代理；手掌及手指只随手腕平移。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "thigh_circ": {
+      "id": "thigh_circ",
+      "zh": "大腿围",
+      "en": "Thigh Girth",
+      "metric": "thigh_circ",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.012,
+      "regions": [
+        "大腿"
+      ],
+      "definition": "左右截面围度平均。按单腿轴心径向改变，靠近髋部限制内侧。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    },
+    "calf_circ": {
+      "id": "calf_circ",
+      "zh": "小腿围",
+      "en": "Calf Girth",
+      "metric": "calf_circ",
+      "unit": "m",
+      "physical_display_unit": "cm",
+      "default": 0.0,
+      "minimum": -1.0,
+      "maximum": 1.0,
+      "amplitude_m": 0.01,
+      "regions": [
+        "小腿"
+      ],
+      "definition": "左右截面围度平均；贴近膝部及脚踝时权重归零。",
+      "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+      "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result."
+    }
+  },
+  "arrays": {
+    "base": {
+      "offset": 0,
+      "bytes": 1047408,
+      "count": 130926,
+      "dtype": "f64le",
+      "shape": [
+        43642,
+        3
+      ],
+      "sha256": "f5ac896e7e0372f379b63638da3a712aafd3bbed911b75f7a6bf49791548d05f"
+    },
+    "bodyRim": {
+      "offset": 1047408,
+      "bytes": 1176,
+      "count": 294,
+      "dtype": "u32le",
+      "shape": [
+        294
+      ],
+      "sha256": "a2a67e5463830ccc40e67402465df4ba45ca35822466dc75504b906710748517"
+    },
+    "fields": {
+      "offset": 1048584,
+      "bytes": 12568896,
+      "count": 1571112,
+      "dtype": "f64le",
+      "shape": [
+        12,
+        43642,
+        3
+      ],
+      "sha256": "ca21751096f44b76b8ff356a0bbddbfb79a1b191de91d975eed107ed504af4d3"
+    },
+    "bustMinus": {
+      "offset": 13617480,
+      "bytes": 1047408,
+      "count": 130926,
+      "dtype": "f64le",
+      "shape": [
+        43642,
+        3
+      ],
+      "sha256": "b99d28ed501fc09f44390ed72d5a7f26a560e70b73f5aeb73de8b9ddbca710bc"
+    },
+    "bustPlus": {
+      "offset": 14664888,
+      "bytes": 1047408,
+      "count": 130926,
+      "dtype": "f64le",
+      "shape": [
+        43642,
+        3
+      ],
+      "sha256": "5a7596b67f3c69b412f6e0bdbe1231579ac139385bb5b39830d59232a0c08489"
+    },
+    "bustWeight": {
+      "offset": 15712296,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "95c37241bd6558354737183486c6e471878e8f3d58e6e6e8910d3479cc4b4f74"
+    },
+    "waistWeight": {
+      "offset": 16061432,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "30b777e10f1f133f528525575f3f8498d58a1499225d37fd98dcb21cd3267dd5"
+    },
+    "pelvisWeight": {
+      "offset": 16410568,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "0bd782dc394013cf7f7f67a6ce704943f4357a75a062ac1a3af87eeb760875fe"
+    },
+    "thighWeight": {
+      "offset": 16759704,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "b78a4d353503aadefe00f3710aab3af1342fba0746e159bcdc58a56487ae18b3"
+    },
+    "shoulderWeight": {
+      "offset": 17108840,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "f029823f791fa5905e3ed21e822fa11a3816f6e548e9c3651ba2de39758340b6"
+    },
+    "tanh055": {
+      "offset": 17457976,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "56fb6e0a312e0ebce1875772709449fea35f2002906128883985b2b32547df2d"
+    },
+    "tanh075": {
+      "offset": 17807112,
+      "bytes": 349136,
+      "count": 43642,
+      "dtype": "f64le",
+      "shape": [
+        43642
+      ],
+      "sha256": "5f2717306cf666b18bd94d37d367df11313d8c727f3146ddae73ddc8ce3622f8"
+    }
+  },
+  "binary": {
+    "path": "fields.bin",
+    "bytes": 18156248,
+    "sha256": "7bb5da7a6813e2970dc024eaa3e2066e3eed8435cdcbdabd6eaef72d5b75de20"
+  },
+  "sourceFiles": {
+    "canonical/body.npz": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+    "deformation/engine_p22.py": "0e756bbaafc147350a1f1ac5b25339df163cde985d291df08341eccd67e7a5fe",
+    "deformation/bust_sculpt.py": "3b38a6e4ef31017848eaa8bae332f2e407af14ec2ebb397c0e7fbbe1caf3f84c",
+    "anatomy/fields.py": "9f3cf7f3a507ef571c1ef157ff1120173a8b73cdc31beefbb948e1f743fc44cc",
+    "correctives/engine.py": "155821866c7d72c34dadeff1c0201d611ce2c38426688c061624688823af69ad",
+    "Body_Parameter_Registry_P22.json": "c8e0f78d5646e946f8e3839078153a93a78a9fa11f20e185f967f72c0f1d78ca"
+  },
+  "method": "Direct authored invariant arrays generated through original Model.build_fields/supports/bust_sculpt.endpoints and NumPy tanh. No source Model.deform slider samples used."
+}

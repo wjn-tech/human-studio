@@ -1,0 +1,10 @@
+{
+ "B1_Tall_Narrow_Ribs":{"height":0.58,"body_width":-0.52,"rib_width":-0.42,"torso_length":0.43,"neck_length":0.28},
+ "B1_Compact_Broad":{"height":-0.53,"shoulder_width":0.48,"body_width":0.32,"torso_length":-0.40,"neck_length":-0.34},
+ "B1_Deep_Rib_Shallow_Pelvis":{"body_depth":0.28,"rib_depth":0.49,"rib_length":0.44,"pelvis_depth":-0.49},
+ "B1_Soft_Shoulder_Long_Neck":{"neck_length":0.62,"neck_width":-0.46,"neck_depth":-0.28,"shoulder_slope":-0.5},
+ "B1_Broad_Neck_Stable_Seam":{"neck_width":0.60,"neck_depth":0.56,"shoulder_width":0.26,"body_width":0.28},
+ "B1_Long_Leg_Short_Torso":{"height":0.19,"leg_length":0.70,"torso_length":-0.47,"body_depth":-0.24},
+ "B1_Shallow_Rib_Depth_Hip":{"body_depth":-0.28,"rib_depth":-0.42,"pelvis_depth":0.59,"pelvis_width":0.34},
+ "B1_ShoulderSlope_ArmLength":{"shoulder_slope":0.68,"shoulder_width":0.38,"arm_length":0.54,"neck_length":-0.28}
+}

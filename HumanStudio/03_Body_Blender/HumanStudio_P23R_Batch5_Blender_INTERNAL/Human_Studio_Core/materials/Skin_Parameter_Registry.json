@@ -1,0 +1,109 @@
+{
+  "art_only": true,
+  "runtime_controls": {
+    "skin_tint": {
+      "socket": "Skin Tint",
+      "space": "linear RGB",
+      "default_human_reference": "C3927E encoded sRGB"
+    },
+    "roughness_bias": {
+      "socket": "Roughness Bias",
+      "default": 0.0,
+      "suggested_range": [
+        -0.06,
+        0.1
+      ]
+    },
+    "sss_weight": {
+      "socket": "Scatter Strength",
+      "default": 0.115,
+      "suggested_range": [
+        0.05,
+        0.18
+      ]
+    },
+    "pore_depth": {
+      "socket": "Pore Depth M",
+      "default": 5.5e-05,
+      "units": "m; artistic bump distance"
+    },
+    "pore_density": {
+      "socket": "Pore Scale",
+      "default": 1.0,
+      "suggested_range": [
+        0.7,
+        1.3
+      ]
+    },
+    "pore_diameter_relative": {
+      "socket": "Pore Diameter",
+      "default": 0.115,
+      "units": "relative nearest cell distance"
+    },
+    "micro_detail": {
+      "socket": "Detail Strength",
+      "default": 1.0,
+      "ui": "Material Lab",
+      "suggested_range": [
+        0.0,
+        1.35
+      ]
+    },
+    "macro_normal": {
+      "socket": "Macro Normal Strength",
+      "default": 0.0,
+      "allowed_conservative_test_range": [
+        0.0,
+        0.25
+      ]
+    }
+  },
+  "P4_reserved": {
+    "melanin_art": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "blood_art": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "temperature": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "pigment_distribution": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "oiliness": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "freckles": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "moles": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "scars": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "tan_lines": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "age": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "wrinkles": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "makeup": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "dynamic_detail": {
+      "availability": "interface reserved; not an implemented independent effect"
+    },
+    "sweat": {
+      "availability": "interface reserved; not an implemented independent effect"
+    }
+  },
+  "other_materials": {
+    "iris_hue": "in procedural eye group, not registered as a shipped global slider",
+    "lip_tint": "vermilion traced mask, shader edit supported"
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "objectName": "V2 | jaw reference (not bound)",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.01600000075995922
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.5520000457763672
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.01600000075995922
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      1.5520000457763672
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "role": "existing approximate jaw pivot reference; no rig",
+  "rigidTranslationRule": "world Z += head_dz",
+  "customProperties": {
+    "purpose": "Static art rigging reference only, not validated as anatomical condyles or automatic rig",
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.01600000075995922,
+      0.0,
+      0.0,
+      1.0,
+      1.5520000457763672,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  }
+}

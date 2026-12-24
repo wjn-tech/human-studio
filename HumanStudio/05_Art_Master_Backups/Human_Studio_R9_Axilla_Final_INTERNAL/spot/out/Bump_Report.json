@@ -1,0 +1,39 @@
+{
+  "source_sha256": "167882adbc23d47128544e511d0330d5816b6d292caafe062c366271a61e99d2",
+  "output_sha256": "5e854211c43e71ed5b082a80be106cc41b7728dd11a20676fbe02adfc1bc2b1a",
+  "replaced_regions": [
+    "left_bump"
+  ],
+  "rejected_regions": {},
+  "old_body_faces": 435822,
+  "new_body_faces": 436888,
+  "old_faces_deleted": 313,
+  "patch_faces": 1379,
+  "old_vertices_bit_identical": 217911,
+  "vertex_order_mapping": "R8_VERTEX_ID (-1 reconstructed)",
+  "new_overlap_candidates_involving_patch": 0,
+  "non_two_face_edges_unchanged_including_294_neck_interface_edges": true,
+  "neck_socket_ring_points_retained": 294,
+  "risk_local_depth_rollback_passes": 0,
+  "production_ready": false,
+  "under_clothing_geometry_is_inference": true,
+  "reopened": {
+    "source_unmodified": true,
+    "face_eyes_and_oral_geometry_and_transforms_bit_identical_at_frames": [
+      1,
+      10,
+      18,
+      25,
+      33,
+      49,
+      64,
+      80
+    ],
+    "outside_patch_faces_retained_with_source_vertex_mapping_and_winding": true,
+    "outside_bump_vertex_positions_identical": true
+  },
+  "localized_patch_dimensions_yz_mm": [
+    26.0,
+    24.37
+  ]
+}

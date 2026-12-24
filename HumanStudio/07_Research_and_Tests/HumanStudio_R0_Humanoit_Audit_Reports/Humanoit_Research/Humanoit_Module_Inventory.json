@@ -1,0 +1,695 @@
+{
+  "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+  "version": "1.2.0",
+  "scope": "Actual source inspection, module-level tests and limitations",
+  "runtime_evidence_note": "Module-level/synthetic unit test counts may overlap official suite; do not add totals",
+  "modules": [
+    {
+      "module_id": 1,
+      "module": "人体参数化引擎",
+      "source": [
+        {
+          "path": "src/character/direct.js",
+          "anchor": "1–52 direct"
+        },
+        {
+          "path": "src/character/session.js",
+          "anchor": "4–18"
+        },
+        {
+          "path": "src/character/student.js",
+          "anchor": "5,17,49,65"
+        },
+        {
+          "path": "src/epic/index.js",
+          "anchor": "28 loadEpic"
+        },
+        {
+          "path": "src/epic/shape.js",
+          "anchor": "10 deform;36 createShape"
+        },
+        {
+          "path": "src/character/morph.js",
+          "anchor": "1 morph"
+        },
+        {
+          "path": "src/body/index.js",
+          "anchor": "legacy Momentum"
+        }
+      ],
+      "algorithm": "Epic 默认路径使用低秩线性 student 预测或稀疏 Morph；分阶段应用 contour/proportion/digit/torso/head，实现缓存和从中性态确定性计算。旧 Momentum 为另一套独立资产模型。",
+      "data_contract": "manifest, calibration.bin, layout.bin, lining.bin, body/face/skinning/pose/detail.student；native cm 转 m；稀疏 CSR basis、raw参数、关节估计。",
+      "dependencies": "three; typed arrays; 私有 Epic 编码数据",
+      "topology_coupling": "高：权重、basis、neutral、raw 参数、解剖轮廓、布局皆依赖绑定资产；旧 Momentum 有127关节和固定参数索引。",
+      "maturity": "已实现代码及合成数组、student 单元测试；资产缺失限制完整运行",
+      "migration": "保留 HS 现有身体参数引擎；只移植稀疏 Morph 数据结构及精确 Jacobian 接口，自己生成全部训练/形态数据。",
+      "runtime_evidence": "arrays/student/mesh/topology/centered 测试通过，不代表 HS 实体迁移通过。"
+    },
+    {
+      "module_id": 2,
+      "module": "人体测量系统",
+      "source": [
+        {
+          "path": "src/epic/sampling.js",
+          "anchor": "113,125"
+        },
+        {
+          "path": "src/epic/tapes.js",
+          "anchor": "2,12"
+        },
+        {
+          "path": "src/survey/slices.js",
+          "anchor": "19,91,140 sections/frame/extremum"
+        },
+        {
+          "path": "src/survey/sections.js",
+          "anchor": "8,32"
+        }
+      ],
+      "algorithm": "半边拓扑沿截面行走、投影射线求交、三角面重心坐标采样；轴长、索引线、语义加权尺寸；实几何截面。",
+      "data_contract": "三角面、顶点、语义 mask、解剖锚点和截面平面；cm/m 明确转换。",
+      "dependencies": "typed arrays; mesh geometry",
+      "topology_coupling": "中：截面算法通用；Epic tape 配置为固定顶点锚点、三角连接和本体坐标。",
+      "maturity": "已实现，部分依赖 Epic tape 数据",
+      "migration": "可提取通用截面追踪；HS 保留原测量定义、重建 tape 配置；逐项验证多环、手臂干扰、退化截面及单位。",
+      "runtime_evidence": "survey/surface 测试导入 ENOENT（私有数据），未在 HS 实体验证。"
+    },
+    {
+      "module_id": 3,
+      "module": "参数约束求解",
+      "source": [
+        {
+          "path": "src/epic/solve.js",
+          "anchor": "122 makeFitter"
+        },
+        {
+          "path": "src/epic/ranges.js",
+          "anchor": "28"
+        },
+        {
+          "path": "src/character/student.js",
+          "anchor": "linear Jacobian"
+        }
+      ],
+      "algorithm": "围度采样链对形态 basis 的导数；测量空间正规方程 Cholesky 正则求解；层级顺序、双侧 raw 合并、全量 polish、pelvis/groin 裁剪和脂肪约束。",
+      "data_contract": "30 轮廓测量、raw names、hierarchy、basis sparse offsets、范围、测量 Jacobian。",
+      "dependencies": "typed arrays; Epic calibration and tables",
+      "topology_coupling": "算法通用但参数名、hierarchy、globalBasis、30 measurement rows 和范围强依赖 Epic。",
+      "maturity": "完整求解器源码；真实数据未验证",
+      "migration": "仅提取正规方程与层级求解器；用 HS 的安全范围、近邻 Jacobian 或解析导数、组合修正，不复制 Epic 默认体型或合法性规则。",
+      "runtime_evidence": "student 线性模型测试通过；真实参数逆解未证实。"
+    },
+    {
+      "module_id": 4,
+      "module": "身体局部形变",
+      "source": [
+        {
+          "path": "src/epic/sculpt.js",
+          "anchor": "19 legCoordinates;49 createSculptor"
+        },
+        {
+          "path": "src/epic/contour.js",
+          "anchor": "82 contourField;167 shapeContour"
+        },
+        {
+          "path": "src/epic/proportions.js",
+          "anchor": "44 proportionField;126 shapeProportions"
+        },
+        {
+          "path": "src/epic/torso.js",
+          "anchor": "12 displacement;30 shapeTorso;61 torsoPreview"
+        },
+        {
+          "path": "src/survey/surface.js",
+          "anchor": "60 refineSurface"
+        }
+      ],
+      "algorithm": "根据局部解剖坐标、轮廓权重与分区域骨架比例形变；胸臀独立 sculpt/cage；只重新计算编辑区域并缓存相对形变。",
+      "data_contract": "区域 mask、测量 tape、关节名和位置、rest+frame、soft-body cage；Y-up。",
+      "dependencies": "three; body/shape context",
+      "topology_coupling": "中高：通用连续权重/相对形变可迁移；原有 masks、joint names、轮廓定义不可直接使用。",
+      "maturity": "已实现编辑管线；美术结果待独立审核",
+      "migration": "保留 HS 形态；优先复用局部缓存、增量预览和解剖坐标抽象；不采用 Epic 默认曲线。",
+      "runtime_evidence": "仅基础 mesh/arrays 测试通过；未验证 HS 美术。"
+    },
+    {
+      "module_id": 5,
+      "module": "面部标志点编辑",
+      "source": [
+        {
+          "path": "src/head/landmarks.js",
+          "anchor": "11 feature;39 markerSet;107 measurements"
+        },
+        {
+          "path": "src/head/precision.js",
+          "anchor": "47 precisionLayer;128 lidClosure"
+        },
+        {
+          "path": "src/app/face-gizmo.js",
+          "anchor": "UI"
+        },
+        {
+          "path": "src/app/precision-points.js",
+          "anchor": "UI"
+        },
+        {
+          "path": "src/app/landmark-picker.js",
+          "anchor": "UI"
+        }
+      ],
+      "algorithm": "固定语义标志点与用户点；Wendland C2 紧支撑 RBF，局部半径4–90mm、最多256 handles；pivoted Gaussian 线性求解，支持 mask 和 inverse fit；另有闭眼局部约束。",
+      "data_contract": "vertex IDs (如 eyes 3891/4019, nose 17088, chin16958), mirror map, patch/semantic references, point positions, weights。",
+      "dependencies": "three; native head archive fitted transform",
+      "topology_coupling": "高：固定 HEAD/JOINTS 的输出缓冲、标志点 vertex ID、native frame；RBF 数学独立。",
+      "maturity": "原型实现和合成测试通过",
+      "migration": "高价值优先迁移：提取 RBF、点选及 gizmo；用 HS 头部语义标志点、边界 pin、自己的半径单位、眼口 protected region，禁止固定 ID 转移。",
+      "runtime_evidence": "precision-layer 测试通过（synthetic, padded native HEAD），不是任意头全流程。"
+    },
+    {
+      "module_id": 6,
+      "module": "面部雕刻",
+      "source": [
+        {
+          "path": "src/head/sculpt.js",
+          "anchor": "97 createSculpt"
+        },
+        {
+          "path": "src/head/smoothing.js",
+          "anchor": "93 surface;167 smoothingLayer;237 smoothingStroke"
+        },
+        {
+          "path": "src/head/relax.js",
+          "anchor": "47 relaxStroke"
+        },
+        {
+          "path": "src/head/fairing.js",
+          "anchor": "60 fairSurface"
+        }
+      ],
+      "algorithm": "区域 PCA 基底拟合、带权 Ridge Cholesky、局部 pin 惩罚和对称；网格平滑、局部 relax、fairing。",
+      "data_contract": "22 组织区域的 PCA rows、镜像、网格邻接、笔刷目标、固定边界。",
+      "dependencies": "three; native head db",
+      "topology_coupling": "PCA / ids 高耦合；局部 Laplacian/fairing 思路可迁移。",
+      "maturity": "已实现算法，插件资产缺失使真实美术未验证",
+      "migration": "重建 HS PCA 或改用用户雕刻 delta/cage；抽取边界保护平滑工具；不同资产结果需重新验收。",
+      "runtime_evidence": "仅 precision synthetic 相关通过；未实际运行区域 PCA。"
+    },
+    {
+      "module_id": 7,
+      "module": "面部身份预设",
+      "source": [
+        {
+          "path": "src/head/identity.js",
+          "anchor": "100 registerPreset;109 createIdentity;239 shapeDelta"
+        },
+        {
+          "path": "src/head/library.js",
+          "anchor": "9 readLibrary;41 registerNeutral;74 importedNeutral"
+        },
+        {
+          "path": "src/head/catalog.js",
+          "anchor": "40 semantics;80 faces;113 expressions"
+        },
+        {
+          "path": "src/conform/face-fit-model.js",
+          "anchor": "archive digest and regional PCA"
+        },
+        {
+          "path": "src/conform/topology.js",
+          "anchor": "27 decodeLayout;53 templateOBJ"
+        },
+        {
+          "path": "src/conform/face.js",
+          "anchor": "25 conformFace"
+        }
+      ],
+      "algorithm": "22 patch translation/rotation/scale + PCA residual、mirror 及预设混合；可把输入脸拟合至本系统模板，不是任意新 canonical 替换。",
+      "data_contract": "archive digest、fixed vertex count、regional ids/weights/PCA；native neutral and face db。",
+      "dependencies": "native Epic conform archive; typed arrays",
+      "topology_coupling": "极高：模板选择固定，索引/UV correspondence 必须相容。",
+      "maturity": "源码实现；身份素材和美术质量未验证",
+      "migration": "复用预设管理和混合表示；必须重新建立 HS 独立身份 Morph 数据。conform 仅作为算法研究，不得倒逼用户资产使用 Epic 拓扑。",
+      "runtime_evidence": "未验证真实 face presets。"
+    },
+    {
+      "module_id": 8,
+      "module": "表情系统",
+      "source": [
+        {
+          "path": "src/head/rig.js",
+          "anchor": "7 expressionMap;44 evaluateChannels;77 fittedBind;90 createRig"
+        },
+        {
+          "path": "src/character/expressions.js",
+          "anchor": "expression names/bindExpressions"
+        },
+        {
+          "path": "src/rig/morphs.js",
+          "anchor": "LIDS/LASH fixed stride"
+        }
+      ],
+      "algorithm": "263 raw 表情通道、826 控制值、乘法 PSD，稀疏关节局部9维控制（平移旋转缩放）和 LBS；固定拟合的51种导出表情。",
+      "data_contract": "FACIAL 骨骼名、870 face joints、fixed mandible IDs 698/804、skinOffsets/weights、LIDS/LASH。",
+      "dependencies": "three; Epic DNA/face archive",
+      "topology_coupling": "极高：固定脸骨骼结构、表情语义、训练权重及拟合布局。",
+      "maturity": "完整引擎实现，资产缺失不能实际验证真实表情",
+      "migration": "仅迁移 PSD 表达/控制 UI/通道名称映射；HS 自主建立 blendshape 或 bone/PSD、眼口联动、表情数据并完成美术验收。",
+      "runtime_evidence": "未验证真实表情。"
+    },
+    {
+      "module_id": 9,
+      "module": "眼球及口腔适配",
+      "source": [
+        {
+          "path": "src/head/ocular.js",
+          "anchor": "21 ocularFit"
+        },
+        {
+          "path": "src/head/precision.js",
+          "anchor": "128 lidClosure"
+        },
+        {
+          "path": "src/portrait/lid-surface.js",
+          "anchor": "21 lidSurface"
+        },
+        {
+          "path": "src/portrait/eyes.js",
+          "anchor": "67 eyes"
+        },
+        {
+          "path": "src/head/jaw.js",
+          "anchor": "20 jawFit"
+        },
+        {
+          "path": "src/head/dentition.js",
+          "anchor": "454 buildDentition"
+        },
+        {
+          "path": "src/head/occlusion.js",
+          "anchor": "109 fitContacts;172 slidingContact"
+        },
+        {
+          "path": "src/head/dental-frame.js",
+          "anchor": "17 dentalFrames;37 jawMatrix;46 posedJaws"
+        }
+      ],
+      "algorithm": "独立眼球中心和拟合局部 lid field，眼睑曲线；程序化牙冠牙龈、口腔、咬合接触，牙列与下颌滑动。",
+      "data_contract": "HEAD/LEFT/RIGHT/LIDS 原始区间，mm 校准坐标（基准 y=1600），jaw 固定 IDs 698/697/787；牙列控制/坐标框架。",
+      "dependencies": "three; native face db; tooth geometry builders",
+      "topology_coupling": "眼/颌驱动高；独立程序化牙列几何、曲线和咬合求解适配性较高。",
+      "maturity": "已实现代码，真正眼睑闭合与口腔无穿模待测试",
+      "migration": "保留用户新头眼型和现有口腔素材；移植接触检测、牙列参数结构和眼睑曲线时重建 socket/lid anchors、pivot、radii；不可直接采纳 Epic 校准常数。",
+      "runtime_evidence": "dentition 15/15 单元测试通过，包括独立牙列、牙龈、滑动颌、舌头、导出/颜色 compatibility；未验证真实 HS 眼口同台。"
+    },
+    {
+      "module_id": 10,
+      "module": "骨骼生成",
+      "source": [
+        {
+          "path": "src/rig/local.js",
+          "anchor": "21 buildRig"
+        },
+        {
+          "path": "src/rig/combined.js",
+          "anchor": "55 joinRig"
+        },
+        {
+          "path": "src/rig/game.js",
+          "anchor": "35 profiles;71 reduceGameRig"
+        },
+        {
+          "path": "src/character/bind.js",
+          "anchor": "3 composeFaceBind;37 checkRig"
+        }
+      ],
+      "algorithm": "从 native body/face bind 组装、分享关节、导出简化 game rig；并非任意人网格的自动骨骼生成。",
+      "data_contract": "342 body joints + 870 face joints，27 shared =1185 unique；FACIAL_ prefix、native topology head count。",
+      "dependencies": "three; Epic bind/joint data",
+      "topology_coupling": "极高：combined 结构写死；game profile reducer 只要求符合预设命名/层级的已建 skeleton。",
+      "maturity": "原生 rig 组装成熟度待资产验证；synthetic game rig reduction tested",
+      "migration": "HS 必须独立建骨架与关节定位。可移植 Mixamo/Godot/UE5 降阶及导出映射，添加 HS 自己的命名适配。",
+      "runtime_evidence": "tests/rig/game.test.mjs passed，非自动绑定 HS。"
+    },
+    {
+      "module_id": 11,
+      "module": "蒙皮权重",
+      "source": [
+        {
+          "path": "src/posing/skin.js",
+          "anchor": "8 loadPoseSkin;31 skinForShape"
+        },
+        {
+          "path": "src/rig/reduce.js",
+          "anchor": "12 bestFour;60 reduceWeights"
+        },
+        {
+          "path": "src/character/student.js",
+          "anchor": "bind low-rank layers"
+        },
+        {
+          "path": "src/posing/index.js",
+          "anchor": "11 createPoser"
+        }
+      ],
+      "algorithm": "形体相关 pose-skin 权重预测，限制 top12 并归一化；CSR LBS；四权重降阶以 simplex/Gram 最小误差优化。",
+      "data_contract": "固定 54,412 vertices /342 joints/243038 entries/16 coeffs；globals15；pose training samples。",
+      "dependencies": "typed arrays; skinning assets",
+      "topology_coupling": "预测及权重全依赖原生 vertex order、bone order；最小误差降阶可一般化。",
+      "maturity": "已实现；合成模型测试",
+      "migration": "自主蒙皮 + deformation testing；移植稀疏权重格式、权重降阶、runtime LBS；重训/重建 shape-dependent weights。",
+      "runtime_evidence": "student and rig reduction unit tests passed；未生成 HS 蒙皮。"
+    },
+    {
+      "module_id": 12,
+      "module": "姿态编辑与迁移",
+      "source": [
+        {
+          "path": "src/posing/index.js",
+          "anchor": "11 createPoser"
+        },
+        {
+          "path": "src/posing/ik.js",
+          "anchor": "352 poseDrag"
+        },
+        {
+          "path": "src/motion/retarget.js",
+          "anchor": "120 prepareRetargetPass;221 createRetargeter"
+        },
+        {
+          "path": "src/motion/retarget-pbik.js",
+          "anchor": "34 createFBIK"
+        },
+        {
+          "path": "src/motion/external.js",
+          "anchor": "13 readMotion"
+        }
+      ],
+      "algorithm": "FK/LBS、IK 拖拽、全身 IK、外部 motion retarget、pose correction；joint frame 更新。",
+      "data_contract": "named joints, hierarchy/parents/rest transforms, skin matrices, pose corrections, motion tracks。",
+      "dependencies": "three; fixed pose names and rig presets",
+      "topology_coupling": "中高，通用 FK/IK 迁移可行；依赖 native 命名、比例、权重、correctives。",
+      "maturity": "编辑实现、合成姿势测试；非完整 HS 自主骨架验证",
+      "migration": "待 HS 自主 rig 合格后，适配名字/关节局部轴并迁移 IK/retarget；姿态修正资产独立制作。",
+      "runtime_evidence": "contact-pose tests passed；未测试实际 HS skeleton。"
+    },
+    {
+      "module_id": 13,
+      "module": "接触检测",
+      "source": [
+        {
+          "path": "src/posing/support-lock.js",
+          "anchor": "10 bindSupport;26 supportError;52 solveSupports"
+        },
+        {
+          "path": "src/posing/contact-pose.js",
+          "anchor": "19 copyPosture;81 capturePosture;90 contactDelta;99 fitPosture"
+        },
+        {
+          "path": "src/dynamics/contact.js",
+          "anchor": "8 segments;23 segmentFrame;29 nearestSegment;43 handContact"
+        },
+        {
+          "path": "src/dynamics/pressure.js",
+          "anchor": "144 createPressure"
+        },
+        {
+          "path": "src/dynamics/engine.js",
+          "anchor": "33 createDynamics"
+        }
+      ],
+      "algorithm": "脚支撑点锁定、残差求优和膝段球面修正；姿态接触点映射；躯干 segment 接触和局部 pressure。",
+      "data_contract": "skin joint labels, segment frames, nearest surface/support points, topology adjacency, patch zones。",
+      "dependencies": "three; geometry/mesh BVH related utilities",
+      "topology_coupling": "中：接触几何可移植；named segments/skin/region maps/Y-up axis 和初始阈值需要适配。",
+      "maturity": "合成测试通过，未知复杂接触稳定性",
+      "migration": "可提前抽象接触与姿态传递接口；重新指定 HS 支撑区/关节和宽容度；完整 collision 不能由局部测试代替。",
+      "runtime_evidence": "contact-pose and probe-volume tests passed。"
+    },
+    {
+      "module_id": 14,
+      "module": "肌肉及解剖结构",
+      "source": [
+        {
+          "path": "src/character/anatomy.js",
+          "anchor": "3 activationMasks;24 twistJoints"
+        },
+        {
+          "path": "src/head/anatomy.js",
+          "anchor": "143 createAnatomy"
+        },
+        {
+          "path": "src/head/brow-muscles.js",
+          "anchor": "27 browMechanics"
+        },
+        {
+          "path": "src/head/tissue/cage.js",
+          "anchor": "22 register;189 buildCage"
+        },
+        {
+          "path": "src/head/tissue/elastic.js",
+          "anchor": "13 potential;90 equilibrium"
+        },
+        {
+          "path": "src/head/tissue/index.js",
+          "anchor": "138 createTissue"
+        },
+        {
+          "path": "src/head/tissue/skull.js",
+          "anchor": "228 registerSkull"
+        }
+      ],
+      "algorithm": "语义激活 mask、twist 联动；眉区组织层、局部肌肉驱动与皮肤映射；四面体弹性/体积约束准静态 L-BFGS+Armijo，检查折叠。",
+      "data_contract": "native face/head geometry, masks/anchors; brow-only cage; optional registered anatomy atlas。",
+      "dependencies": "three; native head; optional atlas separate license",
+      "topology_coupling": "高：解剖语义/局部组织绑定依赖脸和身体；弹性能量和数值求解可独立。",
+      "maturity": "实验性局部组织工具，不是全身解剖、肌肉骨骼或医学模拟",
+      "migration": "只参考组织层数据设计及弹性 solver；HS 自主组织权重、物理代理与解剖约束不被替换；atlas 授权需单独审核。",
+      "runtime_evidence": "未验证人体肌肉或眉组织数值精度。"
+    },
+    {
+      "module_id": 15,
+      "module": "软组织形变",
+      "source": [
+        {
+          "path": "src/epic/soft-body.js",
+          "anchor": "17 makeCage;35 bindPatch;56 solver;124 pair;171 settleCages;184 cageMotion;231 softBodyMotion"
+        },
+        {
+          "path": "src/epic/tissue.js",
+          "anchor": "22 tissue"
+        },
+        {
+          "path": "src/epic/breast-physics.js",
+          "anchor": "26 settleBreasts;30 breastMotion"
+        },
+        {
+          "path": "src/dynamics/probe-volume.js",
+          "anchor": "8 createProbeBalance"
+        },
+        {
+          "path": "src/dynamics/engine.js",
+          "anchor": "33 createDynamics"
+        }
+      ],
+      "algorithm": "27点三层代理 cage，48四面体；stable Neo-Hookean XPBD 两约束2×2耦合、局部体积保持、重力与相对躯干阻尼、附着、双侧接触；高分辨率表面由 Gaussian 权重映射位移；局部压力体积平衡。",
+      "data_contract": "rest positions/tets/fixed nodes, material (mu/damping/support/gravity), patch point ids/local coordinates/contact frame; metres seconds kg Pa。",
+      "dependencies": "three; body-local frames; generic tet kernel",
+      "topology_coupling": "核心 XPBD tissue 可移植，胸臀代理生成及附件依赖 native torso param; proxy 建模和皮肤映射需重做。",
+      "maturity": "较有价值的实际动态原型，非全身或临床认证；不把密度/材料值作为医学真实参数",
+      "migration": "优先迁移独立 tissue() + volume + proxy mapping 进入 HS 未来独立 Soft Tissue System sandbox；当前仅保留接口，不改静态身体。",
+      "runtime_evidence": "probe-volume synthetic passed；独立单四面体 tissue() 30 步压缩体积比0.6→1.0、minJ=1.0；真实胸臀 cage/HS 未测试。"
+    },
+    {
+      "module": "Hair",
+      "source": [
+        "src/hair-studio/author.js:20,58,81,117",
+        "src/hair-studio/curves.js:8,26,166,472,528",
+        "src/hair-studio/fit-shape.js:19",
+        "src/hair-studio/shape-stroke.js:84",
+        "src/hair-studio/scalp-field.js:3,9,11,71",
+        "src/hair-studio/dynamics.js:9",
+        "src/portrait/attachment.js:6",
+        "src/portrait/surface.js:27",
+        "src/portrait/scalp.js:8",
+        "src/hair-studio/import.js:8",
+        "src/hair-studio/alembicExport.ts",
+        "src/hair-studio/locks/game.js",
+        "src/hair-studio/game-glb.js",
+        "services/safe-hair-assets.mjs:18",
+        "services/hair-studio.mjs:34"
+      ],
+      "algorithm": "Deterministic author recipe, Catmull-Rom root-to-tip guide curves, transported frames, root-pinned edits and follower generation, radial projection, polar scalp collision raster, distance/Verlet XPBD preview, game hair and Alembic exporters.",
+      "dependencies": "Three.js, mesh BVH; optional native SAFE-Hair, network Gemini/Vertex/Tripo (not required for procedural authoring).",
+      "maturity": "Working native procedural/interactive algorithms and lightweight motion; neural pipeline not validated and noncommercial SAFE-Hair excluded.",
+      "topology_coupling": "High integration coupling: 24,049-vertex head cap, y1.47/1.486 cut, scalpOrigin=[0,1.61,.01], ear heuristic, fallback ID16642; scalp head ellipsoid & follower references IDs9958,15954,2949,2970. Core curves and grooming independent.",
+      "runtime_evidence": "Upstream hair suites passed. Test7 partial actual HS head 19,740 vertices/38,882 triangles, 480/480 roots projected, max root distance 0.000118mm, 20k followers, fit root drift 0, 120 steps finite, input hash unchanged. See tools_test/HS_Hair_Native_POC.json. No full native UI/GPU/animation validation.",
+      "module_id": 16,
+      "migration": "Reuse code under MIT/third-party notices (GroomLab and AnyHair Apache2); build scalp/ear/neck semantic adapter, generalized dynamic attachment, original legal recipe and provenance policy. researchHair defaults to research-only even custom strand-only; cannot bypass actual restricted licenses.",
+      "data_contract": "Recipe JSON v1 mm offsets, 24 points/guide (stride 72), 480 guides and 20k followers; HAI1-HAI5 binaries; triangle+barycentric attachments; lock IDs, pins, tint, ownership."
+    },
+    {
+      "module": "Pattern drafting",
+      "source": [
+        "src/clothing/pattern.js:19,46,53,64,77,110,158,222,261,324,338,356",
+        "src/clothing/pattern-mesh.js:19,64,209",
+        "src/clothing/pattern-fit.js:9,60,92,195,230",
+        "src/clothing/draft.js",
+        "src/clothing/draft-render.js",
+        "src/clothing/draft-tools.js",
+        "src/clothing/workspace.js",
+        "src/automation/pattern.js:16,62,166"
+      ],
+      "algorithm": "2D patterns with quadratic outlines, shared span samples, ear-clip + interior constrained triangulation, fit to horizontal body section/waist; anchors are nearest triangle barycentric with local axes.",
+      "dependencies": "Three.js ShapeUtils, bodyColliders; static import chain reaches private MetaHuman tables in some workflows.",
+      "maturity": "Native editor and mesh construction implemented; some upstream tests hit private assets before executing.",
+      "topology_coupling": "Draft low; fitting medium/high: frame.samples[4], values[4] waist in cm, stature, anatomical arms masks, fixed Y and X cutoffs, neck_01, Y-up +Z-front.",
+      "runtime_evidence": "pattern-safety passed; pattern-spacing/gathers/tacks test import blocked (ENOENT private Epic tables). No claim full production garment fit. Independent Test8 on actual HS body 43,642 vertices, 86,988 triangles: native skirt 736 v/1332 t, shirt 547 v/959 t, finite valid indices, 0 sampled penetration within75mm, ~4mm min sampled gap, max anchor translation residual 0.000042mm, unchanged source hash. See tools_test/HS_Pattern_Native_POC.json; no full collision/bake/UI.",
+      "module_id": 17,
+      "migration": "Reuse pattern geometry independently; adapter supplies real section/measurement, semantic masks and anchor basis without replacing HS mesh.",
+      "data_contract": "Pattern JSON: mm units Y-down; panels, seam spans, spacing, ease, pins, tacks, gathers; mesh rest2d/UV/xyz/index/groups/panel IDs; 64k vertex cap."
+    },
+    {
+      "module": "Sewing",
+      "source": [
+        "src/clothing/pattern-weld.js:3,22",
+        "src/clothing/pattern-gathers.js",
+        "src/clothing/pattern-pleats.js",
+        "src/clothing/pattern-tacks.js",
+        "src/clothing/sewing.js:8",
+        "src/clothing/sewing-protocol.js"
+      ],
+      "algorithm": "Deduplicated sampled seam pairs, shared arc-length correspondence, union-find simulation weld for live seam, UV seam vertices retained for render; pleat/gather/tack data.",
+      "dependencies": "Core union-find independent; higher-level pattern import chains reach private data.",
+      "maturity": "Core verified; complex sewing workflows implemented but not verified on HS.",
+      "topology_coupling": "Low: garment panel index dependency, not body vertex order; fitting and contact via separate body adapter.",
+      "runtime_evidence": "Synthetic panel-seams passed: joined edge settles once, preserves both UVs. Pattern complex tests blocked at import. Test8 native weld on actual HS body: skirt 36 seam pairs/700 welded particles, shirt 32/515; source unchanged. This is topology construction, not sewn dynamic settle.",
+      "module_id": 18,
+      "migration": "Reuse seam protocol and pure weld; decouple static private imports, validate complex gathered cloth.",
+      "data_contract": "seams endpoints/param ranges + strength, welded particle IDs/groups, rest UVs & planar positions, seam pairs, tack endpoints."
+    },
+    {
+      "module": "Cloth dynamics",
+      "source": [
+        "src/clothing/cloth-contact.js:6,235,240",
+        "src/clothing/cloth-sheet.js:8",
+        "src/clothing/suspended-sheet.js",
+        "src/clothing/shawl-solve.js",
+        "src/clothing/cloth-bending.js",
+        "src/clothing/garment-response.js",
+        "src/clothing/pose-pattern.js",
+        "src/clothing/nedo.js:34,117,137",
+        "src/clothing/cloth-host.js",
+        "src/clothing/bake-request.js",
+        "services/cloth-bake.mjs:14,56,78",
+        "scripts/cloth-bake/garment.py",
+        "scripts/cloth-bake/garment_portable.py",
+        "scripts/cloth-bake/garment_cuda.py",
+        "scripts/cloth-bake/solve.py",
+        "scripts/cloth-bake/setup.sh"
+      ],
+      "algorithm": "Refittable triangle BVH closest points; lightweight sheet gravity/contact preview; native solver request builds welded render-map, rigid pins, contact mesh, fabric/material settings; NeDO/Warp backend.",
+      "dependencies": "Three/BVH, Companion local Python; native platform-specific Metal/CUDA/CPU, optional Blender/NeDO, Warp, PyTorch.",
+      "maturity": "Lightweight synthetic solver verified; full native bake and solver NOT tested, platform/installation/licenses conditional.",
+      "topology_coupling": "Low collider API if coordinate/triangle buffers correct; moderate fit and crop-Y assumptions; native simulation uses garment indices/weld not proprietary avatar vertex IDs.",
+      "runtime_evidence": "cloth-sheet synthetic gravity/release/grip/dynamic collider tests passed. Full native solver unverified.",
+      "module_id": 19,
+      "migration": "Reuse BVH, preview & request schema; implement HS collision proxy and independent native dependency/license checks before production.",
+      "data_contract": "body.triangles/frame.positions; base64 Float32 buffers; UV/rest2d/indices, pin targets, material stiffness/bend/weight/damping, folds/tacks."
+    },
+    {
+      "module": "Skin and material",
+      "source": [
+        "src/skin/material.js:12",
+        "src/skin/creator.js",
+        "src/skin/face-map.js",
+        "src/skin/texture-layers.js",
+        "src/skin/body-detail.js:47",
+        "src/skin/relief-tile.js",
+        "src/skin/micro.js",
+        "src/skin/diffusion.js",
+        "src/skin/spectrum.js",
+        "src/studio/material-layout.js",
+        "src/studio/bake.js:5",
+        "src/studio/material-export.js:35"
+      ],
+      "algorithm": "Skin scattering LUT and regional uniforms, procedural pores/detail, screen-space diffusion, material maps packaging and GPU UV bake/dilate.",
+      "dependencies": "Three/WebGL, private per-vertex optics files; optional source textures, scoped third-party shader/license notices.",
+      "maturity": "Material and packing code present; synthetic tests only, no HS GPU quality validation.",
+      "topology_coupling": "High: fixed epic/momentum optics, fixed regional feature coordinates Y1.6, Epic two UDIM tiles, MetaHuman LOD0–7 slots and eyeEdge/eyeshell/teeth/lash naming; procedural fallbacks partly generic.",
+      "runtime_evidence": "material-layout & screen-diffusion mocked state restoration passed; NOT actual GPU skin rendering.",
+      "module_id": 20,
+      "migration": "Retain HS P2.3M material; only port audited procedural/shader primitives, regenerate HS maps/regions/UV and semantic slots. Never reuse restricted Epic textures.",
+      "data_contract": "Engine-specific optics .skin exactly n*2 bytes; fixed semantic features, regional map raster, UDIM tile UVs, texture maps & named slots."
+    },
+    {
+      "module": "GLB and OBJ",
+      "source": [
+        "src/app/export.js:30",
+        "src/studio/rig-export.js:16,55,194,254",
+        "src/clothing/export.js",
+        "src/rig/sparse.js",
+        "src/studio/bake.js"
+      ],
+      "algorithm": "Posed skeleton export and 4-weight skinning, Three GLTFExporter/OBJExporter, compact/reduce/join rig, meshoptimizer, surface bind from nearest triangles, texture bake and optional animation shapes.",
+      "dependencies": "Three.js exporter, optional meshoptimizer; studio.figure body/model/skin structures and Epic/Momentum rig helpers.",
+      "maturity": "Basic exporter primitives established; complete integrated HS rig/export not verified here.",
+      "topology_coupling": "High wrapper coupling to stage.figure, source topology indices and Epic named ARKit pose assets; pure Three exports generic.",
+      "runtime_evidence": "Hair game GLB and Alembic synthetic passed; clothing/export upstream test blocked at private Epic import. Test9 separate POC needed.",
+      "module_id": 21,
+      "migration": "Reuse generic IO & compaction only; design HS canonical/head/body/material/rig adapter; no forced MetaHuman ARKit transfer.",
+      "data_contract": "Geometry/index/4 joint weights and baseIndex, bone names/parents/transforms, material slot layout, GLB/OBJ, head/eye/teeth bindings and ARKit/pose metadata."
+    },
+    {
+      "module": "Editor UI",
+      "source": [
+        "src/main.js",
+        "src/start.js",
+        "src/app/editor.js:805",
+        "src/app/shell.js:24,40",
+        "src/app/frame.js",
+        "src/app/ui.js:4,80,232",
+        "src/app/models.js:17,33",
+        "src/app/runtime.js:28,37,65,81",
+        "src/app/storage.js",
+        "src/studio/stage.js",
+        "src/studio/figure.js",
+        "src/studio/preview-pipelines.js"
+      ],
+      "algorithm": "Browser editor with DOM/CSS shell, React wizard views, figure/stage renderer, project persistence, runtime evaluation and mode-related panels.",
+      "dependencies": "Vite/Three/React, local project/cache .humanoit, private asset inventory and engine implementations.",
+      "maturity": "Substantial actual frontend code; no full legal HS editor running in child.",
+      "topology_coupling": "High engine/state coupling: getEngine resolves only epic/momentum, 130 momentum pose deltas, hardcoded Epic names; UI shell/widgets lower coupling.",
+      "runtime_evidence": "Source inspected; full UI unverified by this test. See root runtime evidence.",
+      "module_id": 22,
+      "migration": "Hybrid C recommended: select reusable shell/widget concepts and isolate HS engine adapter; B not drop-in asset substitution.",
+      "data_contract": "Project state schema v3, Epic default and Momentum backend only, named parameters/poses, stage.figure model & asset caches."
+    },
+    {
+      "module": "MCP and AI",
+      "source": [
+        "mcp/server.mjs",
+        "mcp/bridge.mjs:14",
+        "mcp/paired-editor.mjs",
+        "mcp/discovery.mjs",
+        "src/automation/protocol.js:18,32,57,74,87",
+        "src/automation/editor.js:35",
+        "src/automation/session.js:10",
+        "src/automation/tool-catalog.js",
+        "services/hair-studio.mjs:34",
+        "services/wizard.mjs",
+        "services/lips.mjs",
+        "src/app/api-keys.js",
+        "src/wizard/controller.js",
+        "src/wizard/Setup.jsx:30"
+      ],
+      "algorithm": "MCP stdio/WS bridge to paired browser, HMAC nonce authentication, strict schemas, permission gates, command catalog and progress, AI-assisted design/external generation.",
+      "dependencies": "Node/MCP SDK/WS/Zod; optional Gemini/Vertex/Tripo/API keys and SAFE-Hair noncommercial assets.",
+      "maturity": "Loopback MCP protocol tested; external AI generation and full paired UI not tested.",
+      "topology_coupling": "Low bridge/auth coupling; high command schema, engine/project state and asset IDs; external AI not required.",
+      "runtime_evidence": "MCP bridge/auth/grant/schema/discovery/progress tests passed; actual HS UI integration untested.",
+      "module_id": 23,
+      "migration": "Reuse local permission protocol & command model, replace engine/parameter schema with HS, no unsolicited external uploads. Paid APIs excluded from free core production.",
+      "data_contract": "Loopback /humanoit/v1, Zod schemas, HMAC-SHA256, max64KiB input /24MiB output, inspect/control/files/capture separate; state enum epic/momentum; consent and key storage."
+    }
+  ]
+}

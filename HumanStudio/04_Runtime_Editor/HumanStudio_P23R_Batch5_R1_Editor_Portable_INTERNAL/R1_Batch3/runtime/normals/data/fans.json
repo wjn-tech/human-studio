@@ -1,0 +1,47 @@
+{
+  "format": "humanstudio.normal-fans",
+  "version": "1.0.0",
+  "vertexCount": 43642,
+  "faceCount": 54627,
+  "cornerCount": 196242,
+  "edgeCount": 98268,
+  "sourceHasCustomNormals": true,
+  "sharpEdges": 134,
+  "flatFaces": 0,
+  "fanCount": 43772,
+  "topologySignature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+  "sourceBlendSHA256": "b6475e6e9c3dd2531db89719b1cf2d93e4942a862412f85cb4f00eb4a3409083",
+  "files": {
+    "fanCorners": {
+      "path": "fanCorners.u32",
+      "bytes": 784968,
+      "sha256": "f376c5864961a9beed1789cd9b5cb67221ce0c9e7161d6789949b20fc1ae9c4b",
+      "count": 196242
+    },
+    "fanOffsets": {
+      "path": "fanOffsets.u32",
+      "bytes": 175092,
+      "sha256": "acae9a51ae59826bd71fa98de1150f976dad8e477cbb25cbddbdf72bf9a5439f",
+      "count": 43773
+    },
+    "sharpEdge": {
+      "path": "sharpEdge.u8",
+      "bytes": 98268,
+      "sha256": "eabcf954ea732923b4a00d05231e5a0117816261716e619943ccd770de060a1d",
+      "count": 98268
+    },
+    "cornerEdges": {
+      "path": "cornerEdges.u32",
+      "bytes": 784968,
+      "sha256": "d4f5cbcdd5b8d0065ed1b59ca8b7340bc368bd71230ccb080c0bef01b98241dd",
+      "count": 196242
+    },
+    "faceSmooth": {
+      "path": "faceSmooth.u8",
+      "bytes": 54627,
+      "sha256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+      "count": 54627
+    }
+  },
+  "method": "Oriented smooth-fan partition from Blender source sharp edges, flat faces, edge manifold and winding. Custom loop normal short2 inaccessible via public Python API; runtime reconstructs relative direction from exact provided corner normals and geometry."
+}

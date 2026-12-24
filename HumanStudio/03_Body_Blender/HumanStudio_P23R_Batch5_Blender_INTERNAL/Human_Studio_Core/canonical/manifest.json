@@ -1,0 +1,1744 @@
+{
+  "input_blend": "Female_Integrated_Canonical_v14_Long_Arc_bold_INTERNAL.blend",
+  "input_sha256": "3bf77a29cd6636ec3d8a68511d8c7f9826a8d53e390bf1b5c7db398e35245bdf",
+  "body_name": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+  "head_name": "Head Canonical V2 | candidate | source-first",
+  "head_objects": [
+    "Head Canonical V2 | candidate | source-first",
+    "Eye_R upper | source lash relief (review)",
+    "Eye_R lower | source lash relief (review)",
+    "Eye_L upper | source lash relief (review)",
+    "Eye_L lower | source lash relief (review)",
+    "Brow_R | source eyebrow relief (not canonical skin)",
+    "Brow_L | source eyebrow relief (not canonical skin)",
+    "HS_V2_Eye_L | independent globe",
+    "HS_V2_LidInner_L | contact lining",
+    "HS_V2_Eye_R | independent globe",
+    "HS_V2_LidInner_R | contact lining",
+    "V2 | Upper dental arch | fixed",
+    "V2 | Lower dental arch | hinge",
+    "V2 | Tongue | hinge",
+    "V2 | inner lips and oral vestibule",
+    "V2 | Gingiva upper",
+    "V2 | Gingiva lower",
+    "V2 | jaw reference (not bound)",
+    "HS_V2_Neck | collar bridge",
+    "V2 | Nasal vestibule L",
+    "V2 | Nasal vestibule R"
+  ],
+  "count": 43642,
+  "face_count": 54627,
+  "triangle_count": 86988,
+  "xyz_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+  "flat_sha256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+  "counts_sha256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+  "uv_sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+  "neck_recheck_initial_m": 0.0,
+  "metres": true,
+  "legacy_head_archive": "Female_Parametric_Master_P23M.blend (original archived input)",
+  "v2_binding_status": "P23R Batch3 local finished seam candidate; static integration; head material pending",
+  "scene_assets_P23M_archive": {
+    "Body Art Master | R9 final axilla": {
+      "vertex_count": 218576,
+      "vertices_sha256": "6a0d31a765d6496bfe23f24a113405167f7df163185feee41cc07c4d5a02a01f",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "P1.8 head | frozen, no scaling": {
+      "vertex_count": 25453,
+      "vertices_sha256": "f0207069294cfa2cbb262b6b0b27e365e7b2b9f106e96f1bf0743428ccd8baa6",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "L | single-surface procedural globe": {
+      "vertex_count": 6146,
+      "vertices_sha256": "88c2f8742bbe763c815b45a46a9271d99a99d8d7d057a4ae326ebb0d6cd99b88",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "R | single-surface procedural globe": {
+      "vertex_count": 6146,
+      "vertices_sha256": "7ecffdaf7408464f2dfce10a7d15a367fc6529452870c0950d788b6a6a262b01",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Continuous oral lining": {
+      "vertex_count": 768,
+      "vertices_sha256": "385633415854dc3d0ce4ea4f1e809540c3a0a1a72fec234c93560a5ff66445e9",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Upper dental arch | fixed": {
+      "vertex_count": 1440,
+      "vertices_sha256": "a74461758ee477c6707a92c3084e27c0ae1cca6f9a7ef9de41f3465bfec98762",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Lower dental arch | hinge": {
+      "vertex_count": 1440,
+      "vertices_sha256": "531023c684b44dce6ec656fe143e2d386f60032c4fca3740e3ca659b86d9cff6",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Tongue | hinge": {
+      "vertex_count": 912,
+      "vertices_sha256": "90ef40aff57b70eeb193c85d9216a2bdd7f9efaaaf9d0fcad4cd396a5fa09209",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Body Canonical | P2.1 v14 Long Arc Toe Ends": {
+      "vertex_count": 43642,
+      "vertices_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Training suit | static source cutout, not a fit system": {
+      "vertex_count": 57892,
+      "vertices_sha256": "19325422e6997dbc74d976544823f180f5ba4e612823aa9c7cec4895e0202967",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Controlled loop study | Elbow_L": {
+      "vertex_count": 480,
+      "vertices_sha256": "0e2f33300c0f91d6942a7ab54aa49becdaa21f6a86dd9214cf54f87fa4103e05",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Controlled loop study | Elbow_R": {
+      "vertex_count": 480,
+      "vertices_sha256": "bc6f2c217b462badeca91381c30d1515c5dfc27a5af6b2612da00990baa4dfb9",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Controlled loop study | Knee_L": {
+      "vertex_count": 480,
+      "vertices_sha256": "00cbf69309057dceadabb7ab55acdf949f01ebc34a0f292dfe443aca5a32f854",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "Controlled loop study | Knee_R": {
+      "vertex_count": 480,
+      "vertices_sha256": "c605eb3ad99f4af9afcec9fa0013a4f14c1845acb18f674688117301734532a2",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_L_01": {
+      "vertex_count": 866,
+      "vertices_sha256": "1d1f021664454e44013db616b12f0ae9b2433179a26fb28ca261c10e413376af",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_L_02": {
+      "vertex_count": 866,
+      "vertices_sha256": "074cabbbc94d29e0e832e4d74481693e2f317ab21b89e0c6d929bc8efedd040e",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_L_03": {
+      "vertex_count": 866,
+      "vertices_sha256": "21dc9b88d98de3adc62da42a222da02556e9d3786707418197a579fe83444002",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_L_04": {
+      "vertex_count": 866,
+      "vertices_sha256": "3d8682d3c8eb48f8bc0f836060b0a6450282f5e9f6d4f12bac91a70bd450167a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_L_05": {
+      "vertex_count": 866,
+      "vertices_sha256": "411b1ed3ad5b4f349aca657a45d70052e70aaf33a00245d7ac76c1bf230e2dd4",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_R_01": {
+      "vertex_count": 866,
+      "vertices_sha256": "bfd47b9ffd9fecdde7cb05f26904393e0b5da187985b7e70923f32c46f7b5a59",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_R_02": {
+      "vertex_count": 866,
+      "vertices_sha256": "632700930eb37ec57ef010626b56310f032ca8e2bc60d56eff30cada6878e73a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_R_03": {
+      "vertex_count": 866,
+      "vertices_sha256": "d859b66a562e75462b715a2b3bf560ecd48da15e630fa386779f7c4b875d6788",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_R_04": {
+      "vertex_count": 866,
+      "vertices_sha256": "2f1f381f8f7d619ebfbde9b32f50380df7ff909a58ec9aee0e461afcb916a101",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "NailPlate_R_05": {
+      "vertex_count": 866,
+      "vertices_sha256": "5cfc1ee6bb4f01929af9892624b0863ee0a757bf85870a5a8873721bb1eda4ee",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_L_01": {
+      "vertex_count": 866,
+      "vertices_sha256": "a14e3a08937d0866357f8ae569abf1b0d9a13939055357be482d3e6a84828c40",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_L_02": {
+      "vertex_count": 866,
+      "vertices_sha256": "1500762ae12b2443cfa6e88b6574494731d79b50c6fed4fbc1e24636fe9b98b9",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_L_03": {
+      "vertex_count": 866,
+      "vertices_sha256": "6e38e3cdbab703c832ec27caa1002c0498c3dcabd7582c16e9cfd5a7ff02cecc",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_L_04": {
+      "vertex_count": 866,
+      "vertices_sha256": "dad655fa31b7da341b3dc8f45a64cd2dba86b12e051df80c75774435b7f8ed3a",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_L_05": {
+      "vertex_count": 866,
+      "vertices_sha256": "3a374a2b3668d64ff0dcd3c4d94b21ecde8c441f8c5f91ce45abc8eb44f10290",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_R_01": {
+      "vertex_count": 866,
+      "vertices_sha256": "4a1e689ade3f5dffb347c8489483e1b66b646232219f830a771f240a5acacc74",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_R_02": {
+      "vertex_count": 866,
+      "vertices_sha256": "b1088e1ffd25a82732365d4439c01e4a906c36d3094bfdffbfb8aba274f04512",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_R_03": {
+      "vertex_count": 866,
+      "vertices_sha256": "b103e670b6fe438913f5ddbcdb363bd41530d14dde03fd4fd412b00f5ada4373",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_R_04": {
+      "vertex_count": 866,
+      "vertices_sha256": "0426eb9d8e2770c93c5c51d462e8e5e3b539be79b00ebb5c70a336261664a0e9",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HandNailPlate_R_05": {
+      "vertex_count": 866,
+      "vertices_sha256": "1aa4a13eb0622f4debe211b34cd8d5adcf9bb2cb1897f86ec0b3ed070d2fee72",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    }
+  },
+  "scene_assets": {
+    "Body Canonical | P2.1 v14 Long Arc Toe Ends": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 43642,
+      "vertices_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438"
+    },
+    "Head Canonical V2 | candidate | source-first": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 19740,
+      "vertices_sha256": "0f5370953e30b3bccc3bfc5d346afa4f33ca6326a5468f399e2b995394055f64"
+    },
+    "Eye_R upper | source lash relief (review)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1935,
+      "vertices_sha256": "70ad3e9596d7bb52c00605c5fcdb9e0d9b52071ba466bfd071f76a2b34945648"
+    },
+    "Eye_R lower | source lash relief (review)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1107,
+      "vertices_sha256": "da141c8f7ba7fae4d608532c0e4b69e7486288a0d18696a30576ef98374113ed"
+    },
+    "Eye_L upper | source lash relief (review)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1845,
+      "vertices_sha256": "cb08ef73de1001b103875102b3c4ba88f3e855803d939ffb961909fa14b1d941"
+    },
+    "Eye_L lower | source lash relief (review)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1109,
+      "vertices_sha256": "2e6a6ee982026bf11f320a3691ea40b8097e2d9909dc135a998f258732ce604b"
+    },
+    "Brow_R | source eyebrow relief (not canonical skin)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 4208,
+      "vertices_sha256": "1109a03216e26e134e6a42a276d6d1bfb502397c1394d0d0847a04621d9462b9"
+    },
+    "Brow_L | source eyebrow relief (not canonical skin)": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 4218,
+      "vertices_sha256": "24e0d22cdc4336d250f3269213ba9ba18cbd02ce3acde8533aa565909ea480e1"
+    },
+    "HS_V2_Eye_L | independent globe": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.028866451233625412
+        ],
+        [
+          0.0,
+          0.9787585735321045,
+          -0.20501621067523956,
+          -0.056900784373283386
+        ],
+        [
+          0.0,
+          0.20501621067523956,
+          0.9787585735321045,
+          1.6002534627914429
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 6146,
+      "vertices_sha256": "c46ba1661b1fbe77344eb11360eb9cc2577710adeb48e2ebad8727c7f01b4dab"
+    },
+    "HS_V2_LidInner_L | contact lining": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 432,
+      "vertices_sha256": "1d7c5261caa9bf9cf750cfc678a83096771afc0133ba4c66c74693feaa25eb35"
+    },
+    "HS_V2_Eye_R | independent globe": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          -0.029253186658024788
+        ],
+        [
+          0.0,
+          0.978289783000946,
+          -0.20724166929721832,
+          -0.05690288916230202
+        ],
+        [
+          0.0,
+          0.20724166929721832,
+          0.978289783000946,
+          1.600272297859192
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 6146,
+      "vertices_sha256": "f6b002499172ad8dab410f88aad24ce9b8a3a02862faca037cecf7e3b1de1f20"
+    },
+    "HS_V2_LidInner_R | contact lining": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 432,
+      "vertices_sha256": "f99f2df5b939ca9964242d63cabe51e951b5a8f4626c46da305aa2afd2e60483"
+    },
+    "V2 | Upper dental arch | fixed": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1440,
+      "vertices_sha256": "a74461758ee477c6707a92c3084e27c0ae1cca6f9a7ef9de41f3465bfec98762"
+    },
+    "V2 | Lower dental arch | hinge": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1440,
+      "vertices_sha256": "531023c684b44dce6ec656fe143e2d386f60032c4fca3740e3ca659b86d9cff6"
+    },
+    "V2 | Tongue | hinge": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.004000000189989805
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.006000000052154064
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 912,
+      "vertices_sha256": "90ef40aff57b70eeb193c85d9216a2bdd7f9efaaaf9d0fcad4cd396a5fa09209"
+    },
+    "V2 | inner lips and oral vestibule": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 785,
+      "vertices_sha256": "f8332d38b46b5fe3d5086dd2b474ab1a0caaf7f13610bed113a2304348d5e7f2"
+    },
+    "V2 | Gingiva upper": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 492,
+      "vertices_sha256": "b1fb6322f50d8b30ea2e98fffb39cac7e44355c406165d231099251e381b84bd"
+    },
+    "V2 | Gingiva lower": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 492,
+      "vertices_sha256": "b2aa1dca0b7df782d81829b93320de49bcf1382e1aad1f12886f393a57642277"
+    },
+    "V2 | jaw reference (not bound)": {
+      "type": "EMPTY",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.01600000075995922
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          1.5520000457763672
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ]
+    },
+    "HS_V2_Neck | collar bridge": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 1304,
+      "vertices_sha256": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a"
+    },
+    "V2 | Nasal vestibule L": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 271,
+      "vertices_sha256": "c9ebd86b516735986497f57e31050363d58a07327af99493ff35fd6d420177dd"
+    },
+    "V2 | Nasal vestibule R": {
+      "type": "MESH",
+      "matrix": [
+        [
+          1.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          1.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          1.0,
+          0.0
+        ],
+        [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      ],
+      "vertex_count": 271,
+      "vertices_sha256": "bd2fd1dc21c7c4ad05bdf5f1ebc3f00d365ed52fd28e98e74e22bd1c58d4e9f9"
+    }
+  }
+}

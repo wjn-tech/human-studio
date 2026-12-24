@@ -1,0 +1,131 @@
+{
+  "status": "rendered",
+  "results": {
+    "modules": [
+      "src/character/morph.js:morph",
+      "src/math/mesh.js:normals,topology",
+      "src/studio/rig-light.js:makeLight",
+      "src/studio/wire.js:createWire"
+    ],
+    "loaded": {
+      "body": {
+        "vertices": 43642,
+        "triangles": 86988,
+        "topology_offsets": 43643,
+        "renderer": "WebKit WebGL"
+      },
+      "head": {
+        "vertices": 19740,
+        "triangles": 38882,
+        "topology_offsets": 19741,
+        "renderer": "WebKit WebGL"
+      }
+    },
+    "tests": [],
+    "nativeStage": {
+      "status": "blocked",
+      "error": "Error: Local character data unavailable",
+      "detail": "No proprietary package supplied. The independent rendering test uses upstream generic modules without the full character loader."
+    },
+    "network": "localhost-only by capture harness",
+    "headReviewComponents": {
+      "vertices": 16586,
+      "triangles": 27958,
+      "scope": "read-only exact V10 independent brow/lash relief and provisional caps; not included in canonical/export/rig test, only visual preview",
+      "exactSourceParts": [
+        {
+          "name": "Eye_R | PREVIEW CAP (not independent anatomy)",
+          "vertices": 865,
+          "triangles": 1620
+        },
+        {
+          "name": "Eye_L | PREVIEW CAP (not independent anatomy)",
+          "vertices": 865,
+          "triangles": 1620
+        },
+        {
+          "name": "Nostril_R | PREVIEW CAP (not independent anatomy)",
+          "vertices": 217,
+          "triangles": 378
+        },
+        {
+          "name": "Nostril_L | PREVIEW CAP (not independent anatomy)",
+          "vertices": 217,
+          "triangles": 378
+        },
+        {
+          "name": "Brow_R | source eyebrow relief (not canonical skin)",
+          "vertices": 4208,
+          "triangles": 7670
+        },
+        {
+          "name": "Brow_L | source eyebrow relief (not canonical skin)",
+          "vertices": 4218,
+          "triangles": 7684
+        },
+        {
+          "name": "Eye_R upper | source lash relief (review)",
+          "vertices": 1935,
+          "triangles": 2808
+        },
+        {
+          "name": "Eye_R lower | source lash relief (review)",
+          "vertices": 1107,
+          "triangles": 1554
+        },
+        {
+          "name": "Eye_L upper | source lash relief (review)",
+          "vertices": 1845,
+          "triangles": 2650
+        },
+        {
+          "name": "Eye_L lower | source lash relief (review)",
+          "vertices": 1109,
+          "triangles": 1596
+        }
+      ]
+    }
+  },
+  "done": true,
+  "canvas": [
+    [
+      545,
+      600
+    ],
+    [
+      545,
+      600
+    ]
+  ],
+  "samples": [
+    {
+      "param": "shoulder_width",
+      "value": 0.5,
+      "metrics": "{\n  \"loaded\": {\n    \"body\": {\n      \"vertices\": 43642,\n      \"triangles\": 86988,\n      \"topology_offsets\": 43643,\n      \"renderer\": \"WebKit WebGL\"\n    },\n    \"head\": {\n      \"vertices\": 19740,\n      \"triangles\": 38882,\n      \"topology_offsets\": 19741,\n      \"renderer\": \"WebKit WebGL\"\n    }\n  },\n  \"controls\": {\n    \"shoulder_width\": 0.5,\n    \"waist\": 0,\n    \"leg_length\": 0\n  },\n  \"max_displacement_mm\": 10,\n  \"nativeStage\": \"blocked\",\n  \"geometry\": \"canonical index retained\"\n}"
+    },
+    {
+      "param": "waist",
+      "value": -0.5,
+      "metrics": "{\n  \"loaded\": {\n    \"body\": {\n      \"vertices\": 43642,\n      \"triangles\": 86988,\n      \"topology_offsets\": 43643,\n      \"renderer\": \"WebKit WebGL\"\n    },\n    \"head\": {\n      \"vertices\": 19740,\n      \"triangles\": 38882,\n      \"topology_offsets\": 19741,\n      \"renderer\": \"WebKit WebGL\"\n    }\n  },\n  \"controls\": {\n    \"shoulder_width\": 0,\n    \"waist\": -0.5,\n    \"leg_length\": 0\n  },\n  \"max_displacement_mm\": 7.814,\n  \"nativeStage\": \"blocked\",\n  \"geometry\": \"canonical index retained\"\n}"
+    },
+    {
+      "param": "leg_length",
+      "value": 0.5,
+      "metrics": "{\n  \"loaded\": {\n    \"body\": {\n      \"vertices\": 43642,\n      \"triangles\": 86988,\n      \"topology_offsets\": 43643,\n      \"renderer\": \"WebKit WebGL\"\n    },\n    \"head\": {\n      \"vertices\": 19740,\n      \"triangles\": 38882,\n      \"topology_offsets\": 19741,\n      \"renderer\": \"WebKit WebGL\"\n    }\n  },\n  \"controls\": {\n    \"shoulder_width\": 0,\n    \"waist\": 0,\n    \"leg_length\": 0.5\n  },\n  \"max_displacement_mm\": 21,\n  \"nativeStage\": \"blocked\",\n  \"geometry\": \"canonical index retained\"\n}"
+    }
+  ],
+  "console": [
+    {
+      "type": "debug",
+      "text": "[vite] connecting..."
+    },
+    {
+      "type": "debug",
+      "text": "[vite] connected."
+    }
+  ],
+  "errors": [],
+  "blockedExternalRequests": [],
+  "requestFailures": [],
+  "httpErrors": []
+}

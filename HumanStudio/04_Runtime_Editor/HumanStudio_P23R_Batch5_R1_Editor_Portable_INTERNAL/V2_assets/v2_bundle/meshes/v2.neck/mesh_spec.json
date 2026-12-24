@@ -1,0 +1,157 @@
+{
+  "vertexCount": 1304,
+  "faceCount": 2144,
+  "cornerCount": 6432,
+  "signature": "1688d252edd4ac436d81bc54c3fa3ceab28730a9d511f342fa87597739a84064",
+  "triangleCount": 2144,
+  "objectName": "HS_V2_Neck | collar bridge",
+  "role": "neck-connector",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS_Skin_Head"
+  ],
+  "attributes": {
+    "HS_LipMask": {
+      "path": "meshes/v2.neck/attr_HS_LipMask.bin",
+      "count": 1304,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "c40ecdf2a9e08c7bfa129b1953a4adaf545816f6747f6c9110bd223c24724ea8"
+    },
+    "HS_V2_MacroNormalWeight": {
+      "path": "meshes/v2.neck/attr_HS_V2_MacroNormalWeight.bin",
+      "count": 1304,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "c40ecdf2a9e08c7bfa129b1953a4adaf545816f6747f6c9110bd223c24724ea8"
+    },
+    "HS_Skin_Masks": {
+      "path": "meshes/v2.neck/attr_HS_Skin_Masks.bin",
+      "count": 1304,
+      "width": 4,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_COLOR",
+      "sha256": "690aaf0a9860cc363ebf15998fc71228a2efd50d9451aa3a7d5b732a02894d02"
+    },
+    "HS_Skin_Optics": {
+      "path": "meshes/v2.neck/attr_HS_Skin_Optics.bin",
+      "count": 1304,
+      "width": 4,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_COLOR",
+      "sha256": "9639290c6fe91cac1f8fb9074fa3c10f2b66841b2745bc4328b662e2b1c4e9a6"
+    },
+    "HS_Skin_Rest": {
+      "path": "meshes/v2.neck/attr_HS_Skin_Rest.bin",
+      "count": 1304,
+      "width": 3,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT_VECTOR",
+      "sha256": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a"
+    }
+  },
+  "activeUV": "V2_Neck_Collar_UV",
+  "uvLayers": [
+    {
+      "name": "V2_Neck_Collar_UV",
+      "path": "meshes/v2.neck/uv.f32le",
+      "sha256": "be732895727b65a212daed1b0bff974d136d68a21de6056dbce8d1d64bf3e728",
+      "active": true,
+      "activeRender": true
+    }
+  ],
+  "hasCustomNormals": true,
+  "tangentAvailable": true,
+  "positionsSHA256": "e8592a5a46e0a0660a128190c85f1b02b97d25e8df7f0aa8fcb7c5b329d3cf5a",
+  "topologySignature": "1688d252edd4ac436d81bc54c3fa3ceab28730a9d511f342fa87597739a84064",
+  "activeUVSHA256": "be732895727b65a212daed1b0bff974d136d68a21de6056dbce8d1d64bf3e728",
+  "normalSHA256": "f0fbdb523083cedc89c731e700a3363846a362f2f74c7b6f69fa68ab799b845d",
+  "cornerNormalsSHA256": "5413cfc450320ea58d67cf4aa3ae1c9e28ae46c117589efcdb5f986f303f64d2",
+  "edgeCount": 3448,
+  "edgeFiles": {
+    "indices": "meshes/v2.neck/edgeIndices.u32le",
+    "seams": "meshes/v2.neck/edgeSeams.u8",
+    "sharp": "meshes/v2.neck/edgeSharp.u8"
+  },
+  "customProperties": {
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

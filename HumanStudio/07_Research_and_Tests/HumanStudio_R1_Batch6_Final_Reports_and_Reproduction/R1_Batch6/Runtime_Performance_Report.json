@@ -1,0 +1,263 @@
+{
+  "status": "PASS",
+  "scope": "Actual headless Chromium 158 SwiftShader loopback, same cloud machine and deterministic workload; measurements from separate runs under varying concurrent QA workloads, no hardware FPS/VRAM guarantees",
+  "baseline": {
+    "label": "baseline",
+    "status": "PASS",
+    "hardware": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logicalCpus": 9,
+      "memBytes": 10451402752,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v24.24.0"
+    },
+    "serverStartMs": 5740.200282999999,
+    "pageErrors": [],
+    "externalRequests": [],
+    "pageWallLoadMs": 16489.933707,
+    "appLoadMs": 16021.399999999907,
+    "browser": "158.0.8127.0",
+    "perf": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "startHeap": 553000000,
+      "webGL2": true,
+      "bodyStats": {
+        "canonicalVertices": 43642,
+        "polygons": 54627,
+        "polygonCorners": 196242,
+        "renderVertices": 196242,
+        "triangles": 86988,
+        "canonicalEdgeCount": 98268,
+        "normalMode": "authoritative-corner",
+        "canonicalExtent": [
+          [
+            -0.8250164985656738,
+            0.824880063533783
+          ],
+          [
+            6.340466643450782e-05,
+            1.4880000352859497
+          ],
+          [
+            -0.10708490759134293,
+            0.140138179063797
+          ]
+        ]
+      },
+      "nativeGeometry": {
+        "n": 36,
+        "medianMs": 16.5999999998603,
+        "p95Ms": 46.39999999990687,
+        "maxMs": 170.80000000004657
+      },
+      "nativeGeometryNormalsNailsMeasures": {
+        "n": 36,
+        "medianMs": 338.79999999981374,
+        "p95Ms": 568.3999999999069,
+        "maxMs": 975.1999999999534
+      },
+      "viewportAttributeUpdate": {
+        "n": 36,
+        "medianMs": 83.5,
+        "p95Ms": 148.89999999990687,
+        "maxMs": 177.5
+      },
+      "controllerEdit": {
+        "n": 12,
+        "medianMs": 89.60000000009313,
+        "p95Ms": 141.30000000004657,
+        "maxMs": 142
+      },
+      "controllerEditToExact": {
+        "n": 12,
+        "medianMs": 874,
+        "p95Ms": 1419.8000000000466,
+        "maxMs": 1438.1999999999534
+      },
+      "continuous60Inputs": {
+        "n": 60,
+        "medianMs": 70.69999999995343,
+        "p95Ms": 136.80000000004657,
+        "maxMs": 251,
+        "wallMs": 5596.100000000093,
+        "latestExact": true
+      },
+      "cache": {
+        "n": 100,
+        "medianMs": 0.6000000000931323,
+        "p95Ms": 1.5,
+        "maxMs": 6.199999999953434
+      },
+      "cacheStats": {
+        "hits": 100,
+        "misses": 1,
+        "size": 1
+      },
+      "neutralExact": true,
+      "forcedFrameSubmission": {
+        "n": 30,
+        "medianMs": 0.5,
+        "p95Ms": 0.6999999999534339,
+        "maxMs": 1,
+        "wallMs": 660.5,
+        "submittedFramesPerSecond": 45.42013626040878,
+        "scope": "software WebGL2 direct render calls, not hardware GPU/frame rate"
+      },
+      "bodyTextureLoadMs": 3040.1999999999534,
+      "skinMapCount": 22,
+      "skinTiles": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011
+      ],
+      "endHeap": 553000000,
+      "gpuVRAM": "not available in this headless SwiftShader environment",
+      "passed": true
+    }
+  },
+  "optimized": {
+    "label": "optimized",
+    "status": "PASS",
+    "hardware": {
+      "cpu": "AMD EPYC 7763 64-Core Processor",
+      "logicalCpus": 9,
+      "memBytes": 10451402752,
+      "platform": "linux",
+      "arch": "x64",
+      "node": "v24.24.0"
+    },
+    "serverStartMs": 5190.472676,
+    "pageErrors": [],
+    "externalRequests": [],
+    "pageWallLoadMs": 6879.342248999999,
+    "appLoadMs": 6314.699999999953,
+    "browser": "158.0.8127.0",
+    "perf": {
+      "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.8127.0 Safari/537.36",
+      "startHeap": 521000000,
+      "webGL2": true,
+      "bodyStats": {
+        "canonicalVertices": 43642,
+        "polygons": 54627,
+        "polygonCorners": 196242,
+        "renderVertices": 196242,
+        "triangles": 86988,
+        "canonicalEdgeCount": 98268,
+        "normalMode": "authoritative-corner",
+        "canonicalExtent": [
+          [
+            -0.8250164985656738,
+            0.824880063533783
+          ],
+          [
+            6.340466643450782e-05,
+            1.4880000352859497
+          ],
+          [
+            -0.10708490759134293,
+            0.140138179063797
+          ]
+        ]
+      },
+      "nativeGeometry": {
+        "n": 36,
+        "medianMs": 8.300000000046566,
+        "p95Ms": 35.10000000009313,
+        "maxMs": 44.5999999998603
+      },
+      "nativeGeometryNormalsNailsMeasures": {
+        "n": 36,
+        "medianMs": 132.5999999998603,
+        "p95Ms": 300.19999999995343,
+        "maxMs": 625.0999999998603
+      },
+      "viewportAttributeUpdate": {
+        "n": 36,
+        "medianMs": 9.599999999860302,
+        "p95Ms": 25.100000000093132,
+        "maxMs": 94.0999999998603
+      },
+      "controllerEdit": {
+        "n": 12,
+        "medianMs": 30.399999999906868,
+        "p95Ms": 46.699999999953434,
+        "maxMs": 87.30000000004657
+      },
+      "controllerEditToExact": {
+        "n": 12,
+        "medianMs": 448.89999999990687,
+        "p95Ms": 758.6999999999534,
+        "maxMs": 912.8000000000466
+      },
+      "continuous60Inputs": {
+        "n": 60,
+        "medianMs": 15.399999999906868,
+        "p95Ms": 36.300000000046566,
+        "maxMs": 286.80000000004657,
+        "wallMs": 1768.8000000000466,
+        "latestExact": true
+      },
+      "cache": {
+        "n": 100,
+        "medianMs": 0.39999999990686774,
+        "p95Ms": 0.8000000000465661,
+        "maxMs": 1.1000000000931323
+      },
+      "cacheStats": {
+        "hits": 100,
+        "misses": 1,
+        "size": 1
+      },
+      "neutralExact": true,
+      "forcedFrameSubmission": {
+        "n": 30,
+        "medianMs": 0.39999999990686774,
+        "p95Ms": 0.6000000000931323,
+        "maxMs": 1.3999999999068677,
+        "wallMs": 479.19999999995343,
+        "submittedFramesPerSecond": 62.60434056761877,
+        "scope": "software WebGL2 direct render calls, not hardware GPU/frame rate"
+      },
+      "bodyTextureLoadMs": 2835.3000000000466,
+      "skinMapCount": 22,
+      "skinTiles": [
+        1001,
+        1002,
+        1003,
+        1004,
+        1005,
+        1006,
+        1007,
+        1008,
+        1009,
+        1010,
+        1011
+      ],
+      "endHeap": 521000000,
+      "gpuVRAM": "not available in this headless SwiftShader environment",
+      "passed": true
+    }
+  },
+  "independentModuleEvidence": {
+    "normals": "tests/normals/Normal_Optimization_Report.json",
+    "rendererCPU": "tests/viewport/Adapter_Performance_Parity.json",
+    "rendererBrowser": "tests/viewport/Browser_Viewport_Performance_Parity.json",
+    "editorUI": "tests/editor/Editor_AB_Performance_Report.json",
+    "loader": "tests/Loader_Parallel_Parity_Report.json"
+  },
+  "estimates": {
+    "fullMipRGBA22x2048BytesApprox": 492131669,
+    "actualVRAMAvailable": false,
+    "note": "Theoretical format-dependent maximum for those decoded preview body textures if RGBA8 and full mip chain; excludes geometry, framebuffers and driver overhead; not measured VRAM."
+  },
+  "platformScope": "Real Linux x64 cloud, Chromium WebGL2 with desktop and responsive mobile dimensions. Windows/macOS/Android/iOS native physical hardware not tested; launch scripts retained."
+}

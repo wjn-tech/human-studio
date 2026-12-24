@@ -1,0 +1,41 @@
+{
+  "stage": "P2.3M skin optical master v0.1",
+  "status": "internal technical preview; no beauty sign-off",
+  "source": "frozen P2.3 B5. New material/point attributes only.",
+  "implementation": {
+    "head": "UV-free, pre-existing identity preserved, procedural fields and lip mask",
+    "body": "procedural review; UV exports on existing 11 UDIMs 1001–1011",
+    "eyes_and_oral": "unchanged geometry, authored separate procedural shading"
+  },
+  "shader_modules": [
+    {
+      "group": "HS 01 | Base Color and Regional Variation",
+      "data": "rest metres, channels mottle/redness/muted/lightness, registered lip mask; no scene lighting"
+    },
+    {
+      "group": "HS 02 | Roughness Specular SSS",
+      "data": "optics RGB, authored specular and SSS; approximate values, not tissue optics measurements"
+    },
+    {
+      "group": "HS 03 | Pores and Micro Normal",
+      "data": "3D current evaluated metre coordinates; independent pore scale, width, depth, regional ridge flow"
+    },
+    {
+      "group": "HS 04 | Tangent Normal Decode",
+      "data": "OpenGL +Y, Non-Color, Body_UV_v14; optional geometry-bake input, not default"
+    },
+    {
+      "group": "Human Studio Skin Master V1.0",
+      "data": "modular Principled shader, diagnostics, optional signed displacement data and micro height, no displacement into final material output"
+    }
+  ],
+  "macro_micro_policy": "Macro color and semantic masks travel with the rest vertex indices. Current-position micro detail avoids stretch but can slide when parameters change; animation behavior is not a claim.",
+  "textures": {
+    "atlas_encoding": "Base Color=8-bit sRGB, data maps Non-Color, displacement signed encoding in Texture_Baking_Report and registry",
+    "AO": "standalone data; not in albedo",
+    "scans": "none"
+  },
+  "neck": "same function at paired rim, numerical attribute match; visible detail also depends on authored geometry, computed normals, lighting and reference-free body-only bake",
+  "export": "Can export UDIM textures + metadata. No UE, Unity or Godot material installation or runtime shader equivalence has been tested.",
+  "quality_gate": "procedure-based preview. Better art-authored regional reference, micro detail and inspect extreme morphs before declaring AAA."
+}

@@ -1,0 +1,984 @@
+{
+  "height": {
+    "id": "height",
+    "zh": "身高",
+    "en": "Height",
+    "metric": "height",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.072,
+    "regions": [
+      "全身、头颈"
+    ],
+    "definition": "从足底到颅顶；头部仅竖直平移，脚掌不移动。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 1,
+    "group": "整体比例",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "shoulder_width": {
+    "id": "shoulder_width",
+    "zh": "肩宽",
+    "en": "Shoulder Width",
+    "metric": "shoulder_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.02,
+    "regions": [
+      "肩峰、锁骨、三角肌"
+    ],
+    "definition": "每侧肩峰外移；整条手臂渐变跟随，臂展会改变。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "颈肩",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "rib_width": {
+    "id": "rib_width",
+    "zh": "胸廓宽度",
+    "en": "Rib Cage Width",
+    "metric": "rib_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.015,
+    "regions": [
+      "胸廓、背部"
+    ],
+    "definition": "胸廓参考截面的横向宽度；与胸围和胸部形态耦合。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "胸廓",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "rib_depth": {
+    "id": "rib_depth",
+    "zh": "胸廓厚度",
+    "en": "Rib Cage Depth",
+    "metric": "rib_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.018,
+    "regions": [
+      "胸廓、胸椎"
+    ],
+    "definition": "胸廓参考截面的前后径；不等于胸围。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "胸廓",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "bust_volume": {
+    "id": "bust_volume",
+    "zh": "胸部体积",
+    "en": "Bust Fullness",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": null,
+    "regions": [
+      "胸前软组织"
+    ],
+    "definition": "两端独立的胸部外形护栏：小档减上部投影、保持躯干根部；大档侧向展开和向下转移饱满度。只做静态美术调整，范围以灰模审片为准。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "method": "C1 shared tangent + independently authored endpoint fields; deformation/bust_sculpt.py",
+    "level": 3,
+    "group": "胸部软组织",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "waist": {
+    "id": "waist",
+    "zh": "腰围",
+    "en": "Waist Girth",
+    "metric": "waist_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.013,
+    "regions": [
+      "腰腹、腰背"
+    ],
+    "definition": "实际腰部闭合截面围度；上下过渡到胸廓和骨盆。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "腰腹",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "pelvis_width": {
+    "id": "pelvis_width",
+    "zh": "骨盆宽度",
+    "en": "Pelvis Width",
+    "metric": "pelvis_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.016,
+    "regions": [
+      "髂嵴区、侧髋"
+    ],
+    "definition": "软组织外部宽度代理，不推断骨性髂嵴位置。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "骨盆",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "glute_volume": {
+    "id": "glute_volume",
+    "zh": "臀部体积",
+    "en": "Glute Fullness",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.024,
+    "regions": [
+      "臀部软组织"
+    ],
+    "definition": "归一化后侧丰满度；非医学体积。报告对臀围的实际影响。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "臀部软组织",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "leg_length": {
+    "id": "leg_length",
+    "zh": "腿长",
+    "en": "Leg Length",
+    "metric": "leg_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.042,
+    "regions": [
+      "骨盆、腿部"
+    ],
+    "definition": "足底至髋侧解剖代理。与身高分离，保持颈环高度并相应调整躯干分配。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "整体比例",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "arm_length": {
+    "id": "arm_length",
+    "zh": "臂长",
+    "en": "Arm Length",
+    "metric": "arm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.034,
+    "regions": [
+      "上臂、前臂"
+    ],
+    "definition": "每侧肩峰至腕代理；手掌及手指只随手腕平移。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 2,
+    "group": "整体比例",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "thigh_circ": {
+    "id": "thigh_circ",
+    "zh": "大腿围",
+    "en": "Thigh Girth",
+    "metric": "thigh_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.012,
+    "regions": [
+      "大腿"
+    ],
+    "definition": "左右截面围度平均。按单腿轴心径向改变，靠近髋部限制内侧。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "下肢",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "calf_circ": {
+    "id": "calf_circ",
+    "zh": "小腿围",
+    "en": "Calf Girth",
+    "metric": "calf_circ",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "amplitude_m": 0.01,
+    "regions": [
+      "小腿"
+    ],
+    "definition": "左右截面围度平均；贴近膝部及脚踝时权重归零。",
+    "symmetry": "paired bilateral, inherited authored asymmetry preserved",
+    "coupling_policy": "Fixed physical computation order; soft overlap correctives; multi-target solve remeasures applied result.",
+    "level": 3,
+    "group": "下肢",
+    "status": "p22_preserved",
+    "soft": [
+      -0.75,
+      0.75
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "advanced": false
+  },
+  "body_width": {
+    "id": "body_width",
+    "zh": "躯干整体宽度",
+    "en": "Overall Torso Width",
+    "level": 1,
+    "group": "整体比例",
+    "metric": "body_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.08,
+    "definition": "躯干截面的整体骨架轮廓代理，非四肢加宽。",
+    "regions": [
+      "整体比例"
+    ],
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "body_depth": {
+    "id": "body_depth",
+    "zh": "躯干整体厚度",
+    "en": "Overall Torso Depth",
+    "level": 1,
+    "group": "整体比例",
+    "metric": "body_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.06,
+    "definition": "躯干前后径代理，缓慢过渡至颈肩和髋部。",
+    "regions": [
+      "整体比例"
+    ],
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "torso_length": {
+    "id": "torso_length",
+    "zh": "躯干长度",
+    "en": "Torso Length",
+    "level": 2,
+    "group": "整体比例",
+    "metric": "torso_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.014,
+    "definition": "髋部至上胸随形参考长度；上体和头随动，腿不参与缩放。",
+    "regions": [
+      "整体比例"
+    ],
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_length": {
+    "id": "neck_length",
+    "zh": "颈长",
+    "en": "Neck Length",
+    "level": 2,
+    "group": "颈肩",
+    "metric": "neck_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.008,
+    "definition": "沿颈根到颈口分配，头部刚性平移。",
+    "regions": [
+      "颈肩"
+    ],
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_width": {
+    "id": "neck_width",
+    "zh": "颈部宽度",
+    "en": "Neck Width",
+    "level": 2,
+    "group": "颈肩",
+    "metric": "neck_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.085,
+    "definition": "颈部横截面宽度，淡出至颈口和肩根。",
+    "regions": [
+      "颈肩"
+    ],
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "neck_depth": {
+    "id": "neck_depth",
+    "zh": "颈部厚度",
+    "en": "Neck Depth",
+    "level": 2,
+    "group": "颈肩",
+    "metric": "neck_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.078,
+    "definition": "颈部同一截面的前后径；不移动头壳。",
+    "regions": [
+      "颈肩"
+    ],
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "shoulder_slope": {
+    "id": "shoulder_slope",
+    "zh": "肩部倾斜",
+    "en": "Shoulder Slope",
+    "level": 2,
+    "group": "颈肩",
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.012,
+    "definition": "两侧肩峰高度渐变；并非医学肩部角度。",
+    "regions": [
+      "颈肩"
+    ],
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "rib_length": {
+    "id": "rib_length",
+    "zh": "胸廓长度",
+    "en": "Rib Cage Length",
+    "level": 2,
+    "group": "胸廓",
+    "metric": "rib_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.012,
+    "definition": "以胸廓上下表面参考点估计长度；胸部附着随躯干连续场移动。",
+    "regions": [
+      "胸廓"
+    ],
+    "advanced": true,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "pelvis_depth": {
+    "id": "pelvis_depth",
+    "zh": "骨盆厚度",
+    "en": "Pelvis Depth",
+    "level": 2,
+    "group": "骨盆",
+    "metric": "pelvis_depth",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "soft": [
+      -0.65,
+      0.65
+    ],
+    "hard": [
+      -1,
+      1
+    ],
+    "amplitude_m": 0.105,
+    "definition": "髋部软组织外部截面前后径代理，不是骨性测量。",
+    "regions": [
+      "骨盆"
+    ],
+    "advanced": false,
+    "status": "batch1_accepted",
+    "symmetry": "bilateral, underlying art asymmetry preserved"
+  },
+  "bust_upper_fill": {
+    "id": "bust_upper_fill",
+    "zh": "上胸饱满度",
+    "en": "Upper Bust Fullness",
+    "group": "胸部软组织",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "definition": "上部形态，小幅改变上缘投影；不额外增设垂坠或更改旧胸型。",
+    "regions": [
+      "胸部软组织"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "bust_lower_fill": {
+    "id": "bust_lower_fill",
+    "zh": "下胸饱满度",
+    "en": "Lower Bust Fullness",
+    "group": "胸部软组织",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "definition": "在下缘以上补偿饱满度，受现有附着线、胸廓和体积滑块约束。",
+    "regions": [
+      "胸部软组织"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "waist_width": {
+    "id": "waist_width",
+    "zh": "腰宽",
+    "en": "Waist Width",
+    "group": "腰腹",
+    "level": 3,
+    "advanced": false,
+    "metric": "waist_width",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch2_r1_accepted",
+    "definition": "实测腰部横截宽；在侧面重分布时轻微补偿前后径，不是等比变腰围。",
+    "regions": [
+      "腰腹"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "abdomen_lower": {
+    "id": "abdomen_lower",
+    "zh": "下腹突出度",
+    "en": "Lower Abdomen Projection",
+    "group": "腰腹",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "definition": "仅下腹前向曲面，脐上、骨盆参考及髋侧约束。",
+    "regions": [
+      "腰腹"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "glute_projection": {
+    "id": "glute_projection",
+    "zh": "臀部突出度",
+    "en": "Gluteal Projection",
+    "group": "臀部软组织",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "definition": "相对前后位置美术调节；骨盆宽度和腿部位置保持。",
+    "regions": [
+      "臀部软组织"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "glute_upper_fill": {
+    "id": "glute_upper_fill",
+    "zh": "上臀饱满度",
+    "en": "Upper Gluteal Fullness",
+    "group": "臀部软组织",
+    "level": 3,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch2_r1_accepted",
+    "definition": "上臀和下臀之间重新分布，与旧臀部总体积控制区分。",
+    "regions": [
+      "臀部软组织"
+    ],
+    "default": 0.0,
+    "minimum": -1.0,
+    "maximum": 1.0,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.6,
+      0.6
+    ],
+    "amplitude_m": null,
+    "symmetry": "bilateral; original asymmetry preserved"
+  },
+  "upper_arm_length": {
+    "id": "upper_arm_length",
+    "zh": "上臂长度",
+    "en": "Upper Arm Length",
+    "group": "手臂",
+    "level": 2,
+    "advanced": false,
+    "metric": "upper_arm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_art_review",
+    "definition": "固定肩带参照，沿上臂段移动肘与其后的手臂；不拉伸手掌。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "手臂"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "forearm_length": {
+    "id": "forearm_length",
+    "zh": "前臂长度",
+    "en": "Forearm Length",
+    "group": "手臂",
+    "level": 2,
+    "advanced": false,
+    "metric": "forearm_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_art_review",
+    "definition": "从保护带以外伸缩前臂；手腕与手部刚性随动。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "手臂"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "thigh_length": {
+    "id": "thigh_length",
+    "zh": "大腿长度",
+    "en": "Thigh Length",
+    "group": "下肢",
+    "level": 2,
+    "advanced": false,
+    "metric": "thigh_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_art_review",
+    "definition": "固定膝到足部，拉伸大腿段；骨盆及整段上身刚性随动。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "下肢"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "calf_length": {
+    "id": "calf_length",
+    "zh": "小腿长度",
+    "en": "Lower Leg Length",
+    "group": "下肢",
+    "level": 2,
+    "advanced": false,
+    "metric": "calf_length",
+    "unit": "m",
+    "physical_display_unit": "cm",
+    "status": "batch3_art_review",
+    "definition": "地面和足踝保护；膝、骨盆、躯干及头部刚性随动。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "下肢"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "elbow_contour": {
+    "id": "elbow_contour",
+    "zh": "肘部轮廓",
+    "en": "Elbow Contour",
+    "group": "手臂",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch3_art_review",
+    "definition": "肘部截面轮廓的小幅调整，固定两段长度，不模拟屈肘。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "手臂"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  },
+  "knee_contour": {
+    "id": "knee_contour",
+    "zh": "膝部轮廓",
+    "en": "Knee Contour",
+    "group": "下肢",
+    "level": 4,
+    "advanced": true,
+    "metric": null,
+    "unit": "normalized",
+    "physical_display_unit": null,
+    "status": "batch3_art_review",
+    "definition": "膝周截面小幅变化，保留中心、足底与大腿根；不模拟膝弯曲。",
+    "min": -1,
+    "max": 1,
+    "minimum": -1,
+    "maximum": 1,
+    "hard": [
+      -1.0,
+      1.0
+    ],
+    "soft": [
+      -0.62,
+      0.62
+    ],
+    "default": 0.0,
+    "amplitude_m": null,
+    "regions": [
+      "下肢"
+    ],
+    "symmetry": "paired bilateral on original neutral asymmetry"
+  }
+}

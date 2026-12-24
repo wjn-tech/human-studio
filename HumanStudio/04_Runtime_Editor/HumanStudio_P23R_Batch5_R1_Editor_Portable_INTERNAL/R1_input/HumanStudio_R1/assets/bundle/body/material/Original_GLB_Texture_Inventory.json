@@ -1,0 +1,144 @@
+{
+  "source_name": "20261221004810_3d2db7ae.glb",
+  "source_sha256": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de",
+  "source_length_bytes": 26731700,
+  "glb_version": 2,
+  "directly_observed_metadata": {
+    "asset": {
+      "generator": "pygltflib@v1.16.5",
+      "version": "2.0"
+    }
+  },
+  "mesh_primitives": [
+    {
+      "material": 0,
+      "mode": 4,
+      "vertex_attrib_counts": {
+        "POSITION": 292467,
+        "NORMAL": 292467,
+        "TEXCOORD_0": 292467
+      },
+      "indices": 1496184
+    }
+  ],
+  "texture_count": 3,
+  "embedded_images": [
+    {
+      "image_index": 0,
+      "mime": "image/jpeg",
+      "size_px": [
+        8192,
+        8192
+      ],
+      "channel_mode": "RGB",
+      "bytes": 5952810,
+      "sha256": "55be3fb6d8c91891a65520ea8631b494c318a26bdd8187435c6ae67dd20e95e3",
+      "material_roles": [
+        {
+          "material_index": 0,
+          "role": "Base Color",
+          "texcoord": 0
+        }
+      ]
+    },
+    {
+      "image_index": 1,
+      "mime": "image/jpeg",
+      "size_px": [
+        8192,
+        8192
+      ],
+      "channel_mode": "RGB",
+      "bytes": 3576361,
+      "sha256": "64971b252d3372e19baf339416cabf87abb868ab7cc11632f638daad0d6be41b",
+      "material_roles": [
+        {
+          "material_index": 0,
+          "role": "Metallic/Roughness",
+          "texcoord": 0
+        }
+      ]
+    },
+    {
+      "image_index": 2,
+      "mime": "image/jpeg",
+      "size_px": [
+        8192,
+        8192
+      ],
+      "channel_mode": "RGB",
+      "bytes": 1856729,
+      "sha256": "f4f7e3bbcd7d5122af0202921c89676ecfcd6d9f1a2a792555d9f638b2715b30",
+      "material_roles": [
+        {
+          "material_index": 0,
+          "role": "Normal",
+          "texcoord": 0
+        }
+      ]
+    }
+  ],
+  "material_count": 1,
+  "license_registry_entries": [
+    {
+      "id": "asset.ai_source_geometry",
+      "name": "User-supplied Female Source reconstructed GLB / reference appearance",
+      "original_license": "UNKNOWN – no origin-generation terms in GLB metadata",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "in_game_asset_redistribution": null
+    },
+    {
+      "id": "texture.ai_0",
+      "name": "8K Base Color (sRGB)",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "in_game_asset_redistribution": null
+    },
+    {
+      "id": "texture.ai_1",
+      "name": "8K metallic/roughness packed (non-color)",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "in_game_asset_redistribution": null
+    },
+    {
+      "id": "texture.ai_2",
+      "name": "8K tangent normal (non-color)",
+      "original_license": "UNKNOWN",
+      "decision": "internal_only_block_release",
+      "commercial_use": null,
+      "in_game_asset_redistribution": null
+    },
+    {
+      "id": "artifact.p20r_f01_review",
+      "name": "Human Studio F01 Route A and modular Neck Interface",
+      "original_license": "Owner project geometry; inherited AI source rights pending",
+      "decision": "internal_only_block_release",
+      "commercial_use": "unverified",
+      "in_game_asset_redistribution": false
+    },
+    {
+      "id": "artifact.p20r2_source_art_master",
+      "name": "Human Studio Body Art Master / Neck Art Master / P1.8 integrated review",
+      "original_license": "AI origin/asset distribution not verified",
+      "decision": "internal_only_block_release",
+      "commercial_use": "unverified",
+      "in_game_asset_redistribution": false
+    }
+  ],
+  "prototype_chains_still_unapproved": [
+    "Provider/model and version",
+    "Generation date and applicable subscription/terms, or written grant confirming commercial use/modification/game redistribution",
+    "Rights/permissions on reference images and any likeness",
+    "Approval record for all 3 embedded textures or rights-cleared replacements"
+  ],
+  "decision": "Do not import/reuse source maps in this production skin. Embedded maps exist, but provider, author, reference permissions and commercial grant are not declared. Wrapper is not provider or license.",
+  "caveat": "The neutral packaged B5 master has no image datablocks; this audit concerns a separate original GLB, not currently imported or packed textures.",
+  "visual_base_color_review": {
+    "observation": "A 640px internal UV-atlas overview visibly mixes skin-like regions with large flat grey non-skin regions and numerous colored-edge/seam artifacts; it is not clean skin-only color data.",
+    "known_limit": "Review did not quantitatively infer baked illumination from the atlas alone. Rights and mixed content independently block reuse as final skin Base Color."
+  }
+}

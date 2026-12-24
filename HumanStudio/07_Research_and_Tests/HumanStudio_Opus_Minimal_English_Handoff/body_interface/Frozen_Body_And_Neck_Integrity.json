@@ -1,0 +1,10 @@
+{
+  "body_vertices": 43642,
+  "body_faces": 54627,
+  "body_corners": 196242,
+  "body_uv": "Body_UV_v14",
+  "body_face_index_sha256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+  "neck_vertices": 1304,
+  "old_head_vertices": 19740,
+  "notes": "Frozen neutral reference, not body engine or re-approved face. Preserve body topology and geometry. Old head and neck only illustrate existing boundary interface."
+}

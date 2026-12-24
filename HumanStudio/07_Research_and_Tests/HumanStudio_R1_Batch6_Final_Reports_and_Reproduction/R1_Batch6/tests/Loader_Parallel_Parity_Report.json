@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "scope": "Bounded 6 concurrent reads; per-file hash and original map order unchanged. Disk-only microbench, browser initial load separately measured.",
+  "times": {
+    "baseline": {
+      "ms": 2076.151515,
+      "peakConcurrentReads": 1,
+      "assets": 45,
+      "files": 752,
+      "bytes": 179040418
+    },
+    "optimized": {
+      "ms": 930.7892259999999,
+      "peakConcurrentReads": 6,
+      "assets": 45,
+      "files": 752,
+      "bytes": 179040418
+    }
+  },
+  "all752RawByteEqual": true,
+  "negatives": [
+    "body/mesh/positions.f32",
+    "head/head.canonical.v2/positions.f32le"
+  ]
+}

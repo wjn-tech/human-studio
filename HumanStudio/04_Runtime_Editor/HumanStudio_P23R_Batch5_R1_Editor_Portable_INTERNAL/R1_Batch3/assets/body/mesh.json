@@ -1,0 +1,81 @@
+{
+  "id": "body.canonical.v14",
+  "type": "body",
+  "version": "1.4.0",
+  "formatVersion": "1.0.0",
+  "topologyVersion": "body.v14",
+  "coordinateSystem": {
+    "up": "Z",
+    "forward": "-Y",
+    "handedness": "right"
+  },
+  "unit": "m",
+  "topology": {
+    "vertexCount": 43642,
+    "faceCount": 54627,
+    "cornerCount": 196242,
+    "signature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a"
+  },
+  "license": {
+    "status": "internal-only",
+    "source": "Prior Human Studio P2.3M Core INTERNAL and verified supplied body texture packages; inherited LICENSE_REGISTRY.json. Rights not newly cleared.",
+    "distributionPolicy": "internal-only"
+  },
+  "files": [
+    {
+      "path": "positions.f32",
+      "sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "bytes": 523704,
+      "role": "mesh.positions"
+    },
+    {
+      "path": "faceCounts.u32",
+      "sha256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+      "bytes": 218508,
+      "role": "mesh.faceCounts"
+    },
+    {
+      "path": "cornerIndices.u32",
+      "sha256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+      "bytes": 784968,
+      "role": "mesh.cornerIndices"
+    },
+    {
+      "path": "triangles.u32",
+      "sha256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d",
+      "bytes": 1043856,
+      "role": "mesh.triangles"
+    },
+    {
+      "path": "triangleCorners.u32",
+      "sha256": "844cdaadb89685e28eafe1521baa677723a09e5760965af1adab6d4bf9921b56",
+      "bytes": 1043856,
+      "role": "mesh.triangleCorners"
+    },
+    {
+      "path": "normals.f32",
+      "sha256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "bytes": 523704,
+      "role": "mesh.normals"
+    },
+    {
+      "path": "cornerNormals.f32",
+      "sha256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "bytes": 2354904,
+      "role": "mesh.cornerNormals"
+    },
+    {
+      "path": "uv.f32",
+      "sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "bytes": 1569936,
+      "role": "mesh.uv"
+    },
+    {
+      "path": "faceSmooth.u8",
+      "sha256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+      "bytes": 54627,
+      "role": "mesh.faceSmooth"
+    }
+  ],
+  "sourceBundleManifestSHA256": "e9eaa529928c37e92a2e60e1a507453269792d102450b2dda7f950e835b3cc46"
+}

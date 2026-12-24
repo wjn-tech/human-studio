@@ -1,0 +1,13 @@
+{
+  "body": "body.canonical.v14",
+  "head": "head.canonical.v2",
+  "nails": "body.nails.v14",
+  "neck": "neck.interface.v2",
+  "bodyMaterial": "body.material.p23m",
+  "headMaterial": null,
+  "leftEye": null,
+  "rightEye": null,
+  "oral": null,
+  "assemblyStatus": "independent components only; no new integrated character or face material",
+  "excluded": "old P1.8 eyes/oral and V2 preview caps/relief are not production anatomical components"
+}

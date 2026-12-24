@@ -1,0 +1,93 @@
+{
+  "source": "Female_Head_Canonical_V2_UV_Refined.blend immutable read",
+  "actual_head_vertices": 19740,
+  "actual_head_triangles": 38882,
+  "read_only_transformed_Y_up": true,
+  "source_recipe": {
+    "version": 1,
+    "name": "R0 original procedural three-lock test",
+    "seed": 1222,
+    "color": "#513832",
+    "locks": [
+      {
+        "name": "Left",
+        "mirror": "Right",
+        "points": [
+          [
+            -9,
+            106,
+            21
+          ],
+          [
+            -54,
+            114,
+            30
+          ],
+          [
+            -95,
+            13,
+            55
+          ],
+          [
+            -90,
+            -119,
+            80
+          ]
+        ],
+        "width": 14,
+        "pin": 0.6,
+        "tint": 0.3,
+        "rootLength": 12
+      },
+      {
+        "name": "Back",
+        "points": [
+          [
+            0,
+            71,
+            -75
+          ],
+          [
+            0,
+            65,
+            -118
+          ],
+          [
+            0,
+            -177,
+            -127
+          ]
+        ],
+        "weight": 4
+      }
+    ]
+  },
+  "generated_guides": 480,
+  "generated_follower_strands": 20000,
+  "fitted_roots": 480,
+  "max_root_to_current_triangulated_surface_mm": 0.0001176468863814418,
+  "native_fallback_vertex_16642_hits": 0,
+  "edit": {
+    "guide_count": 480,
+    "root_drift_mm": 0,
+    "maximum_guide_change_mm": 30.8919928336771,
+    "native_child_count": 20000
+  },
+  "scalp_field": {
+    "resolution": [
+      160,
+      96
+    ],
+    "nonzero_cells": 13814
+  },
+  "native_dynamics": {
+    "steps": 120,
+    "finite": true,
+    "solver_time_sec": 1
+  },
+  "hash_before": "aaefcc9f0c526008f2311aa8db7c023ac5ca3e7862dd62b86e48ea4ce13eaa13",
+  "hash_after": "aaefcc9f0c526008f2311aa8db7c023ac5ca3e7862dd62b86e48ea4ce13eaa13",
+  "source_unchanged": true,
+  "research_only_default_notice": true,
+  "classification": "PARTIAL POC: native standalone hair authorship, actual HS head radial root attachment and numerical edit/dynamics. Not full editor/UI, not animation skinning or approved commercial hair export; custom provenance/export policy needed."
+}

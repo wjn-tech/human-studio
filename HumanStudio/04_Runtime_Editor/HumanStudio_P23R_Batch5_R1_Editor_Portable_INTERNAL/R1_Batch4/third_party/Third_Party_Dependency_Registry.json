@@ -1,0 +1,317 @@
+{
+  "schema": "HumanStudio.R1B4.ThirdParty.1",
+  "scope": "minimal exact public Humanoit rendering/export code and direct installed npm dependency; no private character assets",
+  "upstream": {
+    "repository": "https://github.com/azakhary/humanoit",
+    "commit": "7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4",
+    "version": "1.2.0",
+    "r0_manifest_sha256": "45082b36ff767fafc78703686e7331c7a702c73f12031875a37758d01ad85758",
+    "r0_audit_sha256": "9af7583cfb3c43a408c0ced42c8e9554a42d3386e84e5458948b78250c2e21df"
+  },
+  "original_files": [
+    {
+      "path": "adapters/humanoit/render/upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+      "sha256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "bytes": 1099,
+      "scope": "license notice",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/math/mesh.js",
+      "upstream_path": "src/math/mesh.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/math/mesh.js",
+      "sha256": "37a1213f38b542cdb00782f55486c365df691c40e48497109baa30a969afffaf",
+      "bytes": 2556,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/close-light.js",
+      "upstream_path": "src/studio/close-light.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/close-light.js",
+      "sha256": "7a09cb4f4aa9a3f50818128b85b1ea109ef5145d4b473c8ccab2919bada83dd1",
+      "bytes": 4318,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three",
+        "./key-flag.js"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/key-flag.js",
+      "upstream_path": "src/studio/key-flag.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/key-flag.js",
+      "sha256": "fdf8b29fc4be02c7518e26f05f9f7fdca2fc5b549e52c8886f9a9591ac59509a",
+      "bytes": 4063,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/rig-light.js",
+      "upstream_path": "src/studio/rig-light.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/rig-light.js",
+      "sha256": "6f25c8bab5de856684d94d59476bf69caa0a0417b6be7b8891893fdf87ff086a",
+      "bytes": 7585,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three",
+        "./close-light.js",
+        "./softbox.js"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/softbox.js",
+      "upstream_path": "src/studio/softbox.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/softbox.js",
+      "sha256": "f4cacab4b330fb6e6ac2bd410215137ac4b86bdb4bad85397d7b319985db3f7b",
+      "bytes": 2881,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/render/upstream/src/studio/wire.js",
+      "upstream_path": "src/studio/wire.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/wire.js",
+      "sha256": "c3684e812d0864e8542350d1de953d3a45d6d7d418bbbb7cb79d390a0bd0bad0",
+      "bytes": 2631,
+      "scope": "actual unchanged upstream render source",
+      "import_specifiers": [
+        "three"
+      ],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/render/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/export/upstream/LICENSE",
+      "upstream_path": "LICENSE",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+      "sha256": "9383f48cce69ddbcb58f54a24a61bb4b6a9602b239a4b60c7ef98a276a7b7a5e",
+      "bytes": 1099,
+      "scope": "license notice",
+      "import_specifiers": [],
+      "dependency_status": "closed",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    },
+    {
+      "path": "adapters/humanoit/export/upstream/bake.js",
+      "upstream_path": "src/studio/bake.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/bake.js",
+      "sha256": "d8002d8d51d5547b1bb8834df3f1f372691f165d44a84bb0ea431e7573fd665e",
+      "bytes": 6941,
+      "scope": "reference source only (not full imported module); selected generic function slice in derived adapter",
+      "import_specifiers": [
+        "three",
+        "./fabric.js"
+      ],
+      "dependency_status": "not executed directly; original fabric.js not included",
+      "classification": "A",
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "commercial_use": true,
+      "modification": true,
+      "redistribution": true,
+      "conditions": "retain complete copyright and permission notices; source code only; no rights inferred for other data/art/models"
+    }
+  ],
+  "derived_files": [
+    {
+      "path": "adapters/humanoit/export/upstream/export-geometry.mjs",
+      "sha256": "1888cbf2227e6aa9b09e58bce784f57f420beede6ffb4deb557d15940eb000c0",
+      "upstream_source": "src/studio/bake.js",
+      "upstream_sha256": "d8002d8d51d5547b1bb8834df3f1f372691f165d44a84bb0ea431e7573fd665e",
+      "exact_function_slice_sha256": "f062afcaca96b2d69c34b9aa5c68cd4c5dcfdbc03a9f145cc340ad2359b813a8",
+      "functions": [
+        "expandAttribute",
+        "exportGeometry"
+      ],
+      "byte_preserved_function_slice": true,
+      "import_specifiers": [
+        "three"
+      ],
+      "license": "MIT",
+      "license_file": "adapters/humanoit/export/upstream/LICENSE",
+      "classification": "A",
+      "adaptation": "extract function block only, exclude fabricGLSL/private material loader",
+      "scope": "runtime adapter, not full material bake"
+    }
+  ],
+  "own_adapter_wrappers": [
+    {
+      "path": "adapters/humanoit/render/index.mjs",
+      "sha256": "5590ad531eab1969bfe1720b8a53b07482ea03e3be6dd6be9aa6505d89bfb2b0",
+      "import_specifiers": [
+        "three",
+        "./upstream/src/math/mesh.js",
+        "./upstream/src/studio/rig-light.js",
+        "./upstream/src/studio/wire.js",
+        "./upstream/src/studio/softbox.js"
+      ],
+      "scope": "Human Studio original glue; no third-party asset fetch; not an upstream-original file",
+      "manual_evidence": "explicit vertex/index buffers and generic lighting functions only"
+    },
+    {
+      "path": "adapters/humanoit/export/static-export.mjs",
+      "sha256": "6ac0d3b4e19e6dea29c90aa119d45a496073b080807c96a6ca12373fd684c51f",
+      "import_specifiers": [
+        "three",
+        "three/addons/exporters/GLTFExporter.js",
+        "./upstream/export-geometry.mjs"
+      ],
+      "scope": "Human Studio original glue; no third-party asset fetch; not an upstream-original file",
+      "manual_evidence": "nativeOnly true in own export input; no Epic branch"
+    }
+  ],
+  "npm_dependencies": [
+    {
+      "path": "node_modules/three",
+      "name": "three",
+      "version": "0.181.2",
+      "resolved": "https://registry.npmjs.org/three/-/three-0.181.2.tgz",
+      "integrity": "sha512-k/CjiZ80bYss6Qs7/ex1TBlPD11whT9oKfT8oTGiHa34W4JRd1NiH/Tr1DbHWQ2/vMUypxksLnF2CfmlmM5XFQ==",
+      "license": "MIT",
+      "r0_lock_match": true,
+      "actual_installed_license_verified": true,
+      "classification": "A",
+      "notice_files": [
+        {
+          "path": "third_party/npm_three_LICENSE",
+          "sha256": "bfe119ea4fd413f5f7ca3fcd63adb0c4a073ed39daa2fe7d3e6b769e21272601"
+        }
+      ],
+      "conditions": "preserve notices; do not bundle unused examples codecs/assets; audited entrypoints only",
+      "scope": "runtime dependency"
+    }
+  ],
+  "inspected_excluded": [
+    {
+      "upstream_path": "src/studio/fabric.js",
+      "source": "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/studio/fabric.js",
+      "sha256": "6671c4cff832bc5be0187a90b9769b76a634c7a9a5d3e4e67de618aa3dd9d2be",
+      "classification": "D for this integration until private coupling removed",
+      "reason": "28 imports including packFetch, fetchRuntime and body/skin/library sources; out of scope, not runtime nor redistributed in release"
+    }
+  ],
+  "prior_r0_partial_evidence": {
+    "native_full_editor": "BLOCKED missing private CharacterRuntime and fixed asset coupling",
+    "native_stage_actual_error": {
+      "status": "blocked",
+      "error": "Error: Local character data unavailable",
+      "detail": "No proprietary package supplied. The independent rendering test uses upstream generic modules without the full character loader."
+    },
+    "eye": {
+      "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
+      "limitations": [
+        "No complete ocular rig, unmodified fitEyes requires sparse template anchors and vertex maps; ocularFit hard-codes HEAD/LEFT/RIGHT/LIDS and nominal socket curves.",
+        "Provisional globe fits have residuals; signed error is not collision certification. LidSurface shell represents an occlusion surface/tear film; no eyeball rotation, full lid skin contact, or expression ANIMATION claims.",
+        "Simulated closure changes sampled anchors only, deliberately not whole skin mesh."
+      ]
+    },
+    "rig": {
+      "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
+      "native_validateRig_rejects_custom_engine": "Unsupported local rig settings.",
+      "limitations": [
+        "Skeleton generation and weights were original research adapter, not Humanoit buildRig or production rig. Native buildRig/identity/posedRig requires epic engine and native 342/870 joint structures.",
+        "No full joint topology stress test, retargeted animation, pose correctives, skin collision, or alignment of new 170-head-rim and old 294-body-rim; separate head/body on shared temporary rig only.",
+        "No HumanStudio canonical mesh or authored parameter changes."
+      ]
+    },
+    "cloth": {
+      "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
+      "native_cpu_probe": {
+        "status": "BLOCKED_NOT_RUN_SIMULATION",
+        "command": "python -B scripts/cloth-bake/garment.py --probe --backend cpu",
+        "exit": 1,
+        "observed_error": "ModuleNotFoundError: No module named 'warp'",
+        "log": "native_cpu_probe.log",
+        "other_known_source_dependencies": [
+          "nedo_sim",
+          "nedo_metal",
+          "NeDO weights"
+        ],
+        "caveat": "Subsequent dependencies/licenses/runtime not validated. No cloth simulation claim."
+      },
+      "limitations": [
+        "Pattern-generated rest preview on actual HS body with nearest-surface collision projection and barycentric pins. A seam graph weld is not a dynamic simulation; measure pre-solver seam mismatch explicitly.",
+        "Pattern-fit.js has Humanoit stature/waist/nominal-block constants, hardcoded frame.values[4] in cm, frame.samples[4] barycentrics and optional semantic arm regions. Adapter constructed from HS actual measurements, not private rig.",
+        "No garment NeDO/Warp solver or CUDA/Metal run in this test; this system currently lacks warp and native setup was not attempted without dependency licensing verification. No drape, stress, moving collision or cloth-to-body pressure certification.",
+        "Original two-panel simple test design only, NOT a vendor garment mesh or preset asset."
+      ]
+    }
+  },
+  "excluded_assets": [
+    "PrivateAssets/CharacterRuntime student weights/calibration/model",
+    "PrivateAssets/Materials makeup/lining/foot hashes",
+    "PrivateAssets/Library assets",
+    "Epic MetaHuman legacy DNA/morphs/skin/rig",
+    "noncommercial SAFE-Hair weights/USC datasets",
+    "NeDO checkpoint and unresolved native solver runtime",
+    "unreviewed images/textures/garment/head/hair assets"
+  ],
+  "test_tools_scope": "test-only browser/Blender/tooling are separately audited and excluded from production; see B4 test tool records if added",
+  "unresolved": [],
+  "audit_pass": true
+}

@@ -1,0 +1,482 @@
+{
+  "objects": [
+    {
+      "name": "Body Art Master | R9 final axilla",
+      "vertices": 218576,
+      "faces": 436888,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+      "vertices": 43642,
+      "faces": 54627,
+      "uv_layers": [
+        "Body_UV_v14"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "Brow_L | source eyebrow relief (not canonical skin)",
+      "vertices": 4218,
+      "faces": 3842,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Brow_R | source eyebrow relief (not canonical skin)",
+      "vertices": 4208,
+      "faces": 3835,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Controlled loop study | Elbow_L",
+      "vertices": 480,
+      "faces": 448,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Controlled loop study | Elbow_R",
+      "vertices": 480,
+      "faces": 448,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Controlled loop study | Knee_L",
+      "vertices": 480,
+      "faces": 448,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Controlled loop study | Knee_R",
+      "vertices": 480,
+      "faces": 448,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Eye_L lower | source lash relief (review)",
+      "vertices": 1109,
+      "faces": 798,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Eye_L upper | source lash relief (review)",
+      "vertices": 1845,
+      "faces": 1325,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Eye_R lower | source lash relief (review)",
+      "vertices": 1107,
+      "faces": 777,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Eye_R upper | source lash relief (review)",
+      "vertices": 1935,
+      "faces": 1404,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Globe | L",
+      "vertices": 546,
+      "faces": 544,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Globe | R",
+      "vertices": 546,
+      "faces": 544,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_L_01",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_L_02",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_L_03",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_L_04",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_L_05",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_R_01",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_R_02",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_R_03",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_R_04",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HandNailPlate_R_05",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "Head Canonical V2 | candidate | source-first",
+      "vertices": 19740,
+      "faces": 19710,
+      "uv_layers": [
+        "HS_Head_V2_CandidateUV",
+        "HS_Head_V2_V10_Backup"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HS_V2_Eye_L | independent globe",
+      "vertices": 6146,
+      "faces": 6240,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "HS_V2_Eye_R | independent globe",
+      "vertices": 6146,
+      "faces": 6240,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "HS_V2_LidInner_L | contact lining",
+      "vertices": 432,
+      "faces": 324,
+      "uv_layers": [
+        "HS_V2_LidLining_UV"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HS_V2_LidInner_R | contact lining",
+      "vertices": 432,
+      "faces": 324,
+      "uv_layers": [
+        "HS_V2_LidLining_UV"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "HS_V2_Neck | collar bridge",
+      "vertices": 1304,
+      "faces": 2144,
+      "uv_layers": [
+        "V2_Neck_Collar_UV"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "Iris | L",
+      "vertices": 400,
+      "faces": 400,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Iris | R",
+      "vertices": 400,
+      "faces": 400,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Lid L Lower | authored skin + lining",
+      "vertices": 192,
+      "faces": 155,
+      "uv_layers": [],
+      "keys": 3
+    },
+    {
+      "name": "Lid L Upper | authored skin + lining",
+      "vertices": 192,
+      "faces": 155,
+      "uv_layers": [],
+      "keys": 3
+    },
+    {
+      "name": "Lid R Lower | authored skin + lining",
+      "vertices": 192,
+      "faces": 155,
+      "uv_layers": [],
+      "keys": 3
+    },
+    {
+      "name": "Lid R Upper | authored skin + lining",
+      "vertices": 192,
+      "faces": 155,
+      "uv_layers": [],
+      "keys": 3
+    },
+    {
+      "name": "NailPlate_L_01",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_L_02",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_L_03",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_L_04",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_L_05",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_R_01",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_R_02",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_R_03",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_R_04",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "NailPlate_R_05",
+      "vertices": 866,
+      "faces": 1728,
+      "uv_layers": [
+        "Nail_Planar"
+      ],
+      "keys": 0
+    },
+    {
+      "name": "Oral chamber | five-ring open inlet",
+      "vertices": 240,
+      "faces": 193,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Teeth lower | independent CC0 hm08 proxy",
+      "vertices": 68,
+      "faces": 48,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Teeth upper | independent CC0 hm08 proxy",
+      "vertices": 68,
+      "faces": 48,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Tongue | independent CC0 hm08 proxy",
+      "vertices": 226,
+      "faces": 224,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "Training suit | static source cutout, not a fit system",
+      "vertices": 57892,
+      "faces": 113449,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Gingiva lower",
+      "vertices": 492,
+      "faces": 482,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Gingiva upper",
+      "vertices": 492,
+      "faces": 482,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | inner lips and oral vestibule",
+      "vertices": 785,
+      "faces": 784,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Lower dental arch | hinge",
+      "vertices": 1440,
+      "faces": 1224,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Nasal vestibule L",
+      "vertices": 271,
+      "faces": 486,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Nasal vestibule R",
+      "vertices": 271,
+      "faces": 486,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Tongue | hinge",
+      "vertices": 912,
+      "faces": 866,
+      "uv_layers": [],
+      "keys": 0
+    },
+    {
+      "name": "V2 | Upper dental arch | fixed",
+      "vertices": 1440,
+      "faces": 1224,
+      "uv_layers": [],
+      "keys": 0
+    }
+  ],
+  "images": [
+    {
+      "name": "Iris_V2_blue_gray.png",
+      "packed": true,
+      "source": "FILE",
+      "path": "/workspace/scratch/80bca6479b7f/P23R_B4/optic/Textures/Iris_V2_blue_gray.png"
+    },
+    {
+      "name": "Iris_V2_hazel_brown.png",
+      "packed": true,
+      "source": "FILE",
+      "path": "/workspace/scratch/80bca6479b7f/P23R_B4/optic/Textures/Iris_V2_hazel_brown.png"
+    }
+  ]
+}

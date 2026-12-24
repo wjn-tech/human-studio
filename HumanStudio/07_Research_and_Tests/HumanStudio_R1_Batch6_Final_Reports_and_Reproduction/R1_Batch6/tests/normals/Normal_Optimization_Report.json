@@ -1,0 +1,743 @@
+{
+  "mode": "same-machine Node benchmark of old and optimized computeNormals only; actual unchanged native B3 deformation states; 2 warmup sweeps and 5 alternating measured runs per pose; prior Blender report linked, no false new Blender measurement claim",
+  "node": "v24.24.0",
+  "cpu": "AMD EPYC 7763 64-Core Processor",
+  "platform": "linux",
+  "topology": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+  "originalModuleSHA256": "9c039081a3116e878b2342e752abc40654258abb21df8840340f1295ebb526bf",
+  "optimizedModuleSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+  "cases": [
+    {
+      "label": "neutral",
+      "sliders": {},
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": true
+    },
+    {
+      "label": "height",
+      "sliders": {
+        "height": 0.8
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "waist-pelvis",
+      "sliders": {
+        "waist": -0.8,
+        "pelvis_width": 0.6
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "bust-rib",
+      "sliders": {
+        "bust_volume": 0.7,
+        "rib_width": 0.55
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "arms-shoulders",
+      "sliders": {
+        "arm_length": 0.6,
+        "shoulder_width": -0.5
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "foot-arch-toes",
+      "sliders": {
+        "arch_height": 0.5,
+        "toe_length": 0.3
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "legs-neck",
+      "sliders": {
+        "leg_length": 0.6,
+        "thigh_length": 0.3,
+        "neck_length": 0.4
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "mixed",
+      "sliders": {
+        "height": -0.4,
+        "forearm_length": 0.3,
+        "bust_upper_fill": 0.4,
+        "glute_projection": -0.65,
+        "body_width": 0.35,
+        "calf_circ": 0.5
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "height-down",
+      "sliders": {
+        "height": -1
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "neck-shoulder",
+      "sliders": {
+        "neck_length": 0.7,
+        "shoulder_width": -0.55
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "extremity-extras",
+      "sliders": {
+        "palm_length": 0.7,
+        "foot_length": -0.4,
+        "forearm_length": 0.3
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    },
+    {
+      "label": "composite",
+      "sliders": {
+        "height": 0.4,
+        "body_width": -0.3,
+        "waist": 0.4,
+        "glute_projection": -0.7,
+        "calf_circ": 0.35,
+        "neck_depth": 0.4
+      },
+      "vertex": {
+        "coordinateCount": 130926,
+        "bitExactCoordinates": 130926,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "corner": {
+        "coordinateCount": 588726,
+        "bitExactCoordinates": 588726,
+        "maxCoordinateError": 0,
+        "medianDeg": 0,
+        "p95Deg": 0,
+        "maxDeg": 0
+      },
+      "neutralBitExact": null
+    }
+  ],
+  "benchmarkPerCase": [
+    {
+      "label": "neutral",
+      "old": {
+        "count": 5,
+        "minMs": 3.602171000002272,
+        "medianMs": 6.325048000000606,
+        "p95Ms": 8.747573999997257,
+        "maxMs": 9.21730799999932,
+        "meanMs": 6.749128199999904
+      },
+      "new": {
+        "count": 5,
+        "minMs": 4.447103000002244,
+        "medianMs": 5.875050000002375,
+        "p95Ms": 5.967851999997947,
+        "maxMs": 6.514289999999164,
+        "meanMs": 5.702036200000293
+      },
+      "rawOldMs": [
+        6.325048000000606,
+        8.747573999997257,
+        9.21730799999932,
+        3.602171000002272,
+        5.853540000000066
+      ],
+      "rawNewMs": [
+        5.705885999999737,
+        6.514289999999164,
+        5.875050000002375,
+        4.447103000002244,
+        5.967851999997947
+      ]
+    },
+    {
+      "label": "height",
+      "old": {
+        "count": 5,
+        "minMs": 169.3123459999988,
+        "medianMs": 223.19169899999906,
+        "p95Ms": 227.654935999999,
+        "maxMs": 246.3042600000008,
+        "meanMs": 212.77858679999918
+      },
+      "new": {
+        "count": 5,
+        "minMs": 76.52411000000211,
+        "medianMs": 114.8654060000008,
+        "p95Ms": 116.84181400000307,
+        "maxMs": 119.72864200000004,
+        "meanMs": 105.60956480000132
+      },
+      "rawOldMs": [
+        227.654935999999,
+        246.3042600000008,
+        169.3123459999988,
+        197.42969299999822,
+        223.19169899999906
+      ],
+      "rawNewMs": [
+        114.8654060000008,
+        119.72864200000004,
+        100.08785200000057,
+        76.52411000000211,
+        116.84181400000307
+      ]
+    },
+    {
+      "label": "waist-pelvis",
+      "old": {
+        "count": 5,
+        "minMs": 165.5107880000014,
+        "medianMs": 186.40598099999988,
+        "p95Ms": 194.04292400000122,
+        "maxMs": 227.2233639999995,
+        "meanMs": 187.9791771999997
+      },
+      "new": {
+        "count": 5,
+        "minMs": 87.5762109999996,
+        "medianMs": 114.78616400000101,
+        "p95Ms": 132.14251400000103,
+        "maxMs": 139.21036500000264,
+        "meanMs": 116.4537310000007
+      },
+      "rawOldMs": [
+        227.2233639999995,
+        165.5107880000014,
+        194.04292400000122,
+        186.40598099999988,
+        166.71282899999642
+      ],
+      "rawNewMs": [
+        132.14251400000103,
+        108.55340099999921,
+        139.21036500000264,
+        87.5762109999996,
+        114.78616400000101
+      ]
+    },
+    {
+      "label": "bust-rib",
+      "old": {
+        "count": 5,
+        "minMs": 138.05777999999918,
+        "medianMs": 231.62968700000056,
+        "p95Ms": 253.69992699999784,
+        "maxMs": 265.6660260000008,
+        "meanMs": 217.06361339999967
+      },
+      "new": {
+        "count": 5,
+        "minMs": 90.88703000000169,
+        "medianMs": 107.47024600000077,
+        "p95Ms": 108.2142700000004,
+        "maxMs": 123.83333999999923,
+        "meanMs": 106.5689328000004
+      },
+      "rawOldMs": [
+        231.62968700000056,
+        265.6660260000008,
+        196.26464699999997,
+        138.05777999999918,
+        253.69992699999784
+      ],
+      "rawNewMs": [
+        123.83333999999923,
+        108.2142700000004,
+        102.43977799999993,
+        107.47024600000077,
+        90.88703000000169
+      ]
+    },
+    {
+      "label": "arms-shoulders",
+      "old": {
+        "count": 5,
+        "minMs": 148.38136699999814,
+        "medianMs": 182.08398599999782,
+        "p95Ms": 205.17728499999976,
+        "maxMs": 228.04589100000157,
+        "meanMs": 187.2652591999995
+      },
+      "new": {
+        "count": 5,
+        "minMs": 109.44154300000082,
+        "medianMs": 136.8853029999991,
+        "p95Ms": 157.63358700000026,
+        "maxMs": 169.89877699999852,
+        "meanMs": 139.21914579999938
+      },
+      "rawOldMs": [
+        205.17728499999976,
+        228.04589100000157,
+        182.08398599999782,
+        172.63776700000017,
+        148.38136699999814
+      ],
+      "rawNewMs": [
+        157.63358700000026,
+        136.8853029999991,
+        109.44154300000082,
+        122.23651899999822,
+        169.89877699999852
+      ]
+    },
+    {
+      "label": "foot-arch-toes",
+      "old": {
+        "count": 5,
+        "minMs": 174.89309800000046,
+        "medianMs": 221.8583179999987,
+        "p95Ms": 223.9525219999996,
+        "maxMs": 228.3739940000014,
+        "meanMs": 210.39765399999996
+      },
+      "new": {
+        "count": 5,
+        "minMs": 89.85706700000082,
+        "medianMs": 111.77003899999909,
+        "p95Ms": 121.67715599999974,
+        "maxMs": 125.17090100000132,
+        "meanMs": 110.78748380000033
+      },
+      "rawOldMs": [
+        202.91033799999968,
+        228.3739940000014,
+        223.9525219999996,
+        174.89309800000046,
+        221.8583179999987
+      ],
+      "rawNewMs": [
+        105.4622560000007,
+        121.67715599999974,
+        89.85706700000082,
+        125.17090100000132,
+        111.77003899999909
+      ]
+    },
+    {
+      "label": "legs-neck",
+      "old": {
+        "count": 5,
+        "minMs": 132.1058069999999,
+        "medianMs": 192.125043,
+        "p95Ms": 205.45871899999838,
+        "maxMs": 226.824190000003,
+        "meanMs": 188.57810780000037
+      },
+      "new": {
+        "count": 5,
+        "minMs": 106.21502099999998,
+        "medianMs": 114.05983500000002,
+        "p95Ms": 133.13709599999856,
+        "maxMs": 152.49333599999954,
+        "meanMs": 122.78712479999959
+      },
+      "rawOldMs": [
+        186.3767800000005,
+        226.824190000003,
+        192.125043,
+        132.1058069999999,
+        205.45871899999838
+      ],
+      "rawNewMs": [
+        114.05983500000002,
+        152.49333599999954,
+        133.13709599999856,
+        106.21502099999998,
+        108.0303359999998
+      ]
+    },
+    {
+      "label": "mixed",
+      "old": {
+        "count": 5,
+        "minMs": 210.37874300000112,
+        "medianMs": 217.08605299999908,
+        "p95Ms": 230.93694700000196,
+        "maxMs": 259.1073690000012,
+        "meanMs": 225.60460080000047
+      },
+      "new": {
+        "count": 5,
+        "minMs": 96.58216899999934,
+        "medianMs": 107.2002539999994,
+        "p95Ms": 112.84225400000287,
+        "maxMs": 136.7982179999999,
+        "meanMs": 112.05533499999983
+      },
+      "rawOldMs": [
+        210.51389199999903,
+        259.1073690000012,
+        210.37874300000112,
+        217.08605299999908,
+        230.93694700000196
+      ],
+      "rawNewMs": [
+        96.58216899999934,
+        136.7982179999999,
+        107.2002539999994,
+        106.85377999999764,
+        112.84225400000287
+      ]
+    },
+    {
+      "label": "height-down",
+      "old": {
+        "count": 5,
+        "minMs": 164.85007600000245,
+        "medianMs": 211.20330699999977,
+        "p95Ms": 235.1294539999999,
+        "maxMs": 247.42778199999884,
+        "meanMs": 209.98344959999994
+      },
+      "new": {
+        "count": 5,
+        "minMs": 114.93975499999942,
+        "medianMs": 128.20739900000262,
+        "p95Ms": 143.20202299999983,
+        "maxMs": 149.67997200000173,
+        "meanMs": 130.9729036000008
+      },
+      "rawOldMs": [
+        235.1294539999999,
+        247.42778199999884,
+        164.85007600000245,
+        191.3066289999988,
+        211.20330699999977
+      ],
+      "rawNewMs": [
+        143.20202299999983,
+        128.20739900000262,
+        118.83536900000036,
+        149.67997200000173,
+        114.93975499999942
+      ]
+    },
+    {
+      "label": "neck-shoulder",
+      "old": {
+        "count": 5,
+        "minMs": 175.67464200000177,
+        "medianMs": 223.2979950000008,
+        "p95Ms": 230.15211699999782,
+        "maxMs": 238.7510340000008,
+        "meanMs": 217.70813560000025
+      },
+      "new": {
+        "count": 5,
+        "minMs": 95.09311900000102,
+        "medianMs": 107.48452600000019,
+        "p95Ms": 107.92626899999959,
+        "maxMs": 108.1162379999987,
+        "meanMs": 103.22179240000006
+      },
+      "rawOldMs": [
+        220.66489,
+        230.15211699999782,
+        223.2979950000008,
+        175.67464200000177,
+        238.7510340000008
+      ],
+      "rawNewMs": [
+        97.48881000000074,
+        107.92626899999959,
+        95.09311900000102,
+        108.1162379999987,
+        107.48452600000019
+      ]
+    },
+    {
+      "label": "extremity-extras",
+      "old": {
+        "count": 5,
+        "minMs": 130.60656899999958,
+        "medianMs": 195.49411899999905,
+        "p95Ms": 210.2147870000008,
+        "maxMs": 247.67842799999926,
+        "meanMs": 190.44201399999946
+      },
+      "new": {
+        "count": 5,
+        "minMs": 81.00760000000082,
+        "medianMs": 126.40345199999865,
+        "p95Ms": 153.37543500000174,
+        "maxMs": 158.82095000000118,
+        "meanMs": 125.01172640000041
+      },
+      "rawOldMs": [
+        168.21616699999868,
+        247.67842799999926,
+        195.49411899999905,
+        130.60656899999958,
+        210.2147870000008
+      ],
+      "rawNewMs": [
+        105.45119499999964,
+        153.37543500000174,
+        158.82095000000118,
+        126.40345199999865,
+        81.00760000000082
+      ]
+    },
+    {
+      "label": "composite",
+      "old": {
+        "count": 5,
+        "minMs": 178.97168599999895,
+        "medianMs": 208.8754059999992,
+        "p95Ms": 222.98657300000195,
+        "maxMs": 235.19304499999998,
+        "meanMs": 209.41145859999997
+      },
+      "new": {
+        "count": 5,
+        "minMs": 94.24000299999898,
+        "medianMs": 121.16520400000081,
+        "p95Ms": 133.8259300000027,
+        "maxMs": 170.34115100000054,
+        "meanMs": 124.74245060000104
+      },
+      "rawOldMs": [
+        178.97168599999895,
+        222.98657300000195,
+        235.19304499999998,
+        201.03058299999975,
+        208.8754059999992
+      ],
+      "rawNewMs": [
+        94.24000299999898,
+        121.16520400000081,
+        104.13996500000212,
+        170.34115100000054,
+        133.8259300000027
+      ]
+    }
+  ],
+  "morphOld": {
+    "count": 55,
+    "minMs": 130.60656899999958,
+    "medianMs": 210.2147870000008,
+    "p95Ms": 247.67842799999926,
+    "maxMs": 265.6660260000008,
+    "meanMs": 205.20109609090895
+  },
+  "morphOptimized": {
+    "count": 55,
+    "minMs": 76.52411000000211,
+    "medianMs": 114.05983500000002,
+    "p95Ms": 157.63358700000026,
+    "maxMs": 170.34115100000054,
+    "meanMs": 117.94819918181852
+  },
+  "medianSpeedup": 1.8430220155938395,
+  "p95Speedup": 1.5712287762632646,
+  "neutralOld": {
+    "count": 5,
+    "minMs": 3.602171000002272,
+    "medianMs": 6.325048000000606,
+    "p95Ms": 8.747573999997257,
+    "maxMs": 9.21730799999932,
+    "meanMs": 6.749128199999904
+  },
+  "neutralOptimized": {
+    "count": 5,
+    "minMs": 4.447103000002244,
+    "medianMs": 5.875050000002375,
+    "p95Ms": 5.967851999997947,
+    "maxMs": 6.514289999999164,
+    "meanMs": 5.702036200000293
+  },
+  "bitExactAllCases": true,
+  "maximumOldVsOptimizedAngleDeg": 0,
+  "originalEightBlenderComparisonRetainedByBitExactness": true,
+  "priorActualBlenderReport": "B6_reference/R1_Batch3/tests/Normal_Update_Parity_Report.json",
+  "priorActualBlenderMaxVertexDeg": 0.024094141107873113,
+  "priorActualBlenderMaxCornerDeg": 0.005883395113455347,
+  "pass": true
+}

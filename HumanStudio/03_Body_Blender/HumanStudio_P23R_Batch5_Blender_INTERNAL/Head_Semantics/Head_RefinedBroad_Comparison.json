@@ -1,0 +1,129 @@
+{
+  "status": "provisional_refined_broad_candidate",
+  "baseSHA256": "8a70befbcb78a196243d18cd5f42f25c86d778964118e9eb671006c018518d60",
+  "variantSHA256": "e03b96596495edef611e3556ebe7759347ce0a48a31731de12a2fa4a7d9885de",
+  "changedFields": [
+    "forehead",
+    "temple_L",
+    "cheek_L",
+    "zygoma_L",
+    "jaw_L",
+    "temple_R",
+    "cheek_R",
+    "zygoma_R",
+    "jaw_R",
+    "chin",
+    "tissue_mobility_art",
+    "tissue_fat_distribution_art",
+    "tissue_attachment_art",
+    "tissue_stiffness_art",
+    "tissue_damping_art",
+    "tissue_volume_constraint_art",
+    "tissue_collision_reference"
+  ],
+  "exactUnchangedLocalAndInterfaceMasks": true,
+  "gradientComparison": {
+    "forehead": {
+      "baseMaxEdgeDelta": 0.5135896801948547,
+      "refinedMaxEdgeDelta": 0.24559913575649261,
+      "baseEdgesAbove0p5": 2,
+      "refinedEdgesAbove0p5": 0
+    },
+    "temple_L": {
+      "baseMaxEdgeDelta": 0.7497618794441223,
+      "refinedMaxEdgeDelta": 0.3328106105327606,
+      "baseEdgesAbove0p5": 10,
+      "refinedEdgesAbove0p5": 0
+    },
+    "cheek_L": {
+      "baseMaxEdgeDelta": 0.9851192831993103,
+      "refinedMaxEdgeDelta": 0.3344285190105438,
+      "baseEdgesAbove0p5": 28,
+      "refinedEdgesAbove0p5": 0
+    },
+    "zygoma_L": {
+      "baseMaxEdgeDelta": 1.0,
+      "refinedMaxEdgeDelta": 0.4538370966911316,
+      "baseEdgesAbove0p5": 12,
+      "refinedEdgesAbove0p5": 0
+    },
+    "jaw_L": {
+      "baseMaxEdgeDelta": 1.0,
+      "refinedMaxEdgeDelta": 0.28547927737236023,
+      "baseEdgesAbove0p5": 23,
+      "refinedEdgesAbove0p5": 0
+    },
+    "temple_R": {
+      "baseMaxEdgeDelta": 0.818087100982666,
+      "refinedMaxEdgeDelta": 0.2719387412071228,
+      "baseEdgesAbove0p5": 10,
+      "refinedEdgesAbove0p5": 0
+    },
+    "cheek_R": {
+      "baseMaxEdgeDelta": 0.9887999892234802,
+      "refinedMaxEdgeDelta": 0.31599855422973633,
+      "baseEdgesAbove0p5": 27,
+      "refinedEdgesAbove0p5": 0
+    },
+    "zygoma_R": {
+      "baseMaxEdgeDelta": 0.9998398423194885,
+      "refinedMaxEdgeDelta": 0.410086065530777,
+      "baseEdgesAbove0p5": 10,
+      "refinedEdgesAbove0p5": 0
+    },
+    "jaw_R": {
+      "baseMaxEdgeDelta": 1.0,
+      "refinedMaxEdgeDelta": 0.2797001898288727,
+      "baseEdgesAbove0p5": 22,
+      "refinedEdgesAbove0p5": 0
+    },
+    "chin": {
+      "baseMaxEdgeDelta": 0.5561022758483887,
+      "refinedMaxEdgeDelta": 0.2709433436393738,
+      "baseEdgesAbove0p5": 4,
+      "refinedEdgesAbove0p5": 0
+    },
+    "tissue_mobility_art": {
+      "baseMaxEdgeDelta": 0.7910400032997131,
+      "refinedMaxEdgeDelta": 0.5429657101631165,
+      "baseEdgesAbove0p5": 44,
+      "refinedEdgesAbove0p5": 5
+    },
+    "tissue_fat_distribution_art": {
+      "baseMaxEdgeDelta": 0.7910400032997131,
+      "refinedMaxEdgeDelta": 0.2675428092479706,
+      "baseEdgesAbove0p5": 39,
+      "refinedEdgesAbove0p5": 0
+    },
+    "tissue_attachment_art": {
+      "baseMaxEdgeDelta": 0.7910400032997131,
+      "refinedMaxEdgeDelta": 0.5429657101631165,
+      "baseEdgesAbove0p5": 44,
+      "refinedEdgesAbove0p5": 5
+    },
+    "tissue_stiffness_art": {
+      "baseMaxEdgeDelta": 0.5141759514808655,
+      "refinedMaxEdgeDelta": 0.35292768478393555,
+      "baseEdgesAbove0p5": 7,
+      "refinedEdgesAbove0p5": 0
+    },
+    "tissue_damping_art": {
+      "baseMaxEdgeDelta": 0.1325264573097229,
+      "refinedMaxEdgeDelta": 0.13387206196784973,
+      "baseEdgesAbove0p5": 0,
+      "refinedEdgesAbove0p5": 0
+    },
+    "tissue_volume_constraint_art": {
+      "baseMaxEdgeDelta": 0.9887999892234802,
+      "refinedMaxEdgeDelta": 0.6000000238418579,
+      "baseEdgesAbove0p5": 110,
+      "refinedEdgesAbove0p5": 55
+    },
+    "tissue_collision_reference": {
+      "baseMaxEdgeDelta": 1.0,
+      "refinedMaxEdgeDelta": 1.0,
+      "baseEdgesAbove0p5": 532,
+      "refinedEdgesAbove0p5": 528
+    }
+  }
+}

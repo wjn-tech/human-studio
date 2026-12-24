@@ -1,0 +1,14 @@
+{
+  "verified": true,
+  "sourceAssets": 45,
+  "sourceFiles": 752,
+  "routes": 958,
+  "totalRouteBytes": 213655654,
+  "manifests": {
+    "R1_input/HumanStudio_R1/assets/bundle/manifest.json": "e9eaa529928c37e92a2e60e1a507453269792d102450b2dda7f950e835b3cc46",
+    "R1_Batch3/Runtime_Asset_Manifest.json": "c64a825cc8a31ff6ae02d38d0058015c3eaed0328cad17479fedf79f602dbaad",
+    "R1_Batch4/Batch4_Package_Manifest.json": "d2610c3559c821a41ae709ff4299e4a6011bd915313d5e54c8098ecad192cb9d",
+    "R1_Batch4/package-lock.json": "895cc82aa54a3d44a3d467debccdc553e4fc883427fc3de709a34ab387a9fa77",
+    "R1_Batch4/node_modules/three/package.json": "4333673f9eedf7a62072f781a8eae5ac673a160fbe253ca1a3d08238469f7145"
+  }
+}

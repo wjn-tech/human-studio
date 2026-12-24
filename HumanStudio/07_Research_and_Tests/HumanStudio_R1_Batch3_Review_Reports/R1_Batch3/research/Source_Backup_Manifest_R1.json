@@ -1,0 +1,129 @@
+{
+  "frozenStage": "P2.3R Batch 2 V10 UV Refined / body P23M; R0 preserved",
+  "scope": "Original uploads and source master are durable; independent working copy only",
+  "records": [
+    {
+      "path": "Female_Head_ArtMaster_V2.blend",
+      "bytes": 56183930,
+      "sha256": "a69037c600ec6261b82ed92429490c54755fbfeaec9e8c857302dec2e8faa7d0",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-4f662cf735388191b24a5c1b004f6096_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "Female_Head_Canonical_V2_Candidate_v10.blend",
+      "bytes": 57387809,
+      "sha256": "50b292779481d98a15cf1ddb2e6d098f21e3ea5d2a79512bb8ff001518054788",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-2ab46e30d0708191a056b7ba74c34ad4_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "Female_Head_Canonical_V2_UV_Refined.blend",
+      "bytes": 57600385,
+      "sha256": "f8345a25f796af2795f8220e303d8353a670f77e9e64d7c32f6d2a2a65eca8f7",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-1f9de06048cc81919a98e14b49e29183_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "HumanStudio_R0_Humanoit_Research_Complete.zip",
+      "bytes": 76269974,
+      "sha256": "1b3f30d8ffb0467aba5e606772a8d2fc02d6d9362c4c8d823ba829149109d370",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-0d64dbe1a1c08191a908b5fb5876d726_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "Human_Studio_P23M_Core_INTERNAL.zip",
+      "bytes": 79072923,
+      "sha256": "f8d8f21bd0c1ad95c4c258f5df5c846efcf415fba11e81cbe0e8ccb654d6a290",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-d960dc16629881918712656070f6155b_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "Human_Studio_P23R_Batch2_V10_Review_and_Scripts.zip",
+      "bytes": 19459786,
+      "sha256": "3ff02259d1062f6a6ee8c2f18d1482af6a3df918dabd01476087b379c6004c13",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-9595ef5d29588191a4072038a50603fe_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "Human_Studio_P23R_Head_UV_Review_and_Scripts.zip",
+      "bytes": 14186306,
+      "sha256": "bdef49fb1d0f17830c59e2570ac5986be4149b1ec35ba0418320edadfa81a741",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-1342ce64c3b48191a29fd2d0d5e212c7_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "textures/Human_Studio_P23M_Body_Bakes_INTERNAL.zip",
+      "bytes": 74551459,
+      "sha256": "938cfeedd8cee935116188ca88bf273d9fbcebe331e840232195bdc9f38611da",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-cfbb3a5cbf488191b5920d0ccf118d0e_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "textures/Human_Studio_P23M_Surface_Textures_INTERNAL.zip",
+      "bytes": 48851046,
+      "sha256": "d8ec2b7a594c2d0277a92bd578650f6fd8df2abb588a231461fdd68ca4065f10",
+      "libraryIdentity": {
+        "user.library-file-version": "0",
+        "user.library-file-id": "libfile_fde3_f-af02bcace5dc81918032a93559108d2a_e0bdaaea1c6c819181fa1d31399cc7a1"
+      }
+    },
+    {
+      "path": "body/Female_Parametric_Master_P23M.blend",
+      "bytes": 24779888,
+      "sha256": "d1c71f2a858ce22951fe5aff61999c55390f164f9b2053e30238dd1fab960818",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Art_Master_Immutable/Female_Body_ArtMaster_HighPoly.blend",
+      "bytes": 20578395,
+      "sha256": "5e854211c43e71ed5b082a80be106cc41b7728dd11a20676fbe02adfc1bc2b1a",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Human_Studio_Core/canonical/body.npz",
+      "bytes": 2299983,
+      "sha256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Human_Studio_Core/canonical/nails.npz",
+      "bytes": 349274,
+      "sha256": "07e89a0013b2821d4ad867bd7afe3718c9db71232199b5bd0bb7c3119c45b976",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Human_Studio_Core/Body_Parameter_Registry_v02.json",
+      "bytes": 63859,
+      "sha256": "076502042ed5369acc9dd141fa457f4cb9178c6f7b26517114ae8e6da65d9bf0",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Previous_Stage_Backup/Female_Parametric_Master_v02b5.blend",
+      "bytes": 23727556,
+      "sha256": "7d1527b5016083f64c3db75d2d1c146010146d3a18bd9ccb608767e5973c85f6",
+      "libraryIdentity": {}
+    },
+    {
+      "path": "body/Human_Studio_Skin_Master.blend",
+      "bytes": 113026,
+      "sha256": "7d06af8d8fd8474150d33bb6086d0d64cf3c59bda0cf7cbca59d4df52e212e9c",
+      "libraryIdentity": {}
+    }
+  ]
+}

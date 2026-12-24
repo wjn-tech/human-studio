@@ -1,0 +1,163 @@
+{
+  "schema": "p23-b1-anatomy-1",
+  "scope": "静态游戏美术表面代理，不是医学人体或生产骨架",
+  "status": "Batch 1 design constraints; acceptance in test reports and manual gate",
+  "coordinate_space": {
+    "unit": "metre",
+    "up": "+Z",
+    "forward": "-Y",
+    "mode": "model local canonical T-pose"
+  },
+  "neutral_invariants": [
+    "零参数和重置时全部原始身体点原样返回，头颈零平移。",
+    "保留顶点索引、面绕序、每面角 UV；不得覆盖高精度人体母版与 P2.2 包。",
+    "头、眼、口腔组件只允许共同刚性 Z 平移，不变更内部几何。",
+    "体表默认不做镜像重塑；镜像驱动不得抹掉既有局部偏差。"
+  ],
+  "guards": [
+    {
+      "id": "neck_ring",
+      "kind": "paired_correspondence",
+      "paired_vertices": 294,
+      "neutral_record_mm": 0.0,
+      "policy": "颈长/身高统一平移头部，颈部宽/厚权重渐变归零；验颈口位置与内外壳候选接触。"
+    },
+    {
+      "id": "foot_contact",
+      "kind": "invariant_local_geometry",
+      "policy": "除未来足部批次当前应保护足底和脚趾；检查最低 Z 不跳变。"
+    },
+    {
+      "id": "skeleton_references",
+      "kind": "surface_proxies",
+      "policy": "肩峰、肘、腕、髋、膝、踝是表面标志代理随坐标场更新；不声称测得内部骨架。"
+    },
+    {
+      "id": "rib_to_gland",
+      "kind": "attachment_reference",
+      "policy": "分离胸部表层前向分布与胸廓结构；结构变动带动位置参照，新增软层待 Batch2。"
+    },
+    {
+      "id": "hip_joint_protection",
+      "kind": "attachment_reference",
+      "policy": "臀、腰、股部使用共享过渡；软组织参数不直接定骨/关节参考位置。"
+    },
+    {
+      "id": "signoff",
+      "kind": "human_gate",
+      "policy": "内部自动网格与截面通过后依然需同相机灰模审片；未经当前批次美术验收不得启用下一批。"
+    }
+  ],
+  "reference_surface_proxy_measurements": {
+    "chest_circ": 0.786812783476932,
+    "underbust_circ": 0.5968769121514599,
+    "waist_circ": 0.48598688833217274,
+    "hip_circ": 0.9100182809713349,
+    "rib_width": 0.19974414894179637,
+    "rib_depth": 0.1597307501493107,
+    "pelvis_width": 0.32201506700351745,
+    "neck_circ": 0.2840977031355583,
+    "upper_arm_circ_left": 0.20399048966207586,
+    "upper_arm_circ_right": 0.20377755101571454,
+    "forearm_circ_left": 0.17445300955050622,
+    "forearm_circ_right": 0.1743243693753399,
+    "thigh_circ_left": 0.4744457088102743,
+    "thigh_circ_right": 0.4720161926014199,
+    "calf_circ_left": 0.344245147831495,
+    "calf_circ_right": 0.34437604939924293,
+    "upper_arm_circ": 0.2038840203388952,
+    "forearm_circ": 0.17438868946292307,
+    "thigh_circ": 0.4732309507058471,
+    "calf_circ": 0.34431059861536895,
+    "height": 1.6999366430172813,
+    "head_ratio": 8.01856860191011,
+    "armspan": 1.6498965620994568,
+    "shoulder_width": 0.36694830656051636,
+    "torso_length": 0.5323535203933716,
+    "leg_length": 0.8754146245846641,
+    "arm_length_left": 0.4520439713674805,
+    "hand_length_left": 0.19088024604733436,
+    "foot_length_left": 0.20616216212511063,
+    "foot_width_left": 0.07761675864458084,
+    "arm_length_right": 0.4519233851528916,
+    "hand_length_right": 0.1906614990152317,
+    "foot_length_right": 0.20630741119384766,
+    "foot_width_right": 0.07750961929559708,
+    "arm_length": 0.45198367826018604,
+    "hand_length": 0.19077087253128303,
+    "foot_length": 0.20623478665947914,
+    "foot_width": 0.07756318897008896
+  },
+  "measurement_note": "以上为单一 v14 模型实测，非群体人体正常范围；头身比无量纲。",
+  "limits": {
+    "default_normalized": 0,
+    "hard_numeric_domain": [
+      -1,
+      1
+    ],
+    "implemented_range_reference": "Body_Parameter_Ranges.json + Model.range_for",
+    "same_direction_cap_count": 12,
+    "domain_note": "输入归一化域不等于每一参数或每个组合都可走满。实际 hard/soft/conditional 以 Batch1 注册表与 QA 为准；美术待验。"
+  },
+  "tissue": {
+    "layout_invariant": "unchanged v14 indices",
+    "sampled_gap_mm": 0,
+    "areas": true,
+    "art_only": true,
+    "solver_installed": false
+  },
+  "authorization": "继承 LICENSE_REGISTRY；没有把已有项目源清成商业发布。",
+  "batch2": {
+    "reference": "accepted Batch1 structural carriers",
+    "local_shape_controls": [
+      "bust_upper_fill",
+      "bust_lower_fill",
+      "waist_width",
+      "abdomen_lower",
+      "glute_projection",
+      "glute_upper_fill"
+    ],
+    "neck_ring_and_head_excluded": true,
+    "breast_under_rib_guard": "continuous fade toward lower attachment and sternum",
+    "glute_cleft_and_thigh_guard": "no transverse or vertical local movement; attenuate around cleft, lower projection, outer pelvis",
+    "surface_observables_not_biology": true
+  },
+  "batch3": {
+    "controls": [
+      "upper_arm_length",
+      "forearm_length",
+      "thigh_length",
+      "calf_length",
+      "elbow_contour",
+      "knee_contour"
+    ],
+    "hand_nails": "body geometry moves palm rigidly with segment; nail plates follow existing surface carriers",
+    "feet": "foot vertices remain planted relative to inherited state",
+    "head": "rigid translation for changes in lengths below pelvis",
+    "clinical_bone_measurement": false
+  },
+  "batch4": {
+    "controls": [
+      "palm_length",
+      "palm_width",
+      "finger_length",
+      "finger_fan",
+      "foot_length",
+      "forefoot_width",
+      "arch_height",
+      "toe_length"
+    ],
+    "wrist_and_proximal_calf_roots": "frozen",
+    "finger_and_toe_mode": "paired bilateral group; original asymmetry untouched",
+    "foot_floor": "near-plantar contact band Z frozen; horizontal footprint may morph",
+    "nails": "20 original objects use previously frozen triangle indices and per-vertex barycentric mapping",
+    "medical_inference": false
+  },
+  "batch5": {
+    "scope": "static surface geometry, not a skeletal, joint-angle or biomechanical simulation",
+    "digits": "material-axis falloff and per-plate carriers; individual lengths preserve neighbouring nail seats",
+    "toes": "canonical nail-anchored C2 coordinate field with zero lateral and vertical movement; no rotation or toe-spread mode",
+    "joints": "local elbow posterior and knee anterior contour; reference joint positions unchanged",
+    "laterality": "anatomical L (+X), R (-X); unlocked side offsets do not erase original asymmetry"
+  }
+}

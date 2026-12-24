@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "comparison": [
+    {
+      "name": "preset_TallNarrow",
+      "identicalGLBBytes": true,
+      "sameParameterState": true
+    },
+    {
+      "name": "asymmetric_digits",
+      "identicalGLBBytes": true,
+      "sameParameterState": true
+    },
+    {
+      "name": "solve_height_undo",
+      "identicalGLBBytes": true,
+      "sameParameterState": true
+    },
+    {
+      "name": "independent_V2",
+      "identicalGLBBytes": true,
+      "sameParameterState": true
+    }
+  ]
+}

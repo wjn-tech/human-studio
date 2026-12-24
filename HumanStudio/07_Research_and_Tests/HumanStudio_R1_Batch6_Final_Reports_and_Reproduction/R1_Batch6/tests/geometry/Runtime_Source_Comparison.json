@@ -1,0 +1,103 @@
+{
+  "scope": "Independent byte comparison of portable B3 runtime source modules; node-only helper absent by previous portability scope. Shape code, measurements and nails untouched.",
+  "records": [
+    {
+      "path": "body-runtime.mjs",
+      "referenceSHA256": "7dcc6c2d0a2984358dd2a0d587b49262c72ab49575521c8902277cce5440ba1b",
+      "workSHA256": "7dcc6c2d0a2984358dd2a0d587b49262c72ab49575521c8902277cce5440ba1b",
+      "identical": true
+    },
+    {
+      "path": "node-body-runtime.mjs",
+      "referenceSHA256": "e8497d80c06ec40c962641059bb94a933a9da472e509c3208b9b48c14fab8133",
+      "workSHA256": null,
+      "identical": false
+    },
+    {
+      "path": "body-worker.mjs",
+      "referenceSHA256": "bf71f86c7b3c43508e5f5c74932526aeccbfae32708f4c326d25fb210a7b875f",
+      "workSHA256": "bf71f86c7b3c43508e5f5c74932526aeccbfae32708f4c326d25fb210a7b875f",
+      "identical": true
+    },
+    {
+      "path": "humanoit-adapter.mjs",
+      "referenceSHA256": "93f93684f6844ce1438777f0a8144420823f658151e98b05b40155bece3ad9ee",
+      "workSHA256": "93f93684f6844ce1438777f0a8144420823f658151e98b05b40155bece3ad9ee",
+      "identical": true
+    },
+    {
+      "path": "body-worker-client.mjs",
+      "referenceSHA256": "0096b46b1cbe6024e17ee8b9d9c4fda90e5018512a959eb047f45f0a0d5a010f",
+      "workSHA256": "0096b46b1cbe6024e17ee8b9d9c4fda90e5018512a959eb047f45f0a0d5a010f",
+      "identical": true
+    },
+    {
+      "path": "frozen-mesh.mjs",
+      "referenceSHA256": "2642ac685a1f337c890cfef2e04adc9aec1ffa25c50fdc481c6db10f959b2c5f",
+      "workSHA256": "2642ac685a1f337c890cfef2e04adc9aec1ffa25c50fdc481c6db10f959b2c5f",
+      "identical": true
+    },
+    {
+      "path": "measurements/index.mjs",
+      "referenceSHA256": "7a2c9669c2c23d82acddaffe661a4a0217b3d91b64dd1f283816be084c3369a7",
+      "workSHA256": "7a2c9669c2c23d82acddaffe661a4a0217b3d91b64dd1f283816be084c3369a7",
+      "identical": true
+    },
+    {
+      "path": "measurements/data.mjs",
+      "referenceSHA256": "282c51477f35ad553ae67e7d0aefb6f183d8274e8d2686d73339b76c1387b40d",
+      "workSHA256": "282c51477f35ad553ae67e7d0aefb6f183d8274e8d2686d73339b76c1387b40d",
+      "identical": true
+    },
+    {
+      "path": "parameters/index.mjs",
+      "referenceSHA256": "e080e12d9106adbfafa785590b5c3adcddf893806e0181a33bda094ca8304bf8",
+      "workSHA256": "e080e12d9106adbfafa785590b5c3adcddf893806e0181a33bda094ca8304bf8",
+      "identical": true
+    },
+    {
+      "path": "parameters/data.mjs",
+      "referenceSHA256": "d45bd677e6537fd1574c1d0d82e0de8d19fd6f4f684ae9f7f8fc731a5eed2d00",
+      "workSHA256": "d45bd677e6537fd1574c1d0d82e0de8d19fd6f4f684ae9f7f8fc731a5eed2d00",
+      "identical": true
+    },
+    {
+      "path": "torso/torso.mjs",
+      "referenceSHA256": "aa5077af1addc46bdb3a0159a58c8019fd78b35af1a52c91f127d2c973dc137f",
+      "workSHA256": "aa5077af1addc46bdb3a0159a58c8019fd78b35af1a52c91f127d2c973dc137f",
+      "identical": true
+    },
+    {
+      "path": "base/p22.mjs",
+      "referenceSHA256": "de9a4f0f4709aca4941191fada91359c6a5364a35ae5dbe81fc6a02e1b273462",
+      "workSHA256": "de9a4f0f4709aca4941191fada91359c6a5364a35ae5dbe81fc6a02e1b273462",
+      "identical": true
+    },
+    {
+      "path": "extremities/index.mjs",
+      "referenceSHA256": "5199715a99927c3a417fb6e6a42bfc4eef7a4b1de42cd30e86d7cb2bc29c5842",
+      "workSHA256": "5199715a99927c3a417fb6e6a42bfc4eef7a4b1de42cd30e86d7cb2bc29c5842",
+      "identical": true
+    },
+    {
+      "path": "normals/index.mjs",
+      "referenceSHA256": "9c039081a3116e878b2342e752abc40654258abb21df8840340f1295ebb526bf",
+      "workSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+      "identical": false
+    }
+  ],
+  "changed": [
+    {
+      "path": "node-body-runtime.mjs",
+      "referenceSHA256": "e8497d80c06ec40c962641059bb94a933a9da472e509c3208b9b48c14fab8133",
+      "workSHA256": null,
+      "identical": false
+    },
+    {
+      "path": "normals/index.mjs",
+      "referenceSHA256": "9c039081a3116e878b2342e752abc40654258abb21df8840340f1295ebb526bf",
+      "workSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+      "identical": false
+    }
+  ]
+}

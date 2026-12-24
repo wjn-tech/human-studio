@@ -1,0 +1,46 @@
+{
+  "source": "poc/assets/retained_body/Human_Studio_Core",
+  "sourceVertices": 43642,
+  "sourceTriangles": 86988,
+  "waistCm": 48.598688833217274,
+  "waistM": 1.1499999760345077,
+  "statureCm": 169.99366430172813,
+  "tests": [
+    {
+      "kind": "skirt",
+      "panels": 2,
+      "vertices": 736,
+      "triangles": 1332,
+      "finite": true,
+      "validIndex": true,
+      "seamPairs": 36,
+      "weldedParticles": 700,
+      "pins": 26,
+      "anchors": 26,
+      "maxAnchorTranslationResidualMM": 0.0000419616699217501,
+      "minSampledSignedGapMM": 4.000001637938676,
+      "penetratingVertices": 0,
+      "verticesCloserThan3MM": 0,
+      "verticesBeyond75MMQuery": 65
+    },
+    {
+      "kind": "shirt",
+      "panels": 2,
+      "vertices": 547,
+      "triangles": 959,
+      "finite": true,
+      "validIndex": true,
+      "seamPairs": 32,
+      "weldedParticles": 515,
+      "pins": 12,
+      "anchors": 12,
+      "maxAnchorTranslationResidualMM": 0.0000419616699217501,
+      "minSampledSignedGapMM": 3.9999568471552926,
+      "penetratingVertices": 0,
+      "verticesCloserThan3MM": 0,
+      "verticesBeyond75MMQuery": 0
+    }
+  ],
+  "inputUnchanged": true,
+  "scope": "Native pattern construction and fitting on actual HS body with measured waist; vertex sampled gaps only, not triangle-level self/collision or physics; no arm-region masks supplied, native heuristic thresholds remain active; no UI or cloth bake."
+}

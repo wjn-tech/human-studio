@@ -1,0 +1,156 @@
+{
+  "stage": "P2.3 Batch 5 v02b5",
+  "single": {
+    "validated": 255
+  },
+  "all_channel_reset_and_default": true,
+  "prior_exact_states": 347,
+  "physical_targets": {
+    "tests": [],
+    "pass": true,
+    "note": "Only registry-declared independently invertible dimensions are solved."
+  },
+  "paired_scalar_contract": {
+    "tests": [
+      {
+        "id": "elbow_profile",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.5062499999999998,
+        "pass": true
+      },
+      {
+        "id": "index_girth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.10232681336249856,
+        "pass": true
+      },
+      {
+        "id": "index_length",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 1.0499999999999954,
+        "pass": true
+      },
+      {
+        "id": "knee_profile",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.6000000000000033,
+        "pass": true
+      },
+      {
+        "id": "middle_girth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.12223239039602611,
+        "pass": true
+      },
+      {
+        "id": "middle_length",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 1.1999999999999789,
+        "pass": true
+      },
+      {
+        "id": "pinky_girth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.08193075883893022,
+        "pass": true
+      },
+      {
+        "id": "pinky_length",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.9000000000000119,
+        "pass": true
+      },
+      {
+        "id": "ring_girth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.11362072607336918,
+        "pass": true
+      },
+      {
+        "id": "ring_length",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 1.1624999999999552,
+        "pass": true
+      },
+      {
+        "id": "thumb_girth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.0904746841855399,
+        "pass": true
+      },
+      {
+        "id": "thumb_length",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.8249158457079186,
+        "pass": true
+      },
+      {
+        "id": "toe_length_fifth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.7125000000000048,
+        "pass": true
+      },
+      {
+        "id": "toe_length_fourth",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.8250000000000063,
+        "pass": true
+      },
+      {
+        "id": "toe_length_hallux",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 1.0499999999999954,
+        "pass": true
+      },
+      {
+        "id": "toe_length_second",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.9750000000000036,
+        "pass": true
+      },
+      {
+        "id": "toe_length_third",
+        "paired_equals_two_offsets": true,
+        "exact_effective_addition": true,
+        "equal_opposite_offsets_cancel_bitwise": true,
+        "bilateral_effect_mm": 0.9000000000000119,
+        "pass": true
+      }
+    ],
+    "pass": true
+  },
+  "manual_review": "pending",
+  "details": "QA/Batch5_Strict_QA_Report.json"
+}

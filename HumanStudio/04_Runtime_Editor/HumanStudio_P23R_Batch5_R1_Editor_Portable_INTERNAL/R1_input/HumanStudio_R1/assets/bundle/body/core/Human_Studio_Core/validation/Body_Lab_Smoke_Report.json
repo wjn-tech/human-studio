@@ -1,0 +1,26 @@
+{
+  "blender": "4.3.2",
+  "source": "Female_Parametric_Master_v012.blend",
+  "vertices": 43642,
+  "measurements": 38,
+  "guide_objects": 30,
+  "nail_meshes_tested_and_exact_reset": 20,
+  "nail_meshes_moved_in_this_pose": 10,
+  "head_components_rigid_and_exact_reset": 7,
+  "size_target_error_mm": 0.06244145537492862,
+  "bust_slider_measured_girth_cm": [
+    75.06586992528298,
+    76.41374941867211,
+    78.6812783476932,
+    81.96511968748183,
+    86.3683592329384
+  ],
+  "live_sliders": true,
+  "exact_default_and_reset": true,
+  "UV_remains_exact": true,
+  "save_load_preset": true,
+  "parameter_json": true,
+  "seeded_random": true,
+  "qa_operator_finished": true,
+  "qa_shape_pass": true
+}

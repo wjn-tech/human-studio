@@ -1,0 +1,13 @@
+{
+  "source": "original NumPy engine_p22.Model.deform vs native JS evaluateBase",
+  "count": 205,
+  "exactCases": 205,
+  "maxErrorM": 0,
+  "maxErrorMM": 0,
+  "maxRmsM": 0,
+  "maxHeadOffsetErrorM": 0,
+  "resetExact": true,
+  "invalidRejected": 4,
+  "toleranceM": 1e-12,
+  "passed": true
+}

@@ -1,0 +1,857 @@
+{
+  "status": "Batches 1–3 accepted; Batch 4 soft suggestions await human review",
+  "entries": {
+    "height": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "shoulder_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "bust_volume": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "waist": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "pelvis_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "glute_volume": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "leg_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "arm_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "thigh_circ": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "calf_circ": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.75,
+        0.75
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "body_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "body_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "torso_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_width": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "neck_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "shoulder_slope": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "rib_length": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "pelvis_depth": {
+      "hard": [
+        -1,
+        1
+      ],
+      "soft": [
+        -0.65,
+        0.65
+      ],
+      "conditional": [
+        -1,
+        1
+      ]
+    },
+    "bust_upper_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "bust_lower_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "waist_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "abdomen_lower": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "glute_projection": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "glute_upper_fill": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "upper_arm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "forearm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "thigh_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "calf_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "elbow_contour": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "knee_contour": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.62,
+        0.62
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "palm_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "palm_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "finger_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "finger_fan": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "foot_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "forefoot_width": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "arch_height": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    },
+    "toe_length": {
+      "hard": [
+        -1.0,
+        1.0
+      ],
+      "soft": [
+        -0.6,
+        0.6
+      ],
+      "conditional": [
+        -1.0,
+        1.0
+      ]
+    }
+  },
+  "conditional_rules": [
+    {
+      "first": "body_width",
+      "second": "rib_width",
+      "same_sign_l1_limit": 1.5
+    },
+    {
+      "first": "body_width",
+      "second": "shoulder_width",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "body_width",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.55
+    },
+    {
+      "first": "body_depth",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "body_depth",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "neck_width",
+      "second": "neck_depth",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "torso_length",
+      "second": "neck_length",
+      "same_sign_l1_limit": 1.49
+    },
+    {
+      "first": "torso_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.67
+    },
+    {
+      "first": "torso_length",
+      "second": "rib_length",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "shoulder_slope",
+      "second": "neck_length",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "rib_length",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.55
+    },
+    {
+      "first": "pelvis_depth",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "bust_lower_fill",
+      "same_sign_l1_limit": 1.42
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "bust_volume",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "bust_lower_fill",
+      "second": "bust_volume",
+      "same_sign_l1_limit": 1.44
+    },
+    {
+      "first": "bust_upper_fill",
+      "second": "rib_depth",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "bust_lower_fill",
+      "second": "rib_width",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "waist_width",
+      "second": "waist",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "waist_width",
+      "second": "body_width",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "waist_width",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "waist",
+      "same_sign_l1_limit": 1.6
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "body_depth",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "abdomen_lower",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.6
+    },
+    {
+      "first": "glute_projection",
+      "second": "glute_upper_fill",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "glute_projection",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.44
+    },
+    {
+      "first": "glute_upper_fill",
+      "second": "glute_volume",
+      "same_sign_l1_limit": 1.49
+    },
+    {
+      "first": "glute_projection",
+      "second": "pelvis_depth",
+      "same_sign_l1_limit": 1.53
+    },
+    {
+      "first": "glute_upper_fill",
+      "second": "pelvis_width",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "glute_projection",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.62
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "arm_length",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "forearm_length",
+      "second": "arm_length",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "upper_arm_length",
+      "second": "shoulder_width",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "elbow_contour",
+      "second": "upper_arm_length",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "elbow_contour",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.62
+    },
+    {
+      "first": "thigh_length",
+      "second": "leg_length",
+      "same_sign_l1_limit": 1.43
+    },
+    {
+      "first": "calf_length",
+      "second": "leg_length",
+      "same_sign_l1_limit": 1.48
+    },
+    {
+      "first": "thigh_length",
+      "second": "calf_length",
+      "same_sign_l1_limit": 1.56
+    },
+    {
+      "first": "thigh_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.58
+    },
+    {
+      "first": "calf_length",
+      "second": "height",
+      "same_sign_l1_limit": 1.59
+    },
+    {
+      "first": "thigh_length",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "calf_length",
+      "second": "calf_circ",
+      "same_sign_l1_limit": 1.57
+    },
+    {
+      "first": "knee_contour",
+      "second": "thigh_circ",
+      "same_sign_l1_limit": 1.61
+    },
+    {
+      "first": "knee_contour",
+      "second": "calf_circ",
+      "same_sign_l1_limit": 1.61
+    },
+    {
+      "first": "knee_contour",
+      "second": "thigh_length",
+      "same_sign_l1_limit": 1.7
+    },
+    {
+      "first": "palm_length",
+      "second": "finger_length",
+      "same_sign_l1_limit": 1.54
+    },
+    {
+      "first": "palm_width",
+      "second": "finger_fan",
+      "same_sign_l1_limit": 1.46
+    },
+    {
+      "first": "finger_length",
+      "second": "finger_fan",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "palm_length",
+      "second": "forearm_length",
+      "same_sign_l1_limit": 1.67
+    },
+    {
+      "first": "foot_length",
+      "second": "toe_length",
+      "same_sign_l1_limit": 1.42
+    },
+    {
+      "first": "forefoot_width",
+      "second": "toe_length",
+      "same_sign_l1_limit": 1.58
+    },
+    {
+      "first": "arch_height",
+      "second": "forefoot_width",
+      "same_sign_l1_limit": 1.64
+    },
+    {
+      "first": "arch_height",
+      "second": "foot_length",
+      "same_sign_l1_limit": 1.63
+    },
+    {
+      "first": "foot_length",
+      "second": "calf_length",
+      "same_sign_l1_limit": 1.68
+    },
+    {
+      "first": "palm_width",
+      "second": "elbow_contour",
+      "same_sign_l1_limit": 1.73
+    }
+  ],
+  "enforcement": "hard and same-sign pairs rejected before modifying geometry; no hidden clipping of accepted commands except numerical tolerance"
+}

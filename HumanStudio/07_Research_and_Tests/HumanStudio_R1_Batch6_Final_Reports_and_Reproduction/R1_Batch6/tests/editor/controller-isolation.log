@@ -1,0 +1,5 @@
+PASS Filtered state listeners skip preview and full geometry payload
+PASS Default full subscribers never share mutable state/result/pose
+PASS Begin/end drag reuse exactly identical previously validated shape; still one geometry call on distinct change
+PASS Measurement-only internals report current exact geometry without exposing arrays
+PASS Rejected conditional value retains state and exact quality; subscription error includes no geometry

@@ -1,0 +1,28 @@
+{
+  "status": "PASS",
+  "vertexCount": 43642,
+  "cases": 122,
+  "baseStages": "actual legacy P22 input to native B1/B2 via source Python reference",
+  "nativeParameters": [
+    "body_width",
+    "body_depth",
+    "torso_length",
+    "neck_length",
+    "neck_width",
+    "neck_depth",
+    "shoulder_slope",
+    "rib_length",
+    "pelvis_depth",
+    "bust_upper_fill",
+    "bust_lower_fill",
+    "waist_width",
+    "abdomen_lower",
+    "glute_projection",
+    "glute_upper_fill"
+  ],
+  "maxErrorMm": 1.3877787807814457e-14,
+  "maxRimErrorMm": 1.0408340855860843e-13,
+  "maxHeadOffsetErrorMm": 0,
+  "exactReset": true,
+  "thresholdMm": 0.000001
+}

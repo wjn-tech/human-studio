@@ -1,0 +1,51 @@
+{
+  "application": "Optional game export reauthoring; use 56 mm repeat in physical/object space, not a UV-layout replacement; master uses matching category concepts, not these exact bitmaps.",
+  "not_a_scan": true,
+  "maps": [
+    {
+      "tile": "Face",
+      "px": 2048,
+      "period_mm": 56.0,
+      "angular_y": "OpenGL +Y",
+      "height_decode_mm": "(code/65535 - 0.5)*0.28",
+      "seed": 58129,
+      "channel_sizes_mm": [
+        0.44,
+        0.061,
+        0.017
+      ],
+      "licence": "first-party procedural asset",
+      "geometry_method": "periodic sample: wrapped footprint at borders and centered gradients"
+    },
+    {
+      "tile": "Body",
+      "px": 2048,
+      "period_mm": 56.0,
+      "angular_y": "OpenGL +Y",
+      "height_decode_mm": "(code/65535 - 0.5)*0.28",
+      "seed": 58130,
+      "channel_sizes_mm": [
+        0.53,
+        0.074,
+        0.021
+      ],
+      "licence": "first-party procedural asset",
+      "geometry_method": "periodic sample: wrapped footprint at borders and centered gradients"
+    },
+    {
+      "tile": "PalmSole",
+      "px": 2048,
+      "period_mm": 56.0,
+      "angular_y": "OpenGL +Y",
+      "height_decode_mm": "(code/65535 - 0.5)*0.28",
+      "seed": 58131,
+      "channel_sizes_mm": [
+        0.7,
+        0.066,
+        0.016
+      ],
+      "licence": "first-party procedural asset",
+      "geometry_method": "periodic sample: wrapped footprint at borders and centered gradients"
+    }
+  ]
+}

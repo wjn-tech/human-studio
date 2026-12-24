@@ -1,0 +1,134 @@
+parity 50 failures 0 elapsed sec 3.3
+parity 100 failures 0 elapsed sec 5.9
+parity 150 failures 0 elapsed sec 8.1
+parity 200 failures 0 elapsed sec 10.9
+parity 250 failures 0 elapsed sec 13.3
+parity 300 failures 0 elapsed sec 16.3
+parity 350 failures 0 elapsed sec 20.6
+parity 400 failures 0 elapsed sec 25.0
+parity 450 failures 0 elapsed sec 28.1
+parity 550 failures 0 elapsed sec 32.4
+{
+  "status": "PASS",
+  "scope": "B6_Work native JS complete ordered runtime versus frozen B3 independent Python oracle; Float32 delta oracle quantization recorded separately; P1.8 rigid legacy offset only, V2 head not assembled",
+  "sourceRuntimeSHA256": "7dcc6c2d0a2984358dd2a0d587b49262c72ab49575521c8902277cce5440ba1b",
+  "normalRuntimeSHA256": "284b56e692d2b38b0446fc95bc24fde7ae5fc8afba108efc829f251fb51647f2",
+  "originalBufferChecks": [
+    {
+      "path": "positions.f32",
+      "expectedSHA256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "baselineSHA256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "workSHA256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "runtimeSHA256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "pass": true
+    },
+    {
+      "path": "faceCounts.u32",
+      "expectedSHA256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+      "baselineSHA256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+      "workSHA256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+      "runtimeSHA256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
+      "pass": true
+    },
+    {
+      "path": "cornerIndices.u32",
+      "expectedSHA256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+      "baselineSHA256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+      "workSHA256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+      "runtimeSHA256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
+      "pass": true
+    },
+    {
+      "path": "triangles.u32",
+      "expectedSHA256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d",
+      "baselineSHA256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d",
+      "workSHA256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d",
+      "runtimeSHA256": "989a825d378a6d68713daab7b60755140cd1a05c85007b64a4638a2e5ac3913d",
+      "pass": true
+    },
+    {
+      "path": "triangleCorners.u32",
+      "expectedSHA256": "844cdaadb89685e28eafe1521baa677723a09e5760965af1adab6d4bf9921b56",
+      "baselineSHA256": "844cdaadb89685e28eafe1521baa677723a09e5760965af1adab6d4bf9921b56",
+      "workSHA256": "844cdaadb89685e28eafe1521baa677723a09e5760965af1adab6d4bf9921b56",
+      "runtimeSHA256": "844cdaadb89685e28eafe1521baa677723a09e5760965af1adab6d4bf9921b56",
+      "pass": true
+    },
+    {
+      "path": "normals.f32",
+      "expectedSHA256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "baselineSHA256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "workSHA256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "runtimeSHA256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "pass": true
+    },
+    {
+      "path": "cornerNormals.f32",
+      "expectedSHA256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "baselineSHA256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "workSHA256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "runtimeSHA256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "pass": true
+    },
+    {
+      "path": "uv.f32",
+      "expectedSHA256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "baselineSHA256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "workSHA256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "runtimeSHA256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+      "pass": true
+    },
+    {
+      "path": "faceSmooth.u8",
+      "expectedSHA256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+      "baselineSHA256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+      "workSHA256": "cf80202bf0b26852867bdb0e2885c694e764e007c877f2afedf503df9ee32660",
+      "runtimeSHA256": null,
+      "pass": true
+    }
+  ],
+  "restNailsExact": true,
+  "counts": {
+    "neutral/accepted": 1,
+    "reset/accepted": 1,
+    "single/accepted": 276,
+    "legal_combination_candidate/accepted": 128,
+    "targeted_combination/accepted": 13,
+    "asymmetry/accepted": 17,
+    "asymmetry_cancel/accepted": 17,
+    "rejection_candidate/rejected": 80,
+    "invalid_input/rejected": 6,
+    "dimension_solve/accepted": 27,
+    "dimension_solve_coupled/accepted": 6,
+    "dimension_rejection/rejected": 6
+  },
+  "cases": 578,
+  "controlsCovered": 92,
+  "legalCombos": 128,
+  "stats": {
+    "coords": 3.7251557394313295e-9,
+    "nails": 3.724694774831505e-9,
+    "metrics": 4.440892098500626e-13,
+    "head": 1.141448047192739e-15,
+    "coeff": 8.523737271559639e-14,
+    "accepted": 486,
+    "rejected": 92,
+    "maxP95": 3.0994415922691587e-9,
+    "maxMedian": 7.988413020036333e-11,
+    "maxActualTargetError": 0.00021000000000004349
+  },
+  "thresholds": {
+    "positionM": 2e-7,
+    "measurementsSI": 1e-8,
+    "coefficient": 1e-7,
+    "dimensionTargetToleranceM": 0.0003
+  },
+  "immutableReset": true,
+  "rejectedLeavesState": true,
+  "presetExact": true,
+  "resetExact": true,
+  "topologyExact": true,
+  "uvExact": true,
+  "elapsedMs": 41017.063933000005,
+  "failures": []
+}

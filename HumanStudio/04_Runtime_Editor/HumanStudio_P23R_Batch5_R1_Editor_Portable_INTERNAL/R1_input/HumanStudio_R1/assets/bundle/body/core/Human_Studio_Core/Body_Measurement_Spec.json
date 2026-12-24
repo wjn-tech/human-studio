@@ -1,0 +1,150 @@
+{
+  "schema": 1,
+  "system": "Human Studio P2.2 geometry measurement",
+  "coordinate_space": "metres; Z up; front -Y; v14 canonical T-pose with stable indexing",
+  "contract": "measure(v, tri, landmarks, head_top, paths=False) -> dict SI (or (dict, polylines) when paths=True)",
+  "anatomical_scope": "Calibrated body-surface/volume proxies for asset engineering, not clinical anthropometrics. Scene upright and T-pose maintained.",
+  "circumference_algorithm": "Plane/triangle intersection from current geometry. Nodes identified by indexed edge. Build closed degree-2 contours, choose main contour for the intended component, and sum actual segment lengths. Open/ambiguous sections return NaN rather than false perimeters. Plane follows mean of on-source donor vertices plus stored sub-mm offset.",
+  "morph_scope": "Measure with one landmark calibration frozen at the canonical source; do not find new nearest anatomical points on every morph. Changing pose requires a new directional convention.",
+  "precision_limits": "Triangulated surface and approximate landmark placement determine anatomical accuracy. Numerics do not prove shape or seam acceptance.",
+  "units": {
+    "linear": "m",
+    "head_ratio": "unitless",
+    "UI": "cm presentations are SI results multiplied by 100"
+  },
+  "keys": {
+    "height": {
+      "zh": "身高",
+      "en": "Height",
+      "unit": "m",
+      "definition": "Z-axis distance from body floor contact to current rigid head crown; not hair."
+    },
+    "head_ratio": {
+      "zh": "头身比",
+      "en": "Head-to-height count",
+      "unit": "unitless",
+      "definition": "Height divided by crown-to-upper-neck-seam length. This is a seam-based head-height proxy, not a menton measurement."
+    },
+    "armspan": {
+      "zh": "臂展",
+      "en": "Arm span",
+      "unit": "m",
+      "definition": "Horizontal X span between outermost fingertip vertices in canonical T-pose."
+    },
+    "shoulder_width": {
+      "zh": "肩宽",
+      "en": "Shoulder width",
+      "unit": "m",
+      "definition": "Horizontal X distance between the calibrated bilateral acromion surface proxies."
+    },
+    "chest_circ": {
+      "zh": "胸围",
+      "en": "Bust circumference",
+      "unit": "m",
+      "definition": "Closed torso contour in horizontal bust-level section; baseline Z=1.277m."
+    },
+    "underbust_circ": {
+      "zh": "下胸围",
+      "en": "Underbust circumference",
+      "unit": "m",
+      "definition": "Closed torso contour just below breast volume; baseline Z=1.223m."
+    },
+    "waist_circ": {
+      "zh": "腰围",
+      "en": "Waist circumference",
+      "unit": "m",
+      "definition": "Closed contour at calibrated narrow torso section; baseline Z=1.150m, anatomical-material level held through morph."
+    },
+    "hip_circ": {
+      "zh": "臀围",
+      "en": "Hip circumference",
+      "unit": "m",
+      "definition": "Closed gluteal/hip contour at calibrated full-hip section; baseline Z=.928m."
+    },
+    "pelvis_width": {
+      "zh": "骨盆宽度",
+      "en": "Pelvic breadth",
+      "unit": "m",
+      "definition": "X distance between lateral endpoints of the closed horizontal pelvis-level shell section; baseline Z=.955m. Skin-envelope proxy, not bony inter-ASIS distance."
+    },
+    "torso_length": {
+      "zh": "躯干长度",
+      "en": "Torso length",
+      "unit": "m",
+      "definition": "Vertical Z difference between anterior neck-base and central inseam surface anchors."
+    },
+    "arm_length": {
+      "zh": "臂长",
+      "en": "Arm length",
+      "unit": "m",
+      "definition": "Bilateral mean of acromion-to-elbow-to-wrist centreline segments, section-centre donor groups. Excludes hand."
+    },
+    "leg_length": {
+      "zh": "腿长",
+      "en": "Inseam height",
+      "unit": "m",
+      "definition": "Central crotch skin anchor Z minus foot-floor minimum; not osseous hip-to-floor length."
+    },
+    "upper_arm_circ": {
+      "zh": "上臂围",
+      "en": "Upper-arm circumference",
+      "unit": "m",
+      "definition": "Bilateral mean of independently traced closed sections normal to X at baseline X=+/-0.283m in this T-pose."
+    },
+    "forearm_circ": {
+      "zh": "前臂围",
+      "en": "Forearm circumference",
+      "unit": "m",
+      "definition": "Bilateral mean of independently traced closed sections normal to X at baseline X=+/-0.475m."
+    },
+    "thigh_circ": {
+      "zh": "大腿围",
+      "en": "Thigh circumference",
+      "unit": "m",
+      "definition": "Bilateral mean of isolated thigh contours in the horizontal baseline Z=.767m section."
+    },
+    "calf_circ": {
+      "zh": "小腿围",
+      "en": "Calf circumference",
+      "unit": "m",
+      "definition": "Bilateral mean of isolated calf contours in the horizontal baseline Z=.365m section."
+    },
+    "neck_circ": {
+      "zh": "颈围",
+      "en": "Neck circumference",
+      "unit": "m",
+      "definition": "Closed neck contour in horizontal Z=1.464m baseline section, below open join edge."
+    },
+    "hand_length": {
+      "zh": "手长",
+      "en": "Hand length",
+      "unit": "m",
+      "definition": "Bilateral mean of Euclidean wrist-to-outermost fingertip surface span."
+    },
+    "foot_length": {
+      "zh": "足长",
+      "en": "Foot length",
+      "unit": "m",
+      "definition": "Bilateral mean of horizontal Y extent of isolated foot vertices below baseline Z=.065m, toe to heel."
+    },
+    "foot_width": {
+      "zh": "足宽",
+      "en": "Foot breadth",
+      "unit": "m",
+      "definition": "Bilateral mean of transverse X extent of the forefoot sole band between baseline Y=-.105m and -.045m."
+    },
+    "rib_width": {
+      "zh": "胸廓宽度",
+      "en": "Rib-cage width",
+      "unit": "m",
+      "definition": "Transverse X breadth of the closed underbust-level shell section. Skin-envelope proxy."
+    },
+    "rib_depth": {
+      "zh": "胸廓厚度",
+      "en": "Rib-cage depth",
+      "unit": "m",
+      "definition": "Sagittal Y depth of the closed underbust-level shell section. Skin-envelope proxy."
+    }
+  },
+  "bilateral": "Each symmetric extremity measure additionally emits _left and _right values, anatomical left = +X."
+}

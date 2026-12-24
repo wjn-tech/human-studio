@@ -1,0 +1,62 @@
+{
+  "objectName": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+  "vertexCount": 43642,
+  "faceCount": 54627,
+  "cornerCount": 196242,
+  "triangleCount": 86988,
+  "signature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+  "basis": "Blender object mesh; identity matrix; no modifiers or shapekeys evaluated",
+  "dataDomains": {
+    "positions": "vertex xyz f32 LE",
+    "faceCounts": "face u32 LE",
+    "cornerIndices": "corner u32 LE",
+    "uv": "corner uv f32 LE, original UDIM coordinates, no V flip",
+    "normals": "vertex xyz f32 LE",
+    "cornerNormals": "corner xyz f32 LE",
+    "tangents": "corner xyzw f32 LE (w bitangent sign)",
+    "triangles": "triangle vertices u32 LE",
+    "triangleCorners": "triangle corner indices u32 LE"
+  },
+  "uvLayer": "Body_UV_v14",
+  "materials": [
+    "HS_Skin_Body"
+  ],
+  "attributes": {
+    "V07_Static_Vertex_ID": {
+      "path": "body/mesh/V07_Static_Vertex_ID.i32",
+      "domain": "POINT",
+      "dtype": "<i4",
+      "width": 1,
+      "count": 43642
+    },
+    "HS_Skin_Masks": {
+      "path": "body/mesh/HS_Skin_Masks.f32",
+      "domain": "POINT",
+      "dtype": "<f4",
+      "width": 4,
+      "count": 43642
+    },
+    "HS_Skin_Optics": {
+      "path": "body/mesh/HS_Skin_Optics.f32",
+      "domain": "POINT",
+      "dtype": "<f4",
+      "width": 4,
+      "count": 43642
+    },
+    "HS_Skin_Rest": {
+      "path": "body/mesh/HS_Skin_Rest.f32",
+      "domain": "POINT",
+      "dtype": "<f4",
+      "width": 3,
+      "count": 43642
+    },
+    "V08_Back_Chart": {
+      "path": "body/mesh/V08_Back_Chart.i32",
+      "domain": "FACE",
+      "dtype": "<i4",
+      "width": 1,
+      "count": 54627
+    }
+  },
+  "vertexGroupCount": 61
+}

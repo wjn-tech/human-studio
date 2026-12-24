@@ -1,0 +1,1101 @@
+{
+  "schemaVersion": "1.0.0",
+  "scope": "R1 internal prototype only",
+  "originalBodyRegistry": "research/R0/Human_Studio_PreR1_LICENSE_REGISTRY.json",
+  "r0ThirdPartyAudit": "research/R0/Humanoit_License_Audit.json",
+  "thirdPartyRegistry": "Third_Party_Dependency_Registry.json",
+  "artSourceRights": "Source AI model rights still unresolved; no external redistribution or commercial approval. New head source pack rights separately need confirmation. Original user assets only in internal test bundle; not distributed as commercial runtime.",
+  "productionPolicy": "loader must refuse internal-only and provisional asset data in production mode. No third-party private runtime, weights or Epic data in this bundle; future Humanoit reuse scoped and license checked at Batch 4.",
+  "entries": [
+    {
+      "id": "humanoit_original_code_docs",
+      "classification": "A",
+      "license": "MIT",
+      "scope_files": [
+        "LICENSE",
+        "LICENSES.md",
+        "README.md",
+        "src",
+        "services",
+        "scripts",
+        "companion",
+        "mcp",
+        "docs"
+      ],
+      "supply_status": "公开 checkout；仅原创代码及文字文档",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许软件代码分发（不含资产）",
+      "conditions": "保留原版权及 MIT 许可声明；无强制开源义务",
+      "action": "优先抽取通用模块并审查每个实际文件来源",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/README.md"
+      ],
+      "notes": "原项目排除模型、数据、艺术、品牌、媒体、待审资料、私有输入；下方具体例外优先。"
+    },
+    {
+      "id": "epic_related_code_provenance_review",
+      "classification": "D",
+      "license": "MIT 仅覆盖原创部分；可能的 Epic 衍生项需逐文件独立确认",
+      "scope_files": [
+        "docs/packages.md",
+        "src/epic/solve.js",
+        "src/epic/ranges.js",
+        "src/portrait/lash-color.js",
+        "src/dna/face.js"
+      ],
+      "supply_status": "源码存在；文档 Release review 明确列为 provenance 个别复查",
+      "commercial_use": "暂不批准",
+      "modification": "暂不批准",
+      "game_asset_distribution": "暂不批准",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "审查实现来源和历史，必要时 clean-room 重写；不要复制模型表或衍生专用算法，不能仅凭根 MIT 无条件集成",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/epic/solve.js",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/epic/ranges.js",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/portrait/lash-color.js",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/dna/face.js",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_body_base",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9（非开源/非 MIT）",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character-catalog.mjs",
+        "services/character-body/index.mjs",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "旧版从 body_model.dna 本地转换 Runtime/epic/form-v1.bin；未获取",
+      "commercial_use": "其他项目可能条件允许；本项目禁用",
+      "modification": "同 EULA 条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "保留 Human Studio 自主身体，替换 body data/evaluator，勿下载 Epic 依赖",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-body/index.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine",
+        "https://www.metahuman.com/license",
+        "https://www.unrealengine.com/eula/content"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_head_base",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character-catalog.mjs",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "SKM_Face.dna、asset_generation.binary、eyes/lashes 数据等转换 Runtime/head/model-v1.bin；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "自主头部 V10/UV 保留，不拟合到 Epic 模板；重新建立组件语义和局部控制",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine",
+        "https://www.metahuman.com/license"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_body_morphs",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "body_model.dna、bodies_mask、skin_model、RBF 等；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "复用独立数学算法之前排除固定表及 Epic 数据；保留 P2.3 92 参数",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_face_morphs",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "face DNA、geo_and_bindpose.pca、masks/landmarks/symmetry/hf_variants；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "自主脸上的 identity、表情、corrective 字典需独立制作/合法迁移",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_skeleton_skin_lod",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character-catalog.mjs",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "Runtime/posing/skin-v1.bin、Runtime/dna/{assembly,face}-v1.bin、epic/state-lods.bin、mapping/solver-data/region tables；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "算法与模型数据分离；绑定自主资产的新骨骼/权重、LOD 及拓扑映射",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_skin",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/package-catalog.mjs",
+        "services/pack-files.json",
+        "docs/packages.md",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "Runtime/studio/epic.ao、epic.skin 从体表烘焙；Skin/surface-0..8-2048.bin 可选本地导入，未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "保留自主材质或用经确认的独立纹理，不能把转换后的贴图标 MIT",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_athletic",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/pack-files.json",
+        "docs/packages.md",
+        "scripts/character-runtime/bake-body.mjs"
+      ],
+      "supply_status": "BodySources/Athletic.body 可选本地私有、无公共下载/生成路径；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "保留自主身体形态，不导入 athletic 端点",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/character-runtime/bake-body.mjs",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_eyes_oral",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "docs/packages.md",
+        "services/character-pins.json",
+        "services/character/provenance.json"
+      ],
+      "supply_status": "眼睑睫毛、口腔 attachment、舌/喉与角色 DNA 耦合；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "可单独重用已确认原创的眼球/虹膜/牙齿程序化生成代码，必要时适配 HS 顶点和骨骼；不复制角色数据",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "legacy_epic_animation",
+      "classification": "C",
+      "license": "Unreal Engine EULA 5.9",
+      "scope_files": [
+        "services/character-pins.json",
+        "services/character/provenance.json",
+        "public/licenses/Unreal-Engine.txt"
+      ],
+      "supply_status": "PA_MetaHuman_ARKit_Mapping.uasset、Tables/rig/mapping.json 等表达映射；未获取",
+      "commercial_use": "本项目禁用",
+      "modification": "许可条件；本项目禁用",
+      "game_asset_distribution": "本项目禁用",
+      "conditions": "确认每个对应版本适用协议与资产获取资格；保留归属和 notice；评估席位、收入/royalty、source/object 形式及 Engine Product 导出义务；禁止将 Epic 数据重新授权为 MIT",
+      "action": "自行生成或明确授权的动作/表情，保留公开算法",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-pins.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character/provenance.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Unreal-Engine.txt",
+        "https://www.unrealengine.com/eula/unrealengine"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "current_private_character_runtime",
+      "classification": "D",
+      "license": "未明确授权；存在旧版关联与衍生风险，不应推定原创权重 MIT",
+      "scope_files": [
+        "scripts/start-editor.mjs",
+        "scripts/character-runtime/isolated.mjs",
+        "scripts/character-runtime/student/isolated.mjs",
+        "src/character/isolated.js",
+        "docs/packages.md"
+      ],
+      "supply_status": "最新 browser preview 需要私有 model.json、calibration.bin、5 个 .student、sha256.json；git 无实际文件",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "只实现自身模型/字典/权重训练参数与适配；确认训练/教师来源、权利链、模型许可、输出许可；不获取私有物件",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/start-editor.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/character-runtime/isolated.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/character-runtime/student/isolated.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/character/isolated.js",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md"
+      ],
+      "notes": "student/isolated.mjs 读取私有 Review 骨骼、bind、identity、导出拓扑和 study；具体教师数据及训练许可没有公开证明，不能直接判定全部来自 Epic，亦不能判定是独立可商用。"
+    },
+    {
+      "id": "current_private_materials_migration",
+      "classification": "D",
+      "license": "未明确逐文件版权；可能第三方",
+      "scope_files": [
+        "scripts/character-runtime/material-routes.mjs",
+        "scripts/character-runtime/local-compatibility.mjs",
+        "services/library-preview.mjs",
+        "docs/packages.md"
+      ],
+      "supply_status": "PrivateAssets/Materials、ProjectMigration、Library；摘要 manifest 不给许可",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "不要下载/公开私有文件；以 HS 自主材质和版本文件替代；兼容数据逐条授权",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/character-runtime/material-routes.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/character-runtime/local-compatibility.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/library-preview.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "openriglogic",
+      "classification": "A",
+      "license": "MIT（仅对应 OpenRigLogic 代码）",
+      "scope_files": [
+        "public/licenses/OpenRigLogic.txt",
+        "LICENSES.md"
+      ],
+      "supply_status": "单独上游组件；provenance 固定 994deb4aca3bd455729b4719b3e2ec91d0b83401",
+      "commercial_use": "允许代码",
+      "modification": "允许代码",
+      "game_asset_distribution": "允许软件代码",
+      "conditions": "保留原版权及 MIT 许可声明；无强制开源义务",
+      "action": "只针对自有合法模型、骨骼、DCC 数据使用，不获取 Epic DNA 本体",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/OpenRigLogic.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/EpicGames/OpenRigLogic"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mhr_code_and_original_rig",
+      "classification": "B",
+      "license": "Apache-2.0（MHR v1.2.2，官方仓库许可）",
+      "scope_files": [
+        "public/body/NOTICE.txt",
+        "public/body/LICENSE.txt",
+        "services/package-catalog.mjs",
+        "docs/packages.md"
+      ],
+      "supply_status": "Meta 官方原件独立获取；Humanoit legacy repack momentum.fmr 未获取",
+      "commercial_use": "条件允许",
+      "modification": "允许",
+      "game_asset_distribution": "条件允许",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务；复核下载具体 rig.npz/lod0.npz及 pose/license，注意补充条款",
+      "action": "可独立研究自主身体绑定/形变算法；不把 MHR 拟合数据或网格作为自主母版，不直接替换现有拓扑",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/body/NOTICE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/body/LICENSE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/facebookresearch/MHR"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mhr_studio_maps_uncleared",
+      "classification": "D",
+      "license": "仓库 LICENSES.md 笼统 Apache-2.0；具体贴图 provenance/可获取性未落实",
+      "scope_files": [
+        "docs/packages.md",
+        "public/body/NOTICE.txt",
+        "services/pack-files.json"
+      ],
+      "supply_status": "Addons/studio/momentum.skin、momentum.ao 无公共下载或制作脚本；未获取",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "不集成，必要时上游明确逐图许可证后再审",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/body/NOTICE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "porcelain_skin_maps",
+      "classification": "A",
+      "license": "MIT（只包括三张图）",
+      "scope_files": [
+        "LICENSE",
+        "LICENSES.md",
+        "public/licenses/index.html",
+        "services/content-catalog.mjs",
+        "services/pack-files.json"
+      ],
+      "supply_status": "Addons/skin/porcelain/{color.png,gray.png,normal.png} 共 16,927,423 bytes；未获取",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许",
+      "conditions": "保留原版权及 MIT 许可声明；无强制开源义务；原参考照片、角色模型及第三方纺织纹理不在授权范围",
+      "action": "候选仅作材料实验，不自动替换当前自主 PBR 皮肤；适配 UV/烘焙",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSE",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/content-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library_lexi_sora",
+      "classification": "D",
+      "license": "Humanoit content terms，授权限编辑器使用且未明确商用分发",
+      "scope_files": [
+        "services/content-catalog.mjs",
+        "public/licenses/index.html",
+        "LICENSES.md"
+      ],
+      "supply_status": "Lexi v1、Sora 05 v1 .face 文件/端点/外观图；未获取",
+      "commercial_use": "仅编辑器用途已说明，产品商用未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "不用作 HS 身份库或训练数据；要求真实独立权利/拓扑出处",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/content-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library_shadow_blonde",
+      "classification": "D",
+      "license": "Humanoit content terms，非 MIT（非 SAFE-Hair 原作）",
+      "scope_files": [
+        "services/content-catalog.mjs",
+        "public/licenses/index.html",
+        "LICENSES.md"
+      ],
+      "supply_status": "原作者 procedural curves + artist edits，.hair 与 jpg；未获取",
+      "commercial_use": "未经商业范围许可",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "原创头发制作，通用编辑器/AnyHair 可用；切勿把公开下载或 non-research 标签理解为商业授权",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/content-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library_footsie2",
+      "classification": "D",
+      "license": "Humanoit content terms + BodyParts3D CC BY 4.0 仅 atlas",
+      "scope_files": [
+        "services/content-catalog.mjs",
+        "public/licenses/index.html",
+        "docs/packages.md",
+        "LICENSES.md"
+      ],
+      "supply_status": "v2 fitted profile，standing animation，attachment/coupling，由私有 source rig/cage/photographs 等生成；原 v1 localFeet distributable:false",
+      "commercial_use": "整包未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清；atlas 分离后依据 CC BY 4.0 另审",
+      "action": "不复制 foot identity/animation/maps/binding；现有 HS 足部自有资产。可独立使用 BodyParts3D 原始资料。",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/content-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "library_silver_accessories",
+      "classification": "D",
+      "license": "Humanoit accessory recipes（非 MIT）",
+      "scope_files": [
+        "services/accessory-catalog.json",
+        "public/licenses/index.html",
+        "LICENSES.md"
+      ],
+      "supply_status": "bundled:true distributable:false；只包含程序化 recipe 和 preview，不含原始照片",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "自制珠宝/配件 recipe，不能因为程序化而默认复制数值/内容资产",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/accessory-catalog.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "starter_presets_garments_poses_art",
+      "classification": "D",
+      "license": "项目声明 code/docs MIT；艺术和媒体、preset pose 及 generated output 不自动覆盖",
+      "scope_files": [
+        "LICENSES.md",
+        "docs/packages.md",
+        "public/licenses/index.html",
+        "src/posing/asian.pose.json",
+        "src/posing/kawaii.pose.json",
+        "services/web-assets.txt"
+      ],
+      "supply_status": "Starter v6: Petite/Anime/Neutral，衣服及 hand/foot identity、截图、动画 pose presets",
+      "commercial_use": "预设数据商用未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "通用生成/裁片代码 MIT 原创部分可复用，用自己制作的形态/衣服/动作；具体预设逐一核对",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/posing/asian.pose.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/posing/kawaii.pose.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/web-assets.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "stockings_third_party",
+      "classification": "D",
+      "license": "Rights review pending",
+      "scope_files": [
+        "LICENSES.md",
+        "services/package-catalog.mjs",
+        "services/pack-files.json",
+        "docs/packages.md"
+      ],
+      "supply_status": "Sakura Rabbit Stocking Tears，fold/weave/tear/contact assets；本地导入；未获取",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "排除相关贴图及衍生行为；若使用 generic stocking shader 亦需先核对来源",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "after_hours_textiles",
+      "classification": "D",
+      "license": "私有图片衍生；Gemini API 条款和参考照片权利，未获分发许可",
+      "scope_files": [
+        "LICENSES.md",
+        "docs/packages.md",
+        "services/package-catalog.mjs",
+        "services/pack-files.json"
+      ],
+      "supply_status": "九张私有 fabric texture maps，来自 user-provided swatches，未获取",
+      "commercial_use": "仅授权本地副本；本产品禁止",
+      "modification": "未确认",
+      "game_asset_distribution": "禁止未经授权分发",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "自制布料纹理；禁止复制私有数据",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/pack-files.json",
+        "https://ai.google.dev/gemini-api/terms"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "bodyparts3d_atlas",
+      "classification": "B",
+      "license": "CC BY 4.0",
+      "scope_files": [
+        "public/licenses/BodyParts3D.txt",
+        "services/anatomy-source.mjs",
+        "docs/packages.md",
+        "services/package-catalog.mjs"
+      ],
+      "supply_status": "atlas 选取20130619数据的15个焊接简化曲面；可重新合法构建，未下载",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许（条件）",
+      "conditions": "保留 DBCLS Attribution、CC BY 4.0链接、原始归属及修改记录；不得添加不兼容限制",
+      "action": "可独立使用为解剖参考或皮下 proxy；其原始参考并非个体实测、不可把估计厚度/刚度当生物医学真值",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/BodyParts3D.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/anatomy-source.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://dbarchive.biosciencedbc.jp/en/bodyparts3d/lic.html",
+        "https://creativecommons.org/licenses/by/4.0/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mediapipe_tasks_vision_models",
+      "classification": "B",
+      "license": "Apache-2.0（库及两款独立模型来源）",
+      "scope_files": [
+        "public/licenses/MediaPipe.txt",
+        "public/licenses/Native-Web.txt",
+        "services/package-catalog.mjs",
+        "package-lock.json"
+      ],
+      "supply_status": "Tasks Vision 0.10.35；face.task 3,758,596 bytes 和 pose.task 9,398,198 bytes；无模型下载",
+      "commercial_use": "允许（独立模型许可需随文件核对）",
+      "modification": "允许",
+      "game_asset_distribution": "条件允许",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务：保留原模型之许可及模型来源；WASM 链接清单另审",
+      "action": "可用于自有资产 landmarks，不依赖原始角色顶点",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/MediaPipe.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Native-Web.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/package-catalog.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/package-lock.json",
+        "https://github.com/google-ai-edge/mediapipe",
+        "https://huggingface.co/litert-community/MediaPipe-FaceLandmarker",
+        "https://huggingface.co/litert-community/MediaPipe-PoseLandmarker-Full"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "nixiefx_ui",
+      "classification": "A",
+      "license": "MIT",
+      "scope_files": [
+        "public/licenses/NixieFX.txt",
+        "LICENSES.md",
+        "src/app/nixie"
+      ],
+      "supply_status": "已包含控件、色板和对话框代码",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许软件代码",
+      "conditions": "保留原版权及 MIT 许可声明；无强制开源义务",
+      "action": "UI 选择性复用；重新制作品牌、图标内容及配色视觉资源",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/NixieFX.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "groomlab_curl",
+      "classification": "A",
+      "license": "Apache-2.0",
+      "scope_files": [
+        "public/licenses/GroomLab-LICENSE.txt",
+        "public/licenses/GroomLab-NOTICE.txt",
+        "src/hair-studio/lock-curl.js"
+      ],
+      "supply_status": "卷发数学代码改编，上游 commit 596391487a37e20f6216fed06666a637609be96e",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许软件代码",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务",
+      "action": "可用于自主头皮和法线/strand root；保留改编说明",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/GroomLab-LICENSE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/GroomLab-NOTICE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/hair-studio/lock-curl.js",
+        "https://github.com/thekesslereffect/groomlab/tree/596391487a37e20f6216fed06666a637609be96e"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "anyhair_solver_source",
+      "classification": "A",
+      "license": "Apache-2.0",
+      "scope_files": [
+        "public/hair-solver/LICENSE",
+        "public/hair-solver/NOTICE.txt",
+        "src/hair-studio/alembicExport.ts",
+        "src/hair-studio/types.ts"
+      ],
+      "supply_status": "固定 DSH Studio commit cd15edd88e174b45b95415b825800dbc7daa8569，普通 groom 编辑/求解",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许代码",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务",
+      "action": "优先独立 groom 模块和 Alembic export；无需 SAFE-Hair 数据",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/hair-solver/LICENSE",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/hair-solver/NOTICE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/hair-studio/alembicExport.ts",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/src/hair-studio/types.ts",
+        "https://github.com/baitouwuya/any-hair/tree/cd15edd88e174b45b95415b825800dbc7daa8569"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "anyhair_prebuilt_wasm",
+      "classification": "B",
+      "license": "Apache-2.0 上游；工具链/runtime 多许可",
+      "scope_files": [
+        "public/hair-solver/LICENSE",
+        "public/hair-solver/NOTICE.txt",
+        "public/licenses/Native-Web.txt"
+      ],
+      "supply_status": "两个 WASM、两个 JS loader、solver-worker 均公开；包内完整 toolchain link inventory 未确认",
+      "commercial_use": "条件允许",
+      "modification": "源码重建/改编允许；binary 变更需复核",
+      "game_asset_distribution": "条件允许",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务；核对每个链接 runtime 及 notices，最好固定编译器重建",
+      "action": "仅测试公开 WASM 组件；产品发布前补 SBOM，必要时从批准源码可重复编译",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/hair-solver/LICENSE",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/hair-solver/NOTICE.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Native-Web.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "mediapipe_anyhair_wasm_native",
+      "classification": "B",
+      "license": "Apache-2.0、BSD、MIT、MPL-2.0 等混合；具体链接清单未确认",
+      "scope_files": [
+        "public/licenses/Native-Web.txt",
+        "public/licenses/MediaPipe.txt",
+        "public/hair-solver/NOTICE.txt"
+      ],
+      "supply_status": "Emscripten、musl、LLVM、Eigen、TFLite、XNNPACK、Abseil、Protobuf、Flatbuffers、ruy、TCMalloc、gemmlowp、OpenCV 等源码/参考 notices",
+      "commercial_use": "条件允许",
+      "modification": "按子组件许可",
+      "game_asset_distribution": "条件允许",
+      "conditions": "归属、notice、源码/修改义务；Eigen MPL-2.0 文件级义务；仓库明确未确认完整 link inventory 和确切编译器",
+      "action": "发布前复核完整目标平台二进制 link inventory；不得把 WASM 二进制一概标 Apache",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/Native-Web.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/MediaPipe.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/hair-solver/NOTICE.txt"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "separable_sss",
+      "classification": "A",
+      "license": "BSD-style 特定许可（2011/2012）",
+      "scope_files": [
+        "public/licenses/SeparableSSS.txt",
+        "LICENSES.md",
+        "src/precision"
+      ],
+      "supply_status": "皮肤散射着色代码",
+      "commercial_use": "允许",
+      "modification": "允许",
+      "game_asset_distribution": "允许软件代码",
+      "conditions": "保留源码版权与免责声明；二进制文件相关文档必须包含 2011/2012 Uses Separable SSS 署名",
+      "action": "适配自有 skin PBR；不复制私有皮肤贴图",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SeparableSSS.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "safe_hair_checkpoints",
+      "classification": "C",
+      "license": "CC BY-NC 4.0",
+      "scope_files": [
+        "public/licenses/SAFE-Hair.txt",
+        "services/safe-hair-assets.mjs",
+        "services/safe-hair-package.mjs"
+      ],
+      "supply_status": "checkpoint、curl bank，固定 publisher revision；未下载",
+      "commercial_use": "否",
+      "modification": "仅非商用许可条件",
+      "game_asset_distribution": "否",
+      "conditions": "仅内部非商业研究；不可通过转换规避限制",
+      "action": "禁用 portrait-to-3D SAFE-Hair，在生产 allowlist 排除该模型",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SAFE-Hair.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-assets.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-package.mjs",
+        "https://huggingface.co/WANGAndyYucheng/SAFE-Hair"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "safe_hair_usc_dataset",
+      "classification": "C",
+      "license": "USC-HairSalon 内部非商业研究/评估/测试；禁止分发",
+      "scope_files": [
+        "public/licenses/SAFE-Hair.txt",
+        "services/safe-hair-assets.mjs",
+        "services/safe-hair-package.mjs"
+      ],
+      "supply_status": "head_model.obj、strands00001.data、strands00002.data，生成根部模板；未下载",
+      "commercial_use": "否",
+      "modification": "只在许可内部范围",
+      "game_asset_distribution": "否",
+      "conditions": "原始数据/模板不分发；归属+引用；公开研究需按条款报告；拟合输出可能保留根部数据",
+      "action": "生产中禁用，勿从该资产提取根部/控制数据",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SAFE-Hair.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-assets.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-package.mjs",
+        "https://huliwenkidkid.github.io/liwenhu.github.io/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "safe_hair_face_parser",
+      "classification": "C",
+      "license": "non-commercial research and education",
+      "scope_files": [
+        "public/licenses/SAFE-Hair.txt",
+        "services/safe-hair-assets.mjs"
+      ],
+      "supply_status": "Jonathan Dinu face-parsing model；未下载",
+      "commercial_use": "否",
+      "modification": "仅研究教育许可",
+      "game_asset_distribution": "否",
+      "conditions": "禁止商用；明确许可证及 citation",
+      "action": "使用独立确认可商用的人脸分割或自行制作语义数据",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SAFE-Hair.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-assets.mjs",
+        "https://huggingface.co/jonathandinu/face-parsing"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "safe_hair_code_dinov2",
+      "classification": "B",
+      "license": "Apache-2.0（SAFE-Hair Python code、DINOv2 软件和所列来源，不包括受限 checkpoint）",
+      "scope_files": [
+        "public/licenses/SAFE-Hair.txt",
+        "services/safe-hair-assets.mjs"
+      ],
+      "supply_status": "独立源码链/许可与当前组合模型严格分离",
+      "commercial_use": "独立代码有条件允许",
+      "modification": "允许独立代码",
+      "game_asset_distribution": "允许独立代码",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务；不能连带引入 NC 模型/USC 资料",
+      "action": "仅在独立模型和训练资料商用许可全覆盖时再集成；普通 hair pipeline 不依赖此组件",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SAFE-Hair.txt",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-assets.mjs",
+        "https://github.com/SAFE-Hair/Code",
+        "https://github.com/facebookresearch/dinov2"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "metahuman_speech",
+      "classification": "D",
+      "license": "local package-specific terms / MetaHuman publisher terms",
+      "scope_files": [
+        "services/speech.mjs",
+        "companion/native.mjs",
+        "LICENSES.md"
+      ],
+      "supply_status": "PrivateAssets/Speech/ 私有 voice solver/model/env，未获取",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清；语音素材/隐私及用户许可独立复核",
+      "action": "不纳入；采用自有或明确开源口型/语音机制",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/speech.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/companion/native.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "nedo_blender_code",
+      "classification": "B",
+      "license": "GPL-3.0-or-later；Apache-2.0 上游及其他许可证",
+      "scope_files": [
+        "scripts/cloth-bake/setup.sh",
+        "companion/windows/setup.mjs",
+        "LICENSES.md"
+      ],
+      "supply_status": "固定 50feb2ca5fa6e9c20010ca0a78c32f7b3c757720 外部 repo；未安装",
+      "commercial_use": "允许商业使用，不等于可闭源再分发",
+      "modification": "允许，遵 GPL",
+      "game_asset_distribution": "允许，遵 GPL 条件（软件）；输出资产须单独审计输入及条款",
+      "conditions": "分发 GPL 代码/衍生整体需提供相应源代码和许可；进程分离只是工程隔离，非自动法律豁免",
+      "action": "建议独立后端工具/IPC、外部单独安装或自行实现可商用求解层；不得与 Epic 授权数据不经分析组合",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/cloth-bake/setup.sh",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/companion/windows/setup.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/Ni-zav/nedo-blender/blob/50feb2ca5fa6e9c20010ca0a78c32f7b3c757720/THIRD_PARTY_NOTICES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "nedo_checkpoint",
+      "classification": "D",
+      "license": "具体 checkpoint 授权/训练数据来源须进一步确认（repo 软件和 Apache 上游不自动证明权重训练数据）",
+      "scope_files": [
+        "scripts/cloth-bake/setup.sh",
+        "scripts/cloth-bake/solve.py",
+        "LICENSES.md"
+      ],
+      "supply_status": "setup 指向固定 NeDO 源 checkout 中 verified checkpoint；未安装",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "取得模型卡/权重许可及训练来源，确认后可改 B；优先独立 XPBD 或解析 cloth solver",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/cloth-bake/setup.sh",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/cloth-bake/solve.py",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "nedo_metal",
+      "classification": "B",
+      "license": "Apache-2.0（源码）",
+      "scope_files": [
+        "scripts/cloth-bake/setup.sh",
+        "companion/windows/setup.mjs",
+        "LICENSES.md"
+      ],
+      "supply_status": "6322482fb651c9f0c5016c982587b8d3acc442a2；Apple Metal 支持，CPU fallback 路径仍依赖 Warp",
+      "commercial_use": "允许条件",
+      "modification": "允许源码",
+      "game_asset_distribution": "条件允许软件",
+      "conditions": "保留 Apache-2.0、版权和适用 NOTICE；标明修改；专利授权/终止条款；无强制开源义务；原生运行依赖和权重独立审计",
+      "action": "评估 native solver；不为平台受限特性修改 HS",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/cloth-bake/setup.sh",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/companion/windows/setup.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/eDeveloperOZ/NeDO-Metal/blob/6322482fb651c9f0c5016c982587b8d3acc442a2/LICENSE"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "native_runtime_node_uv_python",
+      "classification": "B",
+      "license": "Node.js MIT+bundled notices；uv Apache-2.0/MIT；CPython PSF+第三方 notices",
+      "scope_files": [
+        "companion/runtimes.mjs",
+        "services/managed-python.mjs",
+        "services/character-tools/setup.mjs",
+        "LICENSES.md"
+      ],
+      "supply_status": "Node 24.24.0、uv 0.12.23、Python 3.12.15；可本地安装，未新增专有 runtime",
+      "commercial_use": "允许条件",
+      "modification": "按各许可",
+      "game_asset_distribution": "允许条件软件",
+      "conditions": "原始二进制完整 license/third party notices；目标平台安装及来源校验",
+      "action": "利用平台已有 Node/Python，发布时固定版本/软件包许可",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/companion/runtimes.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/managed-python.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-tools/setup.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://nodejs.org/en/about",
+        "https://docs.astral.sh/uv/reference/policies/license/",
+        "https://docs.python.org/3/license.html"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "native_runtime_numpy_scipy_pytorch_warp",
+      "classification": "B",
+      "license": "NumPy/SciPy BSD-style；PyTorch BSD-style；Warp 上游许可及具体目标包需核对",
+      "scope_files": [
+        "services/character-tools/setup.mjs",
+        "scripts/cloth-bake/setup.sh",
+        "LICENSES.md",
+        "services/hair-python/windows-x64.txt"
+      ],
+      "supply_status": "固定 NumPy/SciPy/PyTorch wheel 与 cloth warp-lang==1.18.0；未新增 native bundle",
+      "commercial_use": "条件允许",
+      "modification": "按各许可",
+      "game_asset_distribution": "条件允许软件",
+      "conditions": "对平台 wheel 元数据、license/NOTICE，及原生链接组件分发要求逐项核验；GPU binary 独立协议",
+      "action": "CPU先行，只有审核后的软件包进入 commercial build",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/character-tools/setup.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/scripts/cloth-bake/setup.sh",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/hair-python/windows-x64.txt",
+        "https://github.com/numpy/numpy/blob/main/LICENSE.txt",
+        "https://github.com/scipy/scipy/blob/main/LICENSE.txt",
+        "https://github.com/pytorch/pytorch/blob/main/LICENSE",
+        "https://github.com/NVIDIA/warp/blob/main/LICENSE.md"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "cuda_cudnn_msvc",
+      "classification": "D",
+      "license": "NVIDIA CUDA/cuDNN EULA 与 Microsoft runtime 分发条款（非全部开源）",
+      "scope_files": [
+        "services/safe-hair-package.mjs",
+        "services/safe-hair-python.mjs",
+        "public/licenses/SAFE-Hair.txt"
+      ],
+      "supply_status": "Windows CUDA wheel 可能携带原生 DLL；未安装",
+      "commercial_use": "可能条件允许，但非开源且未复核具体二进制",
+      "modification": "不统一允许",
+      "game_asset_distribution": "未审核具体文件",
+      "conditions": "严格遵供应商 runtime/redist/EULA；核对具体包和版本",
+      "action": "当前产品禁止纳入 bundled native。系统提供的可选加速后续按明确条件审查",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-package.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/safe-hair-python.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/SAFE-Hair.txt",
+        "https://docs.nvidia.com/cuda/eula/index.html",
+        "https://docs.nvidia.com/cudnn/reference/eula/",
+        "https://pypi.org/project/msvc-runtime/"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "gemini_tripo_external_services",
+      "classification": "D",
+      "license": "商业 API 服务使用条款及素材/输出权利（非开源模型；可能付费）",
+      "scope_files": [
+        "services/wizard.mjs",
+        "services/hair-studio.mjs",
+        "services/lips.mjs",
+        "services/api-keys.mjs",
+        "docs/packages.md"
+      ],
+      "supply_status": "Gemini/Vertex 和 Tripo API provider；未传输照片或调用付费服务",
+      "commercial_use": "需独立确认；当前项目禁止作为核心生产依赖",
+      "modification": "按服务条款",
+      "game_asset_distribution": "输出权按服务条款及输入权利",
+      "conditions": "未经许可勿上传角色模型/照片，免费额度不代表可持续免费或开放模型；输入肖像和训练/输出权另审",
+      "action": "关闭外部 API，设计可选适配器；用户明确同意后才单独考虑",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/wizard.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/hair-studio.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/lips.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/api-keys.mjs",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://ai.google.dev/gemini-api/terms",
+        "https://www.tripo3d.ai/terms"
+      ],
+      "notes": ""
+    },
+    {
+      "id": "public_art",
+      "classification": "D",
+      "license": "艺术/媒体/品牌不在 MIT 授权范围",
+      "scope_files": [
+        "LICENSES.md",
+        "docs/packages.md",
+        "public/licenses/index.html",
+        "services/web-assets.txt"
+      ],
+      "supply_status": "repo 公开文件（详见 tracked_asset_files 含每个文件 SHA256）",
+      "commercial_use": "未确认",
+      "modification": "未确认",
+      "game_asset_distribution": "未确认",
+      "conditions": "未见针对该具体资产的明确商业修改和游戏/编辑器分发授权；须原作者/上游书面澄清",
+      "action": "程序化资源也须分清生成代码与图片/二进制本体；不将文档截图、OpenAI生成插图、眼预览、品牌、衣服预览、micro-normal.bin、hair-bust/wizard template 放入 HS release；自制",
+      "evidence": [
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/LICENSES.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/docs/packages.md",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/public/licenses/index.html",
+        "https://github.com/azakhary/humanoit/blob/7c9c8984a696cb7cc65d9bc0a5bf421b79cc6da4/services/web-assets.txt"
+      ],
+      "notes": ""
+    }
+  ],
+  "requiredBeforeCommercial": [
+    "AI provider and model version",
+    "applicable generation terms and reference rights",
+    "asset-by-asset texture provenance and commercial use/modification/game redistribution rights",
+    "dependency and notices review for eventual production build"
+  ]
+}

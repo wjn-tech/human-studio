@@ -1,0 +1,114 @@
+{
+  "vertexCount": 4208,
+  "faceCount": 3835,
+  "cornerCount": 15340,
+  "signature": "772bc5b3212be03e449a2453a504a6d24aa53fd4d860659c45b3040c9766f4a7",
+  "triangleCount": 7670,
+  "objectName": "Brow_R | source eyebrow relief (not canonical skin)",
+  "role": "separate-eyebrow-relief",
+  "matrixWorld": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "matrixWorldRest": [
+    [
+      1.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      1.0,
+      0.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0,
+      0.0
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "coordinateSpace": "local mesh xyz in meters; matrixWorld row-major; apply B3 head_dz to rest world Z translation only",
+  "materials": [
+    "HS V2 | Natural eyebrow fibers"
+  ],
+  "attributes": {
+    "HS_V2_HairCoverage": {
+      "path": "meshes/v2.brow.r/attr_HS_V2_HairCoverage.bin",
+      "count": 4208,
+      "width": 1,
+      "domain": "POINT",
+      "dtype": "<f4",
+      "blenderType": "FLOAT",
+      "sha256": "08a820996fd175ddcb94683b51a446c43ee3d467a8cdda377d5e639887424242"
+    }
+  },
+  "activeUV": null,
+  "uvLayers": [],
+  "hasCustomNormals": false,
+  "tangentAvailable": false,
+  "positionsSHA256": "1109a03216e26e134e6a42a276d6d1bfb502397c1394d0d0847a04621d9462b9",
+  "topologySignature": "772bc5b3212be03e449a2453a504a6d24aa53fd4d860659c45b3040c9766f4a7",
+  "activeUVSHA256": null,
+  "normalSHA256": "772278884eaa2f2f5605bc2c4693b4e2ae6066fffac4de1678703af65c6e12f6",
+  "cornerNormalsSHA256": "316231320266fcf26e45b9779d5fb8f890e06a566b9e221f1b3d8639207d714a",
+  "edgeCount": 8064,
+  "edgeFiles": {
+    "indices": "meshes/v2.brow.r/edgeIndices.u32le",
+    "seams": "meshes/v2.brow.r/edgeSeams.u8",
+    "sharp": "meshes/v2.brow.r/edgeSharp.u8"
+  },
+  "customProperties": {
+    "role": "source-measured geometric eyebrow relief for neutral review; separate from canonical skin; not final hair asset",
+    "HS_material_actor": true,
+    "_hs_p22_rest_world": [
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  },
+  "exportSource": "raw approved Blender source; no modifiers evaluated or transforms baked; no geometry edits"
+}

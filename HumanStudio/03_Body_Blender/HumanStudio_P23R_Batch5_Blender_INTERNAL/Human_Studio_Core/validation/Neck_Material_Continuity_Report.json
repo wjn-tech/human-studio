@@ -1,0 +1,49 @@
+{
+  "stage": "P2.3M procedural main master",
+  "scope": "rest material continuity plus actual deformed rim measurement, not a visual certification",
+  "labels": [
+    "neutral studio",
+    "diffuse day",
+    "directional side",
+    "warm interior",
+    "low light"
+  ],
+  "visual_review": {
+    "board": "P23M_颈部五光照.jpg",
+    "finding_zh": "五种光照同相机检查裸颈。未见明显头身肤色色阶跳变；强侧光下肤色和高光受到采样及局部曲面影响，不将小图当作最终材质接缝验收。",
+    "pending": "原尺寸美术审片；可选烘焙版已经将法线权重在颈口归零，未替代默认审片母版。"
+  },
+  "metrics": {
+    "paired_rim_vertices": 294,
+    "default_geometry_gap_mm": 0.0,
+    "rim_point_attributes": {
+      "HS_Skin_Masks": {
+        "max_abs_channel_difference": 0.0,
+        "median_abs_channel_difference": 0.0,
+        "rim_arrays_bit_exact": true
+      },
+      "HS_Skin_Optics": {
+        "max_abs_channel_difference": 0.0,
+        "median_abs_channel_difference": 0.0,
+        "rim_arrays_bit_exact": true
+      },
+      "HS_Skin_Rest": {
+        "max_abs_channel_difference": 0.0,
+        "median_abs_channel_difference": 0.0,
+        "rim_arrays_bit_exact": true
+      }
+    },
+    "observed_head_attribute_names": [
+      "HS_LipMask",
+      "HS_Skin_Masks",
+      "HS_Skin_Optics",
+      "HS_Skin_Rest"
+    ],
+    "observed_body_attribute_names": [
+      "HS_Skin_Masks",
+      "HS_Skin_Optics",
+      "HS_Skin_Rest"
+    ],
+    "phase_gate": "Numeric anchors only, evaluate shaded Base Color/Roughness/Normal/SSS and seam visibility independently in the five light setups."
+  }
+}

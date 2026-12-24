@@ -1,0 +1,16 @@
+{
+  "makehuman_replay_max_abs_delta": {
+    "x": 0.0,
+    "x0": 0.0,
+    "fit": 0.0,
+    "default": 0.0
+  },
+  "replay_units": "x contains native coefficient + pose; vertex arrays mm",
+  "ict_snapshot_export": "success; exact stored topology, positions and uv",
+  "text_scan": "all package file names, English text, parsed JSON and string arrays passed CJK scan",
+  "blend_scan": "Blender visible datablock names, text, properties and paths checked; no CJK",
+  "image_scan": "four restored references and English review sheet images visually inspected; no Chinese text",
+  "body_scope": "read-only neutral geometry and interface, not complete runtime",
+  "raw_geometry_integrity": "Gold original positions and triangle index buffers byte-identical; no textured original duplicate",
+  "commercial_status": "INTERNAL_RESEARCH_ONLY"
+}
