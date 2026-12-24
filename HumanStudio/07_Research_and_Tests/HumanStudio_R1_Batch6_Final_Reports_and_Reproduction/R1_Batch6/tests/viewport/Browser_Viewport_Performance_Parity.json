@@ -502,12 +502,12 @@
         "triangles": 160430,
         "webGL2": true,
         "caveats": {
-          "body": "标准身体及已验收参数；材质为预览",
-          "head": "V2 独立候选头部，仅按现有高度整体位移；眼球、口腔、新头材质、颈部最终连接尚未适配。",
-          "nails": "20 个独立真实甲片来自 B3 重心载体；变化后的甲片法线为几何预览重算。",
-          "coverage": "中性训练服色块是视口专用表面着色遮罩，不是裁片、服装几何、仿真或可导出资产。",
-          "realistic": "真实 P2.3M 身体 Base Color / Roughness UDIM 贴图的 Three.js 预览；不等同 Blender 原始皮肤材质/SSS/位移。V2 头部依然灰模，不使用旧脸贴图。",
-          "license": "内部研发预览；资产授权未正式清理，禁止作为商业生产出口。"
+          "body": "Standard body and accepted parameters; materials preview",
+          "head": "V2 Independent candidate head, moving only at current height; eyeball, mouth, new head mass, final neck connection not yet adequate。",
+          "nails": "20 A single real piece of film from the B3 gravity carrier; modified line of the diamond is geometrically previewed。",
+          "coverage": "The neutral training suit is a colour mask for the visual eye, not a cut, clothing geometry, simulation or exportable asset.。",
+          "realistic": "Real P2.3M Body Base Color / Roughness UDIM A poster. Three.js Preview;different Blender Raw skin material/SSS/Offset。V2 The head is still gray, not paste.。",
+          "license": "Internal R & D preview; asset authorization not formally cleared and export as commercial production prohibited。"
         }
       },
       "scope": "Measured viewport.update JS CPU and renderer.render plus WebGL gl.finish wall time; baseline B3 poses precomputed for both; real textures and no external requests. Not hardware GPU or FPS claim.",
@@ -1013,12 +1013,12 @@
         "triangles": 160430,
         "webGL2": true,
         "caveats": {
-          "body": "标准身体及已验收参数；材质为预览",
-          "head": "V2 独立候选头部，仅按现有高度整体位移；眼球、口腔、新头材质、颈部最终连接尚未适配。",
-          "nails": "20 个独立真实甲片来自 B3 重心载体；变化后的甲片法线为几何预览重算。",
-          "coverage": "中性训练服色块是视口专用表面着色遮罩，不是裁片、服装几何、仿真或可导出资产。",
-          "realistic": "真实 P2.3M 身体 Base Color / Roughness UDIM 贴图的 Three.js 预览；不等同 Blender 原始皮肤材质/SSS/位移。V2 头部依然灰模，不使用旧脸贴图。",
-          "license": "内部研发预览；资产授权未正式清理，禁止作为商业生产出口。"
+          "body": "Standard body and accepted parameters; materials preview",
+          "head": "V2 Independent candidate head, moving only at current height; eyeball, mouth, new head mass, final neck connection not yet adequate。",
+          "nails": "20 A single real piece of film from the B3 gravity carrier; modified line of the diamond is geometrically previewed。",
+          "coverage": "The neutral training suit is a colour mask for the visual eye, not a cut, clothing geometry, simulation or exportable asset.。",
+          "realistic": "Real P2.3M Body Base Color / Roughness UDIM A poster. Three.js Preview;different Blender Raw skin material/SSS/Offset。V2 The head is still gray, not paste.。",
+          "license": "Internal R & D preview; asset authorization not formally cleared and export as commercial production prohibited。"
         }
       },
       "scope": "Measured viewport.update JS CPU and renderer.render plus WebGL gl.finish wall time; baseline B3 poses precomputed for both; real textures and no external requests. Not hardware GPU or FPS claim.",

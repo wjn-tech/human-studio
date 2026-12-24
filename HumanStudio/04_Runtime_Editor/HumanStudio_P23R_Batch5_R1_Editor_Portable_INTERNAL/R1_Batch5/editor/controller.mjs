@@ -86,7 +86,7 @@ export async function createEditorController({assembly,workerClient=null,settleM
     return snapshot();
   }catch(e){transactionPose=null;throw fail(e);}
  }
- function noDrag(){ensure(!drag,'请先结束或取消当前滑块拖动事务');}
+ function noDrag(){ensure(!drag,'Please close or cancel the current slide drag');}
  function updateQualityFromWorker(row,p){
    const exact=assembly.evaluate(p,{normals:false,measurements:false});
    const g=exact.components.body.geometry;
@@ -142,7 +142,7 @@ export async function createEditorController({assembly,workerClient=null,settleM
     inflight=false;if(!disposed&&revision!==r&&timer===null)schedule();
    }
  }
- function beginDrag(){assertLive();try{ensure(!drag,'已有滑块拖动事务');const state=makeParamState();state.setParams(main.state.sliders,{symmetryLocked:main.state.symmetry_locked});transactionPose=null;drag={state};error=null;event('state');return snapshot();}catch(e){throw fail(e);}}
+ function beginDrag(){assertLive();try{ensure(!drag,'Slider Drag Service');const state=makeParamState();state.setParams(main.state.sliders,{symmetryLocked:main.state.symmetry_locked});transactionPose=null;drag={state};error=null;event('state');return snapshot();}catch(e){throw fail(e);}}
  function endDrag(){
    assertLive();if(!drag)return snapshot();
    const final=drag.state.state;try{
@@ -160,7 +160,7 @@ export async function createEditorController({assembly,workerClient=null,settleM
  }
  async function solveTargets(targets,{unit='m'}={}){
    assertLive();try{
-    noDrag();ensure(!busy,'已有尺寸求解任务');ensure(unit==='cm'||unit==='m','Unsupported physical unit');ensure(targets&&typeof targets==='object'&&!Array.isArray(targets),'Physical targets must be an object');
+    noDrag();ensure(!busy,'_Other Organiser');ensure(unit==='cm'||unit==='m','Unsupported physical unit');ensure(targets&&typeof targets==='object'&&!Array.isArray(targets),'Physical targets must be an object');
     const request=Object.fromEntries(Object.entries(targets).map(([k,v])=>{ensure(typeof v==='number'&&Number.isFinite(v)&&v>0,'Physical target must be finite positive');return [k,unit==='cm'?v/100:v];}));
     const r=revision,p={...main.state.sliders},locked=main.state.symmetry_locked;
     busy='solving';error=null;event('state');
@@ -172,13 +172,13 @@ export async function createEditorController({assembly,workerClient=null,settleM
       // Yield so the pending state paints; exact B3 numeric inverse in local fallback.
       await new Promise(resolve=>setTimeout(resolve,0));answer=runtime.solve(request,p);
      }
-     ensure(!disposed&&revision===r&&!drag,'尺寸求解结果已过期，未应用');
+     ensure(!disposed&&revision===r&&!drag,'The size solver has expired, not applied');
      // Render current panel float32 state before reporting actual achieved
      // dimensions; worker solver's unquantized estimate is not the panel value.
      mutate(s=>s.setParams(answer.sliders,{symmetryLocked:locked}));
      const finalRevision=revision;busy='finalizing';
      if(quality?.revision!==revision)schedule();
-     const q=await waitForQualityMetadata();ensure(q.revision===finalRevision,'尺寸求解完成后状态已更改，未返回旧测量');
+     const q=await waitForQualityMetadata();ensure(q.revision===finalRevision,'The status changed after the size solver was completed, no old measurements were returned');
      return {...answer,sliders:snapshot().sliders,measured:q.measurements,revision:finalRevision,unit:'m'};
     }finally{busy=null;if(!disposed)event('state');}
    }catch(e){throw fail(e);}

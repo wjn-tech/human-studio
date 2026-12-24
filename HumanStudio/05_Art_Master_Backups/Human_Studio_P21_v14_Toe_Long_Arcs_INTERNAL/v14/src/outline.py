@@ -20,12 +20,12 @@ def mask(a,s):
   d.polygon(qs,fill=1)
  return np.asarray(im).astype(bool)
 im=Image.new('RGB',(1960,860),'#111C28');d=ImageDraw.Draw(im)
-d.text((36,30),'HUMAN STUDIO / v14 趾尖轮廓叠线',font=font(43),fill='#EBF5FD');d.text((39,103),'同一顶视正交坐标与比例，不使用材质、灯光或透视判断形状。',font=font(22),fill='#B2C8DA')
+d.text((36,30),'HUMAN STUDIO / v14 Toes Curved Thread',font=font(43),fill='#EBF5FD');d.text((39,103),'Same top-of-the-vertical coordinates to ratio, without materials, lights or visualization of shapes。',font=font(22),fill='#B2C8DA')
 d.line((37,154,1920,154),fill='#42586E',width=2)
-d.line((40,823,86,823),fill='#FF997D',width=4);d.text((94,806),'v13 原轮廓',font=font(21),fill='#DCDBE0')
-d.line((275,823,321,823),fill='#6CF4E4',width=4);d.text((329,806),'v14 新轮廓',font=font(21),fill='#DCDBE0')
+d.line((40,823,86,823),fill='#FF997D',width=4);d.text((94,806),'v13 Original contour',font=font(21),fill='#DCDBE0')
+d.line((275,823,321,823),fill='#6CF4E4',width=4);d.text((329,806),'v14 New contour',font=font(21),fill='#DCDBE0')
 qr={}
-for i,(sign,label) in enumerate([(1,'左脚'),(-1,'右脚')]):
+for i,(sign,label) in enumerate([(1,'Left foot.'),(-1,'Right foot.')]):
  a,b=[mask(x,sign) for x in (D0,D1)]
  A=a^binary_erosion(a);B=b^binary_erosion(b)
  # Disregard the top clipping line and all non-target foot regions.
@@ -41,7 +41,7 @@ for i,(sign,label) in enumerate([(1,'左脚'),(-1,'右脚')]):
  # scale bar uses actual rendering/skew-free horizontal width.
  end=x+q.width*(10/86);d.line((x,int(y+q.height+24),int(end),int(y+q.height+24)),fill='#DCEAF5',width=3)
  d.text((int(end)+10,y+q.height+9),'10 mm',font=font(20),fill='#BDD1E2')
- d.text((x,y+q.height+60),f"外侧四趾轮廓最大差异 {qr[label]['bidirectional_outline_distance_mm_P50_P95_Max'][2]:.1f} mm",font=font(20),fill='#BFD5E5')
-im.save(O/'P21_v14_双脚趾尖轮廓叠线.jpg',quality=96)
+ d.text((x,y+q.height+60),f"The biggest difference in the outer four-toe contours. {qr[label]['bidirectional_outline_distance_mm_P50_P95_Max'][2]:.1f} mm",font=font(20),fill='#BFD5E5')
+im.save(O/'P21_v14_Bilateral_Toe_Tip_Outline_Overlay.jpg',quality=96)
 (O/'Toe_Outline_Comparison_v14.json').write_text(json.dumps(qr,ensure_ascii=False,indent=2))
 print(qr)

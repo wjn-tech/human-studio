@@ -1,0 +1,30 @@
+{
+  "removed_chinese_annotated_historical_images": [
+    "05_Art_Master_Backups/Human_Studio_P21_v14_Toe_Long_Arcs_INTERNAL/P21_v14_Bilateral_Toe_Tip_Outline_Overlay.jpg",
+    "05_Art_Master_Backups/Human_Studio_P21_v14_Toe_Long_Arcs_INTERNAL/P21_v14_Toe_Tip_Long_Arc_Matched_Camera_Comparison.jpg",
+    "05_Art_Master_Backups/Human_Studio_R9_Axilla_Final_INTERNAL/spot/out/R9_Left_Protrusion_Before_After.jpg",
+    "07_Research_and_Tests/HumanStudio_R1_Batch3_Review_Reports/R1_Batch3/tests/Browser_Runtime_QA.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/geometry/B6_Browser_578_QA.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/editor/Editor_Mobile_Viewport.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/editor/Editor_Mobile_Controls.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/editor/Editor_Desktop_Wire.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/editor/Editor_Desktop_Gray.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/editor/Editor_Desktop_Skin.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/baseline/solve_height_undo_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/baseline/asymmetric_digits_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/baseline/independent_V2_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/baseline/preset_TallNarrow_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/final/solve_height_undo_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/final/asymmetric_digits_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/final/independent_V2_export_dialog.png",
+    "07_Research_and_Tests/HumanStudio_R1_Batch6_Final_Reports_and_Reproduction/R1_Batch6/tests/export/final/preset_TallNarrow_export_dialog.png"
+  ],
+  "remaining_false_positive_images_visually_checked": [
+    "03_SilverLong_Left_90deg.png",
+    "Batch5_Integrated_Character.jpg",
+    "R0_Face_Eye_Rig_Review.jpg",
+    "R3I_Observed_Surface_Heatmap.jpg"
+  ],
+  "model_or_render_geometry_modified": false,
+  "method": "Retain historical original assets in the preceding Git commit; use original raw renders and English notes or machine-readable reports in the current English release."
+}

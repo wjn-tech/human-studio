@@ -1,30 +1,30 @@
 // Human Studio R1/B5: functional inspector for authoritative measurements and
 // deliberately unbound future modules. No third-party UI/runtime dependency.
 const groups={
- '整体与比例':[
- ['height','身高'],['head_ratio','头身比'],['armspan','臂展'],['body_width','身体宽度'],['body_depth','身体厚度'],
- ['torso_length','躯干长度'],['leg_length','腿长'],['arm_length','臂长'],
- ['shoulder_waist_ratio','肩腰宽度比'],['waist_hip_ratio','腰臀围比'],['leg_height_ratio','腿长／身高'],
- ['armspan_height_ratio','臂展／身高'],['torso_height_ratio','躯干／身高']],
- '肩颈与胸背':[
- ['neck_circ','颈围'],['neck_length','颈长'],['neck_width','颈宽'],['neck_depth','颈厚'],['neck_width_depth_ratio','颈宽厚比'],
- ['shoulder_width','肩宽'],['shoulder_slope','肩部倾角'],['shoulder_slope_left','肩部倾角 · 左'],['shoulder_slope_right','肩部倾角 · 右'],
- ['chest_circ','胸围'],['underbust_circ','下胸围'],['rib_width','胸廓宽'],['rib_depth','胸廓厚'],['rib_width_depth_ratio','胸廓宽厚比'],
- ['rib_length','胸廓长度'],['rib_length_left','胸廓长度 · 左'],['rib_length_right','胸廓长度 · 右']],
- '腰腹与骨盆':[['waist_circ','腰围'],['waist_width','腰宽'],['hip_circ','臀围'],['pelvis_width','骨盆宽'],['pelvis_depth','骨盆厚']],
- '手臂与双手':[],
- '腿部与双足':[]
+ 'Overall to ratio':[
+ ['height','Height'],['head_ratio','Head-to-height count'],['armspan','Arm span'],['body_width','Body width'],['body_depth','Body thickness'],
+ ['torso_length','Torso Length'],['leg_length','Leg Length'],['arm_length','Arm Length'],
+ ['shoulder_waist_ratio','Size of shoulder and waist'],['waist_hip_ratio','Ass-peech comparison'],['leg_height_ratio','Legs long/height'],
+ ['armspan_height_ratio','Arms stretch/height'],['torso_height_ratio','Body/ height']],
+ 'The neck and the chest.':[
+ ['neck_circ','Neck circumference'],['neck_length','Neck Length'],['neck_width','neck width'],['neck_depth','- My neck.'],['neck_width_depth_ratio','Crucinature ratio'],
+ ['shoulder_width','Shoulder Width'],['shoulder_slope','Shoulder Inclination'],['shoulder_slope_left','Shoulder Inclination · Left'],['shoulder_slope_right','Shoulder Inclination · Right'],
+ ['chest_circ','Bust circumference'],['underbust_circ','Underbust circumference'],['rib_width','Blanket'],['rib_depth','Blankets.'],['rib_width_depth_ratio','Large breast profile ratio'],
+ ['rib_length','Rib Cage Length'],['rib_length_left','Rib Cage Length · Left'],['rib_length_right','Rib Cage Length · Right']],
+ 'The belly and the pelvis.':[['waist_circ','Waist Girth'],['waist_width','Waist Width'],['hip_circ','Hip circumference'],['pelvis_width','Bone wide.'],['pelvis_depth','Bone thick.']],
+ 'Arms and hands.':[],
+ 'Legs and feet.':[]
 }
-function appendLR(group,key,label){groups[group].push([key,label],[key+'_left',label+' · 左'],[key+'_right',label+' · 右'])}
-for(const [k,label] of [['arm_length','臂长'],['upper_arm_length','上臂长'],['forearm_length','前臂长'],['upper_arm_circ','上臂围'],['forearm_circ','前臂围'],['hand_length','手长'],['palm_length','手掌长'],['palm_width','手掌宽']])appendLR('手臂与双手',k,label)
-groups['手臂与双手'].push(['upper_forearm_ratio','上臂／前臂长度比'])
-for(const [k,label] of [['thigh_length','大腿长'],['calf_length','小腿长'],['thigh_circ','大腿围'],['calf_circ','小腿围'],['foot_length','足长'],['foot_width','足宽'],['forefoot_width','前脚掌宽']])appendLR('腿部与双足',k,label)
-groups['腿部与双足'].push(['thigh_calf_ratio','大腿／小腿长度比'])
+function appendLR(group,key,label){groups[group].push([key,label],[key+'_left',label+' · Left'],[key+'_right',label+' · Right'])}
+for(const [k,label] of [['arm_length','Arm Length'],['upper_arm_length','Long upper arm.'],['forearm_length','Long forearms.'],['upper_arm_circ','Upper-arm circumference'],['forearm_circ','Forearm circumference'],['hand_length','Hand length'],['palm_length','Long palms.'],['palm_width','Hands wide.']])appendLR('Arms and hands.',k,label)
+groups['Arms and hands.'].push(['upper_forearm_ratio','Upper arm/forearms length ratio'])
+for(const [k,label] of [['thigh_length','Long legs.'],['calf_length','Long legs.'],['thigh_circ','Thigh Girth'],['calf_circ','Calf Girth'],['foot_length','Foot Length'],['foot_width','Foot breadth'],['forefoot_width','Front-foot palm wide.']])appendLR('Legs and feet.',k,label)
+groups['Legs and feet.'].push(['thigh_calf_ratio','Legs/Locks length ratio'])
 // arm_length is listed in whole body once and not counted twice.
-groups['手臂与双手']=groups['手臂与双手'].filter(([k])=>k!=='arm_length')
+groups['Arms and hands.']=groups['Arms and hands.'].filter(([k])=>k!=='arm_length')
 export const METRICS=Object.freeze(Object.entries(groups).flatMap(([group,rows])=>rows.map(([id,label])=>Object.freeze({id,label,group,kind:id.includes('_ratio')?'ratio':id.startsWith('shoulder_slope')?'angle':'length'}))))
 export function formatMetric(id,val){
- if(!Number.isFinite(val))return '未测得'
+ if(!Number.isFinite(val))return 'Not measured'
  const kind=METRICS.find(x=>x.id===id)?.kind??'length'
  if(kind==='ratio')return val.toFixed(3)+(id==='head_ratio'?' : 1':'')
  if(kind==='angle')return (val*180/Math.PI).toFixed(2)+'°'
@@ -46,52 +46,52 @@ export function validateAssembly(assembly,baseline=null){
  const checks=[]
  const add=(id,label,ok,detail)=>checks.push({id,label,ok:ok===true,detail})
  if(!assembly?.components?.body?.geometry||!assembly.components.head?.localGeometry){
-  add('missing','当前几何数据',false,'尚未完成真实组件计算');return {passed:false,checks,scope:'基础检查；不是生产验收'}
+  add('missing','Current Geometric Data',false,'The true component calculation has not been completed');return {passed:false,checks,scope:'Basic inspection; not production acceptance'}
  }
  const b=assembly.components.body.geometry,h=assembly.components.head.localGeometry
- add('body-topology','身体拓扑与坐标',topologyValid(b,BODY_SIGNATURE,43642,54627,86988),'冻结身体：43,642 顶点 · 54,627 面 · 86,988 三角形；检查签名、计数、索引、有限值')
- add('head-topology','V2 独立头部',topologyValid(h,HEAD_SIGNATURE,19740,19710,38882),'19,740 顶点 · 19,710 面 · 38,882 三角形；此版本仍为候选头模')
+ add('body-topology','Body sprawl and coordinates.',topologyValid(b,BODY_SIGNATURE,43642,54627,86988),'Freezing Body：43,642 Top Point · 54,627 Noodles. · 86,988 triangles;checking signatures, counting, indexing, limited values')
+ add('head-topology','V2 Independent head',topologyValid(h,HEAD_SIGNATURE,19740,19710,38882),'19,740 Top Point · 19,710 Noodles. · 38,882 triangles;this version is still a candidate header')
  if(baseline?.body&&baseline?.head){
   const same=(g,r)=>eq(g.triangles,r.triangles)&&eq(g.faceCounts,r.faceCounts)&&eq(g.cornerIndices,r.cornerIndices)&&eq(g.uv,r.uv)
-  add('frozen-buffers','连接关系及 UV 对照',same(b,baseline.body)&&same(h,baseline.head),'逐项比较中性冻结参考，未修改拓扑／UV')
-  add('head-local','V2 局部几何保持',eq(h.positions,baseline.head.positions),'逐项校验 V2 局部坐标不因身体参数改变')
+  add('frozen-buffers','Connections and UV Contrast',same(b,baseline.body)&&same(h,baseline.head),'Compare item by item neutral freeze reference, unmodified／UV')
+  add('head-local','V2 Local geometry maintains',eq(h.positions,baseline.head.positions),'Check Item-by-Project V2 Local coordinates are not altered by body parameters')
  }else{
-  add('baseline-unavailable','连接关系及 UV 对照',false,'没有可信的中性基准，不能宣称逐项对照通过')
+  add('baseline-unavailable','Connections and UV Contrast',false,'No credible neutral benchmark, no item-by-item control declared')
  }
  const world=assembly.components.head.worldPositions,z=assembly.headOffsetLegacyM
  let max=Infinity
  if(fin(world)&&world.length===h.positions.length&&Number.isFinite(z)){
   max=0;for(let i=0;i<world.length;i++)max=Math.max(max,Math.abs(world[i]-h.positions[i]-(i%3===2?z:0)))
  }
- add('head-translation','V2 头部刚性随动',max<=1e-8,Number.isFinite(max)?'最大位置偏差 '+(max*1000).toFixed(6)+' mm':'缺失有效刚性变换')
+ add('head-translation','V2 Head-hardness automatic movement',max<=1e-8,Number.isFinite(max)?'Maximum position deviation '+(max*1000).toFixed(6)+' mm':'Missing active rigidity transformation')
  const rim=assembly.neck?.bodyRimDiagnostics
  const rd=rim?.maxDeviationM,ha=rim?.hAgreementErrorM
- add('legacy-rim','旧身体颈环同步',Number.isFinite(rd)&&Number.isFinite(ha)&&rd<=1e-8&&ha<=1e-8,Number.isFinite(rd)&&Number.isFinite(ha)?'294 点颈环：刚性偏差 '+(rd*1000).toFixed(6)+' mm；位移一致性 '+(ha*1000).toFixed(6)+' mm':'缺失实际颈环诊断')
+ add('legacy-rim','Old body neck rings synchronized',Number.isFinite(rd)&&Number.isFinite(ha)&&rd<=1e-8&&ha<=1e-8,Number.isFinite(rd)&&Number.isFinite(ha)?'294 Rings: rigid deviations '+(rd*1000).toFixed(6)+' mm；Aligning Offset '+(ha*1000).toFixed(6)+' mm':'Lack of actual cervical diagnosis')
  const nails=assembly.components.nails?.components
- add('nails','指甲与趾甲组件',Array.isArray(nails)&&nails.length===20&&nails.every(x=>fin(x.geometry?.positions)),'20 个独立甲片：仅检查当前组件和有限坐标')
+ add('nails','Nail and toenails components',Array.isArray(nails)&&nails.length===20&&nails.every(x=>fin(x.geometry?.positions)),'20 Independent nail plates: only current components and finite coordinates checked')
  const m=assembly.measurements
- add('metrics','测量结果',!!m&&METRICS.every(x=>Object.hasOwn(m,x.id)&&Number.isFinite(m[x.id])),'81 项实际 SI 测量全部具备有限数值；未测得的数据不填造数')
+ add('metrics','Measurement results',!!m&&METRICS.every(x=>Object.hasOwn(m,x.id)&&Number.isFinite(m[x.id])),'81 Actual SI All measured with limited values; no data measured without filling in')
  const gap=assembly.neck?.gaps?.after?.bodyToHeadMapped?.maxMm
- return {passed:checks.every(x=>x.ok),checks,scope:'基础运行时检查：不涵盖完整自相交、关节变形、碰撞、人体美术验收或商业发布',neckGapMM:gap??null,joined:false,productionReady:false}
+ return {passed:checks.every(x=>x.ok),checks,scope:'Basic operational inspection: does not cover complete intersection, joint deformation, collision, acceptance of human art or commercial publication',neckGapMM:gap??null,joined:false,productionReady:false}
 }
 const TAB_DETAILS={
- Face:{title:'面部与眼睑',zh:'面部',items:[
-  ['face.sculpt','面部雕刻','R0 在自主头模三处定位测试使用合成局部形态基，尚未批准 V2 语义区域与身份形态。'],
-  ['face.landmark.edit','面部标志点','R0 局部标志点求解通过限定范围；完整 V2 解剖标志点数据等待验收。'],
-  ['eye.eyelid.follow','眼睑跟随','R0 仅验证临时眼球与曲面跟随，闭眼仍有间隙。真实 V2 眼球及眼睑接触待完成。']
- ],note:'V2 面部只显示独立静态候选几何；未将旧脸形态库、旧眼球或口腔组件强行绑定。'},
- Pose:{title:'骨骼与姿态',zh:'姿态',items:[
-  ['skeleton.convert','骨骼转换','R0 临时研究 rig 57→52 骨骼，单次肘部弯曲。正式骨骼、蒙皮和动作重定向尚未开发。']
- ],note:'当前显示标准 T-Pose 静态身体；没有可用生产骨骼或姿态编辑能力。'},
- Hair:{title:'毛发',zh:'毛发',items:[
-  ['hair.curves.edit','导引毛发编辑','R0 在真实自主头模运行 480 条 guides、20,000 跟随曲线；尚未完成正式头皮数据、接触和合法资产分发。']
- ],note:'该历史算法验证并非当前编辑器中的实时毛发功能。'},
- Clothing:{title:'服装与软组织',zh:'服装',items:[
-  ['clothing.pattern.edit','二维裁片','R0 在真实身体上运行原始两片式裁片的几何拟合。'],
-  ['clothing.seam.edit','衣片缝合','R0 缝边拓扑、锚点和焊接粒子得到验证，不是动态穿着。'],
-  ['cloth.solve','布料物理','R0 原生 CPU 探测报告缺少 Warp 依赖；没有完整 NeDO/Warp 求解验证。'],
-  ['physics.xpbd.solve','软组织 XPBD','本阶段仅保留现有美术权重场和接口。没有体积代理、动态接触或物理求解器。']
- ],note:'衣片预览、动态布料、肌肉与软组织模拟没有提前进入正式开发；不提供虚假功能按钮或医学结论。'}
+ Face:{title:'Face and eyelids.',zh:'Face',items:[
+  ['face.sculpt','Face sculpture','R0 Use of synthetic local form bases in 3 locations of autonomous head model positioning tests, not approved V2 Semantic Area and Identity Form。'],
+  ['face.landmark.edit','Face Marker Point','R0 Local signpoint solver through a limited range; complete V2 Anatomically marked points data awaiting acceptance。'],
+  ['eye.eyelid.follow','Keep your eyes on the trail.','R0 Just check the temporary eyeballs and the curved face, with the gap between the eyes. V2 Eyeball and eyelid contact to be completed.。']
+ ],note:'V2 Faces only show independent static candidate geometry; no forced binding of old face morphology, old eyeballs or oral components。'},
+ Pose:{title:'Bones and postures.',zh:'Posture',items:[
+  ['skeleton.convert','Bones conversion.','R0 Interim studies rig 57→52 Bones, single elbow bends. Official bones, skin skins, and re-direction are not developed.。']
+ ],note:'Current Display Standard T-Pose Static body; no capacity to produce bones or attitude editing available。'},
+ Hair:{title:'Hair.',zh:'Hair.',items:[
+  ['hair.curves.edit','Guide hair editor','R0 Run in real autonomous head model 480 Article guides、20,000 Following curve; formal headline data, contacts and legal asset distribution not completed。']
+ ],note:'This historical algorithm is not a real-time hair function in the current editor。'},
+ Clothing:{title:'Clothing and soft organization',zh:'Clothing',items:[
+  ['clothing.pattern.edit','Two-dimensional cut.','R0 Run geometry of original two-part tailoring on the real body.。'],
+  ['clothing.seam.edit','Suture.','R0 Suture pouncers, anchors and weld particles are verified, not dynamically dressed.。'],
+  ['cloth.solve','Textile physics','R0 Native CPU Lack of detection reports Warp dependency;no complete NeDO/Warp Solver Authentication。'],
+  ['physics.xpbd.solve','Soft Organization XPBD','Only the existing art weights and interfaces are maintained at this stage. There are no volume agents, dynamic contacts or physical solvers.。']
+ ],note:'Non-advance formal development of clothing previews, dynamic fabrics, muscle and soft tissue simulations; no false functional buttons or medical findings。'}
 }
 export const MODULE_TABS=Object.freeze(TAB_DETAILS)
 function el(tag,cls,txt){const x=document.createElement(tag);if(cls)x.className=cls;if(txt!==undefined)x.textContent=txt;return x}
@@ -106,32 +106,32 @@ function normalizeTab(tab){const t=String(tab??'Body').toLowerCase();return Obje
 export function mountInspector(container,controller,options={}){
  let tab='Body',latest=null,filter='',group='All',validation=null,baseline=null,destroyed=false,unsubscribe=null
  const header=el('div','hs-insp-header')
- const title=el('h2','hs-insp-heading','测量与检查'),muted=el('p','hs-insp-sub','实际几何 · Native SI')
+ const title=el('h2','hs-insp-heading','Measurement and inspection'),muted=el('p','hs-insp-sub','Actual Geometry · Native SI')
  header.append(title,muted)
  const body=el('div','hs-insp-body')
  const root=el('div','hs-inspector');root.append(header,body);container.replaceChildren(root)
  function metricBody(){
   const fragment=document.createDocumentFragment()
   const controls=el('div','hs-insp-controls')
-  const search=el('input','hs-insp-search');search.type='search';search.placeholder='搜索尺寸或英文 ID';search.setAttribute('aria-label','搜索测量项');search.value=filter
-  const select=el('select','hs-insp-select');select.setAttribute('aria-label','测量分类')
-  for(const k of ['All',...Object.keys(groups)]){const o=el('option','',k==='All'?'所有测量分类':k);o.value=k;select.append(o)}select.value=group
+  const search=el('input','hs-insp-search');search.type='search';search.placeholder='Search size or English ID';search.setAttribute('aria-label','Search for measurements');search.value=filter
+  const select=el('select','hs-insp-select');select.setAttribute('aria-label','Measure Classification')
+  for(const k of ['All',...Object.keys(groups)]){const o=el('option','',k==='All'?'All measurement classifications':k);o.value=k;select.append(o)}select.value=group
   controls.append(search,select)
   const countNode=el('p','hs-insp-count'),results=el('div','hs-insp-results')
   function populate(){
    results.replaceChildren()
    const q=filter.trim().toLowerCase(),rows=METRICS.filter(x=>(group==='All'||x.group===group)&&(!q||x.label.toLowerCase().includes(q)||x.id.toLowerCase().includes(q)))
-   countNode.textContent=metricEffective(valuesFrom(latest))+' / 81 项实时测量 · 显示 '+rows.length+' 项'
+   countNode.textContent=metricEffective(valuesFrom(latest))+' / 81 Real time measurements of the items · Show '+rows.length+' Item'
    let last=null
    const current=valuesFrom(latest)
    for(const row of rows){
     if(row.group!==last){results.append(el('h4','hs-insp-group',row.group));last=row.group}
     const line=el('div','hs-insp-row');line.dataset.metricId=row.id
     const name=el('span','hs-insp-metric-label',row.label);name.title=row.id
-    const value=el('output','hs-insp-value',current?formatMetric(row.id,current[row.id]):'等待计算');value.setAttribute('aria-label',row.label+' 测量值')
+    const value=el('output','hs-insp-value',current?formatMetric(row.id,current[row.id]):'Waiting for calculation');value.setAttribute('aria-label',row.label+' Measure')
     line.append(name,value);results.append(line)
    }
-   if(!rows.length)results.append(el('p','hs-insp-sub','没有匹配项'))
+   if(!rows.length)results.append(el('p','hs-insp-sub','No match'))
   }
   search.addEventListener('input',()=>{filter=search.value;populate()})
   select.addEventListener('change',()=>{group=select.value;populate()})
@@ -142,20 +142,20 @@ export function mountInspector(container,controller,options={}){
  }
  function warnings(){
   const a=getAssembly(latest),gap=a?.neck?.gaps?.after?.bodyToHeadMapped?.maxMm
-  const gapText=Number.isFinite(gap)?gap.toFixed(2)+' mm':'约 15.30 mm（B4 中性实测）'
+  const gapText=Number.isFinite(gap)?gap.toFixed(2)+' mm':'About 15.30 mm（B4 Moderate measurement）'
   const box=el('div','hs-insp-warnings')
-  box.append(sectionTitle('工程状态'),makeStatus('V2 颈部 · 未接合','当前最大映射距离：'+gapText+'。头部刚性随身体同步；无桥接、无自动焊接。'),makeStatus('V2 材质 · 尚未迁移','渲染使用灰模。皮肤材质参考保留；新头材质、法线／位移细节及头身连续性待验收。'))
+  box.append(sectionTitle('Project Status'),makeStatus('V2 The neck. · Not connected','Current max map distance：'+gapText+'。Head rigidity synchronized with body; no bridge, no automatic welding。'),makeStatus('V2 Material · Not yet moved','Rendering uses grey silt. Skin material reference retention; new head mass, details of legal/placed transfer and head-over continuity pending acceptance。'))
   return box
  }
  function validationBox(){
   const box=el('div','hs-insp-validation')
-  box.append(sectionTitle('运行时几何检查'))
-  const button=el('button','hs-insp-check','检查当前几何');button.type='button';button.dataset.action='validate-geometry'
+  box.append(sectionTitle('Geometric Check on Runtime'))
+  const button=el('button','hs-insp-check','Check Current Geometry');button.type='button';button.dataset.action='validate-geometry'
   const report=el('div','hs-insp-report');button.disabled=!getAssembly(latest)
   function draw(){
    report.replaceChildren()
-   if(!validation){report.append(el('p','hs-insp-sub','验证实际拓扑、坐标有限性、V2 独立局部形态、旧身体颈环和测量。'));return}
-   report.append(makeStatus(validation.passed?'基础检查通过 · 非最终验收':'基础检查未全部通过',validation.scope,validation.passed?'ok':'warning'))
+   if(!validation){report.append(el('p','hs-insp-sub','Verify actual expansion, coordinates limitations、V2 Independent local form, old body neck rings and measurements。'));return}
+   report.append(makeStatus(validation.passed?'Basic check passed. · Non-final acceptance and inspection':'The basic check was not fully passed',validation.scope,validation.passed?'ok':'warning'))
    for(const c of validation.checks){const li=el('div','hs-insp-checkline');li.append(el('strong',c.ok?'hs-insp-good':'hs-insp-bad',(c.ok?'✓ ':'! ')+c.label),el('small','',c.detail));report.append(li)}
   }
   button.addEventListener('click',()=>{
@@ -168,10 +168,10 @@ export function mountInspector(container,controller,options={}){
      const quick=controller.checkQuality()
      validation.quick=quick
      validation.passed=validation.passed&&quick.pass===true
-     validation.checks.push({id:'quick-body',label:'身体快速静态质量检测',ok:quick.pass===true,detail:quick.scope??'仅静态几何'})
-     if(Number.isFinite(quick.edgeLengthRatioP01))validation.checks.push({id:'quick-strain',label:'边长应变与翻转',ok:quick.possibleReversedTriangles===0&&quick.newDegenerateTriangles===0&&quick.edgeLengthRatioP01>=.62&&quick.edgeLengthRatioP99<=1.45,detail:'P01 / P99 '+quick.edgeLengthRatioP01.toFixed(3)+' / '+quick.edgeLengthRatioP99.toFixed(3)+'；新退化 '+quick.newDegenerateTriangles+'；可能翻转 '+quick.possibleReversedTriangles})
+     validation.checks.push({id:'quick-body',label:'Rapid static mass test of body',ok:quick.pass===true,detail:quick.scope??'Static Geometry Only'})
+     if(Number.isFinite(quick.edgeLengthRatioP01))validation.checks.push({id:'quick-strain',label:'Longer and more complex.',ok:quick.possibleReversedTriangles===0&&quick.newDegenerateTriangles===0&&quick.edgeLengthRatioP01>=.62&&quick.edgeLengthRatioP99<=1.45,detail:'P01 / P99 '+quick.edgeLengthRatioP01.toFixed(3)+' / '+quick.edgeLengthRatioP99.toFixed(3)+'；New degradation '+quick.newDegenerateTriangles+'；Maybe flip '+quick.possibleReversedTriangles})
     }catch(e){
-     validation.passed=false;validation.checks.push({id:'quick-body',label:'身体快速静态质量检测',ok:false,detail:String(e?.message??e)})
+     validation.passed=false;validation.checks.push({id:'quick-body',label:'Rapid static mass test of body',ok:false,detail:String(e?.message??e)})
     }
    }
    draw()
@@ -180,18 +180,18 @@ export function mountInspector(container,controller,options={}){
  }
  let live=null,warningNode=null,validator=null
  function render(){
-  title.textContent=tab==='Body'?'测量与检查':TAB_DETAILS[tab].title
-  muted.textContent=tab==='Body'?'实际几何 · Native SI':'接口预留 · 暂无实现'
+  title.textContent=tab==='Body'?'Measurement and inspection':TAB_DETAILS[tab].title
+  muted.textContent=tab==='Body'?'Actual Geometry · Native SI':'Interface preset · Not achieved'
   body.replaceChildren();live=null;warningNode=null;validator=null
   if(tab==='Body'){
    live=metricBody();warningNode=warnings();validator=validationBox()
    // Important unresolved integration status is not hidden behind 81 metric rows.
    body.append(warningNode,validator.box,live.fragment)
   }else{
-   const spec=TAB_DETAILS[tab];body.append(makeStatus('接口预留 / INTERFACE_ONLY',spec.note))
+   const spec=TAB_DETAILS[tab];body.append(makeStatus('Interface preset / INTERFACE_ONLY',spec.note))
    for(const [id,label,note] of spec.items){
     const item=el('article','hs-insp-module');item.dataset.capability=id
-    item.append(el('h3','',label),el('span','hs-insp-badge','未实现'),el('p','',note),el('small','',id))
+    item.append(el('h3','',label),el('span','hs-insp-badge','Not achieved'),el('p','',note),el('small','',id))
     body.append(item)
    }
    warningNode=warnings();body.append(warningNode)

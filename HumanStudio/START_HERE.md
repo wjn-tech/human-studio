@@ -1,17 +1,17 @@
-# Human Studio — Complete engineering handoff to Opus
-Date: 2026-12-24. Private internal development only.
+# Human Studio — English engineering handoff
+
+Current face candidate: Opus R8. Current task: R9 face-customizer validation. The existing standard body is frozen; head/body integration must wait for art approval.
 
 ## Start here
-The project is an autonomous AAA-quality parametric human character system for commercial game development. The current bottleneck is **facial art quality and stable, broad identity customization**, not the body engine. R8 is the current face candidate; it has not yet passed R9 art acceptance. Do not replace the approved body, start a new body generator, or restart the failed MakeHuman face-fitting route.
+1. Read [R9 assignment](docs/OPUS_NEXT_TASK_R9.md), [engineering handoff](docs/ENGINEERING_HANDOFF.md) and [master roadmap](docs/MASTER_ROADMAP.md).
+2. Open **01_Face_R8/Opus_R8_Customizer/Opus_R8_Customizer/HS_Face_Customizer_R8.blend** in Blender. R8 is a head-and-shoulder model, not a new full body.
+3. The twelve approved reference images are in **02_Art_References/HumanStudio_Approved_Multiview_References/**. They establish art direction, not calibrated 3D measurements.
+4. Open **03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend**. The accepted body, 92-parameter Python engine and old V2 head/interface are preserved. Do not use the old V2 head as the new face candidate.
+5. Run the independent body editor under **04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/**. Node.js 20+ and a WebGL2 browser are required. Windows: double-click Start_Human_Studio.bat. Linux/macOS: run start-human-studio.sh. It opens http://127.0.0.1:5849/R1_Batch5/editor/index.html. Integrity check: node R1_Batch5/launch.mjs --verify.
+6. **05_Art_Master_Backups/** contains the actual high-poly body, earlier reconstruction and final body topology archive. **06_Materials_Supplement/** contains body texture metadata and optional authoring materials. **07_Research_and_Tests/** contains selected old experiments and actual test results. No failed historical face model is a production candidate.
 
-Read docs/OPUS_NEXT_TASK_R9.md first. Read docs/MASTER_ROADMAP.md for later-stage context, not authorization to implement everything now. Read docs/ENGINEERING_HANDOFF.md for exact files, stable interfaces and known limits. FILE_MANIFEST.json records byte counts and SHA-256; verify before modifying. All nested archives are original delivered releases, deliberately kept byte-for-byte so their validation manifests and licenses remain valid. English handoff documentation and outer filenames are supplied; legacy original packages contain some localized Chinese labels, reports and UI strings. Do not replace or rename those inside frozen releases just to change language.
+## English localization
+All packaged filenames and scanned editable text have been localized. Parameter IDs and numerical values are not changed; compatibility fields such as `zh` retain their original keys and now carry English display strings. Legacy notes were machine-translated, with key user-facing labels corrected. Original historical Chinese screenshots are replaced by English evidence notes where applicable; their source images are retained in the preceding Git revision. The actual unannotated model renders and all geometry are preserved. The retained original manifest describes the preceding archive; new portable runtime hashes were regenerated and verified after localization.
 
-## Where to begin
-1. Unpack 01_Face_R8/Opus_R8_Customizer.zip into a new working folder. Open HS_Face_Customizer_R8.blend. This is the candidate face evaluator and native morph workspace.
-2. Unpack 02_Art_References/HumanStudio_Approved_Multiview_References.zip. It contains all 12 approved views of the four reference characters, including AI-inferred side/45-degree art guidance.
-3. Unpack 03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL.zip separately. Open Female_Integrated_Master_V2.blend to inspect the accepted body and its **old** V2 head. Use the body and art master as locked inputs only. The old V2 head is an integration reference, NOT the face to continue.
-4. Unpack 04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL.zip separately. Keep its full directory layout. Node.js 20+; Windows Start_Human_Studio.bat or macOS/Linux start-human-studio.sh; local URL http://127.0.0.1:5849/R1_Batch5/editor/index.html. Offline integrity test: node R1_Batch5/launch.mjs --verify.
-5. 05_Art_Master_Backups has the exact high-poly art reference, original body GLB, original P2.0R2 work, and P2.1 v14 body milestone. 06_Materials_Supplement includes optional P23M authoring records; textures are already present in the portable runtime. 07_Research_and_Tests preserves selected technical audit reports, the earlier English handoff and test source. Read failed face research only to avoid repeating mistakes.
-6. Keep all three main workspaces independent. Work on a copy of R8. Do not modify archived assets or manifests.
-
-All art assets are private research/internal evaluation until per-asset commercial rights are verified. The user asked for a full project handoff, not public redistribution. No Faceform Wrap, paid tooling, private Humanoit CharacterRuntime or unclear MetaHuman DNA/model data may enter the production pipeline. 
+## License and production scope
+This is an engineering and art-review candidate, not a commercial release. Public visibility does not grant rights to reuse third-party assets. Preserve attribution and verify asset-specific rights before commercial distribution. Do not change the accepted body or develop later stages before R9 approval.

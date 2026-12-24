@@ -1,7 +1,7 @@
 {
   "baselineUnchangedFiles": 1005,
   "modifiedCopyFiles": [
-    "START_HERE_zh.md",
+    "START_HERE_en.md",
     "PORTABLE_FILE_MANIFEST.json",
     "R1_Batch5/launch.mjs",
     "R1_Batch5/editor/app.mjs",

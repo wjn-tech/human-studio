@@ -61,7 +61,7 @@ class Model:
   floor=self.base[:,2]<=.006
   q[floor,2]=v[floor,2]
   if q[:,2].min()<v[:,2].min()-1.e-8:
-   raise ValueError('足底护栏：足弓变化将越过贴地面')
+   raise ValueError('Foot bottom fence: the bow changes beyond the ground level')
   return q,h
  def measure(self,sliders=None,paths=False):
   p=self.sliders(sliders)

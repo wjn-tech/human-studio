@@ -5913,7 +5913,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_width: 组合限幅 [-1.00, 0.50]; rib_width: 组合限幅 [-1.00, 0.50]",
+      "current_message": "body_width: Combination range limit [-1.00, 0.50]; rib_width: Combination range limit [-1.00, 0.50]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5923,7 +5923,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_width: 组合限幅 [-1.00, 0.57]; shoulder_width: 组合限幅 [-1.00, 0.57]",
+      "current_message": "body_width: Combination range limit [-1.00, 0.57]; shoulder_width: Combination range limit [-1.00, 0.57]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5933,7 +5933,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_width: 组合限幅 [-1.00, 0.55]; pelvis_width: 组合限幅 [-1.00, 0.55]",
+      "current_message": "body_width: Combination range limit [-1.00, 0.55]; pelvis_width: Combination range limit [-1.00, 0.55]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5943,7 +5943,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_depth: 组合限幅 [-1.00, 0.48]; rib_depth: 组合限幅 [-1.00, 0.48]",
+      "current_message": "body_depth: Combination range limit [-1.00, 0.48]; rib_depth: Combination range limit [-1.00, 0.48]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5953,7 +5953,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_depth: 组合限幅 [-1.00, 0.46]; pelvis_depth: 组合限幅 [-1.00, 0.46]",
+      "current_message": "body_depth: Combination range limit [-1.00, 0.46]; pelvis_depth: Combination range limit [-1.00, 0.46]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5963,7 +5963,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "neck_depth: 组合限幅 [-1.00, 0.54]; neck_width: 组合限幅 [-1.00, 0.54]",
+      "current_message": "neck_depth: Combination range limit [-1.00, 0.54]; neck_width: Combination range limit [-1.00, 0.54]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5973,7 +5973,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "neck_length: 组合限幅 [-1.00, 0.49]; torso_length: 组合限幅 [-1.00, 0.49]",
+      "current_message": "neck_length: Combination range limit [-1.00, 0.49]; torso_length: Combination range limit [-1.00, 0.49]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5983,7 +5983,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "height: 组合限幅 [-1.00, 0.67]; torso_length: 组合限幅 [-1.00, 0.67]",
+      "current_message": "height: Combination range limit [-1.00, 0.67]; torso_length: Combination range limit [-1.00, 0.67]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -5993,7 +5993,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "rib_length: 组合限幅 [-1.00, 0.54]; torso_length: 组合限幅 [-1.00, 0.54]",
+      "current_message": "rib_length: Combination range limit [-1.00, 0.54]; torso_length: Combination range limit [-1.00, 0.54]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6003,7 +6003,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "neck_length: 组合限幅 [-1.00, 0.64]; shoulder_slope: 组合限幅 [-1.00, 0.64]",
+      "current_message": "neck_length: Combination range limit [-1.00, 0.64]; shoulder_slope: Combination range limit [-1.00, 0.64]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6013,7 +6013,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "rib_depth: 组合限幅 [-1.00, 0.55]; rib_length: 组合限幅 [-1.00, 0.55]",
+      "current_message": "rib_depth: Combination range limit [-1.00, 0.55]; rib_length: Combination range limit [-1.00, 0.55]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6023,7 +6023,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_volume: 组合限幅 [-1.00, 0.63]; pelvis_depth: 组合限幅 [-1.00, 0.63]",
+      "current_message": "glute_volume: Combination range limit [-1.00, 0.63]; pelvis_depth: Combination range limit [-1.00, 0.63]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6033,7 +6033,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "bust_lower_fill: 组合限幅 [-1.00, 0.42]; bust_upper_fill: 组合限幅 [-1.00, 0.42]",
+      "current_message": "bust_lower_fill: Combination range limit [-1.00, 0.42]; bust_upper_fill: Combination range limit [-1.00, 0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6043,7 +6043,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "bust_upper_fill: 组合限幅 [-1.00, 0.48]; bust_volume: 组合限幅 [-1.00, 0.48]",
+      "current_message": "bust_upper_fill: Combination range limit [-1.00, 0.48]; bust_volume: Combination range limit [-1.00, 0.48]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6053,7 +6053,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "bust_lower_fill: 组合限幅 [-1.00, 0.44]; bust_volume: 组合限幅 [-1.00, 0.44]",
+      "current_message": "bust_lower_fill: Combination range limit [-1.00, 0.44]; bust_volume: Combination range limit [-1.00, 0.44]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6063,7 +6063,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "bust_upper_fill: 组合限幅 [-1.00, 0.57]; rib_depth: 组合限幅 [-1.00, 0.57]",
+      "current_message": "bust_upper_fill: Combination range limit [-1.00, 0.57]; rib_depth: Combination range limit [-1.00, 0.57]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6073,7 +6073,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "bust_lower_fill: 组合限幅 [-1.00, 0.56]; rib_width: 组合限幅 [-1.00, 0.56]",
+      "current_message": "bust_lower_fill: Combination range limit [-1.00, 0.56]; rib_width: Combination range limit [-1.00, 0.56]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6083,7 +6083,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "waist: 组合限幅 [-1.00, 0.48]; waist_width: 组合限幅 [-1.00, 0.48]",
+      "current_message": "waist: Combination range limit [-1.00, 0.48]; waist_width: Combination range limit [-1.00, 0.48]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6093,7 +6093,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "body_width: 组合限幅 [-1.00, 0.56]; waist_width: 组合限幅 [-1.00, 0.56]",
+      "current_message": "body_width: Combination range limit [-1.00, 0.56]; waist_width: Combination range limit [-1.00, 0.56]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6103,7 +6103,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "pelvis_width: 组合限幅 [-1.00, 0.68]; waist_width: 组合限幅 [-1.00, 0.68]",
+      "current_message": "pelvis_width: Combination range limit [-1.00, 0.68]; waist_width: Combination range limit [-1.00, 0.68]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6113,7 +6113,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "abdomen_lower: 组合限幅 [-1.00, 0.60]; waist: 组合限幅 [-1.00, 0.60]",
+      "current_message": "abdomen_lower: Combination range limit [-1.00, 0.60]; waist: Combination range limit [-1.00, 0.60]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6123,7 +6123,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "abdomen_lower: 组合限幅 [-1.00, 0.48]; body_depth: 组合限幅 [-1.00, 0.48]",
+      "current_message": "abdomen_lower: Combination range limit [-1.00, 0.48]; body_depth: Combination range limit [-1.00, 0.48]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6133,7 +6133,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "abdomen_lower: 组合限幅 [-1.00, 0.60]; pelvis_depth: 组合限幅 [-1.00, 0.60]",
+      "current_message": "abdomen_lower: Combination range limit [-1.00, 0.60]; pelvis_depth: Combination range limit [-1.00, 0.60]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6143,7 +6143,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_projection: 组合限幅 [-1.00, 0.46]; glute_upper_fill: 组合限幅 [-1.00, 0.46]",
+      "current_message": "glute_projection: Combination range limit [-1.00, 0.46]; glute_upper_fill: Combination range limit [-1.00, 0.46]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6153,7 +6153,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_projection: 组合限幅 [-1.00, 0.44]; glute_volume: 组合限幅 [-1.00, 0.44]",
+      "current_message": "glute_projection: Combination range limit [-1.00, 0.44]; glute_volume: Combination range limit [-1.00, 0.44]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6163,7 +6163,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_upper_fill: 组合限幅 [-1.00, 0.49]; glute_volume: 组合限幅 [-1.00, 0.49]",
+      "current_message": "glute_upper_fill: Combination range limit [-1.00, 0.49]; glute_volume: Combination range limit [-1.00, 0.49]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6173,7 +6173,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_projection: 组合限幅 [-1.00, 0.53]; pelvis_depth: 组合限幅 [-1.00, 0.53]",
+      "current_message": "glute_projection: Combination range limit [-1.00, 0.53]; pelvis_depth: Combination range limit [-1.00, 0.53]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6183,7 +6183,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_upper_fill: 组合限幅 [-1.00, 0.63]; pelvis_width: 组合限幅 [-1.00, 0.63]",
+      "current_message": "glute_upper_fill: Combination range limit [-1.00, 0.63]; pelvis_width: Combination range limit [-1.00, 0.63]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6193,7 +6193,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "glute_projection: 组合限幅 [-1.00, 0.62]; thigh_circ: 组合限幅 [-1.00, 0.62]",
+      "current_message": "glute_projection: Combination range limit [-1.00, 0.62]; thigh_circ: Combination range limit [-1.00, 0.62]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6203,7 +6203,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "arm_length: 组合限幅 [-1.00, 0.46]; upper_arm_length: 组合限幅 [-1.00, 0.46]",
+      "current_message": "arm_length: Combination range limit [-1.00, 0.46]; upper_arm_length: Combination range limit [-1.00, 0.46]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6213,7 +6213,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "arm_length: 组合限幅 [-1.00, 0.46]; forearm_length: 组合限幅 [-1.00, 0.46]",
+      "current_message": "arm_length: Combination range limit [-1.00, 0.46]; forearm_length: Combination range limit [-1.00, 0.46]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6223,7 +6223,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "forearm_length: 组合限幅 [-1.00, 0.56]; upper_arm_length: 组合限幅 [-1.00, 0.56]",
+      "current_message": "forearm_length: Combination range limit [-1.00, 0.56]; upper_arm_length: Combination range limit [-1.00, 0.56]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6233,7 +6233,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "shoulder_width: 组合限幅 [-1.00, 0.64]; upper_arm_length: 组合限幅 [-1.00, 0.64]",
+      "current_message": "shoulder_width: Combination range limit [-1.00, 0.64]; upper_arm_length: Combination range limit [-1.00, 0.64]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6243,7 +6243,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "elbow_contour: 组合限幅 [-1.00, 0.63]; upper_arm_length: 组合限幅 [-1.00, 0.63]",
+      "current_message": "elbow_contour: Combination range limit [-1.00, 0.63]; upper_arm_length: Combination range limit [-1.00, 0.63]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6253,7 +6253,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "elbow_contour: 组合限幅 [-1.00, 0.62]; forearm_length: 组合限幅 [-1.00, 0.62]",
+      "current_message": "elbow_contour: Combination range limit [-1.00, 0.62]; forearm_length: Combination range limit [-1.00, 0.62]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6263,7 +6263,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "leg_length: 组合限幅 [-1.00, 0.43]; thigh_length: 组合限幅 [-1.00, 0.43]",
+      "current_message": "leg_length: Combination range limit [-1.00, 0.43]; thigh_length: Combination range limit [-1.00, 0.43]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6273,7 +6273,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_length: 组合限幅 [-1.00, 0.48]; leg_length: 组合限幅 [-1.00, 0.48]",
+      "current_message": "calf_length: Combination range limit [-1.00, 0.48]; leg_length: Combination range limit [-1.00, 0.48]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6283,7 +6283,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_length: 组合限幅 [-1.00, 0.56]; thigh_length: 组合限幅 [-1.00, 0.56]",
+      "current_message": "calf_length: Combination range limit [-1.00, 0.56]; thigh_length: Combination range limit [-1.00, 0.56]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6293,7 +6293,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "height: 组合限幅 [-1.00, 0.58]; thigh_length: 组合限幅 [-1.00, 0.58]",
+      "current_message": "height: Combination range limit [-1.00, 0.58]; thigh_length: Combination range limit [-1.00, 0.58]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6303,7 +6303,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_length: 组合限幅 [-1.00, 0.59]; height: 组合限幅 [-1.00, 0.59]",
+      "current_message": "calf_length: Combination range limit [-1.00, 0.59]; height: Combination range limit [-1.00, 0.59]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6313,7 +6313,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "thigh_circ: 组合限幅 [-1.00, 0.57]; thigh_length: 组合限幅 [-1.00, 0.57]",
+      "current_message": "thigh_circ: Combination range limit [-1.00, 0.57]; thigh_length: Combination range limit [-1.00, 0.57]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6323,7 +6323,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_circ: 组合限幅 [-1.00, 0.57]; calf_length: 组合限幅 [-1.00, 0.57]",
+      "current_message": "calf_circ: Combination range limit [-1.00, 0.57]; calf_length: Combination range limit [-1.00, 0.57]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6333,7 +6333,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "knee_contour: 组合限幅 [-1.00, 0.61]; thigh_circ: 组合限幅 [-1.00, 0.61]",
+      "current_message": "knee_contour: Combination range limit [-1.00, 0.61]; thigh_circ: Combination range limit [-1.00, 0.61]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6343,7 +6343,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_circ: 组合限幅 [-1.00, 0.61]; knee_contour: 组合限幅 [-1.00, 0.61]",
+      "current_message": "calf_circ: Combination range limit [-1.00, 0.61]; knee_contour: Combination range limit [-1.00, 0.61]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6353,7 +6353,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "knee_contour: 组合限幅 [-1.00, 0.70]; thigh_length: 组合限幅 [-1.00, 0.70]",
+      "current_message": "knee_contour: Combination range limit [-1.00, 0.70]; thigh_length: Combination range limit [-1.00, 0.70]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6363,7 +6363,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [-1.00, 0.54]; palm_length: 组合限幅 [-1.00, 0.54]",
+      "current_message": "finger_length: Combination range limit [-1.00, 0.54]; palm_length: Combination range limit [-1.00, 0.54]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6373,7 +6373,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [-1.00, 0.46]; palm_width: 组合限幅 [-1.00, 0.46]",
+      "current_message": "finger_fan: Combination range limit [-1.00, 0.46]; palm_width: Combination range limit [-1.00, 0.46]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6383,7 +6383,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [-1.00, 0.68]; finger_length: 组合限幅 [-1.00, 0.68]",
+      "current_message": "finger_fan: Combination range limit [-1.00, 0.68]; finger_length: Combination range limit [-1.00, 0.68]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6393,7 +6393,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "forearm_length: 组合限幅 [-1.00, 0.67]; palm_length: 组合限幅 [-1.00, 0.67]",
+      "current_message": "forearm_length: Combination range limit [-1.00, 0.67]; palm_length: Combination range limit [-1.00, 0.67]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6403,7 +6403,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "foot_length: 组合限幅 [-1.00, 0.42]; toe_length: 组合限幅 [-1.00, 0.42]",
+      "current_message": "foot_length: Combination range limit [-1.00, 0.42]; toe_length: Combination range limit [-1.00, 0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6413,7 +6413,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.58]",
+      "current_message": "forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.58]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6423,7 +6423,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "arch_height: 组合限幅 [-1.00, 0.64]; forefoot_width: 组合限幅 [-1.00, 0.64]",
+      "current_message": "arch_height: Combination range limit [-1.00, 0.64]; forefoot_width: Combination range limit [-1.00, 0.64]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6433,7 +6433,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "arch_height: 组合限幅 [-1.00, 0.63]; foot_length: 组合限幅 [-1.00, 0.63]",
+      "current_message": "arch_height: Combination range limit [-1.00, 0.63]; foot_length: Combination range limit [-1.00, 0.63]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6443,7 +6443,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "calf_length: 组合限幅 [-1.00, 0.68]; foot_length: 组合限幅 [-1.00, 0.68]",
+      "current_message": "calf_length: Combination range limit [-1.00, 0.68]; foot_length: Combination range limit [-1.00, 0.68]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6453,7 +6453,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "elbow_contour: 组合限幅 [-1.00, 0.73]; palm_width: 组合限幅 [-1.00, 0.73]",
+      "current_message": "elbow_contour: Combination range limit [-1.00, 0.73]; palm_width: Combination range limit [-1.00, 0.73]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6463,7 +6463,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "thumb_length: 组合限幅 [-0.00, 1.00]; thumb_length_l: 组合限幅 [-0.00, 1.00]",
+      "current_message": "thumb_length: Combination range limit [-0.00, 1.00]; thumb_length_l: Combination range limit [-0.00, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6473,7 +6473,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "thumb_length: 组合限幅 [-1.00, 0.00]; thumb_length_l: 组合限幅 [-1.00, 0.00]",
+      "current_message": "thumb_length: Combination range limit [-1.00, 0.00]; thumb_length_l: Combination range limit [-1.00, 0.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6483,7 +6483,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_l: 组合限幅 [0.42, 1.00]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_l: Combination range limit [0.42, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6493,7 +6493,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_l: 组合限幅 [0.42, 1.00]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_l: Combination range limit [0.42, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6503,7 +6503,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_l: 组合限幅 [-1.00, -0.42]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_l: Combination range limit [-1.00, -0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6513,7 +6513,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_l: 组合限幅 [-1.00, -0.42]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_l: Combination range limit [-1.00, -0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6523,7 +6523,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_l: 组合限幅 [0.36, 1.00]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_l: Combination range limit [0.36, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6533,7 +6533,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_l: 组合限幅 [0.36, 1.00]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_l: Combination range limit [0.36, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6543,7 +6543,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_l: 组合限幅 [-1.00, -0.36]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_l: Combination range limit [-1.00, -0.36]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6553,7 +6553,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_l: 组合限幅 [-1.00, -0.36]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_l: Combination range limit [-1.00, -0.36]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6563,7 +6563,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_l: 组合限幅 [0.38, 1.00]",
+      "current_message": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_l: Combination range limit [0.38, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6573,7 +6573,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_l: 组合限幅 [0.38, 1.00]",
+      "current_message": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_l: Combination range limit [0.38, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6583,7 +6583,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [-0.62, -0.38]; thumb_length_l: 组合限幅 [-1.00, -0.38]",
+      "current_message": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [-0.62, -0.38]; thumb_length_l: Combination range limit [-1.00, -0.38]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6593,7 +6593,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [-0.62, -0.38]; thumb_length_l: 组合限幅 [-1.00, -0.38]",
+      "current_message": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [-0.62, -0.38]; thumb_length_l: Combination range limit [-1.00, -0.38]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6603,7 +6603,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "thumb_length: 组合限幅 [-0.00, 1.00]; thumb_length_r: 组合限幅 [-0.00, 1.00]",
+      "current_message": "thumb_length: Combination range limit [-0.00, 1.00]; thumb_length_r: Combination range limit [-0.00, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6613,7 +6613,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "thumb_length: 组合限幅 [-1.00, 0.00]; thumb_length_r: 组合限幅 [-1.00, 0.00]",
+      "current_message": "thumb_length: Combination range limit [-1.00, 0.00]; thumb_length_r: Combination range limit [-1.00, 0.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6623,7 +6623,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_r: 组合限幅 [0.42, 1.00]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_r: Combination range limit [0.42, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6633,7 +6633,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_r: 组合限幅 [0.42, 1.00]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_r: Combination range limit [0.42, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6643,7 +6643,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_r: 组合限幅 [-1.00, -0.42]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_r: Combination range limit [-1.00, -0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6653,7 +6653,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_r: 组合限幅 [-1.00, -0.42]",
+      "current_message": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_r: Combination range limit [-1.00, -0.42]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6663,7 +6663,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_r: 组合限幅 [0.36, 1.00]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_r: Combination range limit [0.36, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6673,7 +6673,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_r: 组合限幅 [0.36, 1.00]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_r: Combination range limit [0.36, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6683,7 +6683,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_r: 组合限幅 [-1.00, -0.36]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_r: Combination range limit [-1.00, -0.36]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6693,7 +6693,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_r: 组合限幅 [-1.00, -0.36]",
+      "current_message": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_r: Combination range limit [-1.00, -0.36]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true
@@ -6703,7 +6703,7 @@
       "kind": "rejection_candidate",
       "expected_status": "rejected",
       "status": "rejected",
-      "current_message": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_r: 组合限幅 [0.38, 1.00]",
+      "current_message": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_r: Combination range limit [0.38, 1.00]",
       "exception": "ValueError",
       "exact_message": true,
       "pass": true

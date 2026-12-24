@@ -37,9 +37,9 @@ class Model:
  def parameter_warnings(self,sliders):
   msg=[]
   for n,u in sliders.items():
-   if n not in self.params:msg.append(f'{n}: 未登记');continue
+   if n not in self.params:msg.append(f'{n}: Unregistered');continue
    lo,hi=self.range_for(n,sliders)['conditional']
-   if not lo-1e-9<=u<=hi+1e-9:msg.append(f'{n}: 组合限幅 [{lo:.2f}, {hi:.2f}]')
+   if not lo-1e-9<=u<=hi+1e-9:msg.append(f'{n}: Combination range limit [{lo:.2f}, {hi:.2f}]')
   return msg
  def sliders(self,values):
   p={}

@@ -1,5 +1,5 @@
 {
-  "左脚": {
+  "Left foot.": {
     "grid_spacing_mm": 0.05,
     "bidirectional_outline_distance_mm_P50_P95_Max": [
       0.0,
@@ -7,7 +7,7 @@
       1.1067971810589328
     ]
   },
-  "右脚": {
+  "Right foot.": {
     "grid_spacing_mm": 0.05,
     "bidirectional_outline_distance_mm_P50_P95_Max": [
       0.0,

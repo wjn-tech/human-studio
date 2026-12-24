@@ -101,8 +101,8 @@
     },
     {
       "path": "runtime/base/data/fields.json",
-      "bytes": 12404,
-      "sha256": "5306b6d93bd88291aad039826409d26d267acf74c977e12304f4a2065e2e640f"
+      "bytes": 12697,
+      "sha256": "fc62a91038103b7feaa417132c742e057b3d95b9f5ba7c11f894251ec6b3fc9b"
     },
     {
       "path": "runtime/base/export_invariant_fields.py",
@@ -911,8 +911,8 @@
     },
     {
       "path": "runtime/parameters/data.mjs",
-      "bytes": 178851,
-      "sha256": "d45bd677e6537fd1574c1d0d82e0de8d19fd6f4f684ae9f7f8fc731a5eed2d00"
+      "bytes": 185453,
+      "sha256": "192eaf27d58f061305bd2636bf96db893be044631adba4448b4423ee342275d9"
     },
     {
       "path": "runtime/parameters/generate_data.py",
@@ -921,8 +921,8 @@
     },
     {
       "path": "runtime/parameters/index.mjs",
-      "bytes": 14366,
-      "sha256": "e080e12d9106adbfafa785590b5c3adcddf893806e0181a33bda094ca8304bf8"
+      "bytes": 14444,
+      "sha256": "135c7d64f8e896cf459753753edb5a86ff2c3b9a499cff097139885258bf8bbf"
     },
     {
       "path": "runtime/torso/README.md",

@@ -1,6 +1,6 @@
 {
   "schema": "p23-b1-anatomy-1",
-  "scope": "静态游戏美术表面代理，不是医学人体或生产骨架",
+  "scope": "Static game graphics agent, not medical body or bone frame",
   "status": "Batch 1 design constraints; acceptance in test reports and manual gate",
   "coordinate_space": {
     "unit": "metre",
@@ -9,10 +9,10 @@
     "mode": "model local canonical T-pose"
   },
   "neutral_invariants": [
-    "零参数和重置时全部原始身体点原样返回，头颈零平移。",
-    "保留顶点索引、面绕序、每面角 UV；不得覆盖高精度人体母版与 P2.2 包。",
-    "头、眼、口腔组件只允许共同刚性 Z 平移，不变更内部几何。",
-    "体表默认不做镜像重塑；镜像驱动不得抹掉既有局部偏差。"
+    "Zero parameters and all original body dots return as they are when reset, and zero horizontal shift of the neck。",
+    "Keep vertex index, face-tip, each angle UV；No high-precision masters and P2.2 Package。",
+    "Head, eye, oral components only allow common rigidity. Z Align, do not change internal geometry。",
+    "The surface is not reformed by default; mirror drive does not erase existing local deviations。"
   ],
   "guards": [
     {
@@ -20,32 +20,32 @@
       "kind": "paired_correspondence",
       "paired_vertices": 294,
       "neutral_record_mm": 0.0,
-      "policy": "颈长/身高统一平移头部，颈部宽/厚权重渐变归零；验颈口位置与内外壳候选接触。"
+      "policy": "Neck Length/Height uniform, head smooth, neck wide./Gradual zero weighting; neck examination position in contact with internal and external shell candidates。"
     },
     {
       "id": "foot_contact",
       "kind": "invariant_local_geometry",
-      "policy": "除未来足部批次当前应保护足底和脚趾；检查最低 Z 不跳变。"
+      "policy": "Except for future foot batches, which should now protect the soles and toes; minimum check Z No change.。"
     },
     {
       "id": "skeleton_references",
       "kind": "surface_proxies",
-      "policy": "肩峰、肘、腕、髋、膝、踝是表面标志代理随坐标场更新；不声称测得内部骨架。"
+      "policy": "Shoulder peaks, elbows, wrists, hips, knees, ankles are surface signs proxy updated with coordinates; no internal skeletons are claimed to be detected。"
     },
     {
       "id": "rib_to_gland",
       "kind": "attachment_reference",
-      "policy": "分离胸部表层前向分布与胸廓结构；结构变动带动位置参照，新增软层待 Batch2。"
+      "policy": "Separate the frontal distribution of the chest and chest profile; structural changes drive position reference, new soft layer to be added Batch2。"
     },
     {
       "id": "hip_joint_protection",
       "kind": "attachment_reference",
-      "policy": "臀、腰、股部使用共享过渡；软组织参数不直接定骨/关节参考位置。"
+      "policy": "Ass, waist, stock use shared transition; soft tissue parameters are not directly skeletal/Joint Reference Position。"
     },
     {
       "id": "signoff",
       "kind": "human_gate",
-      "policy": "内部自动网格与截面通过后依然需同相机灰模审片；未经当前批次美术验收不得启用下一批。"
+      "policy": "The internal automatic grid and transect are still subject to camera ash-mog review; the next batch cannot be enabled without the current batch of art approvals。"
     }
   ],
   "reference_surface_proxy_measurements": {
@@ -88,7 +88,7 @@
     "foot_length": 0.20623478665947914,
     "foot_width": 0.07756318897008896
   },
-  "measurement_note": "以上为单一 v14 模型实测，非群体人体正常范围；头身比无量纲。",
+  "measurement_note": "Single above v14 Modeling, normal range of non-group human body; no head comparison。",
   "limits": {
     "default_normalized": 0,
     "hard_numeric_domain": [
@@ -97,7 +97,7 @@
     ],
     "implemented_range_reference": "Body_Parameter_Ranges.json + Model.range_for",
     "same_direction_cap_count": 12,
-    "domain_note": "输入归一化域不等于每一参数或每个组合都可走满。实际 hard/soft/conditional 以 Batch1 注册表与 QA 为准；美术待验。"
+    "domain_note": "Enter a level of integration that does not equal the amount of time that can be travelled for each parameter or combination. hard/soft/conditional Here. Batch1 Registration form and QA Yes; art to be tested。"
   },
   "tissue": {
     "layout_invariant": "unchanged v14 indices",
@@ -106,7 +106,7 @@
     "art_only": true,
     "solver_installed": false
   },
-  "authorization": "继承 LICENSE_REGISTRY；没有把已有项目源清成商业发布。",
+  "authorization": "Succession LICENSE_REGISTRY；No business release of existing projects。",
   "batch2": {
     "reference": "accepted Batch1 structural carriers",
     "local_shape_controls": [

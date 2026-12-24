@@ -3,10 +3,10 @@ import numpy as np
 from anatomy.fields import window, ramp
 
 IDS={
- 'elbow_profile':dict(label='Elbow Point Profile',label_zh='肘尖轮廓',region='手臂',
- definition='仅调整后肘局部轮廓，不改变臂长或关节位置；不是屈肘。',amplitude_mm=1.35),
- 'knee_profile':dict(label='Front Knee Profile',label_zh='膝前轮廓',region='腿部',
- definition='沿膝前曲面微调局部突出度；不调整膝宽、膝高或内外翻。',amplitude_mm=1.60),
+ 'elbow_profile':dict(label='Elbow Point Profile',label_zh='Elbow Point Profile',region='Arms',
+ definition='Resize the local contours of the back elbow only, without changing the length of the arm or the position of the joint; not the elbow。',amplitude_mm=1.35),
+ 'knee_profile':dict(label='Front Knee Profile',label_zh='Front Knee Profile',region='Legs',
+ definition='Minorly adjust local prominence along the front of the knee; no adjustment to the knee width, knee height or internal or external flip。',amplitude_mm=1.60),
 }
 def build(base):
  x,y,z=base.T

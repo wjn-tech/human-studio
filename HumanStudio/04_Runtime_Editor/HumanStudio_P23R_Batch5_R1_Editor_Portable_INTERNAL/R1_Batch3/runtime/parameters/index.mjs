@@ -45,9 +45,9 @@ export function parameterWarnings(p,stage='b5'){
  const out=[];let keys=Object.keys(p??{});
  if(stageList.indexOf(stage)>=2)keys.sort();
  for(const k of keys){
-   if(!own(data.stages[stage],k)){out.push(k+': 未登记');continue;}
+   if(!own(data.stages[stage],k)){out.push(k+': Unregistered');continue;}
    const [lo,hi]=rangeFor(k,p,stage).conditional;
-   if(!(p[k]>=lo-1e-9&&p[k]<=hi+1e-9))out.push(k+': 组合限幅 ['+lo.toFixed(2)+', '+hi.toFixed(2)+']');
+   if(!(p[k]>=lo-1e-9&&p[k]<=hi+1e-9))out.push(k+': Combination range limit ['+lo.toFixed(2)+', '+hi.toFixed(2)+']');
  }
  return out;
 }
@@ -161,7 +161,7 @@ export function solve(targets={},initial={},measure){
  throw new Error('targets not reached in tested conditional domain');
 }
 const hasSide=p=>sideIds.some(k=>numeric(get(p,k))!==0);
-function guard(locked,p){requireThat(!locked||!hasSide(p),'左右偏移仍非零。请先明确清除左右偏移，再重新锁定。');}
+function guard(locked,p){requireThat(!locked||!hasSide(p),'Left-left offset is still not zero. Clear the left-right offset first and lock it back.。');}
 // MT19937 integer seeding and 53-bit random() matching CPython random.Random
 // for the original Blender panel's nonnegative 31-bit seed domain.
 export function pythonRandom(seed){
@@ -185,8 +185,8 @@ export function randomCandidates(seed,keep={},count=9){
 }
 function panelValues(p){
  requireThat(dict(p),'Preset/sliders object required');
- for(const k of Object.keys(p))requireThat(own(registry,k),'未知参数：'+k);
- const q={};for(const k of ids){const a=Math.fround(numeric(get(p,k)));requireThat(Number.isFinite(a)&&Math.abs(a)<=1,'归一化参数必须在 [-1, 1] 内。');q[k]=a;}
+ for(const k of Object.keys(p))requireThat(own(registry,k),'Unknown parameter：'+k);
+ const q={};for(const k of ids){const a=Math.fround(numeric(get(p,k)));requireThat(Number.isFinite(a)&&Math.abs(a)<=1,'Parameters for Normalization must be [-1, 1] Internal。');q[k]=a;}
  return sliders(q);
 }
 const snap=(p,locked)=>freeze({sliders:{...p},symmetry_locked:locked});
@@ -200,7 +200,7 @@ export class ParameterState{
  get canUndo(){return this.#undo.length>0;}
  get canRedo(){return this.#redo.length>0;}
  #prepare(values,locked){
-   requireThat(typeof locked==='boolean','预设对称模式必须是真或假。');
+   requireThat(typeof locked==='boolean','Preset symmetry patterns must be real or false。');
    const p=panelValues(values);guard(locked,p);
    return snap(p,locked);
  }
@@ -217,7 +217,7 @@ export class ParameterState{
  redo(){if(!this.canRedo)return this.state;const c=this.#redo.at(-1);this.#check(c);this.#redo.pop();this.#undo.push(this.#current);this.#current=c;return c;}
  loadPreset(payload,{builtin=false}={}){
    requireThat(dict(payload),'Preset object required');
-   if(!builtin)requireThat(payload.schema==='human-studio-body-lab-v1'&&payload.canonical_id===this.canonicalId,'预设版本或母版指纹不同。');
+   if(!builtin)requireThat(payload.schema==='human-studio-body-lab-v1'&&payload.canonical_id===this.canonicalId,'Different preset or master fingerprints。');
    const p=builtin&&!own(payload,'sliders')?payload:payload.sliders;
    requireThat(dict(p),'Missing preset sliders');
    const locked=own(payload,'symmetry_locked')?payload.symmetry_locked:!hasSide(p);
@@ -233,7 +233,7 @@ export class ParameterState{
      let r;try{sliders(p);r=quality(p);}catch{continue;}
      if(r===true||r?.pass===true||r?.passed===true||r?.ok===true)return this.setParams(p);
    }
-   throw new Error('该随机种子未找到通过快速检测的体型。未改动场景。');
+   throw new Error('The random torrent did not find a quickly tested body. The scene was not changed。');
  }
 }
 

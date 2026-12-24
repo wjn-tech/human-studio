@@ -22,47 +22,47 @@ from bpy.props import BoolProperty, CollectionProperty, EnumProperty, FloatPrope
 from bpy.types import Operator, Panel, PropertyGroup
 
 PARAM_NAMES = {
-    "height": ("身高", "Height"), "shoulder_width": ("肩宽", "Shoulder Width"),
-    "rib_width": ("胸廓宽度", "Rib Width"), "rib_depth": ("胸廓厚度", "Rib Depth"),
-    "bust_volume": ("胸部体积", "Bust Fullness · sculpted endpoints; review preview before approval"), "waist": ("腰围", "Waist"),
-    "pelvis_width": ("骨盆宽度", "Pelvis Width"), "glute_volume": ("臀部体积", "Glute Volume"),
-    "leg_length": ("腿长", "Leg Length"), "arm_length": ("臂长", "Arm Length"),
-    "thigh_circ": ("大腿围", "Thigh Circ."), "calf_circ": ("小腿围", "Calf Circ."),
-    "body_width": ("躯干整体宽度", "Overall Torso Width"), "body_depth": ("躯干整体厚度", "Overall Torso Depth"),
-    "torso_length": ("躯干长度", "Torso Length"), "neck_length": ("颈长", "Neck Length"),
-    "neck_width": ("颈部宽度", "Neck Width"), "neck_depth": ("颈部厚度", "Neck Depth"),
-    "shoulder_slope": ("肩部倾斜", "Shoulder Slope"), "rib_length": ("胸廓长度", "Rib Length"),
-    "pelvis_depth": ("骨盆厚度", "Pelvis Depth"),
-    "bust_upper_fill": ("上胸丰满度", "Upper Bust Fill"), "bust_lower_fill": ("下胸丰满度", "Lower Bust Fill"),
-    "waist_width": ("腰宽", "Waist Width"), "abdomen_lower": ("下腹形态", "Lower Abdomen"),
-    "glute_projection": ("臀部前后突出度", "Glute Projection"), "glute_upper_fill": ("上臀丰满度", "Upper Glute Fill"),
-    "upper_arm_length": ("上臂长度", "Upper Arm Length"), "forearm_length": ("前臂长度", "Forearm Length"),
-    "thigh_length": ("大腿长度", "Thigh Length"), "calf_length": ("小腿长度", "Calf Length / Lower Leg Length"),
-    "elbow_contour": ("肘部轮廓", "Elbow Contour"), "knee_contour": ("膝部轮廓", "Knee Contour"),
-    "palm_length": ("手掌长度", "Palm Length"), "palm_width": ("手掌宽度", "Palm Width"),
-    "finger_length": ("手指长度", "Finger Length"), "finger_fan": ("手指张开度", "Finger Fan"),
-    "foot_length": ("足长", "Foot Length"), "forefoot_width": ("前脚掌宽度", "Forefoot Width"),
-    "arch_height": ("足弓高度", "Arch Height"), "toe_length": ("脚趾长度", "Toe Length"),
+    "height": ("Height", "Height"), "shoulder_width": ("Shoulder Width", "Shoulder Width"),
+    "rib_width": ("Rib Cage Width", "Rib Width"), "rib_depth": ("Rib Cage Depth", "Rib Depth"),
+    "bust_volume": ("Bust Fullness", "Bust Fullness · sculpted endpoints; review preview before approval"), "waist": ("Waist Girth", "Waist"),
+    "pelvis_width": ("Pelvis Width", "Pelvis Width"), "glute_volume": ("Glute Fullness", "Glute Volume"),
+    "leg_length": ("Leg Length", "Leg Length"), "arm_length": ("Arm Length", "Arm Length"),
+    "thigh_circ": ("Thigh Girth", "Thigh Circ."), "calf_circ": ("Calf Girth", "Calf Circ."),
+    "body_width": ("Overall Torso Width", "Overall Torso Width"), "body_depth": ("Overall Torso Depth", "Overall Torso Depth"),
+    "torso_length": ("Torso Length", "Torso Length"), "neck_length": ("Neck Length", "Neck Length"),
+    "neck_width": ("Neck Width", "Neck Width"), "neck_depth": ("Neck Depth", "Neck Depth"),
+    "shoulder_slope": ("Shoulder Slope", "Shoulder Slope"), "rib_length": ("Rib Cage Length", "Rib Length"),
+    "pelvis_depth": ("Pelvis Depth", "Pelvis Depth"),
+    "bust_upper_fill": ("Up to the top.", "Upper Bust Fill"), "bust_lower_fill": ("Low chest abundance.", "Lower Bust Fill"),
+    "waist_width": ("Waist Width", "Waist Width"), "abdomen_lower": ("Lower abdominal form", "Lower Abdomen"),
+    "glute_projection": ("Surrounding hips.", "Glute Projection"), "glute_upper_fill": ("Full ass.", "Upper Glute Fill"),
+    "upper_arm_length": ("Upper Arm Length", "Upper Arm Length"), "forearm_length": ("Forearm Length", "Forearm Length"),
+    "thigh_length": ("Thigh Length", "Thigh Length"), "calf_length": ("Lower Leg Length", "Calf Length / Lower Leg Length"),
+    "elbow_contour": ("Elbow Contour", "Elbow Contour"), "knee_contour": ("Knee Contour", "Knee Contour"),
+    "palm_length": ("Palm Length", "Palm Length"), "palm_width": ("Palm Width", "Palm Width"),
+    "finger_length": ("Finger Length", "Finger Length"), "finger_fan": ("Finger Fan", "Finger Fan"),
+    "foot_length": ("Foot Length", "Foot Length"), "forefoot_width": ("Forefoot Width", "Forefoot Width"),
+    "arch_height": ("Arch Height", "Arch Height"), "toe_length": ("Toe Length", "Toe Length"),
 }
 METRICS = {
-    "height": "身高", "head_ratio": "头身比", "armspan": "臂展",
-    "shoulder_width": "肩宽", "chest_circ": "胸围", "underbust_circ": "下胸围",
-    "waist_circ": "腰围", "waist_width": "腰宽", "hip_circ": "臀围", "pelvis_width": "骨盆宽度",
-    "torso_length": "躯干长度", "arm_length": "臂长", "leg_length": "腿长",
-    "upper_arm_length": "上臂长度", "forearm_length": "前臂长度",
-    "thigh_length": "大腿长度", "calf_length": "小腿长度",
-    "upper_arm_circ": "上臂围", "forearm_circ": "前臂围",
-    "thigh_circ": "大腿围", "calf_circ": "小腿围", "neck_circ": "颈围",
-    "hand_length": "手长", "foot_length": "足长", "foot_width": "足宽",
-    "palm_length": "掌长", "palm_width": "掌宽", "forefoot_width": "前足宽度",
-    "rib_width": "胸廓宽度", "rib_depth": "胸廓厚度",
-    "body_width": "整体宽度", "body_depth": "整体厚度", "neck_length": "颈长",
-    "neck_width": "颈宽", "neck_depth": "颈深", "rib_length": "胸廓长度",
-    "pelvis_depth": "骨盆厚度", "shoulder_slope": "肩部斜度",
-    "shoulder_waist_ratio": "肩宽 / 腰宽", "waist_hip_ratio": "腰臀比",
-    "leg_height_ratio": "腿长 / 身高", "armspan_height_ratio": "臂展 / 身高",
-    "torso_height_ratio": "躯干长 / 身高", "neck_width_depth_ratio": "颈宽 / 颈深",
-    "rib_width_depth_ratio": "胸廓宽 / 深",
+    "height": "Height", "head_ratio": "Head-to-height count", "armspan": "Arm span",
+    "shoulder_width": "Shoulder Width", "chest_circ": "Bust circumference", "underbust_circ": "Underbust circumference",
+    "waist_circ": "Waist Girth", "waist_width": "Waist Width", "hip_circ": "Hip circumference", "pelvis_width": "Pelvis Width",
+    "torso_length": "Torso Length", "arm_length": "Arm Length", "leg_length": "Leg Length",
+    "upper_arm_length": "Upper Arm Length", "forearm_length": "Forearm Length",
+    "thigh_length": "Thigh Length", "calf_length": "Lower Leg Length",
+    "upper_arm_circ": "Upper-arm circumference", "forearm_circ": "Forearm circumference",
+    "thigh_circ": "Thigh Girth", "calf_circ": "Calf Girth", "neck_circ": "Neck circumference",
+    "hand_length": "Hand length", "foot_length": "Foot Length", "foot_width": "Foot breadth",
+    "palm_length": "The palm.", "palm_width": "The hand is wide.", "forefoot_width": "Front foot width",
+    "rib_width": "Rib Cage Width", "rib_depth": "Rib Cage Depth",
+    "body_width": "Overall width", "body_depth": "Overall thickness", "neck_length": "Neck Length",
+    "neck_width": "neck width", "neck_depth": "Quarter deep.", "rib_length": "Rib Cage Length",
+    "pelvis_depth": "Pelvis Depth", "shoulder_slope": "Shoulder slope",
+    "shoulder_waist_ratio": "Shoulder Width / Waist Width", "waist_hip_ratio": "Ass-ass ratio",
+    "leg_height_ratio": "Leg Length / Height", "armspan_height_ratio": "Arm span / Height",
+    "torso_height_ratio": "Long torso. / Height", "neck_width_depth_ratio": "neck width / Quarter deep.",
+    "rib_width_depth_ratio": "Blanket / Deep",
 }
 SIZE_FIELDS = {
     "height": "height", "shoulder_width": "shoulder_width",
@@ -71,18 +71,18 @@ SIZE_FIELDS = {
     "arm_length": "arm_length", "thigh_circ": "thigh_circ", "calf_circ": "calf_circ",
 }
 _GROUPS = {
-    "overall": ("整体比例", ("height", "body_width", "body_depth", "torso_length", "leg_length", "arm_length")),
-    "neck": ("颈肩", ("shoulder_width", "neck_length", "neck_width", "neck_depth", "shoulder_slope")),
-    "thorax": ("胸廓", ("rib_width", "rib_depth", "rib_length")),
-    "bust": ("胸部软组织", ("bust_volume", "bust_upper_fill", "bust_lower_fill")),
-    "waist_zone": ("腰腹", ("waist", "waist_width", "abdomen_lower")),
-    "pelvis": ("骨盆", ("pelvis_width", "pelvis_depth")),
-    "glute": ("臀部软组织", ("glute_volume", "glute_projection", "glute_upper_fill")),
-    "arms_local": ("上肢局部（分段与肘部）", ("upper_arm_length", "forearm_length", "elbow_contour")),
-    "legs_local": ("下肢局部（分段与膝部）", ("thigh_length", "calf_length", "knee_contour")),
-    "legs": ("下肢围度", ("thigh_circ", "calf_circ")),
-    "hands": ("手部与手指", ("palm_length", "palm_width", "finger_length", "finger_fan")),
-    "feet": ("足部与脚趾", ("foot_length", "forefoot_width", "arch_height", "toe_length")),
+    "overall": ("Overall proportions", ("height", "body_width", "body_depth", "torso_length", "leg_length", "arm_length")),
+    "neck": ("Neck and shoulders", ("shoulder_width", "neck_length", "neck_width", "neck_depth", "shoulder_slope")),
+    "thorax": ("Rib cage", ("rib_width", "rib_depth", "rib_length")),
+    "bust": ("Chest soft tissue", ("bust_volume", "bust_upper_fill", "bust_lower_fill")),
+    "waist_zone": ("Waist and abdomen", ("waist", "waist_width", "abdomen_lower")),
+    "pelvis": ("Pelvis", ("pelvis_width", "pelvis_depth")),
+    "glute": ("Gluteal soft tissue", ("glute_volume", "glute_projection", "glute_upper_fill")),
+    "arms_local": ("Upper limb parts (sub-section and elbows)）", ("upper_arm_length", "forearm_length", "elbow_contour")),
+    "legs_local": ("Underhand parts (sub-sections and knees)）", ("thigh_length", "calf_length", "knee_contour")),
+    "legs": ("Bottom leg engraving", ("thigh_circ", "calf_circ")),
+    "hands": ("The hands and the fingers.", ("palm_length", "palm_width", "finger_length", "finger_fan")),
+    "feet": ("Foot and toes.", ("foot_length", "forefoot_width", "arch_height", "toe_length")),
 }
 _BATCH2_STATIC = frozenset({"bust_upper_fill", "bust_lower_fill", "abdomen_lower", "glute_projection", "glute_upper_fill"})
 _BATCH4_ART_ONLY = frozenset({"finger_length", "finger_fan", "arch_height", "toe_length"})
@@ -114,7 +114,7 @@ def core_root(scene):
     for root in options:
         if root and (root / "canonical" / "manifest.json").is_file():
             return root
-    raise ValueError("找不到核心文件。请指定包含 canonical/manifest.json 的 Human_Studio_Core。")
+    raise ValueError("Could not close temporary folder: %s canonical/manifest.json of Human_Studio_Core。")
 
 
 def _runtime(scene):
@@ -172,7 +172,7 @@ def _has_side(p, registry):
 
 def _guard_mode(locked, p, registry):
     if locked and _has_side(p, registry):
-        raise ValueError("左右偏移仍非零。请先明确清除左右偏移，再重新锁定。")
+        raise ValueError("Left-left offset is still not zero. Clear the left-right offset first and lock it back.。")
 
 
 def _sync_dynamic(scene, registry):
@@ -211,13 +211,13 @@ def slider_values(scene):
 def _groups(registry):
     groups = {k: (v[0], list(v[1])) for k,v in _GROUPS.items()}
     known = {m for _, ids in groups.values() for m in ids}
-    aliases = {"手部":"hands", "手部与手指":"hands", "足部":"feet", "足部与脚趾":"feet",
-               "手臂":"arms_local", "上肢":"arms_local", "下肢":"legs_local", "颈肩":"neck",
-               "胸廓":"thorax", "骨盆":"pelvis", "腰腹":"waist_zone"}
+    aliases = {"Hands":"hands", "The hands and the fingers.":"hands", "Feet":"feet", "Foot and toes.":"feet",
+               "Arms":"arms_local", "Upper limbs":"arms_local", "Lower limbs":"legs_local", "Neck and shoulders":"neck",
+               "Rib cage":"thorax", "Pelvis":"pelvis", "Waist and abdomen":"waist_zone"}
     for key, row in registry.items():
         if key in known or _is_side(row):
             continue
-        title = row.get("group") or "独立局部形态"
+        title = row.get("group") or "Independent local form"
         gid = aliases.get(title, "dynamic:"+title)
         if gid not in groups:
             groups[gid] = (title, [])
@@ -236,20 +236,20 @@ def _param_matches(key, desc, query):
     if not query.strip():
         return True
     zh, en = PARAM_NAMES.get(key, (key, key.replace("_", " ")))
-    synonyms = {"neck_width": "颈宽", "neck_depth": "颈深 颈部深度", "shoulder_slope": "肩部斜度 肩斜"}
-    synonyms.update({"bust_upper_fill": "上胸量 上半胸", "bust_lower_fill": "下胸量 下半胸",
-                     "waist_width": "腰部宽度", "abdomen_lower": "小腹 下腹部",
-                     "glute_projection": "臀部投影 翘臀 臀部后凸", "glute_upper_fill": "上臀量 上半臀",
-                     "upper_arm_length": "上臂长 上肢 肱部 upper-arm", "forearm_length": "前臂长 小臂长 上肢 fore arm",
-                     "thigh_length": "大腿长 股部 腿段", "calf_length": "小腿长 胫段 腿段",
-                     "elbow_contour": "肘形 肘关节 elbow shape", "knee_contour": "膝盖 膝形 膝关节 knee shape",
-                     "palm_length": "手掌长度 掌部 手掌长", "palm_width": "手掌宽度 掌部 手掌宽",
-                     "finger_length": "指长 手指长", "finger_fan": "手指分开 手指扇开 指缝 finger spread",
-                     "foot_length": "脚长 脚部长度 足部长度", "forefoot_width": "前脚掌宽 前掌宽 跖骨宽 ball width",
-                     "arch_height": "脚弓 足弓高 instep", "toe_length": "趾长 脚趾长"})
+    synonyms = {"neck_width": "neck width", "neck_depth": "Deep neck, deep neck.", "shoulder_slope": "Shoulder slope, shoulder slope."}
+    synonyms.update({"bust_upper_fill": "Up to the chest, up to the top.", "bust_lower_fill": "Lower chest, lower chest.",
+                     "waist_width": "Width of the waist", "abdomen_lower": "♪ Quick, low tummy ♪",
+                     "glute_projection": "Ass projection, ass ass, hip ass concussion.", "glute_upper_fill": "Up ass, up ass.",
+                     "upper_arm_length": "The upper arm, the upper limb, the hip. upper-arm", "forearm_length": "Long forearms, long forearms, upper limbs. fore arm",
+                     "thigh_length": "Legs, legs, parts, legs.", "calf_length": "Long legs, legs, legs.",
+                     "elbow_contour": "Elbows. Elbows. elbow shape", "knee_contour": "Knees, knee shape, knee joints. knee shape",
+                     "palm_length": "The length of the palm, the palm, the palm.", "palm_width": "Handy wide, handy, handy wide.",
+                     "finger_length": "Long fingers, long fingers.", "finger_fan": "Finger split, finger fanning, finger stitches. finger spread",
+                     "foot_length": "Long feet, foot ministers, foot ministers.", "forefoot_width": "The front palms are wide, the front palms wide, the tiaras wide. ball width",
+                     "arch_height": "The bow. The bow. instep", "toe_length": "Long toes. Long toes."})
     aliases = [key, key.replace("_", " "), zh, en, synonyms.get(key, "")]
     if _is_side(desc):
-        aliases.extend(("左侧 左 left L" if desc["side"].upper()=="L" else "右侧 右 right R").split())
+        aliases.extend(("Left, left. left L" if desc["side"].upper()=="L" else "Right, right. right R").split())
         aliases.append(desc["parent"].replace("_", " "))
     aliases.extend(str(desc.get(k, "")) for k in ("zh", "en", "description", "definition", "region", "regions", "category"))
     text = " ".join(aliases).casefold()
@@ -303,7 +303,7 @@ def _loop_sizes(mesh):
 
 def _uv(mesh):
     if mesh.uv_layers.active is None:
-        raise ValueError("母版缺少活动 UV。")
+        raise ValueError("Master missing activity UV。")
     a = np.empty(len(mesh.loops) * 2, dtype=np.float32)
     mesh.uv_layers.active.data.foreach_get("uv", a)
     return a.reshape(-1, 2)
@@ -323,25 +323,25 @@ def _world_to_local(a, obj):
 
 def _check_body(body, canonical, base, ident):
     if body is None or body.type != "MESH":
-        raise ValueError("场景中没有对应 v14 身体。")
+        raise ValueError("There’s no match in the scene. v14 Body。")
     mesh = body.data
     if mesh.shape_keys:
-        raise ValueError("活动身体已包含 Shape Keys。请使用独立 P2.2 工作母版。")
+        raise ValueError("The active body is covered. Shape Keys。Please use independence. P2.2 Work Master。")
     if len(mesh.vertices) != len(base):
-        raise ValueError("顶点数量不同，未写入任何坐标。")
+        raise ValueError("vertex number different, not written to any coordinates。")
     if not np.array_equal(_loop_vertices(mesh), canonical["flat"].reshape(-1)):
-        raise ValueError("检测到面连接或顶点顺序不符，未写入任何坐标。")
+        raise ValueError("Unspecified face connection or vertex sequence, not written to any coordinates。")
     if not np.array_equal(_loop_sizes(mesh), canonical["counts"].reshape(-1)):
-        raise ValueError("检测到面连接不符，未写入任何坐标。")
+        raise ValueError("The face connection was not matched and no coordinates were written。")
     if not np.array_equal(_uv(mesh), canonical["uv"].reshape(-1, 2)):
-        raise ValueError("活动 UV 与母版不同，未写入任何坐标。")
+        raise ValueError("Activities UV Unlike the master, no coordinates are written。")
     tag = body.get(_BOUND_CANONICAL)
     if tag and tag != ident:
-        raise ValueError("该对象已经绑定到不同版本的母版。")
+        raise ValueError("The object has been bound to different versions of master。")
     if not tag:
         exact = np.array_equal(_vertices(mesh), _world_to_local(base, body))
         if not exact:
-            raise ValueError("首次绑定时，身体坐标不等于母版。请从原始 P2.2 工程重新打开。")
+            raise ValueError("When you are bound for the first time, the body coordinates are not the same as the master. Please start with the original P2.2 Reopen Project。")
 
 
 def _apply_geometry(scene, values):
@@ -351,20 +351,20 @@ def _apply_geometry(scene, values):
     v, head_dz = model.deform(values)
     v = np.asarray(v, dtype=np.float32)
     if v.shape != model.base.shape or not np.isfinite(v).all() or not np.isfinite(head_dz):
-        raise ValueError("形变引擎返回的几何无效，未写入任何坐标。")
+        raise ValueError("Geometrically invalid for the retrofit engine, not written to any coordinates。")
     if scene.hs_body_lab.live_quality:
         from validation.quality import check
         diag = check(model.base, v, model.tri, model.body_rim, model.head_rim, head_dz, strict=False)
         flags = diag.get("failures", [])
-        scene.hs_body_lab.live_quality_status = ("快检警告：" + "、".join(flags)) if flags else "快检：无翻面、拉伸或接缝异常；未查自交"
+        scene.hs_body_lab.live_quality_status = ("Check the alarm.：" + "、".join(flags)) if flags else "Surge: no flipping, stretching or suture abnormal; no self-recovered"
     delta = v.astype(np.float64) - model.base.astype(np.float64)
     head_updates = []
     for name in manifest["head_objects"]:
         ob = scene.objects.get(name)
         if ob is None:
-            raise ValueError(f"缺少已冻结的头部组件：{name}")
+            raise ValueError(f"Missing frozen head component：{name}")
         if ob.parent:
-            raise ValueError(f"头部组件产生父级，不可直接应用世界坐标：{name}")
+            raise ValueError(f"Head component produces a parent, not directly applying the world coordinates：{name}")
         stored = ob.get(_REST_MATRIX)
         if stored is None:
             m = _matrix(ob)
@@ -377,9 +377,9 @@ def _apply_geometry(scene, values):
     for name, (tri, bary, rest) in nails.items():
         obj = scene.objects.get(name)
         if obj is None or obj.type != "MESH" or len(obj.data.vertices) != len(rest):
-            raise ValueError(f"缺少趾甲或手指甲组件，或拓扑不符：{name}")
+            raise ValueError(f"Lack of toenails or fingernail components, or non-conformity：{name}")
         if obj.data.shape_keys:
-            raise ValueError(f"甲片已包含 Shape Keys，未写入任何坐标：{name}")
+            raise ValueError(f"The film is contained. Shape Keys，No coordinates written：{name}")
         w = rest + np.sum(delta[tri] * bary[..., None], axis=1)
         nail_updates.append((obj, _world_to_local(w, obj)))
     new_body = _world_to_local(v, body)
@@ -408,7 +408,7 @@ def _guides(scene, paths, measurements):
         recent[_GUIDE_MARKER] = True
         scene.collection.children.link(recent)
     elif not recent.get(_GUIDE_MARKER):
-        raise ValueError("测量辅助集合与现有用户集合重名，未覆盖。")
+        raise ValueError("Renames for the measurement support collection and existing users, not covered。")
     for ob in list(recent.objects):
         if ob.get(_GUIDE_MARKER):
             data = ob.data
@@ -494,10 +494,10 @@ def set_params(scene, values, *, measure=False, symmetry_locked=None):
     ids = _active_ids(scene)
     unknown = set(values) - set(ids)
     if unknown:
-        raise ValueError(f"未知参数：{', '.join(sorted(unknown))}")
+        raise ValueError(f"Unknown parameter：{', '.join(sorted(unknown))}")
     q = {name: float(np.float32(values.get(name, 0.0))) for name in ids}
     if not np.isfinite(list(q.values())).all() or any(abs(v) > 1 for v in q.values()):
-        raise ValueError("归一化参数必须在 [-1, 1] 内。")
+        raise ValueError("Parameters for Normalization must be [-1, 1] Internal。")
     state = scene.hs_body_lab
     target_lock = state.symmetry_locked if symmetry_locked is None else bool(symmetry_locked)
     _guard_mode(target_lock, q, model.params)
@@ -510,7 +510,7 @@ def set_params(scene, values, *, measure=False, symmetry_locked=None):
             _write_control(state, key, value)
         state.symmetry_locked = target_lock
         scene[_LAST] = q
-        scene.hs_body_lab.status = "已应用，来自 v14 母版；未冻结审片。"
+        scene.hs_body_lab.status = "Applyd, from v14 master;unfreezed project。"
     finally:
         _LOCKED.discard(ptr)
     if measure:
@@ -534,7 +534,7 @@ def _slider_update(self, context):
         _guard_mode(state.symmetry_locked, p, _runtime(scene)[0].params)
         _apply_geometry(scene, p)
         scene[_LAST] = p
-        state.status = "已应用；尺寸读数更新中。"
+        state.status = "applied; size reading updates。"
         _queue(scene)
     except (ValueError, RuntimeError, KeyError, ImportError, OSError) as error:
         _LOCKED.add(ptr)
@@ -543,7 +543,7 @@ def _slider_update(self, context):
                 _write_control(state, name, float(last.get(name, 0.0)))
         finally:
             _LOCKED.discard(ptr)
-        state.status = "未应用，已恢复上个有效状态：" + str(error)
+        state.status = "Not applied, previous active status restored：" + str(error)
 
 
 def _size_select(self, context):
@@ -570,7 +570,7 @@ def _mode_update(self, context):
             _sync_dynamic(scene, registry)
         finally:
             _LOCKED.discard(ptr)
-        self.status = "对称已锁定。" if self.symmetry_locked else "左右已解锁；保留当前形态，滑块使用相对双侧基值的偏移。"
+        self.status = "Symmetry locked。" if self.symmetry_locked else "Left/ left unlocked; current form maintained, slider offsets relative double base value。"
     except (ValueError, RuntimeError, KeyError, ImportError, OSError) as error:
         # Lock-on is refused, not a destructive conversion or average.
         _LOCKED.add(ptr)
@@ -608,30 +608,30 @@ def _focus_options(self, context):
 
 
 class HSLiveParameter(PropertyGroup):
-    coefficient: FloatProperty(name="形态值", min=-1., max=1., default=0., update=_slider_update)
+    coefficient: FloatProperty(name="Form Value", min=-1., max=1., default=0., update=_slider_update)
 
 
 class HSBodyLabState(PropertyGroup):
-    core_path: StringProperty(name="Core 数据目录", subtype="DIR_PATH", default="")
+    core_path: StringProperty(name="Core Data Directory", subtype="DIR_PATH", default="")
     size_param: EnumProperty(
-        name="目标值参数",
+        name="Target value parameters",
         items=_size_options,
         update=_size_select,
     )
-    filter_text: StringProperty(name="搜索参数", default="")
-    advanced: BoolProperty(name="显示高级局部参数", default=False)
-    dependencies: BoolProperty(name="范围、依赖与冲突", default=False)
-    detail_key: EnumProperty(name="检查参数", items=_focus_options)
-    symmetry_locked: BoolProperty(name="锁定双侧对称", default=True, update=_mode_update)
+    filter_text: StringProperty(name="Search Parameters", default="")
+    advanced: BoolProperty(name="Show advanced local parameters", default=False)
+    dependencies: BoolProperty(name="Scope, dependency and conflict", default=False)
+    detail_key: EnumProperty(name="Check Parameters", items=_focus_options)
+    symmetry_locked: BoolProperty(name="Lock the double symmetry", default=True, update=_mode_update)
     dynamic_sliders: CollectionProperty(type=HSLiveParameter)
-    target_cm: FloatProperty(name="目标尺寸 (cm)", default=170.0, min=1., max=300., precision=2)
-    show_guides: BoolProperty(name="显示测量路径", default=False)
-    live_quality: BoolProperty(name="实时网格快检", default=False)
-    live_quality_status: StringProperty(default="调整参数后刷新快检。",options={"SKIP_SAVE"})
-    show_all_metrics: BoolProperty(name="显示全部尺寸", default=False)
-    preset_name: StringProperty(name="预设名", default="Body Lab 01")
-    random_seed: IntProperty(name="随机种子", default=42, min=0, max=2147483647)
-    status: StringProperty(default="单击连接 / 刷新读取母版。", options={"SKIP_SAVE"})
+    target_cm: FloatProperty(name="Target size (cm)", default=170.0, min=1., max=300., precision=2)
+    show_guides: BoolProperty(name="Show measurement paths", default=False)
+    live_quality: BoolProperty(name="Real-time Grid Suffix", default=False)
+    live_quality_status: StringProperty(default="Resize the argument and refresh the fast check。",options={"SKIP_SAVE"})
+    show_all_metrics: BoolProperty(name="Show all dimensions", default=False)
+    preset_name: StringProperty(name="Preset Name", default="Body Lab 01")
+    random_seed: IntProperty(name="Random Feeds", default=42, min=0, max=2147483647)
+    status: StringProperty(default="Click Connection / Refresh Master。", options={"SKIP_SAVE"})
 
 
 for _id, (_zh, _en) in PARAM_NAMES.items():
@@ -650,7 +650,7 @@ def _run(op, f):
 
 class HSBLRefresh(Operator):
     bl_idname = "hs_body_lab.refresh"
-    bl_label = "连接 / 刷新测量"
+    bl_label = "Connect / Refresh Measurements"
 
     def execute(self, ctx):
         def job():
@@ -661,7 +661,7 @@ class HSBLRefresh(Operator):
 
 class HSBLReset(Operator):
     bl_idname = "hs_body_lab.reset"
-    bl_label = "重置"
+    bl_label = "Reset"
     key: StringProperty(default="")
 
     def execute(self, ctx):
@@ -682,14 +682,14 @@ class HSBLReset(Operator):
             elif not self.key:
                 p = {}
             else:
-                raise ValueError("没有此已启用的参数或分区。")
+                raise ValueError("No such enabled arguments or partitions。")
             set_params(ctx.scene, p, measure=True)
         return _run(self, job)
 
 
 class HSBLSolve(Operator):
     bl_idname = "hs_body_lab.solve"
-    bl_label = "求解实测尺寸"
+    bl_label = "So solve the measurement dimensions"
 
     def execute(self, ctx):
         def job():
@@ -699,22 +699,22 @@ class HSBLSolve(Operator):
             param = q.size_param
             metric = _metric(scene, param)
             if not metric:
-                raise ValueError("该参数没有启用实际尺寸求解。")
+                raise ValueError("This parameter does not enable actual size solver。")
             sliders, actual = model.solve({param: q.target_cm / 100.0}, initial=slider_values(scene))
             set_params(scene, sliders, measure=True)
             achieved = actual.get(metric, actual.get(param))
             if achieved is None:
                 achieved = _MEASUREMENTS[scene.as_pointer()][metric]
-            q.status = f"{_names(param,model.params)[0]}：目标 {q.target_cm:.2f} cm；实测 {float(achieved)*100:.2f} cm"
+            q.status = f"{_names(param,model.params)[0]}：Objective {q.target_cm:.2f} cm；Actual {float(achieved)*100:.2f} cm"
         return _run(self, job)
 
 
 def _preset_file(scene):
     if not bpy.data.filepath:
-        raise ValueError("请先保存 Blender 工程，再保存本地预设。")
+        raise ValueError("Save it first. Blender Project, save local presets。")
     name = scene.hs_body_lab.preset_name.strip()
     if not name or len(name) > 64 or name in {".", ".."} or re.search(r'[\\/:*?"<>|\x00-\x1f]', name):
-        raise ValueError("预设名为空、过长或含路径字符。")
+        raise ValueError("Presets as empty, excessive or path characters。")
     return Path(bpy.path.abspath("//BodyLab_Presets")) / (name + ".json")
 
 
@@ -729,39 +729,39 @@ def _preset_payload(scene):
 def _apply_preset(scene, sliders, mode=None):
     registry = _runtime(scene)[0].params
     if mode is not None and not isinstance(mode, bool):
-        raise ValueError("预设对称模式必须是真或假。")
+        raise ValueError("Preset symmetry patterns must be real or false。")
     locked = not _has_side(sliders, registry) if mode is None else mode
     return set_params(scene, sliders, measure=True, symmetry_locked=locked)
 
 
 class HSBLSavePreset(Operator):
     bl_idname = "hs_body_lab.save_preset"
-    bl_label = "保存预设"
+    bl_label = "Save Presets"
 
     def execute(self, ctx):
         def job():
             p = _preset_file(ctx.scene)
             if p.exists():
-                raise ValueError("已有同名预设。请改名以免覆盖。")
+                raise ValueError("The same name is preset. Please change the name to avoid overriding。")
             data = _preset_payload(ctx.scene)
             p.parent.mkdir(parents=True, exist_ok=True)
             p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
-            ctx.scene.hs_body_lab.status = f"已保存预设：{p.stem}"
+            ctx.scene.hs_body_lab.status = f"Saved Presets：{p.stem}"
         return _run(self, job)
 
 
 class HSBLLoadPreset(Operator):
     bl_idname = "hs_body_lab.load_preset"
-    bl_label = "加载同名预设"
+    bl_label = "Loading Presets for Same Name"
 
     def execute(self, ctx):
         def job():
             p = _preset_file(ctx.scene)
             r = json.loads(p.read_text(encoding="utf8"))
             if r.get("schema") != "human-studio-body-lab-v1" or r.get("canonical_id") != _runtime(ctx.scene)[-1]:
-                raise ValueError("预设版本或母版指纹不同。")
+                raise ValueError("Different preset or master fingerprints。")
             _apply_preset(ctx.scene, r["sliders"], r.get("symmetry_locked"))
-            ctx.scene.hs_body_lab.status = f"已加载预设：{p.stem}"
+            ctx.scene.hs_body_lab.status = f"Loaded preset：{p.stem}"
         return _run(self, job)
 
 
@@ -780,8 +780,8 @@ def _builtin_items(self, ctx):
 
 class HSBLBuiltin(Operator):
     bl_idname = "hs_body_lab.builtin"
-    bl_label = "加载内置组合"
-    preset: EnumProperty(name="组合", items=_builtin_items)
+    bl_label = "Loading Internal Group"
+    preset: EnumProperty(name="Group", items=_builtin_items)
     bl_property = "preset"
 
     def invoke(self, ctx, event):
@@ -800,7 +800,7 @@ class HSBLBuiltin(Operator):
 
 class HSBLRandom(Operator):
     bl_idname = "hs_body_lab.random"
-    bl_label = "生成随机体型"
+    bl_label = "Generate random shapes"
 
     def execute(self, ctx):
         def job():
@@ -819,15 +819,15 @@ class HSBLRandom(Operator):
                 report = check(model.base, v, model.tri, model.body_rim, model.head_rim, dz, strict=False)
                 if report.get("pass", report.get("passed", report.get("ok", False))):
                     set_params(scene, p, measure=True)
-                    q.status = f"已应用随机种子 {q.random_seed}，通过快速静态检查。"
+                    q.status = f"Random torrents applied {q.random_seed}，Through rapid static checks。"
                     return
-            raise ValueError("该随机种子未找到通过快速检测的体型。未改动场景。")
+            raise ValueError("The random torrent did not find a quickly tested body. The scene was not changed。")
         return _run(self, job)
 
 
 class HSBLValidate(Operator):
     bl_idname = "hs_body_lab.validate"
-    bl_label = "网格质量检测"
+    bl_label = "Grid quality testing"
 
     def execute(self, ctx):
         def job():
@@ -846,13 +846,13 @@ class HSBLValidate(Operator):
             t.clear()
             t.write(json.dumps(report, ensure_ascii=False, indent=2))
             ok = report.get("pass", report.get("passed", report.get("ok", False)))
-            scene.hs_body_lab.status = ("通过" if ok else "有未通过项目") + "；详见文本 BodyLab_Quality.json"
+            scene.hs_body_lab.status = ("Pass" if ok else "Unapproved items") + "；For more details, see text BodyLab_Quality.json"
         return _run(self, job)
 
 
 class HSBLExport(Operator):
     bl_idname = "hs_body_lab.export"
-    bl_label = "导出参数 JSON"
+    bl_label = "Export Parameters JSON"
     filepath: StringProperty(subtype="FILE_PATH")
 
     def invoke(self, ctx, event):
@@ -866,7 +866,7 @@ class HSBLExport(Operator):
             p = Path(bpy.path.ensure_ext(bpy.path.abspath(self.filepath), ".json"))
             data = _preset_payload(ctx.scene)
             p.write_text(json.dumps(data, ensure_ascii=False, indent=2), encoding="utf8")
-            ctx.scene.hs_body_lab.status = f"已导出：{p.name}"
+            ctx.scene.hs_body_lab.status = f"Exported：{p.name}"
         return _run(self, job)
 
 
@@ -898,8 +898,8 @@ class HSVIEW3D_PT_BodyLab(Panel):
             values = slider_values(ctx.scene)
             side_row = filters.row()
             side_row.enabled = _has_side(values,registry)
-            side_row.operator("hs_body_lab.reset", text="清除左右偏移", icon="LOOP_BACK").key = "__clear_side_offsets__"
-            filters.label(text="左右有效值 = 双侧基值 + 左右偏移")
+            side_row.operator("hs_body_lab.reset", text="Clear Left and Left Offset", icon="LOOP_BACK").key = "__clear_side_offsets__"
+            filters.label(text="Left- and Right-Perfect Value = Double base value + Left-left Offset")
         shown = 0
         for group_id, (title, members) in _groups(registry).items():
             by_parent = {k:[child for child in _side_ids(registry) if registry[child].get("parent")==k] for k in members}
@@ -913,15 +913,15 @@ class HSVIEW3D_PT_BodyLab(Panel):
             box = layout.box()
             header = box.row(align=True)
             header.label(text=title)
-            header.operator("hs_body_lab.reset", text="本区重置", icon="LOOP_BACK").key = group_id
+            header.operator("hs_body_lab.reset", text="Reset this sector", icon="LOOP_BACK").key = group_id
             for key in visible:
                 owner, field = _control(q,key)
                 row = box.row(align=True)
                 zh,_ = _names(key,registry)
                 if owner is None:
-                    row.label(text=zh+"（连接 / 刷新以初始化）")
+                    row.label(text=zh+"（Connect / Refresh to Initialise）")
                     continue
-                row.prop(owner,field,slider=True,text=zh+(" · 双侧基值" if registry[key].get("paired") and not q.symmetry_locked else ""))
+                row.prop(owner,field,slider=True,text=zh+(" · Double base value" if registry[key].get("paired") and not q.symmetry_locked else ""))
                 if q.advanced:
                     row.label(text=f"L{registry[key].get('level', 1)}")
                 row.operator("hs_body_lab.reset",text="",icon="LOOP_BACK").key=key
@@ -934,59 +934,59 @@ class HSVIEW3D_PT_BodyLab(Panel):
                     if side_owner is None:
                         continue
                     line=box.row(align=True)
-                    side_zh="左" if registry[child]["side"]=="L" else "右"
-                    line.prop(side_owner,side_field,slider=True,text=side_zh+"偏移")
-                    line.label(text=f"有效 {getattr(owner,field)+getattr(side_owner,side_field):+.2f}")
+                    side_zh="Left" if registry[child]["side"]=="L" else "Right"
+                    line.prop(side_owner,side_field,slider=True,text=side_zh+"Offset")
+                    line.label(text=f"It works. {getattr(owner,field)+getattr(side_owner,side_field):+.2f}")
                     line.operator("hs_body_lab.reset",text="",icon="LOOP_BACK").key=child
         if not shown:
-            layout.label(text="无匹配参数" if registry else "请连接核心后查看参数。")
+            layout.label(text="No Match Parameters" if registry else "Please view the parameters after connecting to the core。")
         layout.prop(q, "dependencies")
         if q.dependencies and registry:
             box = layout.box()
             box.prop(q, "detail_key")
             if q.detail_key in _ART_ONLY or _is_side(registry.get(q.detail_key,{})) or registry.get(q.detail_key,{}).get("paired"):
-                box.label(text="静态归一化形态；不支持厘米反解。")
+                box.label(text="Static morphological integration; cmrcing is not supported。")
             if q.detail_key in registry:
                 try:
                     desc, limits, warnings = _param_details(ctx.scene, q.detail_key)
-                    for kind, title in (("soft", "建议"), ("hard", "硬范围"), ("conditional", "当前可用")):
+                    for kind, title in (("soft", "Recommendations"), ("hard", "Hard Range"), ("conditional", "Current Available")):
                         vals = limits.get(kind)
                         if vals and len(vals) == 2:
-                            box.label(text=f"{title}：{vals[0]:+.2f} 至 {vals[1]:+.2f}")
+                            box.label(text=f"{title}：{vals[0]:+.2f} to {vals[1]:+.2f}")
                     dep = next((desc[k] for k in ("dependencies", "depends_on", "coupled_with", "affects", "interactions", "coupling", "coupling_policy") if desc.get(k)), None)
                     pairs = desc.get("conditional_pairs", ())
                     if pairs:
                         for other, cap in pairs:
                             other_zh = _names(other,registry)[0]
-                            box.label(text=f"{other_zh}：同向合计 ≤ {cap:.2f}")
+                            box.label(text=f"{other_zh}：Total, same ≤ {cap:.2f}")
                     relations = desc.get("related_rule_groups", ())
                     if relations:
                         related = list(dict.fromkeys(j for group in relations for j in group))
                         for j in related[:8]:
-                            box.label(text="联动："+_names(j,registry)[0])
+                            box.label(text="Connect："+_names(j,registry)[0])
                         if len(related)>8:
-                            box.label(text=f"另有 {len(related)-8} 项联动")
+                            box.label(text=f"And then there’s something else. {len(related)-8} Lines")
                     if dep:
                         dep_text = "、".join(_names(str(x),registry)[0] for x in dep) if isinstance(dep, (list, tuple)) else str(dep)
                         for start in range(0, len(dep_text), 24):
-                            box.label(text=("依赖：" if not start else "") + dep_text[start:start+24])
+                            box.label(text=("Dependency：" if not start else "") + dep_text[start:start+24])
                     elif not pairs and not relations:
-                        box.label(text="无已声明的依赖项。")
+                        box.label(text="No declared dependency。")
                     for warning in warnings:
                         warning = str(warning)
                         for start in range(0, len(warning), 24):
                             box.label(text=warning[start:start+24], icon="ERROR" if not start else "NONE")
                     if not warnings:
-                        box.label(text="当前组合无已知冲突。")
+                        box.label(text="No conflicts known to the current group。")
                 except (ValueError, RuntimeError, KeyError, ImportError, OSError) as error:
                     box.label(text=str(error)[:48], icon="ERROR")
-        layout.operator("hs_body_lab.reset", text="重置全部参数", icon="LOOP_BACK")
+        layout.operator("hs_body_lab.reset", text="Reset All Parameters", icon="LOOP_BACK")
         box = layout.box()
-        box.label(text="输入实际身体尺寸")
+        box.label(text="Enter actual body size")
         box.prop(q, "size_param", text="")
         row = box.row(align=True)
         row.prop(q, "target_cm")
-        row.operator("hs_body_lab.solve", text="求解")
+        row.operator("hs_body_lab.solve", text="Solver")
         row = box.row()
         row.prop(q, "show_guides")
         row.operator("hs_body_lab.refresh", text="", icon="FILE_REFRESH")
@@ -1000,36 +1000,36 @@ class HSVIEW3D_PT_BodyLab(Panel):
                     if key == "shoulder_slope":
                         size = f"{np.degrees(x):.2f}°"
                     elif key.endswith("_ratio"):
-                        size = f"{x:.2f}" + (" 头身" if key == "head_ratio" else "")
+                        size = f"{x:.2f}" + (" Head." if key == "head_ratio" else "")
                     else:
                         size = f"{x*100:.2f} cm"
                     box.label(text=f"{METRICS[key]}：{size}")
         except TypeError:
-            box.label(text="读数暂不可用。")
+            box.label(text="Reads are not available for now。")
         box = layout.box()
         box.prop(q, "preset_name")
         row = box.row(align=True)
-        row.operator("hs_body_lab.save_preset", text="保存")
-        row.operator("hs_body_lab.load_preset", text="加载")
+        row.operator("hs_body_lab.save_preset", text="Save")
+        row.operator("hs_body_lab.load_preset", text="Load")
         box.operator("hs_body_lab.builtin")
         row = box.row(align=True)
         row.prop(q, "random_seed")
-        row.operator("hs_body_lab.random", text="随机")
+        row.operator("hs_body_lab.random", text="Randomize")
         layout.prop(q,"live_quality")
         if q.live_quality:
             for i in range(0,len(q.live_quality_status),24):
                 layout.label(text=q.live_quality_status[i:i+24])
-        layout.operator("hs_body_lab.validate", text="完整网格检查", icon="VIEWZOOM")
+        layout.operator("hs_body_lab.validate", text="Full Grid Check", icon="VIEWZOOM")
         layout.operator("hs_body_lab.export", icon="EXPORT")
         tissue = layout.box()
-        tissue.label(text="Tissue Lab · 静态软组织预览")
+        tissue.label(text="Tissue Lab · Static soft-organization preview")
         if hasattr(ctx.scene, "hs_tissue_lab"):
             tissue.prop(ctx.scene.hs_tissue_lab, "runtime")
             row = tissue.row(align=True)
-            row.operator("hs_tissue.visualize", text="更新热图")
-            row.operator("hs_tissue.clear", text="清除")
+            row.operator("hs_tissue.visualize", text="Update heat map")
+            row.operator("hs_tissue.clear", text="Clear")
         else:
-            tissue.label(text="单独启用 Tissue Lab 后可更新热图。")
+            tissue.label(text="Enable Alone Tissue Lab Then you can update the heat map.。")
         for start in range(0, len(q.status), 25):
             layout.label(text=q.status[start:start + 25])
 

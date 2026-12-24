@@ -21,21 +21,21 @@ const notices=[
  'R1_Batch4/LICENSE_REGISTRY.json','R1_Batch4/package.json','R1_Batch4/third_party/npm_three_LICENSE',
  'R1_Batch4/third_party/Third_Party_Dependency_Registry.json','R1_Batch4/third_party/Minimal_Upstream_Audit.md',
  'R1_Batch4/adapters/humanoit/export/upstream/bake.js',
- 'R1_Batch5/launch.mjs','R1_Batch5/package-portable.mjs','R1_Batch5/Start_Human_Studio.bat','R1_Batch5/start-human-studio.sh','R1_Batch5/PORTABLE_LAUNCH_zh.md',
+ 'R1_Batch5/launch.mjs','R1_Batch5/package-portable.mjs','R1_Batch5/Start_Human_Studio.bat','R1_Batch5/start-human-studio.sh','R1_Batch5/PORTABLE_LAUNCH_en.md',
  'R1_Batch5/tests/launch.test.mjs','R1_Batch5/tests/Launcher_Security_Report.json','R1_Batch5/tests/Portable_Inputs_Verified.json','R1_Batch5/docs/Portable_Package_Scope.md',
 ];
 async function add(rel,optional=false){
  try{const data=await checkedRead(root,rel);selected.set(rel,{path:rel,bytes:data.length,sha256:sha(data)});}catch(e){if(!optional||e.code!=='ENOENT')throw e;}
 }
 for(const n of notices)await add(n);
-for(const n of ['R1_Batch5/LICENSE_REGISTRY.json','R1_Batch5/START_HERE_zh.md','R1_Batch5/Batch5_Package_Manifest.json','R1_Batch5/editor/viewport.README.md'])await add(n,true);
+for(const n of ['R1_Batch5/LICENSE_REGISTRY.json','R1_Batch5/START_HERE_en.md','R1_Batch5/Batch5_Package_Manifest.json','R1_Batch5/editor/viewport.README.md'])await add(n,true);
 for(const row of selected.values()){
  const bytes=await checkedRead(root,row.path,{expectedBytes:row.bytes,expectedSHA:row.sha256});
  const out=path.join(destination,row.path);await fs.mkdir(path.dirname(out),{recursive:true});await fs.writeFile(out,bytes,{flag:'wx',mode:row.path.endsWith('.sh')?0o755:0o644});
 }
 // Top-level convenience shortcuts, only invoke the packaged local launcher.
 const topFiles={
- 'START_HERE_zh.md':await fs.readFile(path.join(destination,'R1_Batch5/PORTABLE_LAUNCH_zh.md')),
+ 'START_HERE_en.md':await fs.readFile(path.join(destination,'R1_Batch5/PORTABLE_LAUNCH_en.md')),
  'Start_Human_Studio.bat':Buffer.from('@echo off\r\ncall "%~dp0R1_Batch5\\Start_Human_Studio.bat"\r\n','utf8'),
  'start-human-studio.sh':Buffer.from('#!/bin/sh\nexec sh "$(dirname "$0")/R1_Batch5/start-human-studio.sh" "$@"\n','utf8')
 };

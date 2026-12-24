@@ -181,8 +181,8 @@
       "files": [
         {
           "path": "body/core/Human_Studio_Core/Body_Anatomy_Constraints.json",
-          "sha256": "d4f5f287135cad628c838b83fecebe72aed394c321a0ec8444a3f28abe052e3e",
-          "bytes": 6559,
+          "sha256": "64612228556abf36bd95a408a6f4138876f0b242bf8bfbc17458b9ba77df5d5b",
+          "bytes": 6907,
           "role": "runtime.metadata"
         },
         {
@@ -205,8 +205,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Measurement_Spec.json",
-          "sha256": "82a1eeaea713209b9e9b6c94071b9d3b2dc22b7ccc34eae29b77ee0cdb40b0d5",
-          "bytes": 6172,
+          "sha256": "ff78979909db87ecc907d59fce55c0d12249f3a37dce9f49a3cb9bce3b58add3",
+          "bytes": 6304,
           "role": "runtime.metadata"
         },
         {
@@ -229,20 +229,20 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Dependency_Graph.json",
-          "sha256": "621dbda315d29d243fb609de7ee0dcac206e2a5a7af2234abbe53d9832fbc4d5",
-          "bytes": 16724,
+          "sha256": "b849845c7d4dcca578432d226ae7dfd41a7695495fc580322d998c351d8e3c6f",
+          "bytes": 17437,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Dependency_Graph_Batch4.json",
-          "sha256": "f2e97b1d0e169a922093c18688ab7aaca7f8e07978359a88a410fec5a13b114a",
-          "bytes": 14959,
+          "sha256": "481665a4c05f1f0b0332a1f962880316bec644b28e35add31309aac17105863c",
+          "bytes": 15672,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Plan_v02.json",
-          "sha256": "48419015eb773dcc29f8f934de8891758665e70cb3b0b412073ab48a5b2b794d",
-          "bytes": 43085,
+          "sha256": "6fedb2620fcb84c11ba47a60a775cce6df9886c74a00f39517d2c169ae3eda43",
+          "bytes": 44982,
           "role": "runtime.metadata"
         },
         {
@@ -259,44 +259,44 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry.json",
-          "sha256": "076502042ed5369acc9dd141fa457f4cb9178c6f7b26517114ae8e6da65d9bf0",
-          "bytes": 63859,
+          "sha256": "736893e437f7ec81c1aacd3cac1509405baa1169bf43ac16f65bce15be85ee5a",
+          "bytes": 66278,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_Batch1.json",
-          "sha256": "568bb089c623d9ffab8ad9761a5f58eff951e93d84763738333672cdc01696d0",
-          "bytes": 15447,
+          "sha256": "c3831d753dcd4deff2fd519ea104d107e6157b649af78272e547bae8a62eba34",
+          "bytes": 16102,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_Batch2_R1.json",
-          "sha256": "8a51ce4b437f30bd99dea531194b7530b6ecdb2844c5b238bc9c6135e98e685c",
-          "bytes": 19471,
+          "sha256": "9434e393182ff87f0275af51f5340d7f77fd6c30c15be851fa472f29ba4775cb",
+          "bytes": 20380,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_Batch3.json",
-          "sha256": "ab4173dd1b30db93f72ab473db2e7ceb52702609e59444146dee11877848b572",
-          "bytes": 23590,
+          "sha256": "18358e25d088543d962d3c8e06239499dbda37660e2534ff1d6c6e129a9274d0",
+          "bytes": 24615,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_Batch4.json",
-          "sha256": "c7407a7f52d2cb359236fa0bab0f780b7cdb1a676ed80144af84280c3ba1e783",
-          "bytes": 28744,
+          "sha256": "d498f7491a2562baad6b778af9b79a8f05071dd91f433ebf1aa3373d68d053f9",
+          "bytes": 30045,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_P22.json",
-          "sha256": "c8e0f78d5646e946f8e3839078153a93a78a9fa11f20e185f967f72c0f1d78ca",
-          "bytes": 7516,
+          "sha256": "e0b27ab45040fea02a49b8680e529823ea833c3573b5667a8ab09d531cce5cfe",
+          "bytes": 7809,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Body_Parameter_Registry_v02.json",
-          "sha256": "076502042ed5369acc9dd141fa457f4cb9178c6f7b26517114ae8e6da65d9bf0",
-          "bytes": 63859,
+          "sha256": "736893e437f7ec81c1aacd3cac1509405baa1169bf43ac16f65bce15be85ee5a",
+          "bytes": 66278,
           "role": "runtime.metadata"
         },
         {
@@ -319,8 +319,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/LICENSE_REGISTRY.json",
-          "sha256": "2ce707b9cc3efa99e62ee028af133999b966f602a8ffffe84e259709fa8c87bb",
-          "bytes": 52695,
+          "sha256": "539108e75a9ca64924aacec3038b92f4555a6c32d6d0f6c8291a14abe7018904",
+          "bytes": 52725,
           "role": "runtime.metadata"
         },
         {
@@ -331,8 +331,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Previous_Release_Reports/Batch4/Body_Combination_Test_Report.json",
-          "sha256": "f1aebef8e237b6c3dc9ab2fc5b580d3d57e1ce94adbd5a2401d37543d5dd6582",
-          "bytes": 1217816,
+          "sha256": "096bc9c00e18ba370063f70e1c0117f37525374a74eb40e3671e7da836aa3917",
+          "bytes": 1219092,
           "role": "runtime.metadata"
         },
         {
@@ -343,14 +343,14 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Previous_Release_Reports/Batch4/Soft_Tissue_Integration_Report.json",
-          "sha256": "769e8716dab8817bea48017fb15c9a0d8041bd2f92c01eaec19d388a1a3e2173",
-          "bytes": 44320,
+          "sha256": "a4033ca737842c3cace72c34bb2350c4c19716197e938d6e4d80731bf4962149",
+          "bytes": 44342,
           "role": "runtime.metadata"
         },
         {
           "path": "body/core/Human_Studio_Core/Previous_Release_Reports/Body_Combination_Test_Report.json",
-          "sha256": "43d92a8d0a30902d57da4b7817d058d04bdde90228a31a723d9cb733e09e00eb",
-          "bytes": 869425,
+          "sha256": "1927c1609b9a6041d23793f84fd85267f861df56ecc2eb86c9e9f912fb18dede",
+          "bytes": 870305,
           "role": "runtime.metadata"
         },
         {
@@ -361,8 +361,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/Previous_Release_Reports/Soft_Tissue_Integration_Report.json",
-          "sha256": "acdcbce1cc929994b0803d11a1031f99e005e12eeb020770c58a85449bc7290c",
-          "bytes": 35777,
+          "sha256": "09ca07b37decace2898d55c543ef23c5ca253422768296df30ae38fcba866a7a",
+          "bytes": 35799,
           "role": "runtime.metadata"
         },
         {
@@ -457,26 +457,26 @@
         },
         {
           "path": "body/core/Human_Studio_Core/blender_addon/MATERIAL_LAB_README.md",
-          "sha256": "4626e8c7d5f0cc67b3b6132fb754faccf825eac19e5beeabf2551bccce197cfa",
-          "bytes": 1430,
+          "sha256": "0223c6ea5aa0d8aa25800a4f9906055305c5499302d24b9bced1b60061282e3e",
+          "bytes": 1738,
           "role": "runtime.archive"
         },
         {
           "path": "body/core/Human_Studio_Core/blender_addon/README.md",
-          "sha256": "c5dc3d531be89238110a7a07627c8283761571e0aeb34da954529701172b5418",
-          "bytes": 3155,
+          "sha256": "a629089f7c8ab4c72b6381bc1adc5ee6775b3a0601c8a2320ecd1732f2914613",
+          "bytes": 3797,
           "role": "runtime.archive"
         },
         {
           "path": "body/core/Human_Studio_Core/blender_addon/body_lab/__init__.py",
-          "sha256": "6100583affbcc329fab6d019ac3178e4a53e93c90cc10c29848a87a883d4644a",
-          "bytes": 47679,
+          "sha256": "336ba6514f426e4b83c8f7db393a4765408ec0aac7def0fea848ed082d59af62",
+          "bytes": 48932,
           "role": "runtime.source"
         },
         {
           "path": "body/core/Human_Studio_Core/blender_addon/material_lab/__init__.py",
-          "sha256": "47ec978a281b1e52bc743328277234dc3dc0ae5a8048b9ff84f318fc34763fcb",
-          "bytes": 18460,
+          "sha256": "63e11e193c576c7df52e0227788260f8c6fdabc8672492f762c17e13f100d5ae",
+          "bytes": 18708,
           "role": "runtime.source"
         },
         {
@@ -571,20 +571,20 @@
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/batch5_foot.py",
-          "sha256": "ed1e6e4f625424269ff19c7f901c9f4b236e2be86e9154665b57c545a4052704",
-          "bytes": 4163,
+          "sha256": "d67e831ea5c5f3df7f1c1b9bd78f334ee2b79d88dff5087de810ce30179c89a4",
+          "bytes": 4162,
           "role": "runtime.source"
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/batch5_hand.py",
-          "sha256": "b1436159e419644559941700376d25874d3b8b10b0880c2974c6108450d71505",
-          "bytes": 4964,
+          "sha256": "c3ff8f2b1a98dbcfd973884cc1ed2128c474dd95afa12a1666f8ef13c74003d8",
+          "bytes": 4980,
           "role": "runtime.source"
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/batch5_joint.py",
-          "sha256": "8888291843293760d6868603df11b4f3199a54427a95ee215314671371e107aa",
-          "bytes": 1032,
+          "sha256": "5e0e6e8cf7e6a23027c53b76a5ba13c44a62932d747dfb6a0862409694240ad3",
+          "bytes": 1157,
           "role": "runtime.source"
         },
         {
@@ -601,14 +601,14 @@
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/engine_batch1.py",
-          "sha256": "230274909f06d68dfecbd5619c8e54cd87bfd60ffe7443deb1e64cb705e36612",
-          "bytes": 5687,
+          "sha256": "9d0eed6374c8d5d3b244366900f814a3d735c6f813ca44c6c35e4cfcf1b63b51",
+          "bytes": 5701,
           "role": "runtime.source"
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/engine_batch2.py",
-          "sha256": "c4ad55e450013feb8b250214a312c1c527e550d5f35eeeb28eabce9a07127c7b",
-          "bytes": 7894,
+          "sha256": "ecd62fdb901927fab7ae16d6b8afe85e8b288f6a60fb175ecb53a40a2de6f5bf",
+          "bytes": 7908,
           "role": "runtime.source"
         },
         {
@@ -619,8 +619,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/deformation/engine_batch4.py",
-          "sha256": "817ce13854a23e104574f96804e5c8d97db2fbb97ceed263237386194483a5ad",
-          "bytes": 4117,
+          "sha256": "f06cfcfe7ed3cfc3fcf768da69d672b4ec85e1bf0446df5c27695da663f19f64",
+          "bytes": 4130,
           "role": "runtime.source"
         },
         {
@@ -630,33 +630,33 @@
           "role": "runtime.source"
         },
         {
-          "path": "body/core/Human_Studio_Core/docs/P23_分批开发与审计.md",
-          "sha256": "8394c6b66058f12209f8587ded369147e6cf7b0cdbf264f28f1dd8d9bbaed7f7",
-          "bytes": 6375,
+          "path": "body/core/Human_Studio_Core/docs/P23_Batched_Development_and_Audit.md",
+          "sha256": "89cfd3552ed588b92e7f05fdedb35f30024e5793171053b7089786e37ce235ac",
+          "bytes": 7533,
           "role": "runtime.archive"
         },
         {
-          "path": "body/core/Human_Studio_Core/docs/P23_第一批历史审计.md",
-          "sha256": "8394c6b66058f12209f8587ded369147e6cf7b0cdbf264f28f1dd8d9bbaed7f7",
-          "bytes": 6375,
+          "path": "body/core/Human_Studio_Core/docs/P23_Batch1_Historical_Audit.md",
+          "sha256": "89cfd3552ed588b92e7f05fdedb35f30024e5793171053b7089786e37ce235ac",
+          "bytes": 7533,
           "role": "runtime.archive"
         },
         {
-          "path": "body/core/Human_Studio_Core/docs/START_HERE_Batch5_zh.md",
-          "sha256": "b577771d70e0af844ddf5a2ee3c8f75c82c932bec7debba190d3ec5bd0cd3257",
-          "bytes": 2336,
+          "path": "body/core/Human_Studio_Core/docs/START_HERE_Batch5_en.md",
+          "sha256": "fc044e175ce1758095121d85372b623a544a2c3badc5469a30fa1529b73b91f2",
+          "bytes": 2574,
           "role": "runtime.archive"
         },
         {
-          "path": "body/core/Human_Studio_Core/docs/START_HERE_P23M_zh.md",
-          "sha256": "efb6fe16c0a5686272eafaa0c5f504eba7d43458b188d2c1be288c0d17047ea1",
-          "bytes": 2782,
+          "path": "body/core/Human_Studio_Core/docs/START_HERE_P23M_en.md",
+          "sha256": "bea3bd449506be90af1638a3dc5aa9c2409127873333d6bdddb3f16502b5c14f",
+          "bytes": 3221,
           "role": "runtime.archive"
         },
         {
-          "path": "body/core/Human_Studio_Core/docs/START_HERE_zh.md",
-          "sha256": "e4cb59948e9e3a8660bdb88d52c142754043cacf1f7f2d34228fb77312593228",
-          "bytes": 2787,
+          "path": "body/core/Human_Studio_Core/docs/START_HERE_en.md",
+          "sha256": "0ef2bd429afb11d81893cd4c702c5941a5b8dd85949643f5bfd7174406f7cabf",
+          "bytes": 3377,
           "role": "runtime.archive"
         },
         {
@@ -889,8 +889,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/validation/Material_Lab_Smoke_Report.json",
-          "sha256": "b5a83f347aa8883fa3225e42266d0d17c2822376185bac62872cb90a5fe75b51",
-          "bytes": 938,
+          "sha256": "63603dfacd78f1d707a5ceec1114ab500a5d7f0fb16a64bf1b8d85de33c3c70d",
+          "bytes": 956,
           "role": "runtime.metadata"
         },
         {
@@ -907,8 +907,8 @@
         },
         {
           "path": "body/core/Human_Studio_Core/validation/Neck_Material_Continuity_Report.json",
-          "sha256": "da196ebb2f3a541c238ee5130f5596c37bc5c561af702c145a0803b438926dea",
-          "bytes": 1671,
+          "sha256": "2d548dc1844b2cafbfd293f211fe65e6706d361e38894b692e664c2c96dba4b2",
+          "bytes": 1732,
           "role": "runtime.metadata"
         },
         {
@@ -949,20 +949,20 @@
         },
         {
           "path": "body/core/Body_Lab_Addon_v02b5.zip",
-          "sha256": "9415c262b3e48c79bdcf960d30665c22f794366b881639ccfed02549efd99043",
-          "bytes": 14228,
+          "sha256": "92e1f6c32bdab31a351f74604272306a11e4dbff10f417aa551519e163339f34",
+          "bytes": 13775,
           "role": "runtime.archive"
         },
         {
           "path": "body/core/Material_Lab_v01.zip",
-          "sha256": "e82d953782510b9c20f48b9a76be557dc4e1134438c658130e21f75cf6531b47",
-          "bytes": 7659,
+          "sha256": "330bb7cea9682d00035935453a512de8015e12299d10573d01b81b74271a0882",
+          "bytes": 7122,
           "role": "runtime.archive"
         },
         {
-          "path": "body/core/START_HERE_P23M_zh.md",
-          "sha256": "efb6fe16c0a5686272eafaa0c5f504eba7d43458b188d2c1be288c0d17047ea1",
-          "bytes": 2782,
+          "path": "body/core/START_HERE_P23M_en.md",
+          "sha256": "bea3bd449506be90af1638a3dc5aa9c2409127873333d6bdddb3f16502b5c14f",
+          "bytes": 3221,
           "role": "runtime.archive"
         }
       ],
@@ -1027,8 +1027,8 @@
         },
         {
           "path": "body/material/Neck_Material_Continuity_Report.json",
-          "sha256": "da196ebb2f3a541c238ee5130f5596c37bc5c561af702c145a0803b438926dea",
-          "bytes": 1671,
+          "sha256": "2d548dc1844b2cafbfd293f211fe65e6706d361e38894b692e664c2c96dba4b2",
+          "bytes": 1732,
           "role": "material.metadata"
         },
         {
@@ -1039,8 +1039,8 @@
         },
         {
           "path": "body/material/LICENSE_REGISTRY.json",
-          "sha256": "2ce707b9cc3efa99e62ee028af133999b966f602a8ffffe84e259709fa8c87bb",
-          "bytes": 52695,
+          "sha256": "539108e75a9ca64924aacec3038b92f4555a6c32d6d0f6c8291a14abe7018904",
+          "bytes": 52725,
           "role": "material.metadata"
         }
       ],
@@ -2560,14 +2560,14 @@
       "files": [
         {
           "path": "body/soft_tissue/Human_Studio_Tissue_Lab_Addon.zip",
-          "sha256": "3712beacec79897289803bf738521881f52af40ec66b6af6f0a0f7059a12c270",
-          "bytes": 7683,
+          "sha256": "1d5d2e073a4b85ab924f5f62e84729d00d228a3efbf4ed7ad3614b0f9b4f7f92",
+          "bytes": 7451,
           "role": "tissue.archive"
         },
         {
           "path": "body/soft_tissue/Soft_Tissue_Architecture.md",
-          "sha256": "21bd103ad3f710eb8c0dba355f9d40b0653490b565bff6fada8231fa6df31417",
-          "bytes": 9332,
+          "sha256": "1f016babdc85a86e16e22b39a6f96600f5e2f838c3f5c5e901afcd640f629007",
+          "bytes": 10516,
           "role": "tissue.archive"
         },
         {
@@ -2578,8 +2578,8 @@
         },
         {
           "path": "body/soft_tissue/Tissue_Parameter_Registry.json",
-          "sha256": "cb65488bc431a779e4c0be765853c83f65b070863c03c56b2ac96c4e19eae6d4",
-          "bytes": 4452,
+          "sha256": "b6d1f50cc65bc1e07c1a8f24f9a7c4a6caec9ab5d2994518f6476166af9406fe",
+          "bytes": 4667,
           "role": "tissue.spec"
         },
         {

@@ -1371,5 +1371,5 @@
     "body_depth": 0.009340529833118394,
     "waist_width": 0.03516262886146815
   },
-  "rejected_bounded_pair": "bust_upper_fill: 组合限幅 [-1.00, 0.58]; bust_volume: 组合限幅 [-1.00, 0.58]"
+  "rejected_bounded_pair": "bust_upper_fill: Combination range limit [-1.00, 0.58]; bust_volume: Combination range limit [-1.00, 0.58]"
 }

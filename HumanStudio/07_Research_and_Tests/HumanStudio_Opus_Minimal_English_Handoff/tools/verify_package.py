@@ -2,7 +2,7 @@
 from pathlib import Path
 import re,json,zipfile,numpy as np,struct
 root=Path(__file__).resolve().parents[1]
-cjk=re.compile(r'[\u2e80-\u2fff\u3400-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]')
+cjk=re.compile(r'[\u2e80-\u2fff Zenium-What’s wrong with you?-Zenium\U00020000-\U0002fa1f]')
 def check(s,p):
  if cjk.search(str(s)):raise ValueError(f'CJK text found: {p}')
 def walk(x,p):

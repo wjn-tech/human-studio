@@ -5,35 +5,35 @@
   "verified_modes": [
     [
       "SKIN",
-      "写实皮肤"
+      "Skin-skin-skin."
     ],
     [
       "CLAY",
-      "灰模"
+      "Clay preview"
     ],
     [
       "BASE_COLOR",
-      "基础色"
+      "Base Color"
     ],
     [
       "NORMAL",
-      "法线"
+      "Front Line"
     ],
     [
       "ROUGHNESS",
-      "粗糙度"
+      "Roughness"
     ],
     [
       "SSS",
-      "次表面散射"
+      "Subsurface dispersion"
     ],
     [
       "MASK",
-      "区域遮罩"
+      "Area Mask"
     ],
     [
       "UV",
-      "UV 检查"
+      "UV Inspect"
     ]
   ],
   "verified_actual_channel_routing": true,

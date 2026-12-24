@@ -15,12 +15,12 @@ const decoder=new TextDecoder();
 const sha=async bytes=>Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
 const bytesLE=array=>{const b=new Uint8Array(array.length*4),d=new DataView(b.buffer);for(let i=0;i<array.length;i++)d.setFloat32(i*4,array[i],true);return b;};
 export const VIEWPORT_CAVEATS=Object.freeze({
- body:'标准身体及已验收参数；材质为预览',
- head:'P2.3R Batch4 实际 V2 头颈及眼口等独立组件；随身体高度平移，尚无面部参数/骨骼。',
- nails:'20 个独立真实甲片来自 B3 重心载体；变化后的甲片法线为几何预览重算。',
- coverage:'中性训练服色块是视口专用表面着色遮罩，不是裁片、服装几何、仿真或可导出资产。',
- realistic:'真实 P2.3M 身体 Base Color / Roughness UDIM 贴图的 Three.js 预览；不等同 Blender 原始皮肤材质/SSS/位移。V2 使用作者材质槽、区域色与蓝灰虹膜的实时 PBR 近似，不等于 Blender SSS。',
- license:'内部研发预览；资产授权未正式清理，禁止作为商业生产出口。',
+ body:'Standard body and accepted parameters; materials preview',
+ head:'P2.3R Batch4 Actual V2 Independent components such as neck and eye; no facial parameters available as body heights/Skeleton。',
+ nails:'20 A single real piece of film from the B3 gravity carrier; modified line of the diamond is geometrically previewed。',
+ coverage:'The neutral training suit is a colour mask for the visual eye, not a cut, clothing geometry, simulation or exportable asset.。',
+ realistic:'Real P2.3M Body Base Color / Roughness UDIM A poster. Three.js Preview;different Blender Raw skin material/SSS/Offset。V2 Use the author ’ s material slot, regional colour and the blue grey iris in real time PBR Approximation, not equal Blender SSS。',
+ license:'Internal R & D preview; asset authorization not formally cleared and export as commercial production prohibited。',
 });
 function previewMat(color=0xbcb9b5){return new THREE.MeshStandardMaterial({color,roughness:.77,metalness:0});}
 function applyCoverage(material,uniform){
@@ -129,7 +129,7 @@ export async function createViewport({container,model,headSource,nailSources,bod
  const renderer=new THREE.WebGLRenderer({antialias:true,alpha:false,preserveDrawingBuffer:true});
  renderer.setPixelRatio(Math.min(window.devicePixelRatio??1,1.5));renderer.outputColorSpace=THREE.SRGBColorSpace;
  renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1;renderer.shadowMap.enabled=false;
- renderer.domElement.className='hs-viewport-canvas';renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','人物预览，拖动旋转、右键平移、滚轮缩放');
+ renderer.domElement.className='hs-viewport-canvas';renderer.domElement.tabIndex=0;renderer.domElement.setAttribute('aria-label','Person preview, drag rotation, right-key smoothing, roller scaling');
  container.replaceChildren(renderer.domElement);
  const scene=new THREE.Scene();scene.background=new THREE.Color(0x333a46);
  const light=createLightingAdapter(scene,{mood:'daylight'});

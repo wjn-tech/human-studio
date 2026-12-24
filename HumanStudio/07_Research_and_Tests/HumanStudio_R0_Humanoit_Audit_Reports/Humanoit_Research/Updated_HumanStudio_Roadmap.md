@@ -1,36 +1,36 @@
-# Human Studio R0 后建议路线（待批准）
+# Human Studio R0 Recommended course for the second session of the Committee (to be approved)）
 
-当前冻结点：P2.3R Batch 2 V10 UV Refined，当前 P2.3R 后续 Batch3 尚未开始。此 R0 是独立审计与试验，绝不自动合并主工程。
+Current Freezing Point：P2.3R Batch 2 V10 UV Refined，Current P2.3R Follow-up Batch3 Not yet started. This R0 Independent audit and trial. No automatic consolidation of main project.。
 
-## 决策 Gate R0
-- 用户审阅九项真实 POC、License Audit 和三种集成方案；选择是否采用 C。
-- 确认允许商业复用的具体代码/资产清单，不根据 MIT 仓库标签推导全部数据权利。
-- 通过后建立独立版本控制分支和清晰的 vendor notice、commit pin、依赖审计和回归基线；未批准则保持原 R0，继续原 Blender 路线。
+## Decision-making Gate R0
+- Users review nine reals POC、License Audit and three integrated options; choice of options C。
+- Confirm specific codes that allow commercial reuse/List of assets, not based MIT Warehouse tags extrapolate all data rights。
+- Once adopted, separate versions of the control branch and clear vendor notice、commit pin、Reliance on audit and regression baselines; unapproved, same R0，Continue with the original. Blender Route。
 
-## R1 — 通用接口与实时前端最小底座（建议优先做）
-- 采用 Asset Adapter Spec，保留 body/head canonical 与原创材质的版本、哈希、语义及单位。
-- 给 HS 身体参数 92 IDs 提供自己的本地 API；从已验证三参数扩展到全库的 shape keys / sparse delta preview 和 authoritative engine fallback。测量、约束、组合、reset、颈接口测试不跳过。
-- 将 R0 的 WebGL adapter 原型升级为受控的正式开发前端，复用 Humanoit 合法的纯函数和少量通用 UI；不 fork 私有数据加载器，不使用真实远程 AI API。
-- Exit：所有身体参数/UV/几何回归、离线运行、可撤销、错误提示、主工程保护通过。无生产模型替换。
+## R1 — Generic interface and minimum base at the front end of real time (suggested priority)）
+- Adopt Asset Adapter Spec，Preserve body/head canonical With original materials, Hash, semantics and units。
+- Here. HS Body Parameters 92 IDs Provide your own local API；Expand from verified three parameters to full library shape keys / sparse delta preview and authoritative engine fallback。Measurement, restraint, combination、reset、No neck interface tests.。
+- Will R0 of WebGL adapter Upgrade prototype to controlled official development frontend, reuse Humanoit Valid pure functions and a few commons UI；Not fork Private data loader, not real remote AI API。
+- Exit：All Body Parameters/UV/Geometric regression, offline operation, avoidable, error tips, main project protection passed. No model replacement。
 
-## R2 — 继续原 P2.3R Batch3/4（专业美术仍是优先任务）
-- 以当前 V10 头为唯一美术几何基准；应用通用 lidSurface + 自主眼球和眼睑语义，真实 blinking/orbit 接触检测，口腔复用生成算法时适配位置/牙弓/舌，头170点→身体294点 neck interface。
-- 重新建立新头语义及移植材质，原 P2.3M skin architecture 保留；旧头几何相关 normal/displacement 不盲目套用。身体全参数回归。
-- Exit：用户美术验收、灰/真实材质对照、接口动态/静态安全。未经批准不开发成批身份库。
+## R2 — Continue with the original. P2.3R Batch3/4（Professional art remains a priority.）
+- As Current V10 Head is the only fine geometry benchmark; apply generic lidSurface + Self-observing eyeballs and eye-speeching syntaxes, real. blinking/orbit Exposure detection, suitable position when oral replicating algorithms/Tooth bow./-Talk, head.170 Points→Body 294 Points neck interface。
+- Re-establishment of new headline and transplant materials, original P2.3M skin architecture Reservations;old geometry related normal/displacement Do not blindly apply. Body full parameters return。
+- Exit：User art acceptance, ash/Real material control, interface dynamics/Static security. Do not develop batch databases without authorization。
 
-## R3 — 自主面部参数化、独立骨骼与表情
-- 重建自主头部语义基底，先鼻尖、嘴角、脸颊，再精细区域和表情正确性；RBF / local sculpt + protected regions。
-- 建独立正式身体关节骨架/蒙皮权重，不使用 MetaHuman 数据；基于已证原版 applySkin4/reduceGameRig，验证转 Godot/UE/Mixamo 的自身 rig，不靠临时57关节假称可生产。
-- 骨骼姿态、脸部表情、组合纠正、眼口和头颈动态测试后再进入角色身份库；美术质量仍优先。
+## R3 — Auto-face parameter, independent bones and expression
+- Rebuilding the symmetrical base of the head, first the nose, the mouth, the cheek, then the fine area and the expression.；RBF / local sculpt + protected regions。
+- Build an independent formal body artery./Monpe weight, no. MetaHuman data;based on original certified applySkin4/reduceGameRig，Authentication rotation Godot/UE/Mixamo ♪ To yourself ♪ rig，Not on a temporary basis.57 Artificial joints。
+- Bones posture, facial expression, combination correction, eye and neck dynamic tests before entering role identification; art quality remains a priority。
 
-## R4 — Hair Lab 与 Clothing Lab（并行，仅使用已许可组件）
-- 先原创毛发/毛发许可来源分类、HS 头皮贴附、梳理/剪切、体型变化接触；动态毛发模块的 24,049 截断及坐标/60mm尺度限制需要适配。
-- 自主纸样、body测量→裁片、seam焊缝、绑定/锚随动，后续自由/付费无关的合法 native cloth solver 专项验证（Warp 当前未安装，不计通过）。
-- Exit：真实不同体型、姿态、材质的连续碰撞和可见品质审核。普通 garment prefit 不是布料模拟完成。
+## R4 — Hair Lab and Clothing Lab（Parallel, only licensed components）
+- First, hair./Classification of hair permit sources、HS He’s got a scalp. He’s got a hair./Cut, body-form change exposure; dynamic hair module 24,049 Intercept and coordinate/60mm Scale limits need to fit。
+- AutoPile、body Measurement→Cut、seam Welding, binding./The anchors will follow you./It’s not legal to pay. native cloth solver Special Authentication（Warp Not currently installed, not counted）。
+- Exit：(c) Continuous collisions of real and different shapes, postures, materials and visible quality verification. garment prefit Not the fabric simulation.。
 
-## R5 — 独立软组织物理和运行时/游戏集成
-- 真实低分辨率体积代理/组织附着，加 XPBD 或独立 FEM，基于自主权重；不把整套高密网格投入求解、不宣称医学还原。
-- GLB 的 canonical-ID、UV、坐标、渲染分裂映射保留，生产 skin/animation/material/export/runtime 正式测试，GPU 与 CPU 实机性能基准。
-- MCP/AI 仅在有用户许可的本机数据和合法运行模块中调用；必须能显示实际参数、拒绝冲突、追踪操作、禁用远程 API。若未来支持云服务另行提权/授权。
+## R5 — Independent soft tissue physics and running time/Game integration
+- Real low-resolution volume agent/- Organization attached, plus XPBD Or independence FEM，Based on autonomy; no high-intensity grids to solve, no medical claims。
+- GLB of canonical-ID、UV、Coordinates, rendering of fragmentation maps, production skin/animation/material/export/runtime Formal Test，GPU and CPU Performance benchmarks for real time。
+- MCP/AI Only call in user-licensed in-house data and legitimate operating module; must be able to display actual parameters, reject conflicts, track operations, disable remote API。If future authority for cloud services is provided/Delegation of authority。
 
-每阶段都提交可重现资产、脚本、回归和审片。**本报告不是实装批准；任何生产迁移均等待用户决策。**
+Recoverable assets, scripts, returns and films submitted at each stage。**This report is not physically approved; any production migration is pending decision by the user。**

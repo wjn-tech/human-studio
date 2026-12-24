@@ -7199,7 +7199,7 @@
         "bust_volume": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_upper_fill: 组合限幅 [-1.00, 0.48]; bust_volume: 组合限幅 [-1.00, 0.48]",
+      "reason": "bust_upper_fill: Combination range limit [-1.00, 0.48]; bust_volume: Combination range limit [-1.00, 0.48]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7221,7 +7221,7 @@
         "bust_volume": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-0.44, 1.00]; bust_volume: 组合限幅 [-0.44, 1.00]",
+      "reason": "bust_lower_fill: Combination range limit [-0.44, 1.00]; bust_volume: Combination range limit [-0.44, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7394,7 +7394,7 @@
         "rib_width": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_upper_fill: 组合限幅 [-0.57, 1.00]; rib_depth: 组合限幅 [-0.57, 1.00]",
+      "reason": "bust_upper_fill: Combination range limit [-0.57, 1.00]; rib_depth: Combination range limit [-0.57, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7422,7 +7422,7 @@
         "rib_depth": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-1.00, 0.42]; bust_upper_fill: 组合限幅 [-1.00, 0.42]; bust_volume: 组合限幅 [-1.00, 0.44]; rib_depth: 组合限幅 [-1.00, 0.57]",
+      "reason": "bust_lower_fill: Combination range limit [-1.00, 0.42]; bust_upper_fill: Combination range limit [-1.00, 0.42]; bust_volume: Combination range limit [-1.00, 0.44]; rib_depth: Combination range limit [-1.00, 0.57]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7603,7 +7603,7 @@
         "waist": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-1.00, 0.60]; waist: 组合限幅 [-1.00, 0.60]",
+      "reason": "abdomen_lower: Combination range limit [-1.00, 0.60]; waist: Combination range limit [-1.00, 0.60]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7625,7 +7625,7 @@
         "waist": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "waist: 组合限幅 [-0.48, 1.00]; waist_width: 组合限幅 [-0.48, 1.00]",
+      "reason": "waist: Combination range limit [-0.48, 1.00]; waist_width: Combination range limit [-0.48, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7648,7 +7648,7 @@
         "waist": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-1.00, 0.60]; waist: 组合限幅 [-1.00, 0.48]; waist_width: 组合限幅 [-1.00, 0.48]",
+      "reason": "abdomen_lower: Combination range limit [-1.00, 0.60]; waist: Combination range limit [-1.00, 0.48]; waist_width: Combination range limit [-1.00, 0.48]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7675,7 +7675,7 @@
         "waist": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "waist: 组合限幅 [-0.60, 0.48]; waist_width: 组合限幅 [-1.00, 0.48]",
+      "reason": "waist: Combination range limit [-0.60, 0.48]; waist_width: Combination range limit [-1.00, 0.48]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7701,7 +7701,7 @@
         "glute_volume": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-1.00, 0.44]; glute_volume: 组合限幅 [-1.00, 0.44]",
+      "reason": "glute_projection: Combination range limit [-1.00, 0.44]; glute_volume: Combination range limit [-1.00, 0.44]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7723,7 +7723,7 @@
         "glute_volume": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_upper_fill: 组合限幅 [-0.49, 1.00]; glute_volume: 组合限幅 [-0.49, 1.00]",
+      "reason": "glute_upper_fill: Combination range limit [-0.49, 1.00]; glute_volume: Combination range limit [-0.49, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -7895,7 +7895,7 @@
         "pelvis_depth": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-0.53, 1.00]; pelvis_depth: 组合限幅 [-0.53, 1.00]",
+      "reason": "glute_projection: Combination range limit [-0.53, 1.00]; pelvis_depth: Combination range limit [-0.53, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -8067,7 +8067,7 @@
         "pelvis_width": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_upper_fill: 组合限幅 [-0.63, 1.00]; pelvis_width: 组合限幅 [-0.63, 1.00]",
+      "reason": "glute_upper_fill: Combination range limit [-0.63, 1.00]; pelvis_width: Combination range limit [-0.63, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -8242,7 +8242,7 @@
         "thigh_circ": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-0.46, 1.00]; glute_upper_fill: 组合限幅 [-0.46, 1.00]; pelvis_depth: 组合限幅 [-0.53, 1.00]; pelvis_width: 组合限幅 [-0.63, 1.00]; thigh_circ: 组合限幅 [-0.62, 1.00]",
+      "reason": "glute_projection: Combination range limit [-0.46, 1.00]; glute_upper_fill: Combination range limit [-0.46, 1.00]; pelvis_depth: Combination range limit [-0.53, 1.00]; pelvis_width: Combination range limit [-0.63, 1.00]; thigh_circ: Combination range limit [-0.62, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -15276,7 +15276,7 @@
         "bust_volume": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_upper_fill: 组合限幅 [-0.48, 1.00]; bust_volume: 组合限幅 [-0.48, 1.00]",
+      "reason": "bust_upper_fill: Combination range limit [-0.48, 1.00]; bust_volume: Combination range limit [-0.48, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -15298,7 +15298,7 @@
         "bust_lower_fill": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-1.00, 0.42]; bust_upper_fill: 组合限幅 [-1.00, 0.42]",
+      "reason": "bust_lower_fill: Combination range limit [-1.00, 0.42]; bust_upper_fill: Combination range limit [-1.00, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -15623,7 +15623,7 @@
         "rib_depth": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-0.42, 1.00]; bust_upper_fill: 组合限幅 [-0.42, 1.00]; bust_volume: 组合限幅 [-0.44, 1.00]; rib_depth: 组合限幅 [-0.57, 1.00]",
+      "reason": "bust_lower_fill: Combination range limit [-0.42, 1.00]; bust_upper_fill: Combination range limit [-0.42, 1.00]; bust_volume: Combination range limit [-0.44, 1.00]; rib_depth: Combination range limit [-0.57, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -15803,7 +15803,7 @@
         "waist": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-0.60, 1.00]; waist: 组合限幅 [-0.60, 1.00]",
+      "reason": "abdomen_lower: Combination range limit [-0.60, 1.00]; waist: Combination range limit [-0.60, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -15976,7 +15976,7 @@
         "waist": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-0.60, 1.00]; waist: 组合限幅 [-0.48, 1.00]; waist_width: 组合限幅 [-0.48, 1.00]",
+      "reason": "abdomen_lower: Combination range limit [-0.60, 1.00]; waist: Combination range limit [-0.48, 1.00]; waist_width: Combination range limit [-0.48, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -16003,7 +16003,7 @@
         "pelvis_depth": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-1.00, 0.60]; pelvis_depth: 组合限幅 [-1.00, 0.60]",
+      "reason": "abdomen_lower: Combination range limit [-1.00, 0.60]; pelvis_depth: Combination range limit [-1.00, 0.60]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -16029,7 +16029,7 @@
         "glute_volume": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-0.44, 1.00]; glute_volume: 组合限幅 [-0.44, 1.00]",
+      "reason": "glute_projection: Combination range limit [-0.44, 1.00]; glute_volume: Combination range limit [-0.44, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -16051,7 +16051,7 @@
         "glute_upper_fill": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-1.00, 0.46]; glute_upper_fill: 组合限幅 [-1.00, 0.46]",
+      "reason": "glute_projection: Combination range limit [-1.00, 0.46]; glute_upper_fill: Combination range limit [-1.00, 0.46]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -16523,7 +16523,7 @@
         "thigh_circ": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-1.00, 0.62]; thigh_circ: 组合限幅 [-1.00, 0.62]",
+      "reason": "glute_projection: Combination range limit [-1.00, 0.62]; thigh_circ: Combination range limit [-1.00, 0.62]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -23848,7 +23848,7 @@
         "bust_volume": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-1.00, 0.44]; bust_volume: 组合限幅 [-1.00, 0.44]",
+      "reason": "bust_lower_fill: Combination range limit [-1.00, 0.44]; bust_volume: Combination range limit [-1.00, 0.44]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -23870,7 +23870,7 @@
         "bust_lower_fill": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_lower_fill: 组合限幅 [-0.42, 1.00]; bust_upper_fill: 组合限幅 [-0.42, 1.00]",
+      "reason": "bust_lower_fill: Combination range limit [-0.42, 1.00]; bust_upper_fill: Combination range limit [-0.42, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -23893,7 +23893,7 @@
         "rib_width": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "bust_upper_fill: 组合限幅 [-1.00, 0.57]; rib_depth: 组合限幅 [-1.00, 0.57]",
+      "reason": "bust_upper_fill: Combination range limit [-1.00, 0.57]; rib_depth: Combination range limit [-1.00, 0.57]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24371,7 +24371,7 @@
         "waist": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "waist: 组合限幅 [-1.00, 0.48]; waist_width: 组合限幅 [-1.00, 0.48]",
+      "reason": "waist: Combination range limit [-1.00, 0.48]; waist_width: Combination range limit [-1.00, 0.48]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24544,7 +24544,7 @@
         "waist": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "waist: 组合限幅 [-0.48, 0.60]; waist_width: 组合限幅 [-0.48, 1.00]",
+      "reason": "waist: Combination range limit [-0.48, 0.60]; waist_width: Combination range limit [-0.48, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24571,7 +24571,7 @@
         "pelvis_depth": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "abdomen_lower: 组合限幅 [-0.60, 1.00]; pelvis_depth: 组合限幅 [-0.60, 1.00]",
+      "reason": "abdomen_lower: Combination range limit [-0.60, 1.00]; pelvis_depth: Combination range limit [-0.60, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24597,7 +24597,7 @@
         "glute_volume": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_upper_fill: 组合限幅 [-1.00, 0.49]; glute_volume: 组合限幅 [-1.00, 0.49]",
+      "reason": "glute_upper_fill: Combination range limit [-1.00, 0.49]; glute_volume: Combination range limit [-1.00, 0.49]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24619,7 +24619,7 @@
         "glute_upper_fill": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-0.46, 1.00]; glute_upper_fill: 组合限幅 [-0.46, 1.00]",
+      "reason": "glute_projection: Combination range limit [-0.46, 1.00]; glute_upper_fill: Combination range limit [-0.46, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24641,7 +24641,7 @@
         "pelvis_depth": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-1.00, 0.53]; pelvis_depth: 组合限幅 [-1.00, 0.53]",
+      "reason": "glute_projection: Combination range limit [-1.00, 0.53]; pelvis_depth: Combination range limit [-1.00, 0.53]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24813,7 +24813,7 @@
         "pelvis_width": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_upper_fill: 组合限幅 [-1.00, 0.63]; pelvis_width: 组合限幅 [-1.00, 0.63]",
+      "reason": "glute_upper_fill: Combination range limit [-1.00, 0.63]; pelvis_width: Combination range limit [-1.00, 0.63]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24835,7 +24835,7 @@
         "thigh_circ": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-0.62, 1.00]; thigh_circ: 组合限幅 [-0.62, 1.00]",
+      "reason": "glute_projection: Combination range limit [-0.62, 1.00]; thigh_circ: Combination range limit [-0.62, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -24860,7 +24860,7 @@
         "thigh_circ": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "glute_projection: 组合限幅 [-1.00, 0.46]; glute_upper_fill: 组合限幅 [-1.00, 0.46]; pelvis_depth: 组合限幅 [-1.00, 0.53]; pelvis_width: 组合限幅 [-1.00, 0.63]; thigh_circ: 组合限幅 [-1.00, 0.62]",
+      "reason": "glute_projection: Combination range limit [-1.00, 0.46]; glute_upper_fill: Combination range limit [-1.00, 0.46]; pelvis_depth: Combination range limit [-1.00, 0.53]; pelvis_width: Combination range limit [-1.00, 0.63]; thigh_circ: Combination range limit [-1.00, 0.62]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {

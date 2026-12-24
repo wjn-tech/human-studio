@@ -22,14 +22,14 @@ _REST="hs_material_lab_detail_neutral_v1"
 _LAST="_hs_material_lab_last"
 _BUSY=set()
 MODES=(
-    ("SKIN","写实皮肤","Skin · original authored shader"),
-    ("CLAY","灰模","Clay · neutral studio surface"),
-    ("BASE_COLOR","基础色","Base Color · unlit"),
-    ("NORMAL","法线","Normal · encoded color, not object axis"),
-    ("ROUGHNESS","粗糙度","Roughness · black to white"),
-    ("SSS","次表面散射","SSS factor only; not lit scattering"),
-    ("MASK","区域遮罩","Region mask preview"),
-    ("UV","UV 检查","UV coordinates · checker"),
+    ("SKIN","Skin-skin-skin.","Skin · original authored shader"),
+    ("CLAY","Clay preview","Clay · neutral studio surface"),
+    ("BASE_COLOR","Base Color","Base Color · unlit"),
+    ("NORMAL","Front Line","Normal · encoded color, not object axis"),
+    ("ROUGHNESS","Roughness","Roughness · black to white"),
+    ("SSS","Subsurface dispersion","SSS factor only; not lit scattering"),
+    ("MASK","Area Mask","Region mask preview"),
+    ("UV","UV Inspect","UV coordinates · checker"),
 )
 _MODE={p[0] for p in MODES}
 _OUTPUTS={
@@ -48,28 +48,28 @@ def _targets(scene):
     for name in SURFACES:
         mat=bpy.data.materials.get(name)
         if not mat or not mat.use_nodes:
-            raise ValueError(f"未安装皮肤母版 {name}。请打开 P2.3M 工程。")
+            raise ValueError(f"No skin master installed {name}。Open it, please. P2.3M Engineering。")
         tree=mat.node_tree
         master=tree.nodes.get(MASTER)
         if not master or master.type!="GROUP" or master.inputs.get(DETAIL) is None:
-            raise ValueError(f"{name}: 缺少已知母版材质组或 Detail Strength。")
+            raise ValueError(f"{name}: Missing known master mass or Detail Strength。")
         if master.inputs[DETAIL].is_linked:
-            raise ValueError(f"{name}: Detail Strength 已由外部节点驱动，未覆盖。")
+            raise ValueError(f"{name}: Detail Strength Driverd by external nodes, not covered。")
         missing=set(_OUTPUTS.values())-set(s.name for s in master.outputs)
         if missing:
-            raise ValueError(f"{name}: 缺少母版输出 {', '.join(sorted(missing))}。")
+            raise ValueError(f"{name}: Missing master output {', '.join(sorted(missing))}。")
         primary=[n for n in tree.nodes if n.type=="OUTPUT_MATERIAL" and n.is_active_output and n.target=="ALL"]
         if not primary:
             primary=[n for n in tree.nodes if n.type=="OUTPUT_MATERIAL" and n.is_active_output]
         if len(primary)!=1:
-            raise ValueError(f"{name}: 活动 Material Output 不唯一，未覆盖。")
+            raise ValueError(f"{name}: Activities Material Output Not Unique, Uncovered。")
         slot=primary[0].inputs["Surface"]
         if len(slot.links)!=1:
-            raise ValueError(f"{name}: Surface 输入未有唯一预期连接。")
+            raise ValueError(f"{name}: Surface Enter not only expected connection。")
         link=slot.links[0]
         if link.from_node!=master or link.from_socket!=master.outputs["Shader"]:
             if not link.from_node.get(_TAG):
-                raise ValueError(f"{name}: Surface 连接不是已知母版，未覆盖。")
+                raise ValueError(f"{name}: Surface Connection is not a known master, not overwrited。")
         neutral=float(mat.get(_REST,master.inputs[DETAIL].default_value))
         answer.append((mat,tree,master,slot,neutral))
     return answer
@@ -189,19 +189,19 @@ def _prepare_actor(actors, apply_clay):
     for obj in actors:
         # Linked library geometry must not have its object link modified.
         if obj.library and not obj.override_library:
-            raise ValueError(f"灰模预览需要本地对象：{obj.name}。")
+            raise ValueError(f"Gray Motion Preview requires local objects：{obj.name}。")
         raw=obj.get(_ACTOR_BACKUP)
         original=json.loads(raw) if raw else None
         if original is not None and len(original)!=len(obj.material_slots):
-            raise ValueError(f"{obj.name}: 材质槽发生变化。尚未覆盖。")
+            raise ValueError(f"{obj.name}: The material slot changes. Not yet covered。")
         if apply_clay and not obj.material_slots:
-            raise ValueError(f"{obj.name}: 没有可逆覆盖的材质槽。")
+            raise ValueError(f"{obj.name}: No reversible material slots。")
         if original is not None:
             for slot,(kind,name) in zip(obj.material_slots,original):
                 if slot.link!="OBJECT" or not slot.material or not slot.material.get(_ACTOR_MAT_TAG):
-                    raise ValueError(f"{obj.name}: 灰模覆盖后材质槽发生手工修改。未继续写入。")
+                    raise ValueError(f"{obj.name}: Manually modified material slot after grey model overlay. Not written。")
                 if kind=="OBJECT" and name and bpy.data.materials.get(name) is None:
-                    raise ValueError(f"{obj.name}: 原对象材质 {name} 已删除或改名。")
+                    raise ValueError(f"{obj.name}: Source Subject Material {name} Deleted or renamed。")
         actions.append((obj,original))
     return actions
 
@@ -237,11 +237,11 @@ def _update_actor(actions, apply_clay):
 
 def _assign(scene, mode, detail=None, *, clean=False):
     if mode not in _MODE:
-        raise ValueError("未知材质预览模式。")
+        raise ValueError("Unknown material preview mode。")
     if detail is not None:
         detail=float(detail)
         if not math.isfinite(detail) or not 0.<=detail<=2.:
-            raise ValueError("细节强度必须在 0 至 2 之间。")
+            raise ValueError("The detail must be strong. 0 to 2 Between。")
     data=_targets(scene)
     neutral=data[0][-1]
     actors=_actor_state(scene)
@@ -283,7 +283,7 @@ def apply(scene, mode=None, detail=None, *, reset=False, authored_detail=False):
         q.mode=mode
         q.detail_strength=applied
         scene[_LAST]={"mode":mode,"detail_strength":applied,"use_authored_detail":use_authored}
-        q.status=f"已应用：{dict((k,n) for k,n,_ in MODES)[mode]}"
+        q.status=f"Applyd：{dict((k,n) for k,n,_ in MODES)[mode]}"
     finally:
         _BUSY.discard(ptr)
 
@@ -316,10 +316,10 @@ def _detail_update(self,context):
 
 def _preset_file(scene):
     if not bpy.data.filepath:
-        raise ValueError("请先保存 Blender 工程。")
+        raise ValueError("Save it first. Blender Engineering。")
     name=scene.hs_material_lab.preset_name.strip()
     if not name or len(name)>64 or name in {".",".."} or re.search(r'[\\/:*?"<>|\x00-\x1f]',name):
-        raise ValueError("预设名为空、太长或包含路径字符。")
+        raise ValueError("Presets as empty, long or contains path characters。")
     return Path(bpy.path.abspath("//MaterialLab_Presets"))/(name+".json")
 
 
@@ -332,10 +332,10 @@ def _payload(scene):
 
 
 class HSMaterialLabState(PropertyGroup):
-    mode: EnumProperty(name="显示模式",items=MODES,default="SKIN",update=_mode_update)
-    detail_strength: FloatProperty(name="细节强度",default=1.,min=0.,max=2.,precision=3,update=_detail_update)
-    preset_name: StringProperty(name="材质预设",default="Skin Review 01")
-    status: StringProperty(default="运行连接 / 刷新读取材质。",options={"SKIP_SAVE"})
+    mode: EnumProperty(name="Show Mode",items=MODES,default="SKIN",update=_mode_update)
+    detail_strength: FloatProperty(name="Details intensity",default=1.,min=0.,max=2.,precision=3,update=_detail_update)
+    preset_name: StringProperty(name="Material preset",default="Skin Review 01")
+    status: StringProperty(default="Run Connection / Refresh to read materials。",options={"SKIP_SAVE"})
 
 
 def _run(op,context,callback):
@@ -350,21 +350,21 @@ def _run(op,context,callback):
 
 class HSMLRefresh(Operator):
     bl_idname="hs_material_lab.refresh"
-    bl_label="连接 / 刷新材质"
+    bl_label="Connect / Refresh Materials"
     def execute(self,context):
         return _run(self,context,apply)
 
 
 class HSMLReset(Operator):
     bl_idname="hs_material_lab.reset"
-    bl_label="恢复母版材质"
+    bl_label="Restore master material"
     def execute(self,context):
         return _run(self,context,lambda s:apply(s,reset=True))
 
 
 class HSMLSave(Operator):
     bl_idname="hs_material_lab.save_preset"
-    bl_label="保存材质预设"
+    bl_label="Save Material Presets"
     def execute(self,context):
         def job(scene):
             path=_preset_file(scene)
@@ -372,32 +372,32 @@ class HSMLSave(Operator):
             path.parent.mkdir(parents=True,exist_ok=True)
             with path.open("x",encoding="utf8") as out:
                 json.dump(data,out,indent=2,ensure_ascii=False,allow_nan=False)
-            scene.hs_material_lab.status=f"已保存预设：{path.stem}"
+            scene.hs_material_lab.status=f"Saved Presets：{path.stem}"
         return _run(self,context,job)
 
 
 class HSMLLoad(Operator):
     bl_idname="hs_material_lab.load_preset"
-    bl_label="加载材质预设"
+    bl_label="Loading materials preset"
     def execute(self,context):
         def job(scene):
             path=_preset_file(scene)
             data=json.loads(path.read_text(encoding="utf8"))
             if not isinstance(data,dict) or data.get("schema")!=_SCHEMA or data.get("materials")!=list(SURFACES):
-                raise ValueError("材质预设版本或材质标识不同。")
+                raise ValueError("Different versions of materials preset or material identifiers。")
             if type(data.get("detail_strength")) not in (int,float):
-                raise ValueError("材质预设细节强度不合法。")
+                raise ValueError("The material presets the detail strength of the material.。")
             authored=data.get("use_authored_detail",False)
             if not isinstance(authored,bool):
-                raise ValueError("材质预设的默认细节模式不合法。")
+                raise ValueError("The default detail mode for material presets is not valid。")
             apply(scene,data["mode"],None if authored else data["detail_strength"],authored_detail=authored)
-            scene.hs_material_lab.status=f"已加载预设：{path.stem}"
+            scene.hs_material_lab.status=f"Loaded preset：{path.stem}"
         return _run(self,context,job)
 
 
 class HSMLViewport(Operator):
     bl_idname="hs_material_lab.viewport"
-    bl_label="启用材质视口"
+    bl_label="Enable material visualization"
     @classmethod
     def poll(cls,context):
         return context.area is not None and context.area.type=="VIEW_3D"
@@ -421,18 +421,18 @@ class HSMLPanel(Panel):
         l.prop(q,"mode")
         l.prop(q,"detail_strength",slider=True)
         if q.mode=="CLAY" and not _actor_state(context.scene):
-            l.label(text="当前工程没有角色对象标记，仅覆盖皮肤。")
+            l.label(text="The current project does not have role object tags, only covers skin。")
         if q.mode=="SSS":
-            l.label(text="灰度仅显示散射权重，不是光照结果。")
+            l.label(text="Greyscale shows only the dispersive weight, not the light result。")
         if q.mode=="UV":
-            l.label(text="按色区分 UDIM，不修改 UV。")
-            l.label(text="无 UV 的头、虹膜和口腔不显示棋盘。")
+            l.label(text="Color-based UDIM，Do Not Modify UV。")
+            l.label(text="None UV The head, iris and mouth do not show the board。")
         l.operator("hs_material_lab.reset",icon="LOOP_BACK")
         box=l.box()
         box.prop(q,"preset_name")
         row=box.row(align=True)
-        row.operator("hs_material_lab.save_preset",text="保存")
-        row.operator("hs_material_lab.load_preset",text="加载")
+        row.operator("hs_material_lab.save_preset",text="Save")
+        row.operator("hs_material_lab.load_preset",text="Load")
         for i in range(0,len(q.status),25):
             l.label(text=q.status[i:i+25])
 

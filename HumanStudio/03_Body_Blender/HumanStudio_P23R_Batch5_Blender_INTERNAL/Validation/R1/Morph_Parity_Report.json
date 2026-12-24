@@ -10552,560 +10552,560 @@
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_width: 组合限幅 [-1.00, 0.50]; rib_width: 组合限幅 [-1.00, 0.50]"
+      "error": "body_width: Combination range limit [-1.00, 0.50]; rib_width: Combination range limit [-1.00, 0.50]"
     },
     {
       "id": "reject_old_pair_01",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_width: 组合限幅 [-1.00, 0.57]; shoulder_width: 组合限幅 [-1.00, 0.57]"
+      "error": "body_width: Combination range limit [-1.00, 0.57]; shoulder_width: Combination range limit [-1.00, 0.57]"
     },
     {
       "id": "reject_old_pair_02",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_width: 组合限幅 [-1.00, 0.55]; pelvis_width: 组合限幅 [-1.00, 0.55]"
+      "error": "body_width: Combination range limit [-1.00, 0.55]; pelvis_width: Combination range limit [-1.00, 0.55]"
     },
     {
       "id": "reject_old_pair_03",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_depth: 组合限幅 [-1.00, 0.48]; rib_depth: 组合限幅 [-1.00, 0.48]"
+      "error": "body_depth: Combination range limit [-1.00, 0.48]; rib_depth: Combination range limit [-1.00, 0.48]"
     },
     {
       "id": "reject_old_pair_04",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_depth: 组合限幅 [-1.00, 0.46]; pelvis_depth: 组合限幅 [-1.00, 0.46]"
+      "error": "body_depth: Combination range limit [-1.00, 0.46]; pelvis_depth: Combination range limit [-1.00, 0.46]"
     },
     {
       "id": "reject_old_pair_05",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "neck_depth: 组合限幅 [-1.00, 0.54]; neck_width: 组合限幅 [-1.00, 0.54]"
+      "error": "neck_depth: Combination range limit [-1.00, 0.54]; neck_width: Combination range limit [-1.00, 0.54]"
     },
     {
       "id": "reject_old_pair_06",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "neck_length: 组合限幅 [-1.00, 0.49]; torso_length: 组合限幅 [-1.00, 0.49]"
+      "error": "neck_length: Combination range limit [-1.00, 0.49]; torso_length: Combination range limit [-1.00, 0.49]"
     },
     {
       "id": "reject_old_pair_07",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "height: 组合限幅 [-1.00, 0.67]; torso_length: 组合限幅 [-1.00, 0.67]"
+      "error": "height: Combination range limit [-1.00, 0.67]; torso_length: Combination range limit [-1.00, 0.67]"
     },
     {
       "id": "reject_old_pair_08",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "rib_length: 组合限幅 [-1.00, 0.54]; torso_length: 组合限幅 [-1.00, 0.54]"
+      "error": "rib_length: Combination range limit [-1.00, 0.54]; torso_length: Combination range limit [-1.00, 0.54]"
     },
     {
       "id": "reject_old_pair_09",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "neck_length: 组合限幅 [-1.00, 0.64]; shoulder_slope: 组合限幅 [-1.00, 0.64]"
+      "error": "neck_length: Combination range limit [-1.00, 0.64]; shoulder_slope: Combination range limit [-1.00, 0.64]"
     },
     {
       "id": "reject_old_pair_10",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "rib_depth: 组合限幅 [-1.00, 0.55]; rib_length: 组合限幅 [-1.00, 0.55]"
+      "error": "rib_depth: Combination range limit [-1.00, 0.55]; rib_length: Combination range limit [-1.00, 0.55]"
     },
     {
       "id": "reject_old_pair_11",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_volume: 组合限幅 [-1.00, 0.63]; pelvis_depth: 组合限幅 [-1.00, 0.63]"
+      "error": "glute_volume: Combination range limit [-1.00, 0.63]; pelvis_depth: Combination range limit [-1.00, 0.63]"
     },
     {
       "id": "reject_old_pair_12",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "bust_lower_fill: 组合限幅 [-1.00, 0.42]; bust_upper_fill: 组合限幅 [-1.00, 0.42]"
+      "error": "bust_lower_fill: Combination range limit [-1.00, 0.42]; bust_upper_fill: Combination range limit [-1.00, 0.42]"
     },
     {
       "id": "reject_old_pair_13",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "bust_upper_fill: 组合限幅 [-1.00, 0.48]; bust_volume: 组合限幅 [-1.00, 0.48]"
+      "error": "bust_upper_fill: Combination range limit [-1.00, 0.48]; bust_volume: Combination range limit [-1.00, 0.48]"
     },
     {
       "id": "reject_old_pair_14",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "bust_lower_fill: 组合限幅 [-1.00, 0.44]; bust_volume: 组合限幅 [-1.00, 0.44]"
+      "error": "bust_lower_fill: Combination range limit [-1.00, 0.44]; bust_volume: Combination range limit [-1.00, 0.44]"
     },
     {
       "id": "reject_old_pair_15",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "bust_upper_fill: 组合限幅 [-1.00, 0.57]; rib_depth: 组合限幅 [-1.00, 0.57]"
+      "error": "bust_upper_fill: Combination range limit [-1.00, 0.57]; rib_depth: Combination range limit [-1.00, 0.57]"
     },
     {
       "id": "reject_old_pair_16",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "bust_lower_fill: 组合限幅 [-1.00, 0.56]; rib_width: 组合限幅 [-1.00, 0.56]"
+      "error": "bust_lower_fill: Combination range limit [-1.00, 0.56]; rib_width: Combination range limit [-1.00, 0.56]"
     },
     {
       "id": "reject_old_pair_17",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "waist: 组合限幅 [-1.00, 0.48]; waist_width: 组合限幅 [-1.00, 0.48]"
+      "error": "waist: Combination range limit [-1.00, 0.48]; waist_width: Combination range limit [-1.00, 0.48]"
     },
     {
       "id": "reject_old_pair_18",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "body_width: 组合限幅 [-1.00, 0.56]; waist_width: 组合限幅 [-1.00, 0.56]"
+      "error": "body_width: Combination range limit [-1.00, 0.56]; waist_width: Combination range limit [-1.00, 0.56]"
     },
     {
       "id": "reject_old_pair_19",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "pelvis_width: 组合限幅 [-1.00, 0.68]; waist_width: 组合限幅 [-1.00, 0.68]"
+      "error": "pelvis_width: Combination range limit [-1.00, 0.68]; waist_width: Combination range limit [-1.00, 0.68]"
     },
     {
       "id": "reject_old_pair_20",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "abdomen_lower: 组合限幅 [-1.00, 0.60]; waist: 组合限幅 [-1.00, 0.60]"
+      "error": "abdomen_lower: Combination range limit [-1.00, 0.60]; waist: Combination range limit [-1.00, 0.60]"
     },
     {
       "id": "reject_old_pair_21",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "abdomen_lower: 组合限幅 [-1.00, 0.48]; body_depth: 组合限幅 [-1.00, 0.48]"
+      "error": "abdomen_lower: Combination range limit [-1.00, 0.48]; body_depth: Combination range limit [-1.00, 0.48]"
     },
     {
       "id": "reject_old_pair_22",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "abdomen_lower: 组合限幅 [-1.00, 0.60]; pelvis_depth: 组合限幅 [-1.00, 0.60]"
+      "error": "abdomen_lower: Combination range limit [-1.00, 0.60]; pelvis_depth: Combination range limit [-1.00, 0.60]"
     },
     {
       "id": "reject_old_pair_23",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_projection: 组合限幅 [-1.00, 0.46]; glute_upper_fill: 组合限幅 [-1.00, 0.46]"
+      "error": "glute_projection: Combination range limit [-1.00, 0.46]; glute_upper_fill: Combination range limit [-1.00, 0.46]"
     },
     {
       "id": "reject_old_pair_24",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_projection: 组合限幅 [-1.00, 0.44]; glute_volume: 组合限幅 [-1.00, 0.44]"
+      "error": "glute_projection: Combination range limit [-1.00, 0.44]; glute_volume: Combination range limit [-1.00, 0.44]"
     },
     {
       "id": "reject_old_pair_25",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_upper_fill: 组合限幅 [-1.00, 0.49]; glute_volume: 组合限幅 [-1.00, 0.49]"
+      "error": "glute_upper_fill: Combination range limit [-1.00, 0.49]; glute_volume: Combination range limit [-1.00, 0.49]"
     },
     {
       "id": "reject_old_pair_26",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_projection: 组合限幅 [-1.00, 0.53]; pelvis_depth: 组合限幅 [-1.00, 0.53]"
+      "error": "glute_projection: Combination range limit [-1.00, 0.53]; pelvis_depth: Combination range limit [-1.00, 0.53]"
     },
     {
       "id": "reject_old_pair_27",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_upper_fill: 组合限幅 [-1.00, 0.63]; pelvis_width: 组合限幅 [-1.00, 0.63]"
+      "error": "glute_upper_fill: Combination range limit [-1.00, 0.63]; pelvis_width: Combination range limit [-1.00, 0.63]"
     },
     {
       "id": "reject_old_pair_28",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "glute_projection: 组合限幅 [-1.00, 0.62]; thigh_circ: 组合限幅 [-1.00, 0.62]"
+      "error": "glute_projection: Combination range limit [-1.00, 0.62]; thigh_circ: Combination range limit [-1.00, 0.62]"
     },
     {
       "id": "reject_old_pair_29",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "arm_length: 组合限幅 [-1.00, 0.46]; upper_arm_length: 组合限幅 [-1.00, 0.46]"
+      "error": "arm_length: Combination range limit [-1.00, 0.46]; upper_arm_length: Combination range limit [-1.00, 0.46]"
     },
     {
       "id": "reject_old_pair_30",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "arm_length: 组合限幅 [-1.00, 0.46]; forearm_length: 组合限幅 [-1.00, 0.46]"
+      "error": "arm_length: Combination range limit [-1.00, 0.46]; forearm_length: Combination range limit [-1.00, 0.46]"
     },
     {
       "id": "reject_old_pair_31",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "forearm_length: 组合限幅 [-1.00, 0.56]; upper_arm_length: 组合限幅 [-1.00, 0.56]"
+      "error": "forearm_length: Combination range limit [-1.00, 0.56]; upper_arm_length: Combination range limit [-1.00, 0.56]"
     },
     {
       "id": "reject_old_pair_32",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "shoulder_width: 组合限幅 [-1.00, 0.64]; upper_arm_length: 组合限幅 [-1.00, 0.64]"
+      "error": "shoulder_width: Combination range limit [-1.00, 0.64]; upper_arm_length: Combination range limit [-1.00, 0.64]"
     },
     {
       "id": "reject_old_pair_33",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "elbow_contour: 组合限幅 [-1.00, 0.63]; upper_arm_length: 组合限幅 [-1.00, 0.63]"
+      "error": "elbow_contour: Combination range limit [-1.00, 0.63]; upper_arm_length: Combination range limit [-1.00, 0.63]"
     },
     {
       "id": "reject_old_pair_34",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "elbow_contour: 组合限幅 [-1.00, 0.62]; forearm_length: 组合限幅 [-1.00, 0.62]"
+      "error": "elbow_contour: Combination range limit [-1.00, 0.62]; forearm_length: Combination range limit [-1.00, 0.62]"
     },
     {
       "id": "reject_old_pair_35",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "leg_length: 组合限幅 [-1.00, 0.43]; thigh_length: 组合限幅 [-1.00, 0.43]"
+      "error": "leg_length: Combination range limit [-1.00, 0.43]; thigh_length: Combination range limit [-1.00, 0.43]"
     },
     {
       "id": "reject_old_pair_36",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_length: 组合限幅 [-1.00, 0.48]; leg_length: 组合限幅 [-1.00, 0.48]"
+      "error": "calf_length: Combination range limit [-1.00, 0.48]; leg_length: Combination range limit [-1.00, 0.48]"
     },
     {
       "id": "reject_old_pair_37",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_length: 组合限幅 [-1.00, 0.56]; thigh_length: 组合限幅 [-1.00, 0.56]"
+      "error": "calf_length: Combination range limit [-1.00, 0.56]; thigh_length: Combination range limit [-1.00, 0.56]"
     },
     {
       "id": "reject_old_pair_38",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "height: 组合限幅 [-1.00, 0.58]; thigh_length: 组合限幅 [-1.00, 0.58]"
+      "error": "height: Combination range limit [-1.00, 0.58]; thigh_length: Combination range limit [-1.00, 0.58]"
     },
     {
       "id": "reject_old_pair_39",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_length: 组合限幅 [-1.00, 0.59]; height: 组合限幅 [-1.00, 0.59]"
+      "error": "calf_length: Combination range limit [-1.00, 0.59]; height: Combination range limit [-1.00, 0.59]"
     },
     {
       "id": "reject_old_pair_40",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "thigh_circ: 组合限幅 [-1.00, 0.57]; thigh_length: 组合限幅 [-1.00, 0.57]"
+      "error": "thigh_circ: Combination range limit [-1.00, 0.57]; thigh_length: Combination range limit [-1.00, 0.57]"
     },
     {
       "id": "reject_old_pair_41",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_circ: 组合限幅 [-1.00, 0.57]; calf_length: 组合限幅 [-1.00, 0.57]"
+      "error": "calf_circ: Combination range limit [-1.00, 0.57]; calf_length: Combination range limit [-1.00, 0.57]"
     },
     {
       "id": "reject_old_pair_42",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "knee_contour: 组合限幅 [-1.00, 0.61]; thigh_circ: 组合限幅 [-1.00, 0.61]"
+      "error": "knee_contour: Combination range limit [-1.00, 0.61]; thigh_circ: Combination range limit [-1.00, 0.61]"
     },
     {
       "id": "reject_old_pair_43",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_circ: 组合限幅 [-1.00, 0.61]; knee_contour: 组合限幅 [-1.00, 0.61]"
+      "error": "calf_circ: Combination range limit [-1.00, 0.61]; knee_contour: Combination range limit [-1.00, 0.61]"
     },
     {
       "id": "reject_old_pair_44",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "knee_contour: 组合限幅 [-1.00, 0.70]; thigh_length: 组合限幅 [-1.00, 0.70]"
+      "error": "knee_contour: Combination range limit [-1.00, 0.70]; thigh_length: Combination range limit [-1.00, 0.70]"
     },
     {
       "id": "reject_old_pair_45",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [-1.00, 0.54]; palm_length: 组合限幅 [-1.00, 0.54]"
+      "error": "finger_length: Combination range limit [-1.00, 0.54]; palm_length: Combination range limit [-1.00, 0.54]"
     },
     {
       "id": "reject_old_pair_46",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [-1.00, 0.46]; palm_width: 组合限幅 [-1.00, 0.46]"
+      "error": "finger_fan: Combination range limit [-1.00, 0.46]; palm_width: Combination range limit [-1.00, 0.46]"
     },
     {
       "id": "reject_old_pair_47",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [-1.00, 0.68]; finger_length: 组合限幅 [-1.00, 0.68]"
+      "error": "finger_fan: Combination range limit [-1.00, 0.68]; finger_length: Combination range limit [-1.00, 0.68]"
     },
     {
       "id": "reject_old_pair_48",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "forearm_length: 组合限幅 [-1.00, 0.67]; palm_length: 组合限幅 [-1.00, 0.67]"
+      "error": "forearm_length: Combination range limit [-1.00, 0.67]; palm_length: Combination range limit [-1.00, 0.67]"
     },
     {
       "id": "reject_old_pair_49",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "foot_length: 组合限幅 [-1.00, 0.42]; toe_length: 组合限幅 [-1.00, 0.42]"
+      "error": "foot_length: Combination range limit [-1.00, 0.42]; toe_length: Combination range limit [-1.00, 0.42]"
     },
     {
       "id": "reject_old_pair_50",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.58]"
+      "error": "forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.58]"
     },
     {
       "id": "reject_old_pair_51",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "arch_height: 组合限幅 [-1.00, 0.64]; forefoot_width: 组合限幅 [-1.00, 0.64]"
+      "error": "arch_height: Combination range limit [-1.00, 0.64]; forefoot_width: Combination range limit [-1.00, 0.64]"
     },
     {
       "id": "reject_old_pair_52",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "arch_height: 组合限幅 [-1.00, 0.63]; foot_length: 组合限幅 [-1.00, 0.63]"
+      "error": "arch_height: Combination range limit [-1.00, 0.63]; foot_length: Combination range limit [-1.00, 0.63]"
     },
     {
       "id": "reject_old_pair_53",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "calf_length: 组合限幅 [-1.00, 0.68]; foot_length: 组合限幅 [-1.00, 0.68]"
+      "error": "calf_length: Combination range limit [-1.00, 0.68]; foot_length: Combination range limit [-1.00, 0.68]"
     },
     {
       "id": "reject_old_pair_54",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "elbow_contour: 组合限幅 [-1.00, 0.73]; palm_width: 组合限幅 [-1.00, 0.73]"
+      "error": "elbow_contour: Combination range limit [-1.00, 0.73]; palm_width: Combination range limit [-1.00, 0.73]"
     },
     {
       "id": "reject_b5_rule_00",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "thumb_length: 组合限幅 [0.00, 1.00]; thumb_length_l: 组合限幅 [0.00, 1.00]"
+      "error": "thumb_length: Combination range limit [0.00, 1.00]; thumb_length_l: Combination range limit [0.00, 1.00]"
     },
     {
       "id": "reject_b5_rule_01",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "thumb_length: 组合限幅 [-1.00, 0.00]; thumb_length_l: 组合限幅 [-1.00, 0.00]"
+      "error": "thumb_length: Combination range limit [-1.00, 0.00]; thumb_length_l: Combination range limit [-1.00, 0.00]"
     },
     {
       "id": "reject_b5_rule_02",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_l: 组合限幅 [0.42, 1.00]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_l: Combination range limit [0.42, 1.00]"
     },
     {
       "id": "reject_b5_rule_03",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_l: 组合限幅 [0.42, 1.00]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_l: Combination range limit [0.42, 1.00]"
     },
     {
       "id": "reject_b5_rule_04",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_l: 组合限幅 [-1.00, -0.42]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_l: Combination range limit [-1.00, -0.42]"
     },
     {
       "id": "reject_b5_rule_05",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_l: 组合限幅 [-1.00, -0.42]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_l: Combination range limit [-1.00, -0.42]"
     },
     {
       "id": "reject_b5_rule_06",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_l: 组合限幅 [0.36, 1.00]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_l: Combination range limit [0.36, 1.00]"
     },
     {
       "id": "reject_b5_rule_07",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_l: 组合限幅 [0.36, 1.00]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_l: Combination range limit [0.36, 1.00]"
     },
     {
       "id": "reject_b5_rule_08",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_l: 组合限幅 [-1.00, -0.36]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_l: Combination range limit [-1.00, -0.36]"
     },
     {
       "id": "reject_b5_rule_09",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_l: 组合限幅 [-1.00, -0.36]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_l: Combination range limit [-1.00, -0.36]"
     },
     {
       "id": "reject_b5_rule_10",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_l: 组合限幅 [0.38, 1.00]"
+      "error": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_l: Combination range limit [0.38, 1.00]"
     },
     {
       "id": "reject_b5_rule_11",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_l: 组合限幅 [0.38, 1.00]"
+      "error": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_l: Combination range limit [0.38, 1.00]"
     },
     {
       "id": "reject_b5_rule_12",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [-0.62, -0.38]; thumb_length_l: 组合限幅 [-1.00, -0.38]"
+      "error": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [-0.62, -0.38]; thumb_length_l: Combination range limit [-1.00, -0.38]"
     },
     {
       "id": "reject_b5_rule_13",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [-0.62, -0.38]; thumb_length_l: 组合限幅 [-1.00, -0.38]"
+      "error": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [-0.62, -0.38]; thumb_length_l: Combination range limit [-1.00, -0.38]"
     },
     {
       "id": "reject_b5_rule_14",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "thumb_length: 组合限幅 [0.00, 1.00]; thumb_length_r: 组合限幅 [0.00, 1.00]"
+      "error": "thumb_length: Combination range limit [0.00, 1.00]; thumb_length_r: Combination range limit [0.00, 1.00]"
     },
     {
       "id": "reject_b5_rule_15",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "thumb_length: 组合限幅 [-1.00, 0.00]; thumb_length_r: 组合限幅 [-1.00, 0.00]"
+      "error": "thumb_length: Combination range limit [-1.00, 0.00]; thumb_length_r: Combination range limit [-1.00, 0.00]"
     },
     {
       "id": "reject_b5_rule_16",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_r: 组合限幅 [0.42, 1.00]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_r: Combination range limit [0.42, 1.00]"
     },
     {
       "id": "reject_b5_rule_17",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [0.42, 0.58]; thumb_length_r: 组合限幅 [0.42, 1.00]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [0.42, 0.58]; thumb_length_r: Combination range limit [0.42, 1.00]"
     },
     {
       "id": "reject_b5_rule_18",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_r: 组合限幅 [-1.00, -0.42]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_r: Combination range limit [-1.00, -0.42]"
     },
     {
       "id": "reject_b5_rule_19",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_length: 组合限幅 [0.42, -0.42]; thumb_length: 组合限幅 [-0.58, -0.42]; thumb_length_r: 组合限幅 [-1.00, -0.42]"
+      "error": "finger_length: Combination range limit [0.42, -0.42]; thumb_length: Combination range limit [-0.58, -0.42]; thumb_length_r: Combination range limit [-1.00, -0.42]"
     },
     {
       "id": "reject_b5_rule_20",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_r: 组合限幅 [0.36, 1.00]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_r: Combination range limit [0.36, 1.00]"
     },
     {
       "id": "reject_b5_rule_21",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [0.36, 0.64]; thumb_length_r: 组合限幅 [0.36, 1.00]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [0.36, 0.64]; thumb_length_r: Combination range limit [0.36, 1.00]"
     },
     {
       "id": "reject_b5_rule_22",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_r: 组合限幅 [-1.00, -0.36]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_r: Combination range limit [-1.00, -0.36]"
     },
     {
       "id": "reject_b5_rule_23",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "finger_fan: 组合限幅 [0.36, -0.36]; thumb_length: 组合限幅 [-0.64, -0.36]; thumb_length_r: 组合限幅 [-1.00, -0.36]"
+      "error": "finger_fan: Combination range limit [0.36, -0.36]; thumb_length: Combination range limit [-0.64, -0.36]; thumb_length_r: Combination range limit [-1.00, -0.36]"
     },
     {
       "id": "reject_b5_rule_24",
       "kind": "rejection_candidate",
       "expected": "rejected",
       "actual": "rejected",
-      "error": "palm_width: 组合限幅 [0.38, -0.38]; thumb_length: 组合限幅 [0.38, 0.62]; thumb_length_r: 组合限幅 [0.38, 1.00]"
+      "error": "palm_width: Combination range limit [0.38, -0.38]; thumb_length: Combination range limit [0.38, 0.62]; thumb_length_r: Combination range limit [0.38, 1.00]"
     },
     {
       "id": "reject_invalid_00",

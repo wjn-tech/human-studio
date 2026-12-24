@@ -12,29 +12,29 @@ r['measured_tip_geometry']=json.loads((W/'bold_Loft_Parameters.json').read_text(
 a.write_text(json.dumps(r,indent=2))
 font=lambda t:ImageFont.truetype('/usr/share/fonts/opentype/noto/NotoSansCJK-Regular.ttc',t)
 im=Image.new('RGB',(1920,1640),'#101C28');d=ImageDraw.Draw(im)
-d.text((34,32),'HUMAN STUDIO  /  v14 第二、第三趾长弧',font=font(46),fill='#E9F5FE')
-d.text((37,104),'相同机位，不改尺度。v14 重新铺面修前端两侧的方角，不把整根趾加胖或缩短。',font=font(23),fill='#B6D0DF')
+d.text((34,32),'HUMAN STUDIO  /  v14 Second, third toe long arc',font=font(46),fill='#E9F5FE')
+d.text((37,104),'Same flight space, no change in scale.。v14 Repaint the corner of the front end without chubby or shorting the whole toe.。',font=font(23),fill='#B6D0DF')
 d.line((36,160,1880,160),fill='#426176',width=2)
-for j,(s,cn,m) in enumerate([('L','左脚','Top'),('R','右脚','Top'),('L','左脚','Angle')]):
+for j,(s,cn,m) in enumerate([('L','Left foot.','Top'),('R','Right foot.','Top'),('L','Left foot.','Angle')]):
  y=220+j*450
- for i,(case,label) in enumerate([('V13','v13 修前'),('bold','v14 修后')]):
+ for i,(case,label) in enumerate([('V13','v13 Before the repairs'),('bold','v14 Fix it.')]):
   x=35+i*945
   p=Image.open(V/f'{case}_{s}_{m}.png');w,h=p.size
   z=(.06,.258,.94,.755) if m=='Top' else (.06,.277,.94,.78)
   p=p.crop(tuple(int(u*t) for u,t in zip(z,(w,h,w,h))));p.thumbnail((900,407),Image.Resampling.LANCZOS);im.paste(p,(x+(900-p.width)//2,y))
-  d.text((x+60,y-38),f'{label}   {cn}{"顶视" if m=="Top" else "斜前视"}',font=font(22),fill='#7DF0E0' if i else '#C0CFE2')
-im.save(O/'P21_v14_趾尖长弧同机位对照.jpg',quality=94,optimize=True)
+  d.text((x+60,y-38),f'{label}   {cn}{"Topview" if m=="Top" else "& Slash Forward Vision"}',font=font(22),fill='#7DF0E0' if i else '#C0CFE2')
+im.save(O/'P21_v14_Toe_Tip_Long_Arc_Matched_Camera_Comparison.jpg',quality=94,optimize=True)
 lic=json.loads((I/'LICENSE_REGISTRY.json').read_text());lic['scope']+=' P2.1 v14 source-derived eight small toe silhouette revisions; four second/third toe cap meshes authored in local scripts; no outside art or paid tools.';(O/'LICENSE_REGISTRY.json').write_text(json.dumps(lic,indent=2,ensure_ascii=False))
-(O/'P21_v14_趾尖长弧修订.md').write_text("""# Human Studio · v14 趾尖长弧
+(O/'P21_v14_Toe_Tip_Long_Arc_Revision.md').write_text("""# Human Studio · v14 Toes long.
 
-v13 倒角较小。这次对双脚第二、第三趾的前端重新铺面，保留真正的连接环，再把两侧方角拉成长弧，趾尖的纵向最前点沿用 v13。第四、第五趾做更小的轮廓微调，大拇趾、趾根、脚掌和人物其他部位保留。八片独立甲面保留平面大小和外轮廓，随新趾尖重新贴合。
+v13 The back angle is smaller. This time, the front end of the second and third toes is resurfaced, the real link is preserved, and the angles are pulled up, and the vertical front of the toes is followed. v13。Fourth, fifth toe makes smaller fine-tunes, with the big toe, toe root, toe-toe and other parts of the person. Eight separate pieces of deck keep the size and outer contour of the surface and re-coup with the new toe.。
 
-用同一正交坐标投影轮廓叠线，排除光照和材质的影响。保持分趾，双脚八条趾缝均有实测透空，静态整体没有检出非邻接面穿插。局部新图岛放在 UDIM 1011，其他 UV 角沿用之前的坐标，精确三角面积测试未发现重叠。内部静态审片资产，未冻结拓扑，未做骨骼、动画或商业放行。
+Draw a contours of contours with the same positive coordinates, and exclude the effects of light and materials. Keep the toes split, with eight toes sews measured in the air, and the static body does not detect non-neighbored punctures. UDIM 1011，Other UV The angle follows the previous coordinates, and no overlap was found in the precision triangulation. Internal static review assets, unfreezed, unbroken, undisturbed, undisturbed, undisturbed, undisturbed, undisturbed.。
 
-复现：从已交付 v13 ZIP 中取整合 Blender 文件和 v13_final_state.npz。脚本顺序 arcwarp.py、arcwarp_check.py，随后 loft.py bold、Blender 后台 deploy.py -- bold、render.py -- V13 / bold、check.py -- bold、outline.py bold、package.py。UV 检测依赖 v09 包中 uvcheck.cpp 和 uvcore.py。保留旧版本不覆盖。
+Recover: From delivery v13 ZIP Middle integration Blender Documentation v13_final_state.npz。Script Order arcwarp.py、arcwarp_check.py，And then... loft.py bold、Blender Backstage. deploy.py -- bold、render.py -- V13 / bold、check.py -- bold、outline.py bold、package.py。UV Test Dependency v09 Package uvcheck.cpp and uvcore.py。Keep old version unoverrided。
 """)
 archive=O/'Human_Studio_P21_v14_Toe_Long_Arcs_INTERNAL.zip'
-needed=['Female_Integrated_Canonical_v14_Long_Arc_bold_INTERNAL.blend','Nail_Anchors_v14_bold.json','Neck_Interface_v14_bold.json','Toe_Arc_Static_QA_v14_bold.json','Toe_Outline_Comparison_v14.json','LICENSE_REGISTRY.json','P21_v14_趾尖长弧修订.md','P21_v14_趾尖长弧同机位对照.jpg','P21_v14_双脚趾尖轮廓叠线.jpg']
+needed=['Female_Integrated_Canonical_v14_Long_Arc_bold_INTERNAL.blend','Nail_Anchors_v14_bold.json','Neck_Interface_v14_bold.json','Toe_Arc_Static_QA_v14_bold.json','Toe_Outline_Comparison_v14.json','LICENSE_REGISTRY.json','P21_v14_Toe_Tip_Long_Arc_Revision.md','P21_v14_Toe_Tip_Long_Arc_Matched_Camera_Comparison.jpg','P21_v14_Bilateral_Toe_Tip_Outline_Overlay.jpg']
 code=['arcwarp.py','arcwarp_check.py','loft.py','deploy.py','render.py','check.py','outline.py','package.py']
 with zipfile.ZipFile(archive,'w',zipfile.ZIP_DEFLATED,compresslevel=3) as z:
  for f in needed:z.write(O/f,f)

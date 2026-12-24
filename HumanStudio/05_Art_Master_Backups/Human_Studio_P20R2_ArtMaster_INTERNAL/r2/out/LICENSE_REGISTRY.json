@@ -323,7 +323,7 @@
       "id": "asset.ai_source_geometry",
       "kind": "ai_generated_3d",
       "name": "User-supplied Female Source reconstructed GLB / reference appearance",
-      "source": "User private Library folder 人物模型",
+      "source": "User private Library folder The character model.",
       "version": "20261221004810_3d2db7ae.glb; GLB glTF 2.0; exporter pygltflib@v1.16.5",
       "original_license": "UNKNOWN – no origin-generation terms in GLB metadata",
       "decision": "internal_only_block_release",
@@ -781,7 +781,7 @@
       "input_file_sha256": {
         "Human_Studio_F01_Route_A_REVIEW.blend": "f06480d478164c4af1a4f0ede5a0583ba80ed323ea7488405aa795c48067d3a5",
         "20261221004810_3d2db7ae.glb": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de",
-        "女性基础人体参考图工作板.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f"
+        "Worksheet for basic female human reference maps.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f"
       }
     },
     {
@@ -830,7 +830,7 @@
       ],
       "input_file_sha256": {
         "20261221004810_3d2db7ae.glb": "1da21e0d7a9da011a0e450d28898bcd1f7697df79bd62aec7acdf8ee0f7054de",
-        "女性基础人体参考图工作板.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f",
+        "Worksheet for basic female human reference maps.png": "483812cafce74b5f90adc363d1922d52858652f909d6597bfd8cb309c1871f1f",
         "Human_Studio_P18_Three_Visemes_INTERNAL.blend": "08f876d56931756d239c0ae409794fd925f111c6b53dc9b8c80699739d4fb2c8"
       }
     }

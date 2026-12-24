@@ -1,19 +1,19 @@
-# R0 预计节省开发工作量（情景估算）
+# R0 Projected savings in development workload (scenario estimation)）
 
-这是基于实际 POC 结果的工程规划估计，不是实测累计工时、交付日期或开发承诺。以现有 P2.3R V10 UV 修订版为起点，单个有经验的程序/技术美术协作人日为单位。保留自主母版、目标美术和 QA；不计算已投入的 P1–P2 工时，不以复用受限数据作为节省。实际团队能力、功能收缩/扩展和美术重做存在显著误差。
+It’s based on reality. POC The resulting engineering planning estimate is not an actual measure of cumulative hours, delivery date or development commitment. P2.3R V10 UV Revisions are the starting point, individual experienced programs/You can keep a master, target art and QA；Do not calculate input P1–P2 The actual team capacity, functional contraction is not used as savings./There are significant errors in extension and redoing.。
 
-|剩余工作包|完全从零（人日）|选择性 C 复用（人日）|为什么可以/不可以省|
+|Remaining work packages|From zero (human days)）|Selective C Reused (human days)）|Why?/You can’t save it.|
 |---|---:|---:|---|
-|新头眼口/颈与面部编辑核心|20–34|12–22|RBF、睑 follower、牙列函数有直接证据，仍需口腔和颈接口|
-|身份库、表情库及 pose correctives|25–45|21–37|预设/控制抽象可借，实际形态和动画须自主|
-|独立骨骼、权重及引擎导出|22–36|12–25|LBS、降阶、GLB 通用底层可复用，正式骨骼与蒙皮仍需制作|
-|毛发编辑与基础物理|18–32|7–15|原创 groom 实测通用代码价值高，需头皮映射及授权|
-|服装裁片、缝合、初步模拟|25–45|12–25|裁片、缝线、锚点实测通过；动态求解仍有 blocker|
-|软组织代理/物理接口及原型|20–40|11–25|四面体 XPBD 内核有运行证据，完整人体材料校准仍需自主|
-|实时编辑器、材料/导出、MCP接口|23–40|13–28|可复用通用控件、光照、viewer、权限协议，需剥离原生固定资产|
-|全流程QA、资产合规、集成|18–32|18–34|无法省略；fork 接口和额外治理可能增加|
-|合计|171–304|106–211|范围配对仅供规划|
+|New head./Cervical and facial editing core|20–34|12–22|RBF、Plum. follower、The dental column functions have direct evidence, and still require oral and neck interfaces.|
+|Identity, expression and pose correctives|25–45|21–37|Preset/Control is abstract and accessible, and physical form and animation are autonomous|
+|Independent bones, weights, and engines export|22–36|12–25|LBS、Decline、GLB General substrate reusable, formal bones and morbid skin still to be made.|
+|Hair editing and basic physics|18–32|7–15|Original groom The value of the general code is measured to be high, and requires a headline map and authorization|
+|Clothing tailoring, stitching, initial simulation|25–45|12–25|Cutting, stitching, anchoring, live check; dynamic resolution still exists blocker|
+|Soft Organization Agent/Physical interface and prototype|20–40|11–25|Quadrilateral XPBD The core has operational evidence, and the full calibration of human material still requires autonomy.|
+|Real-time editor, materials/Export、MCP Interface|23–40|13–28|Reusable General Controls, Light、viewer、Authority agreement, to strip off original fixed assets|
+|Full Process QA、Asset compliance, integration|18–32|18–34|Could not initialise Bonobo；fork Potential additions to interfaces and additional governance|
+|Total|171–304|106–211|Range matching only for planning|
 
-配对低范围约节省65人日（38%），高范围约节省93人日（31%）；中值情景约33%。建议先以 **30–40% 剩余软件工程量** 作为预算假设。对于已单独跑通的毛发、裁片、RBF、静态导出算法局部开发，预期节省可以更高，但不等于完整产品节省比例。
+Approximately savings in low range pairs 65 Man-days（38%），High-range savings 93 Man-days（31%）；Medium scenario around 33%。Recommendation first **30–40% Remaining software engineering volume** As a budget assumption. For hairs and cut films that have run alone、RBF、Static export algorithms are developed locally, with expected savings higher than, but not equal to, full product savings。
 
-若选择 B 完整 fork 直接替换角色，私有 runtime 和固定角色结构适配风险很高，不能给可靠节省承诺，可能比独立前端更慢。需要 R1 两个迭代实际记录集成耗时、维护成本和性能后再重估。不同团队并行度不同，不能把人日直接换算成日历天数。
+If Select B Complete fork Direct replacement role, private runtime The risk of fit-for-play with fixed role structures is high, and the promise of reliable savings cannot be achieved and may be needed more slowly than at the pre-independence end. R1 The actual time-consuming, maintenance-cost and performance of the two iterative periods are re-evaluated. Different teams are in different parallels and cannot convert person-days directly to calendar days。

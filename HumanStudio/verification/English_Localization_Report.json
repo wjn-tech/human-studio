@@ -1,0 +1,21 @@
+{
+  "scope": "English localization of the current handoff tree; previous original Git revision retains historical assets",
+  "source_text_and_inner_archive_files_checked": 938,
+  "remaining_detected_han_characters_in_scanned_text_or_filenames": 0,
+  "npz_array_entries_checked": 1450,
+  "npz_entries_with_detected_han_strings": 0,
+  "blender_data_block_and_embedded_text_scan": "All 14 Blend files inspected for localized object and data-block names, custom string properties, embedded text, material node names and labels, vertex groups and shape key names. No Chinese text detected in these inspected fields; Blend files not rewritten.",
+  "localization_method": "Local Argos Chinese-to-English model for historical text, supplemented by existing bilingual parameter labels and manually corrected primary editor labels. Historical translations require domain review; original technical and licensing records remain available in Git history.",
+  "historical_annotated_images": "18 localized screenshots or review boards replaced by English evidence notes; original raw render frames preserved. See English_Evidence_Index.json.",
+  "model_and_numeric_geometry_assets": "No Blend, GLB, NPZ or binary geometry-array modifications.",
+  "runtime_integrity": {
+    "verified": true,
+    "source_assets": 45,
+    "source_files": 752,
+    "v2_assets": 27,
+    "v2_files": 366,
+    "routes": 1328,
+    "assembly_regression": "14 passed, 92 body parameter IDs, 20 V2 meshes, maximum neck gap zero meters"
+  },
+  "limitations": "No claim of a fresh Windows interactive GUI test or of flawless machine translation. Per-asset commercial clearance remains pending. Prior Git history may contain Chinese."
+}

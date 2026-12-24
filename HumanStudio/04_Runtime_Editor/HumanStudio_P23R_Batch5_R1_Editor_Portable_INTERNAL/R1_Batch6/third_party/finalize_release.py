@@ -19,7 +19,7 @@ PM='PORTABLE_FILE_MANIFEST.json'
 B3='R1_Batch3/Runtime_Asset_Manifest.json'
 B4='R1_Batch4/Batch4_Package_Manifest.json'
 LAUNCH='R1_Batch5/launch.mjs'
-ROOT_README='START_HERE_zh.md'
+ROOT_README='START_HERE_en.md'
 B1='R1_input/HumanStudio_R1/assets/bundle/manifest.json'
 AUTH={
  'R1_Batch3/runtime/normals/index.mjs':'B6 exact normal computation optimization; separate prior parity regression',
@@ -103,18 +103,18 @@ write(LAUNCH,launcher.encode())
 # New license, baseline audit/previous byte receipts and reproducible source comparison.
 for rel in ['third_party/LICENSE_REGISTRY.json','third_party/License_and_Provenance_Review.md','third_party/audit_baseline.py','third_party/build_license_registry.py','third_party/finalize_release.py','third_party/package_frozen.py','tests/integrity/Baseline_Integrity_Report.json']:
  write('R1_Batch6/'+rel,read(research,rel))
-for rel in ['START_HERE_zh.md','LICENSE_REGISTRY.json','docs/Acceptance_Report.md','docs/R1_Batch6_Acceptance_zh.md','docs/Commercial_Release_Gate.md']:
+for rel in ['START_HERE_en.md','LICENSE_REGISTRY.json','docs/Acceptance_Report.md','docs/R1_Batch6_Acceptance_zh.md','docs/Commercial_Release_Gate.md']:
  if (research/rel).is_file():write('R1_Batch6/'+rel,read(research,rel))
 # Top-level launch docs point to same local route /R1_Batch5/editor/index.html.
 # Preserve exact B5 instructions below new branch notice if no branch readme is available.
-if (research/'START_HERE_zh.md').is_file():
- write(ROOT_README,read(research,'START_HERE_zh.md'))
+if (research/'START_HERE_en.md').is_file():
+ write(ROOT_README,read(research,'START_HERE_en.md'))
 else:
- write(ROOT_README,('# Human Studio R1 Batch 6 — 本地内部优化版\n\n'
- '运行方式不变：解压后双击 Start_Human_Studio.bat（Node.js 20+，支持 WebGL2 的浏览器）。'
- '本地地址仍为 http://127.0.0.1:5849/R1_Batch5/editor/index.html。'
- '新资产授权审计见 R1_Batch6/third_party/LICENSE_REGISTRY.json，旧版本源文件与清单见 R1_Batch6/source_history/B5。'
- '全部原始资产保持冻结且仅供项目内部使用；不允许公共部署或商业发行。\n\n').encode()+read(base,ROOT_README))
+ write(ROOT_README,('# Human Studio R1 Batch 6 — Local Internal Optimization\n\n'
+ 'Run as usual: double click after depressure Start_Human_Studio.bat（Node.js 20+，Support WebGL2 Browser for）。'
+ 'Local address still is http://127.0.0.1:5849/R1_Batch5/editor/index.html。'
+ 'Audit authorization for new assets R1_Batch6/third_party/LICENSE_REGISTRY.json，See the old source document and list. R1_Batch6/source_history/B5。'
+ 'All original assets remain frozen and for internal use only; public deployment or commercial distribution is not permitted。\n\n').encode()+read(base,ROOT_README))
 # Ensure every original file other than approved code+package metadata unchanged again.
 post=[]
 for rel,row in declared.items():

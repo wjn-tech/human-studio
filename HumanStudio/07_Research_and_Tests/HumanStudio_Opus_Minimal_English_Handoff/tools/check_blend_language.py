@@ -1,5 +1,5 @@
 import bpy,re,json
-rx=re.compile(r'[\u3400-\u9fff\uf900-\ufaff\U00020000-\U0002fa1f]')
+rx=re.compile(r'[Zenium-What’s wrong with you?-Zenium\U00020000-\U0002fa1f]')
 hits=[]
 def check(s,loc):
  if rx.search(str(s)):hits.append(loc)

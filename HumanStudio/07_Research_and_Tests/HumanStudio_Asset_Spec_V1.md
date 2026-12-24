@@ -1,96 +1,96 @@
 # Human Studio R1 / Unified Asset Specification 1.0.0
 
-本规范为 Blender（资产生产、审核）与 Humanoit 衍生实时编辑器（未来运行时消费）之间的独立资产协议。**不是** Humanoit/Epic native character archive，不要求 MetaHuman DNA，不把当前美术母版拟合成第三方拓扑。原始 .blend、原始 UV、索引、人体参数库、材质、已有代码须独立保护。R1 Batch 1–2 只定义、导出、装载和检测；不是骨骼、动画、毛发、服装、动态物理新功能验收。
+This instruction is Blender（) and Humanoit Independent asset agreement between derivative real-time editor (for future running time consumption)。**No, it’s not.** Humanoit/Epic native character archive，No request. MetaHuman DNA，Do not create the current master art to be synthesized into third-party scaling. .blend、Original UV、Indexes, human parameter libraries, materials, existing codes, need to be protected independently。R1 Batch 1–2 Definition, export, loading and detection only; not receiving and receiving new functions of bones, animation, hair, clothing, dynamic physics。
 
-## 1. 包与清单
+## 1. Packages and lists
 
-包根目录 `assets/bundle/` 下的 `manifest.json` 是唯一入口，所有 payload 文件都相对于清单目录，而不是相对于当前目录。
+Blank Directory `assets/bundle/` Down `manifest.json` It’s the only way in, all of it. payload Files are relative to the list directory, not to the current directory。
 
-每条资产记录：
+Each asset record：
 
-| 字段 | 合同 |
+| Fields | Contracts |
 |---|---|
-| id | 稳定唯一字符 ID；字母数字开头，后续可含字母数字、点、横杠、下划线；不以路径当身份 |
-| type | 17 种 kebab-case 枚举，见下表 |
-| version | 资产版本 SemVer；改变 payload 需新 revision |
-| formatVersion | 资产数据格式版本，R1 支持 major 1 |
-| topologyVersion | 非空的稳定拓扑版本 ID；凡有实际 mesh topology 必须存在 |
+| id | Stable Unique Character ID；Letter numbers begin with the following, which may include letters, points, bars, underlineds; not as a path |
+| type | 17 Plant kebab-case Number of names, as shown in the table below: |
+| version | Asset version SemVer；Change payload New revision |
+| formatVersion | Asset data format version，R1 Support major 1 |
+| topologyVersion | Non-empty stabilization scaleup ID；♪ Where there’s real ♪ mesh topology It has to be there. |
 | status | available、provisional、interface-only |
-| coordinateSystem | 固定 {up:Z,forward:-Y,handedness:right} |
+| coordinateSystem | Fixed {up:Z,forward:-Y,handedness:right} |
 | unit | m |
-| dependencies | 实际资产 ID 数组，不重不循环且必须存在 |
-| files | path、sha256、bytes、role；可用于共享同一实际文件，但同 path 的 bytes/hash 必须一致 |
-| license | status、source、distributionPolicy 等证据；授权不清则 internal-only |
-| generator | name、version 与可选源构建信息 |
-| compatibility | 数据适配版本、依赖拓扑/语义信息、用途限制、distributionPolicy 等 |
-| topology | 有 mesh 时：vertexCount、faceCount、cornerCount、signature |
+| dependencies | Actual assets ID array, no recycle and must exist |
+| files | path、sha256、bytes、role；Available for sharing the same actual document, but same path of bytes/hash It has to be consistent. |
+| license | status、source、distributionPolicy - We wait for evidence; we don’t have a clear mandate. internal-only |
+| generator | name、version Build information with optional sources |
+| compatibility | Data-adapted version, reliance on scaling/Semantic information, use limits、distributionPolicy Wait. |
+| topology | Yes. mesh Time：vertexCount、faceCount、cornerCount、signature |
 
-状态含义：available 表示所标用途实际 payload 存在且可载入，不代表商业许可或美术终审；provisional 表示资产可技术验证但仍不得冻结或进入生产；interface-only 是接口预留，可无 payload，只能包含确为规范/文档的文件，不能附假造的 topology 或功能数据。R1 Body 使用 compatibility.topologyState=frozen；Head V2 候选使用 compatibility.topologyState=provisional 且 status=provisional。任何头部 source relief/占位部件须准确记录用途，不得把隐藏预览眼球盖或鼻孔盖做成正式解剖眼口。
+Status Meaning：available Indicates the actual purpose of the object payload Existence and removable, not representing commercial licence or final art；provisional Indicates that assets are technically verifiable but are not subject to freezing or entry into production；interface-only It’s an interface. It’s not. payload，Only include what is a norm./Document files, not faked topology or functional data。R1 Body Use compatibility.topologyState=frozen；Head V2 Candidate compatibility.topologyState=provisional and status=provisional。Any head. source relief/The placeholder must accurately record its use and must not make a formal eye-section of the hidden eye-eye or nostrils.。
 
-## 2. 坐标、数据与拓扑
+## 2. Coordinates, data and pouncers
 
-- 权威坐标：右手系、Z-up、正面 -Y、m；默认身体原点、头和颈接口均以原资产真实坐标为基准。
-- 显示坐标：右手系 Y-up、正面 +Z，采用 x'=x, y'=z, z'=-y。其逆为 x=x', y=-z', z=y'；这是一项 det=+1 的旋转，保持面朝向，法线/切线 XYZ 同样旋转，切线 W 保持正负号。UV 不参与空间旋转，不翻 V，不压缩 UDIM。预览 GLB 的标准坐标及 seam-split 不是权威 canonical。
-- binary arrays 完全 little-endian；positions/normal/uv/tangent/连续权重 float32，顶点与面/corner index uint32。无隐式量化或压缩，除非新 formatVersion 声明编码且兼容。
-- SHA256 file hash 校验每个文件的**实际字节**；topology signature 另计算 SHA256(逐个 polygon faceCounts uint32le 字节串 + 平铺 cornerIndices uint32le 字节串)。faceCounts 顺序为权威 polygon 顺序，cornerIndices 保持每个原始 face 的 winding 与 corner 顺序。hash 不包含坐标、UV 或 vertexCount，故需额外验证各 count 字段、边界与其他文件哈希；不能仅用其判定美术一致。
-- 任意同编号顶点变换由 rest 坐标重算而非运行时编辑原始资产。Morph delta 表示相对于绑定 canonical 的米制位移；所有 vertex-index payload 必须提供目标 topologyVersion/signature；运行时必须拒绝索引或拓扑版本不匹配，而不是自行最近邻传递。
+- Authority coordinates: right hand band、Z-up、Heads -Y、m；Default body origin, head and neck interfaces are based on the original asset ’ s true coordinates。
+- Display coordinates: right hand band Y-up、Heads +Z，Adopt x'=x, y'=z, z'=-y。And its evil deeds x=x', y=-z', z=y'；This is... det=+1 ♪ The rotation, keep your face on the line, the line ♪/Cut Threads XYZ Same thing. Cut the wire. W Keep positive and negative.。UV No space rotation, no turning. V，No compression UDIM。Preview GLB Standard coordinates and seam-split Not authority. canonical。
+- binary arrays Total little-endian；positions/normal/uv/tangent/Continuous weight float32，Top & & & Top/corner index uint32。No hidden quantification or compression unless new formatVersion Declaration code and compatible。
+- SHA256 file hash Verify every file**Actual bytes**；topology signature Uncount SHA256(Individual polygon faceCounts uint32le Bytes + Tiled cornerIndices uint32le Bytes)。faceCounts Authority in order polygon Order，cornerIndices Keep every original face of winding and corner Order。hash Do not contain coordinates、UV or vertexCount，Additional verification is required count Fields, boundaries and other documents; they cannot be used to determine the consistency of fine arts。
+- Any change in the numbering vertex by rest Coordinates Redecorate instead of Run-time Edit Original Assets。Morph delta Means to bind canonical ;all vertex-index payload It’s got to be a goal. topologyVersion/signature；Runs without matching index or pampered version, rather than being passed by your immediate neighbour。
 
 ### Mesh v1 binary roles
 
-| role | 数量与域 |
+| role | Number and Field |
 |---|---|
 | mesh.positions | N×3 f32，vertex |
 | mesh.faceCounts | F×1 u32，polygon |
-| mesh.cornerIndices | C×1 u32，polygon corner 对 canonical vertex |
+| mesh.cornerIndices | C×1 u32，polygon corner Yeah. canonical vertex |
 | mesh.normals | N×3 f32，vertex |
-| mesh.cornerNormals | C×3 f32，corner（保留 split normals） |
-| mesh.uv | C×2 f32，原始 loop UV / UDIM |
-| mesh.tangents | C×4 f32，xyz 与 bitangent sign |
-| mesh.triangles | T×3 u32，Blender 三角化的 canonical vertex indices |
-| mesh.triangleCorners | T×3 u32，原始 polygon corners |
-| mesh.triangleFaces | T×1 u32，可选，所属原 face |
-| mesh.faceMaterials | F×1 u32，材质槽；兼容 exporter 别名 mesh.faceMaterialIndices |
-| mesh.faceSmooth | F×1 u8，可选 |
-| mesh.attribute | 自定义域属性，文件中类型/宽度需由 mesh.spec 或 mesh.metadata 说明 |
-| mesh.vertexGroups | JSON，顶点组名与有权重顶点 |
-| mesh.spec 或 mesh.metadata | 名称、域、材质槽、UV layer、自定义属性、实际导出信息 |
-| mesh.previewGLB | 预览互操作副本，不可回填 canonical topology |
+| mesh.cornerNormals | C×3 f32，corner（Preserve split normals） |
+| mesh.uv | C×2 f32，Original loop UV / UDIM |
+| mesh.tangents | C×4 f32，xyz and bitangent sign |
+| mesh.triangles | T×3 u32，Blender Triangulated. canonical vertex indices |
+| mesh.triangleCorners | T×3 u32，Original polygon corners |
+| mesh.triangleFaces | T×1 u32，Optional, belong to the original face |
+| mesh.faceMaterials | F×1 u32，material slots;compatibility exporter Alias mesh.faceMaterialIndices |
+| mesh.faceSmooth | F×1 u8，Optional |
+| mesh.attribute | Custom domain properties, file type/Width to be determined by mesh.spec or mesh.metadata Annotations |
+| mesh.vertexGroups | JSON，Toppoint Group Name and Right to Heavy Peak |
+| mesh.spec or mesh.metadata | Name, domain, material slot、UV layer、Custom Properties, Actual Export Information |
+| mesh.previewGLB | Preview of interoperable copies, not available for return filling canonical topology |
 
-运行时 UV seam 渲染行可重复，一个 canonical vertex 可映射多个 render rows；原始 mesh 几何仍唯一。法线、切线、UV 应按 loop/corner 读取，不能仅按 vertex 拼接而破坏 seam。
+Run-time UV seam Rendering lines can be repeated, one canonical vertex Mapable Multiple render rows；Original mesh Geometrics are still the only. The legal line, the cut-off line.、UV By loop/corner Read, not just press vertex Cracked and broken. seam。
 
-## 3. 17 种资产和接口（数据蓝图，未实现部分仍 interface-only）
+## 3. 17 Assets and interfaces (data blueprint, not achieved) interface-only）
 
-| 资产类型 | 数据角色/约定 | 兼容与依赖 |
+| Type of asset | Data Role/A promise. | Compatibility and dependency |
 |---|---|---|
-| character | character.definition JSON: 组件 IDs、装配用途、坐标系、选定 body/head/eyes/oral/neck/material 等引用；组合可用性 | 依赖明确版本组件；占位不可声明完整人物可导出 |
-| body | mesh.* 完整 canonical 数据；高精度 Art Master 独立源引用 | 当前已验收 frozen body，UV/hash 冻结；手足甲片独立附件 |
-| head | mesh.*、独立眼口/编制状态、源/Art Master 保护引用 | 当前 V2 provisional；面部身份、UV、拓扑待人工验收 |
-| eye | 独立几何、eyeball/iris/cornea frame、枢轴/半径、lid 接触接口 | 绑定头部版本，不自动把预览封盖当正式组件 |
-| oral | 独立牙齿/牙龈/舌/口腔几何、jaw frame/attach | 绑定头部版本；未来开合、碰撞验收 |
-| morph | morph.registry、base positions/deltas/weights、参数 ID/单位/范围/依赖；稀疏或密集编码明确 | 绑定单一 canonical topologyVersion/signature；Body 现有库不变，旧头库勿套 V2 |
-| material | material.definition、node recipe 或 Blender native library，PBR 通道、颜色空间及参数 | 依赖 textures 或程序化 shader 支持；不声称所有 Blender nodes 已可 web 实时重现 |
-| texture | texture.content、source hash、resolution/format/colorSpace、UDIM tile/semantic channel | 许可单独追踪；几何烘焙细节绑定目标 topology/UV |
-| landmark | landmark.points JSON，name/id、source region、vertex index 或 triangle+barycentric、置信度、坐标 frame | 绑定 canonical；不可靠点标 provisional，未确认则不自动设造假坐标 |
-| semantic-region | region weights/labels/field metadata：name、count、domain、datatype、continuous weighting、symmetry | 绑定 canonical topology；权重更新必须依依赖规则 |
-| neck-interface | neck.mapping：head/body topology pair、rim IDs 或重心映射、单位、切线/法线原则和联动策略 | 旧接口专属于旧头，V2 新映射待完成，不使用旧 joint IDs 冒充 |
-| skeleton | skeleton.joints：joint IDs、name、parent、rest/bind transforms、local frame、rig profile | interface-only until verified; 不引入第三方 native rig |
-| skinning | skinning.weights：CSR offsets、joint IDs、weights、目标 mesh 和 skeleton hash、归一化规则 | interface-only until weights verified |
-| corrective | corrective.library：trigger、parameter/pose condition、delta targets、composition/order | 继承正式现有身体 corrective 可标实际，未来 pose corrective 仍预留 |
-| hair | hair.strands/root anchors、curve offsets/segments、material/LOD/physics assignment | 绑定头皮映射；不提前生成正式生产资产 |
-| clothing | clothing.pattern/mesh、seams/attachments/size/material/simulation profiles | 依赖 body shape、canonical、adapter；尚无正式新服装 |
-| physics | physics.fields、proxy tet mesh/attachment、solver config/transfer map；静态组织参数与动态增量分开 | P2.2 已有数据场可实用；XPBD/FEM 或 full solver 若未接入，仍 interface-only |
+| character | character.definition JSON: Component IDs、assembly uses, coordinates, selected body/head/eyes/oral/neck/material etc. references;group usability | Relying on a clear version component; full-time person in position to export |
+| body | mesh.* Complete canonical data;high accuracy Art Master Independent Source Reference | Current accepted and accepted frozen body，UV/hash Freezing;separate attachments to the foot and foot |
+| head | mesh.*、Independent eye./Status of preparation, source/Art Master Protect Quotes | Current V2 provisional；Face identity、UV、Toto is waiting for manual inspection. |
+| eye | Independent Geometry、eyeball/iris/cornea frame、Central/Radius、lid Contact interface | Tie header versions and not automatically treat preview covers as formal components |
+| oral | Independent teeth./Toothbite./Telecommunications/Oral Geometry、jaw frame/attach | Head-banded version; future opening, collision inspection |
+| morph | morph.registry、base positions/deltas/weights、Parameter ID/Units/Scope/Dependence; thin or dense coding clear | Tie Single canonical topologyVersion/signature；Body The existing library is the same. The old one is the same. V2 |
+| material | material.definition、node recipe or Blender native library，PBR Channels, Colour Spaces and Parameters | Dependency textures or proceduralization shader supporting;does not claim all Blender nodes Already web Real time recurrence |
+| texture | texture.content、source hash、resolution/format/colorSpace、UDIM tile/semantic channel | Allows separate tracking; geometric baker details bound to target topology/UV |
+| landmark | landmark.points JSON，name/id、source region、vertex index or triangle+barycentric、Confidence, Coordinates frame | Tie canonical；Unreliable pointer provisional，Unconfirmed without automatic false coordinates |
+| semantic-region | region weights/labels/field metadata：name、count、domain、datatype、continuous weighting、symmetry | Tie canonical topology；Weight update must be based on the rules of reliance |
+| neck-interface | neck.mapping：head/body topology pair、rim IDs Or a gravity map, unit, cut wire./The rule of law and the linkage strategy | The old interface belongs to the old head.，V2 New mapping to be completed, not old joint IDs Counterfeit |
+| skeleton | skeleton.joints：joint IDs、name、parent、rest/bind transforms、local frame、rig profile | interface-only until verified; Do not introduce third parties native rig |
+| skinning | skinning.weights：CSR offsets、joint IDs、weights、Objective mesh and skeleton hash、Rule of Normalization | interface-only until weights verified |
+| corrective | corrective.library：trigger、parameter/pose condition、delta targets、composition/order | To inherit the body that is now in its proper form. corrective Realizable, future pose corrective Still set aside. |
+| hair | hair.strands/root anchors、curve offsets/segments、material/LOD/physics assignment | Tighten the head; no advance generation of formal production assets |
+| clothing | clothing.pattern/mesh、seams/attachments/size/material/simulation profiles | Dependency body shape、canonical、adapter；No official new clothes. |
+| physics | physics.fields、proxy tet mesh/attachment、solver config/transfer map；Static organizational parameters separated from dynamic increments | P2.2 Existing data fields are operational；XPBD/FEM or full solver If not reached, still interface-only |
 
-类型表是未来 payload 的接口边界，不等于 17 类全部已有实际实现。统一 manifest 能登记它们，只有真实导出的文件才能标可用；保留实际数据语义，不通过假 placeholder 数值满足验收。
+The type chart is the future. payload , which is not equal to 17 All categories have been practically achieved. manifest They can be registered, only the authentic exported file can be marked; the actual data syntax is retained without false placeholder Value meets acceptance。
 
-## 4. 安全、授权及兼容
+## 4. Security, authorization and compatibility
 
-路径严格 POSIX relative，禁止空段、.、..、绝对路径、盘符、反斜杠、URL 特殊字符、控制字符、符号链接。共享文件需同 hash、size。加载前检测所有依赖及环，再执行拓扑和数组结构检查。未审核授权的素材 license.status=internal-only（或保留明确 unknown/unverified/pending），distributionPolicy=internal-only。不得仅因为内部所有或可读就认为已获商业授权。commercial/production 校验拒绝未获商业批准、明确内部限制、未通过审批的 provisional/interface-only；还需另有实际许可证证明和人工审批，本校验不替代法律或美术审计。
+Strict Path POSIX relative，Ban Space、.、..、Absolute path, disc, back slash、URL Special characters, control characters, symbols links. Share files must be identical hash、size。Check all dependencies and rings before loading, and then perform pounces and array structural checks. license.status=internal-only（or reservation unknown/unverified/pending），distributionPolicy=internal-only。Commercial authorization may not be deemed to be obtained solely because of internal ownership or readability。commercial/production Checks of denials of commercial approval, clarification of internal restrictions, non-approvals provisional/interface-only；There is also a requirement for physical licensing and manual clearance, which does not replace legal or art audits。
 
-## 5. 版本升级与实际命令
+## 5. Version Upgrade and Actual Commands
 
-- 资产 SemVer 表示版本；formatVersion 表示协议；topologyVersion/signature 表示 index 契约。保持旧包不可变；新拓扑必须发新 topologyVersion，Morph/semantic/neck 等都重新验收。仅坐标变化时 topology hash 可保持，但 version+payload file hash 必须更新。
-- 已实现明确的示例旧协议 0.9.0→1.0.0：type 大小写/两枚旧名称规范化、schemaVersion→formatVersion、文件 size→bytes、interface→interface-only；未知许可仍 unknown/internal-only；不推断旧 body frozen，也不将旧 head 标为通过验收；逐项复验实际文件 hash。支持 v1 本身幂等。未知版本、缺失证据或歧义值拒绝。这个迁移工具是针对元数据，不声称可以迁移历史 Blender 或 Epic 数据；没有真实 0.9 生产旧包，单元测试采用合成旧记录。
-- 实际使用：
+- Assets SemVer As Version；formatVersion Express protocol；topologyVersion/signature Organisation index Contract. Keep the old bag unchanged; new ones must be made. topologyVersion，Morph/semantic/neck Re-admissible. Only when coordinates change topology hash I can keep it, but... version+payload file hash Must Update。
+- Clear examples of old protocols achieved 0.9.0→1.0.0：type Case/Two old names.、schemaVersion→formatVersion、Documentation size→bytes、interface→interface-only；Unknown licence still unknown/internal-only；Don’t extrapolate old body frozen，And it’s not old. head Mark as receiving and inspection; cross-checking actual documents hash。Support v1 The migration tool is for metadata, and does not claim to be able to migrate history. Blender or Epic data;no real 0.9 Production of old packages, unit testing using synthetic old records。
+- Actual use：
 
 ```sh
 python asset_spec/asset_spec.py validate assets/bundle/manifest.json
@@ -99,10 +99,10 @@ python asset_spec/asset_spec.py migrate legacy/manifest.json legacy/manifest_v1.
 cd asset_spec && python -m unittest -v test_asset_spec
 ```
 
-验证器使用 Python 标准库；可选 JSON Schema Draft 2020-12 由 generate_schemas.py 生成，schema_test.log 是实际运行记录。JSON Schema 检查结构；Python validator 检查路径、文件、sha、依赖图、许可、mesh buffers、索引、拓扑 signature；运行时独立 loader 另行验证。测试仅代表已覆盖的输入，不能替代艺术、动画、材质、商业审批。
+Authenticator Use Python standard libraries;optional JSON Schema Draft 2020-12 By generate_schemas.py Generate，schema_test.log It’s a run record.。JSON Schema Checking Structure；Python validator Check Paths, Files、sha、Dependency diagrams, permissions、mesh buffers、Indexes, puffs. signature；Run-time Independence loader Separately verify. Tests represent only the input that is covered and are not a substitute for art, animation, material, commercial approval。
 
-## 6. 实际验证证据
+## 6. Practical validation of evidence
 
-29/29 合成 schema/迁移/安全测试通过；其中对 faceIndices 调序后重新计算文件 hash 的伪装仍被独立 topology signature 拒绝。另对实际 head.canonical.v2 fragment 与导出 binary 成功执行完整 Python validator，19,740 vertices /19,710 faces /78,302 corners，signature a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8（见 head_fragment_validation.log）。这说明格式与索引一致，并不表示身份、眼口、UV 美术或 R1 后续功能通过。
+29/29 Synth schema/Migration/Security test passed; yes faceIndices Recalculate files after & & sequence hash The disguise is still independent. topology signature Reject. head.canonical.v2 fragment and Export binary Successfully execute complete Python validator，19,740 vertices /19,710 faces /78,302 corners，signature a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8（See head_fragment_validation.log）。This indicates that the format is consistent with the index and does not mean identity, eye.、UV Fine arts or R1 Follow-up function passed.。
 
-对实际装配 bundle 进行了第二次完整核验：45 条资产记录、17 种类型、752 个唯一 payload 文件全部通过文件 hash/长度、JSON Schema、依赖图、实际 mesh topology signature/索引及 buffer 检查。以实际文件为基础生成 0.9 元数据测试 fixture，迁移后与原 1.0 清单等价、所有实际 payload SHA256 仍一致、原清单未改；v1→v1 幂等通过，commercial mode 如预期拒绝。详细证据见 asset_spec/actual_bundle_schema_migration_report.json 与 validate_actual_bundle.py。该旧版 fixture 是测试，不宣称历史项目拥有真正 0.9 生产包。
+For actual assembly bundle Second complete verification performed：45 Recording of assets、17 Type、752 One. payload All files are valid hash/Length、JSON Schema、Dependency charts, actual mesh topology signature/Indexes and buffer Check. Generate on the basis of actual files 0.9 Metadata testing fixture，Post-removal and original 1.0 List equivalent, all actual payload SHA256 Still consistent, original list unchanged；v1→v1 Wait till we pass.，commercial mode If you refuse, see more detailed evidence. asset_spec/actual_bundle_schema_migration_report.json and validate_actual_bundle.py。The old version fixture It’s a test. It doesn’t claim that the history project has real. 0.9 Production kits。

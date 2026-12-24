@@ -3340,8 +3340,8 @@
         },
         {
           "path": "integration/LICENSE_REGISTRY.json",
-          "sha256": "68dd62a51c21e5150488155a6c8484e150e7b74594f4f341224616c46cccd804",
-          "bytes": 56591,
+          "sha256": "2ada114a08762dddabb0646f61746d04740f4ed3f494f9d0177d2ac8e669950c",
+          "bytes": 56629,
           "role": "license.registry"
         }
       ],

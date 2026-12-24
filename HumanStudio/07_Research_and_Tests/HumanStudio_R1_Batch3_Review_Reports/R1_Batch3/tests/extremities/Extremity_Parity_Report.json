@@ -2089,7 +2089,7 @@
         "thumb_length": 0.8,
         "thumb_length_l": 0.6
       },
-      "rejected": "thumb_length: 组合限幅 [-1.00, 0.40]; thumb_length_l: 组合限幅 [-1.00, 0.20]",
+      "rejected": "thumb_length: Combination range limit [-1.00, 0.40]; thumb_length_l: Combination range limit [-1.00, 0.20]",
       "scope": "Rejected by original parameter registry; stage-only tester does not bypass admission"
     }
   ]

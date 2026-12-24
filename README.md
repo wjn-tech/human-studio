@@ -1,6 +1,6 @@
 # Human Studio
 
-AAA-style autonomous parametric character editor development handoff.
+AAA-style autonomous parametric character editor development handoff (English edition).
 
 The R8 face customizer is a candidate for R9 facial art and geometric review. The existing full body system, 92 body parameter IDs, material pipeline, and offline editor remain independent and preserved.
 
@@ -10,7 +10,7 @@ The R8 face customizer is a candidate for R9 facial art and geometric review. Th
 - [Master roadmap](HumanStudio/docs/MASTER_ROADMAP.md)
 - [Original archive manifest](HumanStudio/FILE_MANIFEST.json)
 
-Nested archives from the original handoff are expanded under their same-named folders in `HumanStudio/` for readable source control. The manifest describes the original handoff ZIP, not the expanded directory tree. The original unchanged ZIP is intended as a release asset. Work on copies of baseline assets. Do not reuse the old V2 neck mapping for the R8 head.
+Nested archives from the original handoff are expanded under their same-named folders in `HumanStudio/` for readable source control. The manifest describes the original handoff ZIP, not the expanded directory tree. The English release ZIP contains the expanded directory tree. Historical originals remain in the preceding Git revision. Work on copies of baseline assets. Do not reuse the old V2 neck mapping for the R8 head.
 
 ## Licensing status
 

@@ -21,7 +21,7 @@ else:
  # for outer render (previous source analysis keeps their separate original record).
  a=np.load('f01/work/source_geometry.npz');v=a['V'];f=a['T'];lo=v.min(0);hi=v.max(0)
  v=v-np.r_[(lo[:2]+hi[:2])/2,lo[2]];v*=1.7/(hi[2]-lo[2]);v[:,1]-=.0149225
- m=bpy.data.meshes.new('50万面原始参考');m.vertices.add(len(v));m.vertices.foreach_set('co',np.asarray(v,np.float32).ravel())
+ m=bpy.data.meshes.new('50 Original Quote');m.vertices.add(len(v));m.vertices.foreach_set('co',np.asarray(v,np.float32).ravel())
  m.loops.add(f.size);m.loops.foreach_set('vertex_index',np.ascontiguousarray(f,dtype=np.int32).ravel())
  m.polygons.add(len(f));m.polygons.foreach_set('loop_start',np.arange(0,f.size,3,dtype=np.int32));m.polygons.foreach_set('loop_total',np.full(len(f),3,np.int32));m.update(calc_edges=True);m.polygons.foreach_set('use_smooth',np.ones(len(f),bool))
  o=bpy.data.objects.new('Original source GLB geometry',m);bpy.context.scene.collection.objects.link(o)

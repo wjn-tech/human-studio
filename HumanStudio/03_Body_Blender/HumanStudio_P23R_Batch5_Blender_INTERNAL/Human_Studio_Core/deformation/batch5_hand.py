@@ -7,9 +7,9 @@ Internal start/cap estimates are material coordinates, not hand rig joints.
 import numpy as np
 
 _LABELS = {
- "thumb": ("拇指", "Thumb"), "index": ("食指", "Index finger"),
- "middle": ("中指", "Middle finger"), "ring": ("无名指", "Ring finger"),
- "pinky": ("小指", "Little finger"),
+ "thumb": ("Thumbs.", "Thumb"), "index": ("Finger.", "Index finger"),
+ "middle": ("Middle finger", "Middle finger"), "ring": ("No name.", "Ring finger"),
+ "pinky": ("Littlefinger.", "Little finger"),
 }
 _CONFIG = { # travel, axial fade start/end, radial window in X (metres)
  "index": (.0028,.750,.794,(.751,.765,.777,.793)),
@@ -20,9 +20,9 @@ _CONFIG = { # travel, axial fade start/end, radial window in X (metres)
 _TRAVEL = dict(thumb=.0022,**{key:item[0] for key,item in _CONFIG.items()})
 IDS={}
 for digit,(zh,en) in _LABELS.items():
- for mode, zmode, emode in (("length","长度","length"),("girth","粗细","girth")):
+ for mode, zmode, emode in (("length","Length","length"),("girth","Thin","girth")):
   stem=f"{digit}_{mode}"
-  for side,zside,eside in (("","",""),("_l","左","Left "),("_r","右","Right ")):
+  for side,zside,eside in (("","",""),("_l","Left","Left "),("_r","Right","Right ")):
    IDS[stem+side]=dict(label_zh=zside+zh+zmode,label=eside+en+" "+emode,region="hand",
       digit=digit,side={"":"bilateral","_l":"left","_r":"right"}[side],
       mode=mode,length_range_mm=1000*_TRAVEL[digit] if mode=="length" else None,

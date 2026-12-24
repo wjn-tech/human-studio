@@ -103,7 +103,7 @@
   "parameters": [
     {
       "id": "height",
-      "zh": "身高",
+      "zh": "Height",
       "en": "Height",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -142,7 +142,7 @@
     },
     {
       "id": "shoulder_width",
-      "zh": "肩宽",
+      "zh": "Shoulder Width",
       "en": "Shoulder Width",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -181,7 +181,7 @@
     },
     {
       "id": "rib_width",
-      "zh": "胸廓宽度",
+      "zh": "Rib Cage Width",
       "en": "Rib Cage Width",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -220,7 +220,7 @@
     },
     {
       "id": "rib_depth",
-      "zh": "胸廓厚度",
+      "zh": "Rib Cage Depth",
       "en": "Rib Cage Depth",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -259,7 +259,7 @@
     },
     {
       "id": "bust_volume",
-      "zh": "胸部体积",
+      "zh": "Bust Fullness",
       "en": "Bust Fullness",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -273,7 +273,7 @@
     },
     {
       "id": "waist",
-      "zh": "腰围",
+      "zh": "Waist Girth",
       "en": "Waist Girth",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -312,7 +312,7 @@
     },
     {
       "id": "pelvis_width",
-      "zh": "骨盆宽度",
+      "zh": "Pelvis Width",
       "en": "Pelvis Width",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -351,7 +351,7 @@
     },
     {
       "id": "glute_volume",
-      "zh": "臀部体积",
+      "zh": "Glute Fullness",
       "en": "Glute Fullness",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -365,7 +365,7 @@
     },
     {
       "id": "leg_length",
-      "zh": "腿长",
+      "zh": "Leg Length",
       "en": "Leg Length",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -404,7 +404,7 @@
     },
     {
       "id": "arm_length",
-      "zh": "臂长",
+      "zh": "Arm Length",
       "en": "Arm Length",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -443,7 +443,7 @@
     },
     {
       "id": "thigh_circ",
-      "zh": "大腿围",
+      "zh": "Thigh Girth",
       "en": "Thigh Girth",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -482,7 +482,7 @@
     },
     {
       "id": "calf_circ",
-      "zh": "小腿围",
+      "zh": "Calf Girth",
       "en": "Calf Girth",
       "stage": "P2.2",
       "status": "native_js_migrated",
@@ -521,7 +521,7 @@
     },
     {
       "id": "body_width",
-      "zh": "躯干整体宽度",
+      "zh": "Overall Torso Width",
       "en": "Overall Torso Width",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -560,7 +560,7 @@
     },
     {
       "id": "body_depth",
-      "zh": "躯干整体厚度",
+      "zh": "Overall Torso Depth",
       "en": "Overall Torso Depth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -599,7 +599,7 @@
     },
     {
       "id": "torso_length",
-      "zh": "躯干长度",
+      "zh": "Torso Length",
       "en": "Torso Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -638,7 +638,7 @@
     },
     {
       "id": "neck_length",
-      "zh": "颈长",
+      "zh": "Neck Length",
       "en": "Neck Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -677,7 +677,7 @@
     },
     {
       "id": "neck_width",
-      "zh": "颈部宽度",
+      "zh": "Neck Width",
       "en": "Neck Width",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -716,7 +716,7 @@
     },
     {
       "id": "neck_depth",
-      "zh": "颈部厚度",
+      "zh": "Neck Depth",
       "en": "Neck Depth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -755,7 +755,7 @@
     },
     {
       "id": "shoulder_slope",
-      "zh": "肩部倾斜",
+      "zh": "Shoulder Slope",
       "en": "Shoulder Slope",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -769,7 +769,7 @@
     },
     {
       "id": "rib_length",
-      "zh": "胸廓长度",
+      "zh": "Rib Cage Length",
       "en": "Rib Cage Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -808,7 +808,7 @@
     },
     {
       "id": "pelvis_depth",
-      "zh": "骨盆厚度",
+      "zh": "Pelvis Depth",
       "en": "Pelvis Depth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -847,7 +847,7 @@
     },
     {
       "id": "bust_upper_fill",
-      "zh": "上胸饱满度",
+      "zh": "Upper Bust Fullness",
       "en": "Upper Bust Fullness",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -861,7 +861,7 @@
     },
     {
       "id": "bust_lower_fill",
-      "zh": "下胸饱满度",
+      "zh": "Lower Bust Fullness",
       "en": "Lower Bust Fullness",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -875,7 +875,7 @@
     },
     {
       "id": "waist_width",
-      "zh": "腰宽",
+      "zh": "Waist Width",
       "en": "Waist Width",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -914,7 +914,7 @@
     },
     {
       "id": "abdomen_lower",
-      "zh": "下腹突出度",
+      "zh": "Lower Abdomen Projection",
       "en": "Lower Abdomen Projection",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -928,7 +928,7 @@
     },
     {
       "id": "glute_projection",
-      "zh": "臀部突出度",
+      "zh": "Gluteal Projection",
       "en": "Gluteal Projection",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -942,7 +942,7 @@
     },
     {
       "id": "glute_upper_fill",
-      "zh": "上臀饱满度",
+      "zh": "Upper Gluteal Fullness",
       "en": "Upper Gluteal Fullness",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -956,7 +956,7 @@
     },
     {
       "id": "upper_arm_length",
-      "zh": "上臂长度",
+      "zh": "Upper Arm Length",
       "en": "Upper Arm Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -995,7 +995,7 @@
     },
     {
       "id": "forearm_length",
-      "zh": "前臂长度",
+      "zh": "Forearm Length",
       "en": "Forearm Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1034,7 +1034,7 @@
     },
     {
       "id": "thigh_length",
-      "zh": "大腿长度",
+      "zh": "Thigh Length",
       "en": "Thigh Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1073,7 +1073,7 @@
     },
     {
       "id": "calf_length",
-      "zh": "小腿长度",
+      "zh": "Lower Leg Length",
       "en": "Lower Leg Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1112,7 +1112,7 @@
     },
     {
       "id": "elbow_contour",
-      "zh": "肘部轮廓",
+      "zh": "Elbow Contour",
       "en": "Elbow Contour",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1126,7 +1126,7 @@
     },
     {
       "id": "knee_contour",
-      "zh": "膝部轮廓",
+      "zh": "Knee Contour",
       "en": "Knee Contour",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1140,7 +1140,7 @@
     },
     {
       "id": "palm_length",
-      "zh": "手掌长度",
+      "zh": "Palm Length",
       "en": "Palm Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1179,7 +1179,7 @@
     },
     {
       "id": "palm_width",
-      "zh": "手掌宽度",
+      "zh": "Palm Width",
       "en": "Palm Width",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1218,7 +1218,7 @@
     },
     {
       "id": "finger_length",
-      "zh": "手指长度",
+      "zh": "Finger Length",
       "en": "Finger Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1232,7 +1232,7 @@
     },
     {
       "id": "finger_fan",
-      "zh": "手指张开度",
+      "zh": "Finger Fan",
       "en": "Finger Fan",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1246,7 +1246,7 @@
     },
     {
       "id": "foot_length",
-      "zh": "足长",
+      "zh": "Foot Length",
       "en": "Foot Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1285,7 +1285,7 @@
     },
     {
       "id": "forefoot_width",
-      "zh": "前脚掌宽度",
+      "zh": "Forefoot Width",
       "en": "Forefoot Width",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1324,7 +1324,7 @@
     },
     {
       "id": "arch_height",
-      "zh": "足弓高度",
+      "zh": "Arch Height",
       "en": "Arch Height",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1338,7 +1338,7 @@
     },
     {
       "id": "toe_length",
-      "zh": "脚趾长度",
+      "zh": "Toe Length",
       "en": "Toe Length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1352,7 +1352,7 @@
     },
     {
       "id": "thumb_length",
-      "zh": "拇指长度",
+      "zh": "Thumb length",
       "en": "Thumb length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1366,7 +1366,7 @@
     },
     {
       "id": "thumb_length_l",
-      "zh": "左侧偏移 · 拇指长度",
+      "zh": "Left Offset · Thumb length",
       "en": "Left Offset · Thumb length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1380,7 +1380,7 @@
     },
     {
       "id": "thumb_length_r",
-      "zh": "右侧偏移 · 拇指长度",
+      "zh": "Right Offset · Thumb length",
       "en": "Right Offset · Thumb length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1394,7 +1394,7 @@
     },
     {
       "id": "thumb_girth",
-      "zh": "拇指粗细",
+      "zh": "Thumb girth",
       "en": "Thumb girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1408,7 +1408,7 @@
     },
     {
       "id": "thumb_girth_l",
-      "zh": "左侧偏移 · 拇指粗细",
+      "zh": "Left Offset · Thumb girth",
       "en": "Left Offset · Thumb girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1422,7 +1422,7 @@
     },
     {
       "id": "thumb_girth_r",
-      "zh": "右侧偏移 · 拇指粗细",
+      "zh": "Right Offset · Thumb girth",
       "en": "Right Offset · Thumb girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1436,7 +1436,7 @@
     },
     {
       "id": "index_length",
-      "zh": "食指长度",
+      "zh": "Index finger length",
       "en": "Index finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1450,7 +1450,7 @@
     },
     {
       "id": "index_length_l",
-      "zh": "左侧偏移 · 食指长度",
+      "zh": "Left Offset · Index finger length",
       "en": "Left Offset · Index finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1464,7 +1464,7 @@
     },
     {
       "id": "index_length_r",
-      "zh": "右侧偏移 · 食指长度",
+      "zh": "Right Offset · Index finger length",
       "en": "Right Offset · Index finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1478,7 +1478,7 @@
     },
     {
       "id": "index_girth",
-      "zh": "食指粗细",
+      "zh": "Index finger girth",
       "en": "Index finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1492,7 +1492,7 @@
     },
     {
       "id": "index_girth_l",
-      "zh": "左侧偏移 · 食指粗细",
+      "zh": "Left Offset · Index finger girth",
       "en": "Left Offset · Index finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1506,7 +1506,7 @@
     },
     {
       "id": "index_girth_r",
-      "zh": "右侧偏移 · 食指粗细",
+      "zh": "Right Offset · Index finger girth",
       "en": "Right Offset · Index finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1520,7 +1520,7 @@
     },
     {
       "id": "middle_length",
-      "zh": "中指长度",
+      "zh": "Middle finger length",
       "en": "Middle finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1534,7 +1534,7 @@
     },
     {
       "id": "middle_length_l",
-      "zh": "左侧偏移 · 中指长度",
+      "zh": "Left Offset · Middle finger length",
       "en": "Left Offset · Middle finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1548,7 +1548,7 @@
     },
     {
       "id": "middle_length_r",
-      "zh": "右侧偏移 · 中指长度",
+      "zh": "Right Offset · Middle finger length",
       "en": "Right Offset · Middle finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1562,7 +1562,7 @@
     },
     {
       "id": "middle_girth",
-      "zh": "中指粗细",
+      "zh": "Middle finger girth",
       "en": "Middle finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1576,7 +1576,7 @@
     },
     {
       "id": "middle_girth_l",
-      "zh": "左侧偏移 · 中指粗细",
+      "zh": "Left Offset · Middle finger girth",
       "en": "Left Offset · Middle finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1590,7 +1590,7 @@
     },
     {
       "id": "middle_girth_r",
-      "zh": "右侧偏移 · 中指粗细",
+      "zh": "Right Offset · Middle finger girth",
       "en": "Right Offset · Middle finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1604,7 +1604,7 @@
     },
     {
       "id": "ring_length",
-      "zh": "无名指长度",
+      "zh": "Ring finger length",
       "en": "Ring finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1618,7 +1618,7 @@
     },
     {
       "id": "ring_length_l",
-      "zh": "左侧偏移 · 无名指长度",
+      "zh": "Left Offset · Ring finger length",
       "en": "Left Offset · Ring finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1632,7 +1632,7 @@
     },
     {
       "id": "ring_length_r",
-      "zh": "右侧偏移 · 无名指长度",
+      "zh": "Right Offset · Ring finger length",
       "en": "Right Offset · Ring finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1646,7 +1646,7 @@
     },
     {
       "id": "ring_girth",
-      "zh": "无名指粗细",
+      "zh": "Ring finger girth",
       "en": "Ring finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1660,7 +1660,7 @@
     },
     {
       "id": "ring_girth_l",
-      "zh": "左侧偏移 · 无名指粗细",
+      "zh": "Left Offset · Ring finger girth",
       "en": "Left Offset · Ring finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1674,7 +1674,7 @@
     },
     {
       "id": "ring_girth_r",
-      "zh": "右侧偏移 · 无名指粗细",
+      "zh": "Right Offset · Ring finger girth",
       "en": "Right Offset · Ring finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1688,7 +1688,7 @@
     },
     {
       "id": "pinky_length",
-      "zh": "小指长度",
+      "zh": "Little finger length",
       "en": "Little finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1702,7 +1702,7 @@
     },
     {
       "id": "pinky_length_l",
-      "zh": "左侧偏移 · 小指长度",
+      "zh": "Left Offset · Little finger length",
       "en": "Left Offset · Little finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1716,7 +1716,7 @@
     },
     {
       "id": "pinky_length_r",
-      "zh": "右侧偏移 · 小指长度",
+      "zh": "Right Offset · Little finger length",
       "en": "Right Offset · Little finger length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1730,7 +1730,7 @@
     },
     {
       "id": "pinky_girth",
-      "zh": "小指粗细",
+      "zh": "Little finger girth",
       "en": "Little finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1744,7 +1744,7 @@
     },
     {
       "id": "pinky_girth_l",
-      "zh": "左侧偏移 · 小指粗细",
+      "zh": "Left Offset · Little finger girth",
       "en": "Left Offset · Little finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1758,7 +1758,7 @@
     },
     {
       "id": "pinky_girth_r",
-      "zh": "右侧偏移 · 小指粗细",
+      "zh": "Right Offset · Little finger girth",
       "en": "Right Offset · Little finger girth",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1772,7 +1772,7 @@
     },
     {
       "id": "toe_length_hallux",
-      "zh": "双侧大脚趾长度",
+      "zh": "Big toe length",
       "en": "Big toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1786,7 +1786,7 @@
     },
     {
       "id": "toe_length_hallux_l",
-      "zh": "左侧偏移 · 双侧大脚趾长度",
+      "zh": "Left Offset · Big toe length",
       "en": "Left Offset · Big toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1800,7 +1800,7 @@
     },
     {
       "id": "toe_length_hallux_r",
-      "zh": "右侧偏移 · 双侧大脚趾长度",
+      "zh": "Right Offset · Big toe length",
       "en": "Right Offset · Big toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1814,7 +1814,7 @@
     },
     {
       "id": "toe_length_second",
-      "zh": "双侧第二脚趾长度",
+      "zh": "Second toe length",
       "en": "Second toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1828,7 +1828,7 @@
     },
     {
       "id": "toe_length_second_l",
-      "zh": "左侧偏移 · 双侧第二脚趾长度",
+      "zh": "Left Offset · Second toe length",
       "en": "Left Offset · Second toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1842,7 +1842,7 @@
     },
     {
       "id": "toe_length_second_r",
-      "zh": "右侧偏移 · 双侧第二脚趾长度",
+      "zh": "Right Offset · Second toe length",
       "en": "Right Offset · Second toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1856,7 +1856,7 @@
     },
     {
       "id": "toe_length_third",
-      "zh": "双侧第三脚趾长度",
+      "zh": "Third toe length",
       "en": "Third toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1870,7 +1870,7 @@
     },
     {
       "id": "toe_length_third_l",
-      "zh": "左侧偏移 · 双侧第三脚趾长度",
+      "zh": "Left Offset · Third toe length",
       "en": "Left Offset · Third toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1884,7 +1884,7 @@
     },
     {
       "id": "toe_length_third_r",
-      "zh": "右侧偏移 · 双侧第三脚趾长度",
+      "zh": "Right Offset · Third toe length",
       "en": "Right Offset · Third toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1898,7 +1898,7 @@
     },
     {
       "id": "toe_length_fourth",
-      "zh": "双侧第四脚趾长度",
+      "zh": "Fourth toe length",
       "en": "Fourth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1912,7 +1912,7 @@
     },
     {
       "id": "toe_length_fourth_l",
-      "zh": "左侧偏移 · 双侧第四脚趾长度",
+      "zh": "Left Offset · Fourth toe length",
       "en": "Left Offset · Fourth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1926,7 +1926,7 @@
     },
     {
       "id": "toe_length_fourth_r",
-      "zh": "右侧偏移 · 双侧第四脚趾长度",
+      "zh": "Right Offset · Fourth toe length",
       "en": "Right Offset · Fourth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1940,7 +1940,7 @@
     },
     {
       "id": "toe_length_fifth",
-      "zh": "双侧第五脚趾长度",
+      "zh": "Fifth toe length",
       "en": "Fifth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1954,7 +1954,7 @@
     },
     {
       "id": "toe_length_fifth_l",
-      "zh": "左侧偏移 · 双侧第五脚趾长度",
+      "zh": "Left Offset · Fifth toe length",
       "en": "Left Offset · Fifth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1968,7 +1968,7 @@
     },
     {
       "id": "toe_length_fifth_r",
-      "zh": "右侧偏移 · 双侧第五脚趾长度",
+      "zh": "Right Offset · Fifth toe length",
       "en": "Right Offset · Fifth toe length",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1982,7 +1982,7 @@
     },
     {
       "id": "elbow_profile",
-      "zh": "肘尖轮廓",
+      "zh": "Elbow Point Profile",
       "en": "Elbow Point Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -1996,7 +1996,7 @@
     },
     {
       "id": "elbow_profile_l",
-      "zh": "左侧偏移 · 肘尖轮廓",
+      "zh": "Left Offset · Elbow Point Profile",
       "en": "Left Offset · Elbow Point Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -2010,7 +2010,7 @@
     },
     {
       "id": "elbow_profile_r",
-      "zh": "右侧偏移 · 肘尖轮廓",
+      "zh": "Right Offset · Elbow Point Profile",
       "en": "Right Offset · Elbow Point Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -2024,7 +2024,7 @@
     },
     {
       "id": "knee_profile",
-      "zh": "膝前轮廓",
+      "zh": "Front Knee Profile",
       "en": "Front Knee Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -2038,7 +2038,7 @@
     },
     {
       "id": "knee_profile_l",
-      "zh": "左侧偏移 · 膝前轮廓",
+      "zh": "Left Offset · Front Knee Profile",
       "en": "Left Offset · Front Knee Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",
@@ -2052,7 +2052,7 @@
     },
     {
       "id": "knee_profile_r",
-      "zh": "右侧偏移 · 膝前轮廓",
+      "zh": "Right Offset · Front Knee Profile",
       "en": "Right Offset · Front Knee Profile",
       "stage": "P2.3",
       "status": "native_js_migrated",

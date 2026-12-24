@@ -1,6 +1,6 @@
 {
   "schema": "p23-b1-dependency-1",
-  "graph_scope": "有向计算图；参数交互为独立关系（不是图节点回边）。个别层由运行时合并实现，不表示新增骨骼或求解器。",
+  "graph_scope": "There is a directional calculation diagram; parameters interact with a separate relationship (not a graph node backside). Individual layers are realized by combining them with run-time, and do not mean new bones or solvers。",
   "topological_stage_order": [
     "canonical",
     "validate_inputs",
@@ -22,7 +22,7 @@
       "controls": [
         "v14"
       ],
-      "purpose": "不可写标准网格、指趾甲与原始头部组件"
+      "purpose": "No standard grid, finger toenails and original head components"
     },
     {
       "id": "validate_inputs",
@@ -53,7 +53,7 @@
         "thigh_circ",
         "calf_circ"
       ],
-      "purpose": "单位/默认/硬范围/条件范围；不可信输入和冲突明确报错"
+      "purpose": "Units/Default/Hard Range/Scope of conditions; non-trusted input and conflict clearly reported errors"
     },
     {
       "id": "p22_compat",
@@ -75,7 +75,7 @@
         "thigh_circ",
         "calf_circ"
       ],
-      "purpose": "在原始母版上运行 v01.2：既有权重、组合修正和头部平移"
+      "purpose": "Run on original master v01.2：Right to weight, group correction and head leveling"
     },
     {
       "id": "overall_envelope",
@@ -87,7 +87,7 @@
         "body_width",
         "body_depth"
       ],
-      "purpose": "躯干截面低频参照；不做全身 XYZ 缩放"
+      "purpose": "Low frequency cross-section reference; not full body XYZ Scale"
     },
     {
       "id": "torso_pelvis",
@@ -99,7 +99,7 @@
         "torso_length",
         "pelvis_depth"
       ],
-      "purpose": "躯干与骨盆局部段变换，更新下游帧"
+      "purpose": "The body and the pelvis are partially altered, and the downstream frame is updated."
     },
     {
       "id": "rib_reference",
@@ -110,7 +110,7 @@
       "controls": [
         "rib_length"
       ],
-      "purpose": "沿躯干局部帧更新胸廓长度 / 参照"
+      "purpose": "Update chest lengths along the local frame of the body stem / References"
     },
     {
       "id": "shoulder_neck",
@@ -124,7 +124,7 @@
         "neck_width",
         "neck_depth"
       ],
-      "purpose": "宽厚场减弱到缝线；颈长沿 Z 刚体跟头平移"
+      "purpose": "The width of the field is reduced to the stitches; the neck length Z Just flatten your head."
     },
     {
       "id": "anatomy_handoff",
@@ -133,7 +133,7 @@
         "shoulder_neck"
       ],
       "controls": [],
-      "purpose": "量测/区域/局部帧参考随形体一起更新，非真实骨架"
+      "purpose": "Measure/Regional/Local frame reference updated with shape, non-real skeleton"
     },
     {
       "id": "protected_constraints",
@@ -142,7 +142,7 @@
         "anatomy_handoff"
       ],
       "controls": [],
-      "purpose": "局部保护带、颈口、脚底、闭合关键截线、现有头部的刚性矩阵"
+      "purpose": "Local protective belts, necks, soles, closed critical transects, rigid matrix of existing head"
     },
     {
       "id": "measurement",
@@ -151,7 +151,7 @@
         "protected_constraints"
       ],
       "controls": [],
-      "purpose": "只读取生成的真实几何；欲解参数，外层候选独立重跑"
+      "purpose": "Read only the real geometry generated; solve the parameters, the outer layer candidate running independently"
     },
     {
       "id": "tissue",
@@ -160,7 +160,7 @@
         "protected_constraints"
       ],
       "controls": [],
-      "purpose": "冻结语义布局与索引；按现有面积响应更新美术权重，无求解器"
+      "purpose": "Freezing semantic layout and index; updating art weights with current size response, no solver"
     }
   ],
   "pair_edges": [
@@ -168,97 +168,97 @@
       "driver": "height",
       "related": "leg_length",
       "status": "legacy + boundary review",
-      "action": "height 刚性移动头颈；下肢与躯干从母版重新推算，极值设联合边界。"
+      "action": "height Rigid moving neck; lower limbs and torso recalculated from master, with extreme value combined border。"
     },
     {
       "driver": "height",
       "related": "arm_length",
       "status": "legacy + boundary review",
-      "action": "身高与臂长反馈使用不同量测区，四肢比例进入组合审片。"
+      "action": "The height and arm length feedback uses different measurement areas and the quadrants are in combination with the trial.。"
     },
     {
       "driver": "torso_length",
       "related": "leg_length",
       "status": "batch1 guard candidate",
-      "action": "保护躯干、髋和膝部参考过渡；不得用重复身高抵消。"
+      "action": "Protection of the torso, hip and knee reference transition; not offset by double height。"
     },
     {
       "driver": "shoulder_width",
       "related": "rib_width",
       "status": "existing + batch1 guard candidate",
-      "action": "肩带与胸廓形态必须共同通过图像评审。"
+      "action": "The shoulder belt and the chest profile must be evaluated together through the image.。"
     },
     {
       "driver": "shoulder_width",
       "related": "arm_length",
       "status": "legacy corrective",
-      "action": "先运行 v01.2 兼容形变及既有二阶修正。"
+      "action": "Run first v01.2 Compatible shape change and existing second-order amendments。"
     },
     {
       "driver": "rib_width",
       "related": "bust_volume",
       "status": "legacy corrective + batch1 carry",
-      "action": "沿用已实现的胸廓/胸部组合修正；结构坐标须带动附着候选区。"
+      "action": "Follow the realized profile/chest combination correction; structural coordinates to drive the candidate area。"
     },
     {
       "driver": "rib_length",
       "related": "bust_base_extent",
       "status": "batch2 gated",
-      "action": "保留依赖，在 Batch2 才验证附着与底部宽度的相容性。"
+      "action": "Retention Dependence, in Batch2 To verify compatibility with the bottom width。"
     },
     {
       "driver": "waist",
       "related": "lower_abdomen_depth",
       "status": "batch2 gated",
-      "action": "避免腰围变化被下腹厚度全局抵消或重复放大。"
+      "action": "Avoiding a plethora change offset or double magnification by a lower abdominal thickness。"
     },
     {
       "driver": "waist",
       "related": "pelvis_width",
       "status": "legacy corrective",
-      "action": "保留既有二阶腰骨盆修正。"
+      "action": "Keeps the second-tier pelvis correction.。"
     },
     {
       "driver": "pelvis_width",
       "related": "glute_volume",
       "status": "baseline + required pair review",
-      "action": "冻结拓扑；臀与侧髋为同一连续体表，不能双重各自缩放。"
+      "action": "Freezing popping; hips and hips are the same continuum and cannot be scaled twice。"
     },
     {
       "driver": "pelvis_depth",
       "related": "glute_volume",
       "status": "batch1 pair review",
-      "action": "新结构轮廓与沿用体积一起测试；超安全域拒绝。"
+      "action": "New contour tested with the following size; hyper-security area denied。"
     },
     {
       "driver": "glute_volume",
       "related": "thigh_circ",
       "status": "batch2 gated refinement",
-      "action": "先用现有样本做臀腿过渡边界测试，再开发柔和局部修正。"
+      "action": "First, we’ll do a hip-legging test with the existing sample, then we’ll develop a soft and partial correction.。"
     },
     {
       "driver": "leg_length",
       "related": "knee_width",
       "status": "batch3 gated",
-      "action": "Batch1 先保护膝表面参考；分段长度/膝宽到 Batch3。"
+      "action": "Batch1 First, protect the knee surface reference; length of segment/Knee wide. Batch3。"
     },
     {
       "driver": "neck_width",
       "related": "shoulder_slope",
       "status": "batch1 guard candidate",
-      "action": "孤立颈圈不代替肩颈共同过渡；极值叠加收紧。"
+      "action": "Isolated necks are not a substitute for a common transition; extreme values are folded and tightened。"
     },
     {
       "driver": "neck_depth",
       "related": "shoulder_width",
       "status": "batch1 guard candidate",
-      "action": "保持眼/口腔姿态和颈口一致。"
+      "action": "Keep your eyes on it./Oral gestures and necks.。"
     },
     {
       "driver": "neck_circ",
       "related": "shoulder_width",
       "status": "readout only",
-      "action": "宽厚控制后的测量，不让围度目标变成第三层变形。"
+      "action": "The measurements after the width control do not allow the perimeter to be deformed to the third layer.。"
     }
   ],
   "implemented_same_direction_caps": [
@@ -324,7 +324,7 @@
     }
   ],
   "guard_rule": "When both values have the same nonzero sign, the absolute values must sum to no more than the pair cap; clamp the displayed interval or reject manual values. Opposite signs do not trip this particular guard; QA still applies.",
-  "update_rule": "只接受本次参数，单向从 canonical 重算；目标尺寸迭代在图外部，用成形后量测反馈验证。",
+  "update_rule": "Accept only this parameter, one-way from canonical recalculating;target dimensions are external to the map and validated with post-formation measurements of feedback。",
   "pending_layers": [
     "level 3 extension (Batch 2)",
     "level 4 detailed / free asymmetry (Batch 3–5)",

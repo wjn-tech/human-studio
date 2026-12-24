@@ -29,7 +29,7 @@
   "tests": [
     {
       "id": 1,
-      "name": "自有标准身体加载",
+      "name": "Standard Body Loading",
       "status": "PASS_ADAPTER_RENDER",
       "result": {
         "vertices": 43642,
@@ -47,11 +47,11 @@
         "src/studio/rig-light.js:makeLight",
         "src/studio/wire.js:createWire"
       ],
-      "limitation": "真实 Chromium WebGL2 独立 adapter 渲染成功；完整 createStage 未通过：Local character data unavailable。诊断遮罩非衣服，不修改几何。"
+      "limitation": "Real Chromium WebGL2 Independence adapter rendering success;complete createStage Fail：Local character data unavailable。Diagnosis of masked non-clothes, without geometry。"
     },
     {
       "id": 2,
-      "name": "新头部加载",
+      "name": "New Head Load",
       "status": "PASS_ADAPTER_RENDER",
       "result": {
         "vertices": 19740,
@@ -120,11 +120,11 @@
         "poc/core/R0_Adapter_Neutral.png",
         "poc/assets/Head_Readonly_Manifest.json"
       ],
-      "limitation": "真实源 canonical 独立头，保留旧 UV 和坐标；预览眉睫与眼盖片只用于截图，未进行头颈接缝、真正眼球和口腔集成。完整 native stage blocked。"
+      "limitation": "Real Source canonical Independent head, keep old UV and coordinates; preview eyelashes and eye covers are used only for transects, without a neck stitch, a real eyeball and oral integration. native stage blocked。"
     },
     {
       "id": 3,
-      "name": "已拥有三项身体参数",
+      "name": "Three body parameters already in possession",
       "status": "PASS_ADAPTED_ALGORITHM",
       "result": {
         "implementation": "Exact upstream src/character/morph.js:morph, src/math/mesh.js:normals,topology",
@@ -242,11 +242,11 @@
         "poc/core/R0_Adapter_waist.png",
         "poc/core/R0_Adapter_leg_length.png"
       ],
-      "limitation": "仅三个参数在限定范围[-0.5,+0.5]以自有 native engine 采样并通过 upstream morph()；非全92参数或原生 Humanoit solver/测量验证。"
+      "limitation": "Only three parameters are in the limit.[-0.5,+0.5]As you wish. native engine Sample and pass upstream morph()；Not all 92 Parameters or original Humanoit solver/Measurement Validation。"
     },
     {
       "id": 4,
-      "name": "三面部标志点编辑",
+      "name": "Three-faced Tags Editor",
       "status": "PASS_ADAPTED_ALGORITHM",
       "result": {
         "status": "PASS_ADAPTED_ALGORITHM",
@@ -427,7 +427,7 @@
     },
     {
       "id": 5,
-      "name": "眼球与眼睑适配",
+      "name": "The eyeballs match the eyelids.",
       "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
       "result": {
         "status": "PARTIAL_PASS_SURFACE_FOLLOWER",
@@ -508,7 +508,7 @@
     },
     {
       "id": 6,
-      "name": "骨骼系统适配",
+      "name": "The bone system fits.",
       "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
       "result": {
         "status": "PARTIAL_PASS_GAME_RIG_ADAPTER",
@@ -591,7 +591,7 @@
     },
     {
       "id": 7,
-      "name": "合法原创毛发编辑",
+      "name": "Legal original hair editor",
       "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
       "result": {
         "status": "PASS_MODULE_LEVEL_ACTUAL_HS_HEAD",
@@ -654,11 +654,11 @@
         "poc/hair_cloth/POC_Review_Board.jpg",
         "tools_test/HS_Hair_Native_POC.json"
       ],
-      "limitation": "模块级；原生 exporter 对 custom strand-only 默认 research-only，原创来源需另建正确许可流程，未声称生产可分发。"
+      "limitation": "modular level;in original exporter Yeah. custom strand-only Default research-only，Original sources need to establish another correct licensing process, and production is not claimed to be distributed。"
     },
     {
       "id": 8,
-      "name": "裁片创建、缝合与适配",
+      "name": "Slice creation, stitching and fit",
       "status": "PARTIAL_PASS_GEOMETRY_NATIVE_SOLVER_BLOCKED",
       "result": {
         "status": "PASS_GEOMETRIC_PATTERN_AND_HS_BODY_FIT_PARTIAL_NATIVE_PHYSICS_UNTESTED",
@@ -724,11 +724,11 @@
         "poc/hair_cloth/Hair_Cloth_Blender_POC.blend",
         "tools_test/HS_Pattern_Native_POC.json"
       ],
-      "limitation": "实际自主身材纸样与锚点预摆放；Warp/NeDO未配置，未跑完整动态布料或连续穿模测试。"
+      "limitation": "Physical autonomous body paper and anchor preset；Warp/NeDO Unconfigured, not running full dynamic fabric or continuous wear-out modelling。"
     },
     {
       "id": 9,
-      "name": "GLB 导出并 Blender 回导",
+      "name": "GLB Export and Blender Redirect",
       "status": "PASS_STATIC_SURFACE_ROUNDTRIP",
       "result": {
         "native_export": {
@@ -967,7 +967,7 @@
         "poc/core/export_glb.mjs",
         "poc/core/blender_roundtrip.py"
       ],
-      "limitation": "实际使用原版 exportGeometry + 同款 Three GLTFExporter；原生整套 rig-export blocked 缺私有表。静态表面导出，未制作生产骨骼、贴图或动画。"
+      "limitation": "Actual use of original version exportGeometry + Same paragraph Three GLTFExporter；Original package rig-export blocked There is no private watch. Static surfaces are exported, no bones, stickers or animations are produced。"
     }
   ],
   "protected_geometry": "HumanStudio_Frozen_Baseline_R0.json"

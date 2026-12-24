@@ -1040,12 +1040,12 @@
       "sha256": "4390dcfe16d3bfec66ca48d9e41f1a4c1535e055aefce57eed357cd4562326d2"
     },
     {
-      "path": "R1_Batch5/PORTABLE_LAUNCH_zh.md",
+      "path": "R1_Batch5/PORTABLE_LAUNCH_en.md",
       "bytes": 1922,
       "sha256": "3fc1f4a3ff38a63b6096b21edd666130e3475d52a68af1bd5767c79452be1f17"
     },
     {
-      "path": "R1_Batch5/START_HERE_zh.md",
+      "path": "R1_Batch5/START_HERE_en.md",
       "bytes": 2115,
       "sha256": "f0f56b023b8c3ead6e2cd174a834ca0809d2bd5600f68fef385b0e837ca3298b"
     },
@@ -1220,7 +1220,7 @@
       "sha256": "ec632e70aab0e3004b696a9ec1a7f7c1b22fae8aaa4161a542d0e1717e5d76e1"
     },
     {
-      "path": "R1_Batch6/source_history/B5/START_HERE_zh.md",
+      "path": "R1_Batch6/source_history/B5/START_HERE_en.md",
       "bytes": 1922,
       "sha256": "3fc1f4a3ff38a63b6096b21edd666130e3475d52a68af1bd5767c79452be1f17"
     },
@@ -1655,27 +1655,27 @@
       "sha256": "0e756bbaafc147350a1f1ac5b25339df163cde985d291df08341eccd67e7a5fe"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/P23_分批开发与审计.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/P23_Batched_Development_and_Audit.md",
       "bytes": 6375,
       "sha256": "8394c6b66058f12209f8587ded369147e6cf7b0cdbf264f28f1dd8d9bbaed7f7"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/P23_第一批历史审计.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/P23_Batch1_Historical_Audit.md",
       "bytes": 6375,
       "sha256": "8394c6b66058f12209f8587ded369147e6cf7b0cdbf264f28f1dd8d9bbaed7f7"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_Batch5_zh.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_Batch5_en.md",
       "bytes": 2336,
       "sha256": "b577771d70e0af844ddf5a2ee3c8f75c82c932bec7debba190d3ec5bd0cd3257"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_P23M_zh.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_P23M_en.md",
       "bytes": 2782,
       "sha256": "efb6fe16c0a5686272eafaa0c5f504eba7d43458b188d2c1be288c0d17047ea1"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_zh.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/docs/START_HERE_en.md",
       "bytes": 2787,
       "sha256": "e4cb59948e9e3a8660bdb88d52c142754043cacf1f7f2d34228fb77312593228"
     },
@@ -1925,7 +1925,7 @@
       "sha256": "e82d953782510b9c20f48b9a76be557dc4e1134438c658130e21f75cf6531b47"
     },
     {
-      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/START_HERE_P23M_zh.md",
+      "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/START_HERE_P23M_en.md",
       "bytes": 2782,
       "sha256": "efb6fe16c0a5686272eafaa0c5f504eba7d43458b188d2c1be288c0d17047ea1"
     },
@@ -5060,7 +5060,7 @@
       "sha256": "45082b36ff767fafc78703686e7331c7a702c73f12031875a37758d01ad85758"
     },
     {
-      "path": "START_HERE_zh.md",
+      "path": "START_HERE_en.md",
       "bytes": 2387,
       "sha256": "26d28e2ed66e757fb332ca6b67b487e3cccc198e87f447513a51e94b5536f001"
     },

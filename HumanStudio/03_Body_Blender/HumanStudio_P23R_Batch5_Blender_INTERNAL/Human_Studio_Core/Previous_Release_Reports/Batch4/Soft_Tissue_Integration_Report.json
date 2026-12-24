@@ -1702,5 +1702,5 @@
     "foot_length": 8.326672684688674e-14,
     "forefoot_width": 8.326672684688674e-14
   },
-  "rejected_bounded_pair": "foot_length: 组合限幅 [-1.00, 0.52]; toe_length: 组合限幅 [-1.00, 0.52]"
+  "rejected_bounded_pair": "foot_length: Combination range limit [-1.00, 0.52]; toe_length: Combination range limit [-1.00, 0.52]"
 }

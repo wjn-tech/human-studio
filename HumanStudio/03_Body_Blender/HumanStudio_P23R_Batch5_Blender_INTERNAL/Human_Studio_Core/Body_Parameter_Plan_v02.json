@@ -3,11 +3,11 @@
   "purpose": "P2.3 design catalog; not the loader parameter registry",
   "scope": "P2.3 original 104-concept plan with Batch 5 implementation snapshot below; design options are not guaranteed sliders.",
   "level_domains": {
-    "1": "整体",
-    "2": "比例和骨架轮廓",
-    "3": "软组织",
-    "4": "局部微调",
-    "5": "组合修正"
+    "1": "Overall",
+    "2": "Scale and skeleton profile",
+    "3": "Soft Organization",
+    "4": "Local fine-tuning",
+    "5": "Group Amendments"
   },
   "concepts": 104,
   "by_status": {
@@ -51,8 +51,8 @@
   "definitions": [
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "身高",
+      "region": "Overall to ratio",
+      "label_zh": "Height",
       "id": "height",
       "status": "existing_control",
       "review_batch": 1,
@@ -64,8 +64,8 @@
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "头身比",
+      "region": "Overall to ratio",
+      "label_zh": "Head-to-height count",
       "id": "head_ratio",
       "status": "derived",
       "review_batch": 1,
@@ -76,12 +76,12 @@
         "torso_length",
         "leg_length"
       ],
-      "note": "头部固定尺度；以真实身高 / 原头部高度报告；无头部缩放。"
+      "note": "Head fixed scale;by real height / Original head height reported; no head Zooming。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "整体身体宽度",
+      "region": "Overall to ratio",
+      "label_zh": "Body width",
       "id": "body_width",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -91,12 +91,12 @@
         "rib_width",
         "pelvis_width"
       ],
-      "note": "不等于放大全身；跨躯干连续参照。"
+      "note": "Not equal to magnifying body; cross-dry reference。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "整体身体厚度",
+      "region": "Overall to ratio",
+      "label_zh": "Body thickness",
       "id": "body_depth",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -105,12 +105,12 @@
         "rib_depth",
         "pelvis_depth"
       ],
-      "note": "胸廓/躯干包络；避免给表面软组织重复加深。"
+      "note": "Rib cage/Body stem envelope; avoiding double-deepness of surface soft tissue。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "躯干长度",
+      "region": "Overall to ratio",
+      "label_zh": "Torso Length",
       "id": "torso_length",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -119,12 +119,12 @@
         "height",
         "leg_length"
       ],
-      "note": "同名现有量测键；控制机制与量测不同。"
+      "note": "Keys available for the same name; control mechanisms differ from measurement。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "腿长",
+      "region": "Overall to ratio",
+      "label_zh": "Leg Length",
       "id": "leg_length",
       "status": "existing_control",
       "review_batch": 1,
@@ -136,8 +136,8 @@
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "臂长",
+      "region": "Overall to ratio",
+      "label_zh": "Arm Length",
       "id": "arm_length",
       "status": "existing_control",
       "review_batch": 1,
@@ -149,8 +149,8 @@
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "上下身比例",
+      "region": "Overall to ratio",
+      "label_zh": "Upper and Lower",
       "id": "upper_lower_ratio",
       "status": "derived",
       "review_batch": 1,
@@ -160,12 +160,12 @@
         "leg_length",
         "height"
       ],
-      "note": "依已登记体表标志口径；不可混同骨相比例。"
+      "note": "Marked caliber by registered form; not symbiotic ratio。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "上下臂比例",
+      "region": "Overall to ratio",
+      "label_zh": "Upper and lower arm ratio",
       "id": "upper_forearm_ratio",
       "status": "planned_derived",
       "review_batch": 3,
@@ -174,12 +174,12 @@
         "upper_arm_length",
         "forearm_length"
       ],
-      "note": "两处关节代理稳定后派生，不先暴露独立滑块。"
+      "note": "Two joints of agent stabilize and produce, without first exposing the independent slider.。"
     },
     {
       "group": "A",
-      "region": "整体与比例",
-      "label_zh": "大腿与小腿比例",
+      "region": "Overall to ratio",
+      "label_zh": "Leg to calibration ratio",
       "id": "thigh_calf_ratio",
       "status": "planned_derived",
       "review_batch": 3,
@@ -188,12 +188,12 @@
         "thigh_length",
         "calf_length"
       ],
-      "note": "膝关节代理确认后派生。"
+      "note": "Knees confirm the birth.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "颈长",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Neck Length",
       "id": "neck_length",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -202,12 +202,12 @@
         "torso_length",
         "height"
       ],
-      "note": "随变形平移原头部组件；不能缩放。"
+      "note": "Move head-top components with transformational flats; cannot be scaled。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "颈围",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Neck circumference",
       "id": "neck_circ",
       "status": "measurement",
       "review_batch": 1,
@@ -216,12 +216,12 @@
         "neck_width",
         "neck_depth"
       ],
-      "note": "闭合截线；不与宽厚并设三套驱动。"
+      "note": "Closed cut-off lines; no three sets of drivers with width。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "颈部宽度",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Neck Width",
       "id": "neck_width",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -230,12 +230,12 @@
         "neck_depth",
         "shoulder_width"
       ],
-      "note": "颈口环衰减锁定。"
+      "note": "Carp’s lost.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "颈部厚度",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Neck Depth",
       "id": "neck_depth",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -244,12 +244,12 @@
         "neck_width",
         "shoulder_width"
       ],
-      "note": "颈口环衰减锁定。"
+      "note": "Carp’s lost.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "颈部倾斜",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Tilt the neck.",
       "id": "neck_tilt",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -259,12 +259,12 @@
         "neck_width",
         "neck_depth"
       ],
-      "note": "需颈口、锁骨一起做美术验证，保留原头部。"
+      "note": "It’s a neck and a collarbone to perform a fine work.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "肩宽",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Shoulder Width",
       "id": "shoulder_width",
       "status": "existing_control",
       "review_batch": 1,
@@ -278,8 +278,8 @@
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "肩部厚度",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Shoulder thickness",
       "id": "shoulder_depth",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -289,12 +289,12 @@
         "shoulder_slope",
         "deltoid_shape"
       ],
-      "note": "先观察与三角肌、背部厚度重叠，必要时取消滑块。"
+      "note": "First, observe overlaps with trigonometric muscles, back thickness, and remove slides, if necessary。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "肩部倾斜度",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Shoulder tilt",
       "id": "shoulder_slope",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -303,12 +303,12 @@
         "shoulder_width",
         "neck_length"
       ],
-      "note": "按当前表面参照系，不是骨骼姿态。"
+      "note": "Not bone-shaped, as per current surface.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "锁骨轮廓",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Curtain contours",
       "id": "clavicle_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -317,12 +317,12 @@
         "shoulder_slope",
         "neck_width"
       ],
-      "note": "需局部审片后定义。"
+      "note": "It needs to be defined after a local screening.。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "三角肌区域形态",
+      "region": "The neck and the shoulder.",
+      "label_zh": "Trigular area form",
       "id": "deltoid_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -331,12 +331,12 @@
         "shoulder_width",
         "upper_arm_circ"
       ],
-      "note": "软组织层；不驱动关节。"
+      "note": "soft tissue layer;no drive joints。"
     },
     {
       "group": "B",
-      "region": "颈部与肩部",
-      "label_zh": "斜方肌区域形态",
+      "region": "The neck and the shoulder.",
+      "label_zh": "The slash-molecular area form",
       "id": "trapezius_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -345,12 +345,12 @@
         "neck_width",
         "shoulder_slope"
       ],
-      "note": "需验证颈口曲率及肩顶连续性。"
+      "note": "Check the neck curvature and shoulder continuity.。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "胸廓宽度",
+      "region": "chest profile and back",
+      "label_zh": "Rib Cage Width",
       "id": "rib_width",
       "status": "existing_control",
       "review_batch": 1,
@@ -364,8 +364,8 @@
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "胸廓厚度",
+      "region": "chest profile and back",
+      "label_zh": "Rib Cage Depth",
       "id": "rib_depth",
       "status": "existing_control",
       "review_batch": 1,
@@ -378,8 +378,8 @@
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "胸廓长度",
+      "region": "chest profile and back",
+      "label_zh": "Rib Cage Length",
       "id": "rib_length",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -389,12 +389,12 @@
         "rib_width",
         "rib_depth"
       ],
-      "note": "前后保留连续过渡，和体型长度解耦。"
+      "note": "Keep consecutive transitions and size length decompositions。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "肋弓轮廓",
+      "region": "chest profile and back",
+      "label_zh": "Cursor of the ribs",
       "id": "costal_arch",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -403,12 +403,12 @@
         "rib_width",
         "rib_length"
       ],
-      "note": "体表近似，不能推断肋骨真实几何。"
+      "note": "The body is similar. It can’t be inferred from the true geometry of the ribs.。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "上胸廓形态",
+      "region": "chest profile and back",
+      "label_zh": "Upper chest profile",
       "id": "upper_rib_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -418,12 +418,12 @@
         "rib_length",
         "shoulder_slope"
       ],
-      "note": "检查锁骨与软组织上缘。"
+      "note": "Check the clavicles and the upper tissue.。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "下胸廓形态",
+      "region": "chest profile and back",
+      "label_zh": "Lower chest profile",
       "id": "lower_rib_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -433,12 +433,12 @@
         "waist",
         "abdomen_projection"
       ],
-      "note": "核实与下胸附着面的共用边界。"
+      "note": "Verification of common borders with lower chest。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "背部宽度",
+      "region": "chest profile and back",
+      "label_zh": "Back width",
       "id": "back_width",
       "status": "dependent",
       "review_batch": 1,
@@ -448,12 +448,12 @@
         "rib_width",
         "shoulder_width"
       ],
-      "note": "先由结构控制派生，再判断局部滑块。"
+      "note": "The structure controls the spring, then the local sliders.。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "背部厚度",
+      "region": "chest profile and back",
+      "label_zh": "Back thickness",
       "id": "back_depth",
       "status": "dependent",
       "review_batch": 1,
@@ -463,12 +463,12 @@
         "rib_depth",
         "upper_back_curvature"
       ],
-      "note": "先派生；避免相同后背目标重复驱动。"
+      "note": "First-in-first; avoiding replicative driving of the same back target。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "肩胛区域轮廓",
+      "region": "chest profile and back",
+      "label_zh": "Outline of shoulder area",
       "id": "scapula_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -477,12 +477,12 @@
         "shoulder_width",
         "upper_back_curvature"
       ],
-      "note": "体表区域近似。"
+      "note": "Approximation of surface area。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "上背曲率",
+      "region": "chest profile and back",
+      "label_zh": "Upper backrate",
       "id": "upper_back_curvature",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -491,12 +491,12 @@
         "rib_length",
         "shoulder_slope"
       ],
-      "note": "需局部轴线量测，非脊柱骨姿。"
+      "note": "Local axial measurements, non-splint bone positions.。"
     },
     {
       "group": "C",
-      "region": "胸廓与背部",
-      "label_zh": "下背曲率",
+      "region": "chest profile and back",
+      "label_zh": "Cliprate Down",
       "id": "lower_back_curvature",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -505,12 +505,12 @@
         "torso_length",
         "pelvis_depth"
       ],
-      "note": "需验证腰背过渡。"
+      "note": "We need to verify the back and back transition.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "组织体积",
+      "region": "Chest soft tissue",
+      "label_zh": "Organizational volume",
       "id": "bust_volume",
       "status": "existing_control",
       "review_batch": 0,
@@ -520,12 +520,12 @@
         "rib_depth",
         "rib_length"
       ],
-      "note": "沿用 v01.2 两个独立美术端点 + 插值；重开 Batch2 后再审端点。"
+      "note": "Continue v01.2 Two separate art ends + plug-in values; reopening Batch2 Post-review peer。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "底部附着范围",
+      "region": "Chest soft tissue",
+      "label_zh": "Bottom bound to range.",
       "id": "bust_base_extent",
       "status": "dependent",
       "review_batch": 2,
@@ -537,12 +537,12 @@
         "bust_volume",
         "bust_base_width"
       ],
-      "note": "附着依赖胸廓，不能单独漂移。"
+      "note": "With dependent bras, you can’t drift alone.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "底部宽度",
+      "region": "Chest soft tissue",
+      "label_zh": "Bottom width",
       "id": "bust_base_width",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -552,12 +552,12 @@
         "bust_base_extent",
         "bust_volume"
       ],
-      "note": "限定组织表面附着；不推断内部组织。"
+      "note": "Limiting the organization ’ s appearance; no inferences to internal organization。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "垂直高度",
+      "region": "Chest soft tissue",
+      "label_zh": "Vertical height",
       "id": "bust_vertical_height",
       "status": "dependent",
       "review_batch": 2,
@@ -568,12 +568,12 @@
         "bust_volume",
         "bust_sag"
       ],
-      "note": "先随附着/自然重力近似派生；依审片决定是否独立。"
+      "note": "I’ll stick with you./Natural gravity is similar; independent by means of a review。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "前向突出度",
+      "region": "Chest soft tissue",
+      "label_zh": "Front-Face Highlight",
       "id": "bust_projection",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -583,12 +583,12 @@
         "bust_base_width",
         "bust_volume"
       ],
-      "note": "体表侧面投影；需与底部宽度一起验收。"
+      "note": "Surface side projection; to be accepted with base width。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "左右间距",
+      "region": "Chest soft tissue",
+      "label_zh": "Left/ Right Space",
       "id": "bust_spacing",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -598,12 +598,12 @@
         "bust_base_width",
         "bust_volume"
       ],
-      "note": "中心线连续且不允许两侧穿插。"
+      "note": "The center line is continuous and no cross-plugging is allowed.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "上部饱满度",
+      "region": "Chest soft tissue",
+      "label_zh": "Top full",
       "id": "bust_upper_fullness",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -613,12 +613,12 @@
         "bust_volume",
         "bust_sag"
       ],
-      "note": "中间状态做审片。"
+      "note": "I’m going to do a mid-state screening.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "下部饱满度",
+      "region": "Chest soft tissue",
+      "label_zh": "Full bottom",
       "id": "bust_lower_fullness",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -628,12 +628,12 @@
         "bust_volume",
         "bust_sag"
       ],
-      "note": "保留圆弧，不生成平直下缘或尖点。"
+      "note": "Keep a circle arc without creating a flat lower edge or tipping point。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "内侧饱满度",
+      "region": "Chest soft tissue",
+      "label_zh": "Inner full",
       "id": "bust_medial_fullness",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -643,12 +643,12 @@
         "bust_base_width",
         "bust_volume"
       ],
-      "note": "验证中心线与向内挤压后再定范围。"
+      "note": "Check the center line and squeeze it internally and then set the range.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "外侧饱满度",
+      "region": "Chest soft tissue",
+      "label_zh": "External fullness",
       "id": "bust_lateral_fullness",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -658,12 +658,12 @@
         "bust_volume",
         "rib_width"
       ],
-      "note": "保持腋窝过渡。"
+      "note": "Keep the armpits moving.。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "自然下垂程度",
+      "region": "Chest soft tissue",
+      "label_zh": "Nature’s downhill.",
       "id": "bust_sag",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -673,12 +673,12 @@
         "bust_base_extent",
         "bust_volume"
       ],
-      "note": "静态美术重力基准；未来解算只算相对残差，不能叠加重力偏移。"
+      "note": "Static aesthetic gravity benchmark; future calculations are only relative disabilities and no overlay of gravity deviation。"
     },
     {
       "group": "D",
-      "region": "胸部软组织",
-      "label_zh": "左右非对称程度",
+      "region": "Chest soft tissue",
+      "label_zh": "Left-right asymmetric level",
       "id": "bust_asymmetry",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -688,12 +688,12 @@
         "bust_spacing",
         "bust_base_extent"
       ],
-      "note": "保留当前基态预存非对称，不提前暴露自由左右。"
+      "note": "Keep the current base-state preset asymmetrical, without exposing the freedom in advance。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰围",
+      "region": "Waist and abdomen",
+      "label_zh": "Waist Girth",
       "id": "waist",
       "status": "existing_control",
       "review_batch": 0,
@@ -703,12 +703,12 @@
         "waist_depth",
         "pelvis_width"
       ],
-      "note": "已用 waist_circ 测量。"
+      "note": "Used waist_circ Measurement。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰宽",
+      "region": "Waist and abdomen",
+      "label_zh": "Waist Width",
       "id": "waist_width",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -718,12 +718,12 @@
         "pelvis_width",
         "body_width"
       ],
-      "note": "与腰围为控制/测量约束冲突。"
+      "note": "And the waist is controlled./Measuring binding conflicts。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰部厚度",
+      "region": "Waist and abdomen",
+      "label_zh": "Thickness of the waist",
       "id": "waist_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -733,12 +733,12 @@
         "body_depth",
         "pelvis_depth"
       ],
-      "note": "同截线量测；仅在存在清晰独立目标时暴露。"
+      "note": "Same-line measurements; exposure only when clear stand-alone targets exist。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰部高度",
+      "region": "Waist and abdomen",
+      "label_zh": "Height of the waist",
       "id": "waist_height",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -747,12 +747,12 @@
         "torso_length",
         "pelvis_height"
       ],
-      "note": "腰线体表位置，不是把骨盆上移。"
+      "note": "The waistline surface position, not the pelvis up.。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰部曲率",
+      "region": "Waist and abdomen",
+      "label_zh": "Queue curvature",
       "id": "waist_curvature",
       "status": "dependent",
       "review_batch": 2,
@@ -762,12 +762,12 @@
         "waist_depth",
         "waist_height"
       ],
-      "note": "优先用局部曲面质量/派生，而不是额外通用曲率膨胀。"
+      "note": "Prefer local curve mass/It’s a derivative, not an extra generic curvature.。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "上腹部厚度",
+      "region": "Waist and abdomen",
+      "label_zh": "Upper abdomen thickness",
       "id": "upper_abdomen_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -776,12 +776,12 @@
         "rib_length",
         "waist_depth"
       ],
-      "note": "保留下肋连接。"
+      "note": "Keep Down Ribbon Connection。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "下腹部厚度",
+      "region": "Waist and abdomen",
+      "label_zh": "Thickness of lower abdomen",
       "id": "lower_abdomen_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -790,12 +790,12 @@
         "pelvis_depth",
         "waist_depth"
       ],
-      "note": "与骨盆前侧同看。"
+      "note": "Look on the front side of the pelvis.。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腹部突出度",
+      "region": "Waist and abdomen",
+      "label_zh": "Abdominal salience",
       "id": "abdomen_projection",
       "status": "dependent",
       "review_batch": 2,
@@ -804,12 +804,12 @@
         "upper_abdomen_depth",
         "lower_abdomen_depth"
       ],
-      "note": "以中心线表面位置报告，避免与厚度重复。"
+      "note": "Report on the surface of the central line, avoiding repetition of thickness。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "侧腰饱满度",
+      "region": "Waist and abdomen",
+      "label_zh": "Full side waist.",
       "id": "flank_fullness",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -818,12 +818,12 @@
         "waist_width",
         "waist_abdomen_transition"
       ],
-      "note": "以侧腰软组织表达，不改髋定位。"
+      "note": "In a side waist soft tissue, no repositioning.。"
     },
     {
       "group": "E",
-      "region": "腰腹",
-      "label_zh": "腰腹过渡形态",
+      "region": "Waist and abdomen",
+      "label_zh": "The groin transition.",
       "id": "waist_abdomen_transition",
       "status": "dependent",
       "review_batch": 2,
@@ -834,12 +834,12 @@
         "upper_abdomen_depth",
         "lower_abdomen_depth"
       ],
-      "note": "优先作为组合修正。"
+      "note": "Priority as group correction。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "骨盆宽度",
+      "region": "Bone and hips.",
+      "label_zh": "Pelvis Width",
       "id": "pelvis_width",
       "status": "existing_control",
       "review_batch": 0,
@@ -849,12 +849,12 @@
         "waist",
         "glute_volume"
       ],
-      "note": "Batch1 基础结构；沿用既有。"
+      "note": "Batch1 Infrastructure; continuation of existing。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "骨盆厚度",
+      "region": "Bone and hips.",
+      "label_zh": "Pelvis Depth",
       "id": "pelvis_depth",
       "status": "new_batch1_control",
       "review_batch": 1,
@@ -864,12 +864,12 @@
         "pelvis_width",
         "glute_volume"
       ],
-      "note": "以骨盆表面参照，非真实内骨测量。"
+      "note": "It’s a pelvis surface, not a real pelvis.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "骨盆高度",
+      "region": "Bone and hips.",
+      "label_zh": "pelvic height",
       "id": "pelvis_height",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -879,12 +879,12 @@
         "pelvis_width",
         "leg_length"
       ],
-      "note": "需髋和腰部标志完善再开放。"
+      "note": "It needs a nice sign of the hip and waist before opening.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "髋部宽度",
+      "region": "Bone and hips.",
+      "label_zh": "Thrust width",
       "id": "hip_width",
       "status": "dependent",
       "review_batch": 2,
@@ -894,12 +894,12 @@
         "glute_width",
         "hip_contour"
       ],
-      "note": "区别表面宽度和骨盆主控；hip_circ 另行实测。"
+      "note": "Distinguishing surface width from pelvis master.；hip_circ It’s not as yet.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "髋部轮廓",
+      "region": "Bone and hips.",
+      "label_zh": "Helium contour",
       "id": "hip_contour",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -909,12 +909,12 @@
         "pelvis_depth",
         "glute_volume"
       ],
-      "note": "腰髋及臀腿过渡均需审片。"
+      "note": "The hips and hips are all subject to film review.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "臀部体积",
+      "region": "Bone and hips.",
+      "label_zh": "Glute Fullness",
       "id": "glute_volume",
       "status": "existing_control",
       "review_batch": 0,
@@ -928,8 +928,8 @@
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "臀部宽度",
+      "region": "Bone and hips.",
+      "label_zh": "Ass width",
       "id": "glute_width",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -938,12 +938,12 @@
         "pelvis_width",
         "glute_volume"
       ],
-      "note": "不能改变髋关节参照。"
+      "note": "Can’t change hip reference。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "臀部突出度",
+      "region": "Bone and hips.",
+      "label_zh": "Gluteal Projection",
       "id": "glute_projection",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -952,12 +952,12 @@
         "pelvis_depth",
         "glute_volume"
       ],
-      "note": "区分后侧投影与骨盆厚。"
+      "note": "Distinguishing the rear projection from the pelvis thick.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "臀部高度",
+      "region": "Bone and hips.",
+      "label_zh": "Height of hips.",
       "id": "glute_height",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -966,12 +966,12 @@
         "pelvis_height",
         "glute_volume"
       ],
-      "note": "臀峰高度仅表面量。"
+      "note": "The height of the hip is only surface.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "上部饱满度",
+      "region": "Bone and hips.",
+      "label_zh": "Top full",
       "id": "glute_upper_fullness",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -980,12 +980,12 @@
         "glute_height",
         "glute_volume"
       ],
-      "note": "需要腰背曲率不异常。"
+      "note": "It’s not unusual to have a back-to-back graft rate.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "下部饱满度",
+      "region": "Bone and hips.",
+      "label_zh": "Full bottom",
       "id": "glute_lower_fullness",
       "status": "planned_control_or_dependent",
       "review_batch": 2,
@@ -995,12 +995,12 @@
         "glute_volume",
         "glute_thigh_transition"
       ],
-      "note": "保持臀下缘连续。"
+      "note": "Keep your hips under the line.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "外侧饱满度",
+      "region": "Bone and hips.",
+      "label_zh": "External fullness",
       "id": "glute_lateral_fullness",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -1009,12 +1009,12 @@
         "glute_width",
         "hip_contour"
       ],
-      "note": "先与髋部兼容测评。"
+      "note": "First, it’s compatible with the hip.。"
     },
     {
       "group": "F",
-      "region": "骨盆与臀部",
-      "label_zh": "臀部与大腿过渡形态",
+      "region": "Bone and hips.",
+      "label_zh": "Ass and thigh transition.",
       "id": "glute_thigh_transition",
       "status": "dependent",
       "review_batch": 2,
@@ -1024,12 +1024,12 @@
         "pelvis_width",
         "thigh_circ"
       ],
-      "note": "优先组合修正。"
+      "note": "Priority group correction。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "上臂长度",
+      "region": "Arms",
+      "label_zh": "Upper Arm Length",
       "id": "upper_arm_length",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1038,12 +1038,12 @@
         "arm_length",
         "upper_forearm_ratio"
       ],
-      "note": "用可跟随的肘参考分段。"
+      "note": "Use the following elbow reference。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "前臂长度",
+      "region": "Arms",
+      "label_zh": "Forearm Length",
       "id": "forearm_length",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1052,12 +1052,12 @@
         "arm_length",
         "upper_forearm_ratio"
       ],
-      "note": "联动腕部与手掌位置，保持手指拓扑。"
+      "note": "Keep your fingers up.。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "上臂围",
+      "region": "Arms",
+      "label_zh": "Upper-arm circumference",
       "id": "upper_arm_circ",
       "status": "measurement_exists_control_planned",
       "review_batch": 3,
@@ -1066,12 +1066,12 @@
         "upper_arm_width",
         "upper_arm_depth"
       ],
-      "note": "已有双侧截面测量；独立控制待 Batch3。"
+      "note": "Double-sided cross-section measurement; independent control to be provided Batch3。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "前臂围",
+      "region": "Arms",
+      "label_zh": "Forearm circumference",
       "id": "forearm_circ",
       "status": "measurement_exists_control_planned",
       "review_batch": 3,
@@ -1080,12 +1080,12 @@
         "forearm_width",
         "forearm_depth"
       ],
-      "note": "已有双侧截面测量；独立控制待 Batch3。"
+      "note": "Double-sided cross-section measurement; independent control to be provided Batch3。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "上臂宽度",
+      "region": "Arms",
+      "label_zh": "Arms width",
       "id": "upper_arm_width",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1094,12 +1094,12 @@
         "upper_arm_circ",
         "deltoid_shape"
       ],
-      "note": "以局部横截面轴；不做世界坐标统一缩放。"
+      "note": "With local cross-section axes; without world coordinates unified scaling。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "上臂厚度",
+      "region": "Arms",
+      "label_zh": "Arms thickness",
       "id": "upper_arm_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1108,12 +1108,12 @@
         "upper_arm_circ",
         "deltoid_shape"
       ],
-      "note": "与围度目标互斥求解。"
+      "note": "Scrambling with a perimeter target.。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "前臂宽度",
+      "region": "Arms",
+      "label_zh": "Width of the forearms",
       "id": "forearm_width",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1122,12 +1122,12 @@
         "forearm_circ",
         "elbow_contour"
       ],
-      "note": "关节边缘渐变。"
+      "note": "Gradient Edge of the joint。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "前臂厚度",
+      "region": "Arms",
+      "label_zh": "Thickness of the forearms",
       "id": "forearm_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1136,12 +1136,12 @@
         "forearm_circ",
         "wrist_circ"
       ],
-      "note": "与围度目标互斥求解。"
+      "note": "Scrambling with a perimeter target.。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "肘部轮廓",
+      "region": "Arms",
+      "label_zh": "Elbow Contour",
       "id": "elbow_contour",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1150,12 +1150,12 @@
         "upper_arm_length",
         "forearm_length"
       ],
-      "note": "先标志代理和保护带。"
+      "note": "First sign the agent and the protective belt.。"
     },
     {
       "group": "G",
-      "region": "手臂",
-      "label_zh": "手腕围度",
+      "region": "Arms",
+      "label_zh": "Wrist-wides",
       "id": "wrist_circ",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1164,12 +1164,12 @@
         "forearm_depth",
         "palm_width"
       ],
-      "note": "以新闭合截线，保持腕和掌连续。"
+      "note": "Keep your wrists and palms in line with the new closed line.。"
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "手掌长度",
+      "region": "Hands",
+      "label_zh": "Palm Length",
       "id": "palm_length",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1178,12 +1178,12 @@
         "arm_length",
         "finger_proportion"
       ],
-      "note": "已有手长不等于掌长；单独确定腕窝到掌指关节代理。"
+      "note": "Has a hand length not equal to a hand; separate identification of the armpit to the hand finger joint agent。"
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "手掌宽度",
+      "region": "Hands",
+      "label_zh": "Palm Width",
       "id": "palm_width",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1192,12 +1192,12 @@
         "wrist_circ",
         "finger_proportion"
       ],
-      "note": "指根跟随掌部坐标系。"
+      "note": "Point root follows the handle coordinates.。"
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "手掌厚度",
+      "region": "Hands",
+      "label_zh": "Hand thickness",
       "id": "palm_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1206,12 +1206,12 @@
         "palm_width",
         "finger_proportion"
       ],
-      "note": "掌背和掌心分开看。"
+      "note": "Keep your hands and your palms apart.。"
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "各手指独立长度",
+      "region": "Hands",
+      "label_zh": "Each finger is independent in length.",
       "id": "finger_length",
       "status": "multi_channel_candidate",
       "review_batch": 4,
@@ -1220,7 +1220,7 @@
         "palm_length",
         "finger_proportion"
       ],
-      "note": "双手各 5 个候选；优先镜像，单侧自由第 5 批。",
+      "note": "Hands on the side. 5 Candidates; priority mirrors, one-sided freedom 5 Batch。",
       "candidate_sides": {
         "left": [
           "finger_length_left_thumb",
@@ -1241,8 +1241,8 @@
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "各手指独立粗细",
+      "region": "Hands",
+      "label_zh": "The fingers are so thin.",
       "id": "finger_width",
       "status": "multi_channel_candidate",
       "review_batch": 4,
@@ -1251,7 +1251,7 @@
         "palm_width",
         "finger_proportion"
       ],
-      "note": "双手各 5 个候选；甲片跟随。",
+      "note": "Hands on the side. 5 Candidates; nail attachment follows deformation。",
       "candidate_sides": {
         "left": [
           "finger_width_left_thumb",
@@ -1272,8 +1272,8 @@
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "手指比例",
+      "region": "Hands",
+      "label_zh": "Finger ratio",
       "id": "finger_proportion",
       "status": "planned_derived",
       "review_batch": 4,
@@ -1282,12 +1282,12 @@
         "finger_length",
         "palm_length"
       ],
-      "note": "输出每指长度及归一比例，避免二次独立输入。"
+      "note": "Output per finger length and ratio to avoid double independent input。"
     },
     {
       "group": "H",
-      "region": "手部",
-      "label_zh": "指尖形态",
+      "region": "Hands",
+      "label_zh": "Pointy form",
       "id": "fingertip_shape",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -1296,12 +1296,12 @@
         "finger_width",
         "finger_length"
       ],
-      "note": "原圆弧与指甲为验收基准，不重新改默认轮廓。"
+      "note": "Original arc and nails as the baseline for acceptance, without re-programming the default contour。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "大腿长度",
+      "region": "Legs",
+      "label_zh": "Thigh Length",
       "id": "thigh_length",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1310,12 +1310,12 @@
         "leg_length",
         "thigh_calf_ratio"
       ],
-      "note": "传递髋、膝参照到附着场。"
+      "note": "Passing the hips, knee reference to the attachments.。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "小腿长度",
+      "region": "Legs",
+      "label_zh": "Lower Leg Length",
       "id": "calf_length",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1324,12 +1324,12 @@
         "leg_length",
         "thigh_calf_ratio"
       ],
-      "note": "维持脚底固定接地。"
+      "note": "Maintain foot-floor fixed site。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "大腿围",
+      "region": "Legs",
+      "label_zh": "Thigh Girth",
       "id": "thigh_circ",
       "status": "existing_control",
       "review_batch": 1,
@@ -1343,8 +1343,8 @@
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "大腿宽度",
+      "region": "Legs",
+      "label_zh": "Leg width",
       "id": "thigh_width",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1353,12 +1353,12 @@
         "thigh_circ",
         "glute_thigh_transition"
       ],
-      "note": "保持大腿内侧不穿插。"
+      "note": "Keep your thighs unplugged.。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "大腿厚度",
+      "region": "Legs",
+      "label_zh": "Leg thickness",
       "id": "thigh_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1367,12 +1367,12 @@
         "thigh_circ",
         "glute_thigh_transition"
       ],
-      "note": "区分内外以及前后。"
+      "note": "Distinguishing between internal and external, as well as between and within。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "大腿内外侧饱满度",
+      "region": "Legs",
+      "label_zh": "Fullness of the inside and the outside thighs.",
       "id": "thigh_side_fullness",
       "status": "planned_fine_or_asymmetric",
       "review_batch": 5,
@@ -1381,12 +1381,12 @@
         "thigh_circ",
         "thigh_width"
       ],
-      "note": "体表软组织，不改膝位置。"
+      "note": "You’re not changing your knee position.。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "膝部宽度",
+      "region": "Legs",
+      "label_zh": "Knee width",
       "id": "knee_width",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1395,12 +1395,12 @@
         "thigh_length",
         "calf_length"
       ],
-      "note": "只在膝保护带范围内。"
+      "note": "Only within the kneebelt.。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "膝部轮廓",
+      "region": "Legs",
+      "label_zh": "Knee Contour",
       "id": "knee_contour",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1409,12 +1409,12 @@
         "knee_width",
         "leg_length"
       ],
-      "note": "膝参考不能只靠高度百分比。"
+      "note": "Knee reference cannot be based on heights only。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "小腿围",
+      "region": "Legs",
+      "label_zh": "Calf Girth",
       "id": "calf_circ",
       "status": "existing_control",
       "review_batch": 1,
@@ -1427,8 +1427,8 @@
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "小腿宽度",
+      "region": "Legs",
+      "label_zh": "Size of calves",
       "id": "calf_width",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1437,12 +1437,12 @@
         "calf_circ",
         "calf_curve"
       ],
-      "note": "横截面定义。"
+      "note": "Cross-section definition。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "小腿厚度",
+      "region": "Legs",
+      "label_zh": "Thickness of calves",
       "id": "calf_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1451,12 +1451,12 @@
         "calf_circ",
         "calf_curve"
       ],
-      "note": "局部截线厚度。"
+      "note": "Local crossline thickness。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "小腿曲线",
+      "region": "Legs",
+      "label_zh": "The calves.",
       "id": "calf_curve",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1465,12 +1465,12 @@
         "calf_length",
         "calf_circ"
       ],
-      "note": "轮廓过渡不可在膝下突变。"
+      "note": "The contours cannot mutate under the knee.。"
     },
     {
       "group": "I",
-      "region": "腿部",
-      "label_zh": "踝部围度",
+      "region": "Legs",
+      "label_zh": "Angular perimeter",
       "id": "ankle_circ",
       "status": "planned_control_or_dependent",
       "review_batch": 3,
@@ -1479,12 +1479,12 @@
         "calf_depth",
         "foot_width"
       ],
-      "note": "将来建立新标准截面。"
+      "note": "Create a new standard cross section in the future。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "足长",
+      "region": "Feet",
+      "label_zh": "Foot Length",
       "id": "foot_length",
       "status": "measurement_exists_control_planned",
       "review_batch": 4,
@@ -1493,12 +1493,12 @@
         "toe_length",
         "heel_width"
       ],
-      "note": "已有双侧量测，追加控制需保持足底和前足衔接。"
+      "note": "We have double measurements, and additional controls need to be bottom-to-front.。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "足宽",
+      "region": "Feet",
+      "label_zh": "Foot breadth",
       "id": "foot_width",
       "status": "measurement_exists_control_planned",
       "review_batch": 4,
@@ -1507,12 +1507,12 @@
         "forefoot_width",
         "heel_width"
       ],
-      "note": "已有双侧量测，避免与前掌总宽重叠。"
+      "note": "Double measurements are available to avoid overlap with the front hand width.。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "足部厚度",
+      "region": "Feet",
+      "label_zh": "Foot thickness",
       "id": "foot_depth",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1521,12 +1521,12 @@
         "foot_length",
         "arch_height"
       ],
-      "note": "保持接地面；地上部分局部调整。"
+      "note": "Maintaining ground interface; local adjustments to the ground segment。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "足弓高度",
+      "region": "Feet",
+      "label_zh": "Arch Height",
       "id": "arch_height",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1535,12 +1535,12 @@
         "foot_depth",
         "heel_width"
       ],
-      "note": "足底不可变成明显扭曲；非足科数据。"
+      "note": "Foot bottoms cannot become a clear distortion; non-Fachal data。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "脚跟宽度",
+      "region": "Feet",
+      "label_zh": "Heel width",
       "id": "heel_width",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1549,12 +1549,12 @@
         "foot_width",
         "ankle_circ"
       ],
-      "note": "后足局部支持域。"
+      "note": "Backfoot Local Support Field。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "前脚掌宽度",
+      "region": "Feet",
+      "label_zh": "Forefoot Width",
       "id": "forefoot_width",
       "status": "planned_control_or_dependent",
       "review_batch": 4,
@@ -1563,12 +1563,12 @@
         "foot_width",
         "toe_length"
       ],
-      "note": "保持跖趾衔接和脚趾间隙。"
+      "note": "Keep the toes tied and the toes gaped.。"
     },
     {
       "group": "J",
-      "region": "足部",
-      "label_zh": "各脚趾长度及比例",
+      "region": "Feet",
+      "label_zh": "Length and proportion of toes",
       "id": "toe_length",
       "status": "multi_channel_candidate",
       "review_batch": 4,
@@ -1577,7 +1577,7 @@
         "foot_length",
         "forefoot_width"
       ],
-      "note": "双足各 5 个长度候选；相对前足比例为派生，保留原圆弧和甲片。",
+      "note": "Double feet. 5 Long candidates; relative pro-foot ratio derived, original arc and chips retained。",
       "candidate_sides": {
         "left": [
           "toe_length_left_hallux",

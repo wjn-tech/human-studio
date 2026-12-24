@@ -182,7 +182,7 @@
       "scope": "B6 packaging metadata/pinned launcher/readme; original preserved in source history"
     },
     {
-      "path": "START_HERE_zh.md",
+      "path": "START_HERE_en.md",
       "beforeSHA256": "3fc1f4a3ff38a63b6096b21edd666130e3475d52a68af1bd5767c79452be1f17",
       "afterSHA256": "26d28e2ed66e757fb332ca6b67b487e3cccc198e87f447513a51e94b5536f001",
       "beforeBytes": 1922,

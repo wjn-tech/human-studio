@@ -9,9 +9,9 @@
     "low light"
   ],
   "visual_review": {
-    "board": "P23M_颈部五光照.jpg",
-    "finding_zh": "五种光照同相机检查裸颈。未见明显头身肤色色阶跳变；强侧光下肤色和高光受到采样及局部曲面影响，不将小图当作最终材质接缝验收。",
-    "pending": "原尺寸美术审片；可选烘焙版已经将法线权重在颈口归零，未替代默认审片母版。"
+    "board": "P23M_Five light on the neck..jpg",
+    "finding_zh": "Five types of light are checked with cameras for naked necks. No visible head-colour strip; strong side light is affected by sampling and local curvatures, and small maps are not considered final material for suture.。",
+    "pending": "Original size fine arts trial; optional baker has placed the law line to zero on the neck, without replacing default final。"
   },
   "metrics": {
     "paired_rim_vertices": 294,

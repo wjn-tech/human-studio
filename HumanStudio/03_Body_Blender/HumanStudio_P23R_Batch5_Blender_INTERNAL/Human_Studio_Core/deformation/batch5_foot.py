@@ -10,16 +10,16 @@ import numpy as np
 from anatomy.fields import ramp
 
 _DIGITS = (
-    ('hallux', 'Big toe', '大脚趾', .0028, .046),
-    ('second', 'Second toe', '第二脚趾', .0026, .040),
-    ('third', 'Third toe', '第三脚趾', .0024, .038),
-    ('fourth', 'Fourth toe', '第四脚趾', .0022, .037),
-    ('fifth', 'Fifth toe', '第五脚趾', .0019, .035),
+    ('hallux', 'Big toe', 'Big toe.', .0028, .046),
+    ('second', 'Second toe', 'Second toe.', .0026, .040),
+    ('third', 'Third toe', 'Third toe.', .0024, .038),
+    ('fourth', 'Fourth toe', 'Fourth toe.', .0022, .037),
+    ('fifth', 'Fifth toe', 'Fifth toe.', .0019, .035),
 )
-_SIDES = (('l', 'Left', '左', 1), ('r', 'Right', '右', -1))
+_SIDES = (('l', 'Left', 'Left', 1), ('r', 'Right', 'Right', -1))
 IDS = {
     'toe_length_' + key + suffix: {
-        'label_zh': prefix_zh + zh + '长度',
+        'label_zh': prefix_zh + zh + 'Length',
         'label': prefix + eng + ' length',
         'region': 'foot',
         'mode': 'normalized',
@@ -29,7 +29,7 @@ IDS = {
         'group': 'I',
     }
     for key, eng, zh, amp, _ in _DIGITS
-    for suffix, prefix, prefix_zh in (('', '', '双侧'), ('_l', 'Left ', '左'), ('_r', 'Right ', '右'))
+    for suffix, prefix, prefix_zh in (('', '', 'Double'), ('_l', 'Left ', 'Left'), ('_r', 'Right ', 'Right'))
 }
 
 

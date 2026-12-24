@@ -1,23 +1,23 @@
 # Human Studio / Body Lab
 
-打开 P2.2 工作工程及同目录 Human_Studio_Core。3D View 中按 N，再打开 Human Studio > Body Lab。点击连接 / 刷新测量。
+Open P2.2 Work and Consistency Human_Studio_Core。3D View Center N，Open it again. Human Studio > Body Lab。Click Connection / Refresh Measurements。
 
-厘米输入仅用于有可测尺寸的参数；体积保留归一化控制。显示测量路径时的辅助曲线不会参与渲染。网格质量检测将 JSON 写到 Blender 文本编辑器。预设保存至工程旁的 BodyLab_Presets。
+cm input is used only for parameters with measurable dimensions; volume is maintained for integration control. The auxiliary curve that shows the measurement path does not participate in rendering. The grid quality test will JSON ♪ Write to Blender Text editor. Preset save to project side BodyLab_Presets。
 
-运行测试：blender -b working.blend --python-exit-code 1 --python Human_Studio_Core/tests/test_body_lab_blender.py -- Body_Lab_Smoke_Report.json
+Run Test：blender -b working.blend --python-exit-code 1 --python Human_Studio_Core/tests/test_body_lab_blender.py -- Body_Lab_Smoke_Report.json
 
 ## P2.3 Batch 1
-默认显示常用参数；勾选「显示高级局部参数」后显示全部当前批次参数与层级。搜索支持中文、英文及参数 ID。各区可单独重置，不影响其他分区。范围面板显示静态建议、硬边界和随当前组合变化的可用范围；超出组合限幅会回到上个有效滑块值，几何不改变。左右对称控制仅支持双侧，保留母版已有的自然不对称；此版本不提供单侧编辑。肩部倾斜仍为归一化控制，测量结果以度显示。
-如已启用 Tissue Lab，可在 Body Lab 中按「更新热图」。它只读取当前几何并生成非生产用热图预览，不启用任何软体求解器、蒙皮或动画。
+Default display of commonly used parameters; ticking to show all current batch parameters and layers after displaying advanced local parameters. Searching supports Chinese, English and parameters ID。The sectors can be reset separately, without prejudice to other divisions. The range panel shows static recommendations, hard boundaries and the range available with the current combination changes; the excess of the assembly limit returns to the previous valid slide value and geometry does not change. Left and right symmetry controls support only the two sides, leaving the existing natural asymmetries of the master; this version does not provide single-sided editing. The shoulder tilt remains a sub-uniform control, with measurements shown in degrees.。
+If enabled Tissue Lab，Yes. Body Lab . It only reads current geometry and produces non-production heat map previews, without any software solver, skin mask or animation。
 
 ## P2.3 Batch 2
-胸部软组织区加入上胸与下胸丰满度；腰腹区加入腰宽及下腹形态；臀部软组织区加入臀部后凸及上臀丰满度。勾选高级局部参数可展开所有细分控制。六项均为静态双侧美术参数；新增项中只有腰宽提供厘米反解。腰宽是横向截面尺寸，不等于腰围。Tissue Lab 只生成当前静态形态的权重预览，不运行软组织模拟。
+The chest soft tissue area is full of upper and lower chests; the waist abdomen is wide and lower abdomen; the hips are thick and condensed. The upper local parameters are all subdivided. The six are static bi-sided aesthetic parameters; only the waist is wide enough to provide cm inversion. The waist width is horizontal, not equal to the waist.。Tissue Lab Only generate a weight preview of the current static form, not run soft tissue simulations。
 
 ## P2.3 Batch 3
-上肢局部分区包含上臂长、前臂长及肘部轮廓；下肢局部分区包含大腿长、小腿长及膝部轮廓。局部分区重置不会改变整体臂长、整体腿长或其他分区。四个分段长度支持厘米反解；肘、膝轮廓只支持归一化的双侧静态形态调整，并非关节、骨骼或动作控制。启用高级局部参数或搜索可找到高级控制。
+The upper limbs are partially integrated into the upper arm, forearm and elbow contours; the lower limbs are partially integrated into the thigh, calibration and knee contours. The local partition is replaced without altering the overall arm length, leg length or other subdivisions. The four sub-durations support cm backsliding; the elbows, knee contours support only the uniformized two-sided static morphological adjustment, not joints, bones or movement control.。
 
 ## P2.3 Batch 4
-手部区包含掌长、掌宽、手指长度及手指张开幅度，足部区包含足长、前足宽度、足弓高度及脚趾长度。两区分别重置，不改变整体臂长、腿长或其他分区。新增参数中只有掌长、掌宽、足长和前足宽度支持厘米反解。其余参数是双侧静态轮廓调节，不代表解剖角度、骨骼姿态或动画；指甲与趾甲继续跟随参数化几何。
+The hand area contains a hand length, hand width, finger length and range of finger length, and the foot area contains a long foot, front foot width, bow height and toe length. The two sectors are reset without altering the overall arm length, leg length or other partition. The additional parameters support cm-resolved only the palm length, palm width, longness and front foot width. The remaining parameters are the two-sided static contour regulation, which does not represent an anatomy angle, bone posture or animation; and the nails and toenails continue to follow the parameters geometrically.。
 
 ## P2.3 Batch 5
-「锁定双侧对称」时，每个新局部形态仅使用双侧基值。解锁后保留当前形态并显示左、右相对偏移；每侧有效值为双侧基值加该侧偏移。左、右按角色自身方向。非零偏移时拒绝重新锁定，不会平均或丢弃左右差异。使用「清除左右偏移」只归零偏移，保留双侧基值；区域重置则归零该区基值及偏移。预设保存锁定模式和完整形态，旧对称预设仍可加载。各项是静态形态，不涉及骨骼、姿态、动画或自动生成左右差异。
+「When you lock a double symmetry, each new local form uses only a double base value. After unlocking the lock, you keep the current form and display a left and right relative deviation; each effect value is a double base value plus the side deviation. Left and right are in the role ’s own direction. Refuse to re-lock when not zero, without average or discarding the left or left difference. Use ”Embrace right and right” only to zero and retain the double base value; area replacement is a zero base and offset. Preset save lock and complete form, and the old symmetric preset is still loaded.。

@@ -9904,7 +9904,7 @@
         "finger_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_length: 组合限幅 [-1.00, 0.54]; palm_length: 组合限幅 [-1.00, 0.54]",
+      "reason": "finger_length: Combination range limit [-1.00, 0.54]; palm_length: Combination range limit [-1.00, 0.54]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -9926,7 +9926,7 @@
         "finger_fan": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-0.46, 1.00]; palm_width: 组合限幅 [-0.46, 1.00]",
+      "reason": "finger_fan: Combination range limit [-0.46, 1.00]; palm_width: Combination range limit [-0.46, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -9948,7 +9948,7 @@
         "finger_fan": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-1.00, 0.68]; finger_length: 组合限幅 [-1.00, 0.68]",
+      "reason": "finger_fan: Combination range limit [-1.00, 0.68]; finger_length: Combination range limit [-1.00, 0.68]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -10376,7 +10376,7 @@
         "elbow_contour": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-0.73, 1.00]; palm_width: 组合限幅 [-0.73, 1.00]",
+      "reason": "elbow_contour: Combination range limit [-0.73, 1.00]; palm_width: Combination range limit [-0.73, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -10403,7 +10403,7 @@
         "finger_fan": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-0.62, 0.63]; finger_fan: 组合限幅 [-0.68, 0.46]; finger_length: 组合限幅 [-0.54, 0.68]; forearm_length: 组合限幅 [-0.67, 0.56]; palm_length: 组合限幅 [-0.54, 1.00]; palm_width: 组合限幅 [-1.00, 0.46]; upper_arm_length: 组合限幅 [-0.56, 0.63]",
+      "reason": "elbow_contour: Combination range limit [-0.62, 0.63]; finger_fan: Combination range limit [-0.68, 0.46]; finger_length: Combination range limit [-0.54, 0.68]; forearm_length: Combination range limit [-0.67, 0.56]; palm_length: Combination range limit [-0.54, 1.00]; palm_width: Combination range limit [-1.00, 0.46]; upper_arm_length: Combination range limit [-0.56, 0.63]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -10851,7 +10851,7 @@
         "toe_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forefoot_width: 组合限幅 [-0.58, 1.00]; toe_length: 组合限幅 [-0.58, 1.00]",
+      "reason": "forefoot_width: Combination range limit [-0.58, 1.00]; toe_length: Combination range limit [-0.58, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -10873,7 +10873,7 @@
         "arch_height": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-1.00, 0.64]; forefoot_width: 组合限幅 [-1.00, 0.64]",
+      "reason": "arch_height: Combination range limit [-1.00, 0.64]; forefoot_width: Combination range limit [-1.00, 0.64]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -11505,7 +11505,7 @@
         "forefoot_width": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "foot_length: 组合限幅 [-1.00, 0.42]; forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.42]",
+      "reason": "foot_length: Combination range limit [-1.00, 0.42]; forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -11533,7 +11533,7 @@
         "arch_height": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.63, 1.00]; foot_length: 组合限幅 [-0.42, 1.00]; forefoot_width: 组合限幅 [-0.58, 1.00]; toe_length: 组合限幅 [-0.42, 1.00]",
+      "reason": "arch_height: Combination range limit [-0.63, 1.00]; foot_length: Combination range limit [-0.42, 1.00]; forefoot_width: Combination range limit [-0.58, 1.00]; toe_length: Combination range limit [-0.42, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -11565,7 +11565,7 @@
         "forefoot_width": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.58]",
+      "reason": "forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.58]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -11598,7 +11598,7 @@
         "toe_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-0.46, 1.00]; finger_length: 组合限幅 [-0.68, 1.00]; forefoot_width: 组合限幅 [-0.58, 1.00]; palm_width: 组合限幅 [-0.46, 1.00]; toe_length: 组合限幅 [-0.58, 1.00]",
+      "reason": "finger_fan: Combination range limit [-0.46, 1.00]; finger_length: Combination range limit [-0.68, 1.00]; forefoot_width: Combination range limit [-0.58, 1.00]; palm_width: Combination range limit [-0.46, 1.00]; toe_length: Combination range limit [-0.58, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -21515,7 +21515,7 @@
         "finger_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_length: 组合限幅 [-0.54, 1.00]; palm_length: 组合限幅 [-0.54, 1.00]",
+      "reason": "finger_length: Combination range limit [-0.54, 1.00]; palm_length: Combination range limit [-0.54, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -21740,7 +21740,7 @@
         "finger_fan": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-0.68, 1.00]; finger_length: 组合限幅 [-0.68, 1.00]",
+      "reason": "finger_fan: Combination range limit [-0.68, 1.00]; finger_length: Combination range limit [-0.68, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -21762,7 +21762,7 @@
         "forearm_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forearm_length: 组合限幅 [-1.00, 0.67]; palm_length: 组合限幅 [-1.00, 0.67]",
+      "reason": "forearm_length: Combination range limit [-1.00, 0.67]; palm_length: Combination range limit [-1.00, 0.67]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -21992,7 +21992,7 @@
         "finger_fan": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-1.00, 0.62]; finger_fan: 组合限幅 [-1.00, 0.46]; finger_length: 组合限幅 [-1.00, 0.54]; forearm_length: 组合限幅 [-1.00, 0.56]; palm_length: 组合限幅 [-1.00, 0.54]; palm_width: 组合限幅 [-1.00, 0.46]; upper_arm_length: 组合限幅 [-1.00, 0.56]",
+      "reason": "elbow_contour: Combination range limit [-1.00, 0.62]; finger_fan: Combination range limit [-1.00, 0.46]; finger_length: Combination range limit [-1.00, 0.54]; forearm_length: Combination range limit [-1.00, 0.56]; palm_length: Combination range limit [-1.00, 0.54]; palm_width: Combination range limit [-1.00, 0.46]; upper_arm_length: Combination range limit [-1.00, 0.56]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22039,7 +22039,7 @@
         "finger_fan": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-0.63, 0.62]; finger_fan: 组合限幅 [-0.46, 0.68]; finger_length: 组合限幅 [-0.68, 0.54]; forearm_length: 组合限幅 [-0.56, 0.67]; palm_length: 组合限幅 [-1.00, 0.54]; palm_width: 组合限幅 [-0.46, 1.00]; upper_arm_length: 组合限幅 [-0.63, 0.56]",
+      "reason": "elbow_contour: Combination range limit [-0.63, 0.62]; finger_fan: Combination range limit [-0.46, 0.68]; finger_length: Combination range limit [-0.68, 0.54]; forearm_length: Combination range limit [-0.56, 0.67]; palm_length: Combination range limit [-1.00, 0.54]; palm_width: Combination range limit [-0.46, 1.00]; upper_arm_length: Combination range limit [-0.63, 0.56]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22081,7 +22081,7 @@
         "toe_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "foot_length: 组合限幅 [-1.00, 0.42]; toe_length: 组合限幅 [-1.00, 0.42]",
+      "reason": "foot_length: Combination range limit [-1.00, 0.42]; toe_length: Combination range limit [-1.00, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22509,7 +22509,7 @@
         "arch_height": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.64, 1.00]; forefoot_width: 组合限幅 [-0.64, 1.00]",
+      "reason": "arch_height: Combination range limit [-0.64, 1.00]; forefoot_width: Combination range limit [-0.64, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22531,7 +22531,7 @@
         "arch_height": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-1.00, 0.63]; foot_length: 组合限幅 [-1.00, 0.63]",
+      "reason": "arch_height: Combination range limit [-1.00, 0.63]; foot_length: Combination range limit [-1.00, 0.63]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22960,7 +22960,7 @@
         "forefoot_width": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "foot_length: 组合限幅 [-0.42, 1.00]; forefoot_width: 组合限幅 [-0.58, 1.00]; toe_length: 组合限幅 [-0.42, 1.00]",
+      "reason": "foot_length: Combination range limit [-0.42, 1.00]; forefoot_width: Combination range limit [-0.58, 1.00]; toe_length: Combination range limit [-0.42, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -22988,7 +22988,7 @@
         "arch_height": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.63, 0.64]; foot_length: 组合限幅 [-0.63, 0.42]; forefoot_width: 组合限幅 [-0.64, 0.58]; toe_length: 组合限幅 [-0.42, 0.58]",
+      "reason": "arch_height: Combination range limit [-0.63, 0.64]; foot_length: Combination range limit [-0.63, 0.42]; forefoot_width: Combination range limit [-0.64, 0.58]; toe_length: Combination range limit [-0.42, 0.58]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -23020,7 +23020,7 @@
         "forefoot_width": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forefoot_width: 组合限幅 [-0.58, 1.00]; toe_length: 组合限幅 [-0.58, 1.00]",
+      "reason": "forefoot_width: Combination range limit [-0.58, 1.00]; toe_length: Combination range limit [-0.58, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -23056,7 +23056,7 @@
         "toe_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.64, 0.63]; finger_fan: 组合限幅 [-0.46, 0.68]; finger_length: 组合限幅 [-0.68, 0.54]; foot_length: 组合限幅 [-0.42, 0.63]; forefoot_width: 组合限幅 [-0.58, 0.64]; palm_length: 组合限幅 [-1.00, 0.54]; palm_width: 组合限幅 [-0.46, 1.00]; toe_length: 组合限幅 [-0.58, 0.42]",
+      "reason": "arch_height: Combination range limit [-0.64, 0.63]; finger_fan: Combination range limit [-0.46, 0.68]; finger_length: Combination range limit [-0.68, 0.54]; foot_length: Combination range limit [-0.42, 0.63]; forefoot_width: Combination range limit [-0.58, 0.64]; palm_length: Combination range limit [-1.00, 0.54]; palm_width: Combination range limit [-0.46, 1.00]; toe_length: Combination range limit [-0.58, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -32985,7 +32985,7 @@
         "finger_fan": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-1.00, 0.46]; palm_width: 组合限幅 [-1.00, 0.46]",
+      "reason": "finger_fan: Combination range limit [-1.00, 0.46]; palm_width: Combination range limit [-1.00, 0.46]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -33413,7 +33413,7 @@
         "forearm_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forearm_length: 组合限幅 [-0.67, 1.00]; palm_length: 组合限幅 [-0.67, 1.00]",
+      "reason": "forearm_length: Combination range limit [-0.67, 1.00]; palm_length: Combination range limit [-0.67, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -33435,7 +33435,7 @@
         "elbow_contour": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-1.00, 0.73]; palm_width: 组合限幅 [-1.00, 0.73]",
+      "reason": "elbow_contour: Combination range limit [-1.00, 0.73]; palm_width: Combination range limit [-1.00, 0.73]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -33462,7 +33462,7 @@
         "finger_fan": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "elbow_contour: 组合限幅 [-0.62, 1.00]; finger_fan: 组合限幅 [-0.46, 1.00]; finger_length: 组合限幅 [-0.54, 1.00]; forearm_length: 组合限幅 [-0.56, 1.00]; palm_length: 组合限幅 [-0.54, 1.00]; palm_width: 组合限幅 [-0.46, 1.00]; upper_arm_length: 组合限幅 [-0.56, 1.00]",
+      "reason": "elbow_contour: Combination range limit [-0.62, 1.00]; finger_fan: Combination range limit [-0.46, 1.00]; finger_length: Combination range limit [-0.54, 1.00]; forearm_length: Combination range limit [-0.56, 1.00]; palm_length: Combination range limit [-0.54, 1.00]; palm_width: Combination range limit [-0.46, 1.00]; upper_arm_length: Combination range limit [-0.56, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -33707,7 +33707,7 @@
         "toe_length": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "foot_length: 组合限幅 [-0.42, 1.00]; toe_length: 组合限幅 [-0.42, 1.00]",
+      "reason": "foot_length: Combination range limit [-0.42, 1.00]; toe_length: Combination range limit [-0.42, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -33729,7 +33729,7 @@
         "toe_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.58]",
+      "reason": "forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.58]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -34157,7 +34157,7 @@
         "arch_height": -1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.63, 1.00]; foot_length: 组合限幅 [-0.63, 1.00]",
+      "reason": "arch_height: Combination range limit [-0.63, 1.00]; foot_length: Combination range limit [-0.63, 1.00]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -34587,7 +34587,7 @@
         "arch_height": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-1.00, 0.63]; foot_length: 组合限幅 [-1.00, 0.42]; forefoot_width: 组合限幅 [-1.00, 0.58]; toe_length: 组合限幅 [-1.00, 0.42]",
+      "reason": "arch_height: Combination range limit [-1.00, 0.63]; foot_length: Combination range limit [-1.00, 0.42]; forefoot_width: Combination range limit [-1.00, 0.58]; toe_length: Combination range limit [-1.00, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -34619,7 +34619,7 @@
         "arch_height": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.64, 0.63]; foot_length: 组合限幅 [-0.42, 0.63]; forefoot_width: 组合限幅 [-0.58, 0.64]; toe_length: 组合限幅 [-0.58, 0.42]",
+      "reason": "arch_height: Combination range limit [-0.64, 0.63]; foot_length: Combination range limit [-0.42, 0.63]; forefoot_width: Combination range limit [-0.58, 0.64]; toe_length: Combination range limit [-0.58, 0.42]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -34652,7 +34652,7 @@
         "toe_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "finger_fan: 组合限幅 [-1.00, 0.46]; finger_length: 组合限幅 [-1.00, 0.68]; forefoot_width: 组合限幅 [-1.00, 0.58]; palm_width: 组合限幅 [-1.00, 0.46]; toe_length: 组合限幅 [-1.00, 0.58]",
+      "reason": "finger_fan: Combination range limit [-1.00, 0.46]; finger_length: Combination range limit [-1.00, 0.68]; forefoot_width: Combination range limit [-1.00, 0.58]; palm_width: Combination range limit [-1.00, 0.46]; toe_length: Combination range limit [-1.00, 0.58]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {
@@ -34692,7 +34692,7 @@
         "toe_length": 1.0
       },
       "status": "rejected_conditionally",
-      "reason": "arch_height: 组合限幅 [-0.63, 0.64]; finger_fan: 组合限幅 [-0.68, 0.46]; finger_length: 组合限幅 [-0.54, 0.68]; foot_length: 组合限幅 [-0.63, 0.42]; forefoot_width: 组合限幅 [-0.64, 0.58]; palm_length: 组合限幅 [-0.54, 1.00]; palm_width: 组合限幅 [-1.00, 0.46]; toe_length: 组合限幅 [-0.42, 0.58]",
+      "reason": "arch_height: Combination range limit [-0.63, 0.64]; finger_fan: Combination range limit [-0.68, 0.46]; finger_length: Combination range limit [-0.54, 0.68]; foot_length: Combination range limit [-0.63, 0.42]; forefoot_width: Combination range limit [-0.64, 0.58]; palm_length: Combination range limit [-0.54, 1.00]; palm_width: Combination range limit [-1.00, 0.46]; toe_length: Combination range limit [-0.42, 0.58]",
       "order_independent_rejection": true,
       "raw_rejection_order_matches": true,
       "context_hard_bounds": {

@@ -53,9 +53,9 @@ class Model:
   out=[]
   for n in sorted(sliders):
    u=sliders[n]
-   if n not in self.params:out.append(f'{n}: 未登记');continue
+   if n not in self.params:out.append(f'{n}: Unregistered');continue
    lo,hi=self.range_for(n,sliders)['conditional']
-   if not lo-1e-9<=u<=hi+1e-9:out.append(f'{n}: 组合限幅 [{lo:.2f}, {hi:.2f}]')
+   if not lo-1e-9<=u<=hi+1e-9:out.append(f'{n}: Combination range limit [{lo:.2f}, {hi:.2f}]')
   return out
  sliders=B1.sliders
  def deform(self,sliders=None):
