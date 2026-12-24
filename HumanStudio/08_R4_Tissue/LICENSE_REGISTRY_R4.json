@@ -1,0 +1,22 @@
+{
+ "schema": "humanstudio.license.registry.r4",
+ "status": "Internal development. No change to the clearance state of existing assets.",
+ "shipped": [
+  {"item": "Fields, shapes, controls, proxies, specification", "source": "Made for this project by the scripts in build/ from the project's own body mesh", "license": "Follows the body master. Its open clearance points stay open, see Human_Studio_Core/LICENSE_REGISTRY.json", "third_party_content": "none added"},
+  {"item": "build/, tissue/, runtime/, tests/, review/ code", "source": "Written for this project", "license": "Project code", "third_party_content": "none"},
+  {"item": "blender/hs_tissue_lab add-on", "source": "Written for this project", "license": "GPL-2.0-or-later, as Blender requires for add-ons", "note": "Authoring tool only. Not part of a shipped game."},
+  {"item": "HS_Tissue_Lab_R4_1.blend", "source": "Copy of Female_Integrated_Master_V2.blend without the hidden high-poly body and the old training suit", "license": "Same as that file"}
+ ],
+ "tools": [
+  {"name": "Blender 4.3 and 5.2", "license": "GPL-2.0-or-later", "use": "authoring and tests, not shipped"},
+  {"name": "NumPy", "license": "BSD-3-Clause", "use": "Python layer"},
+  {"name": "SciPy", "license": "BSD-3-Clause", "use": "build and tests only"},
+  {"name": "Pillow", "license": "MIT-CMU", "use": "labels on review sheets only"}
+ ],
+ "literature": [
+  {"use": "Proportions between fat areas", "source": "J Transl Med 2025, PMC11869708", "article_license": "CC BY-NC-ND", "copied": "no text, figure or data set. Only published average thickness values were used as facts."},
+  {"use": "Names and places of skin adherence zones", "source": "Kirwan 2023, PMC10448935", "article_license": "CC BY-NC-ND", "copied": "no text, figure or data set"},
+  {"use": "Five lower-body adherence zones", "source": "PMC4186292 and Cleve Clin J Med 87(6):367", "copied": "no text, figure or data set"}
+ ],
+ "not_used": ["private CharacterRuntime", "Epic or MetaHuman assets", "Student models", "SAFE-Hair weights", "AI-generated images"]
+}

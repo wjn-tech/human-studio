@@ -1,5 +1,10 @@
 # Engineering handoff and source-of-truth map
 
+The current list of valid files is in [ASSET_INVENTORY.md](ASSET_INVENTORY.md). The newest face is R9, outside this repository.
+
+## Tissue — 08_R4_Tissue
+R4.1 adds a layer on top of the frozen body engine and changes none of its files. It is bound to the body topology and default points by hash. `data/` is made by `build/build.py`; do not edit it by hand, paint in the Tissue Lab instead. `tissue/layer.py` (Python) and `runtime/tissue-runtime.mjs` (JavaScript) give the same result to rounding. Zero tissue returns the engine's own array. Read [README](../08_R4_Tissue/README.md), [report](../08_R4_Tissue/docs/R4_1_REPORT.md) and [decisions](../08_R4_Tissue/docs/DECISIONS.md).
+
 ## Face
 01_Face_R8 contains the exact Opus return (not altered). Unpack HS_Face_Customizer_R8.blend and read the Antonia attribution. It is a head-and-shoulder/bust setup, **not a full body**. Existing HS_Face and FACE_PANEL property controls are the current working native evaluator. R8 scripts are provided exactly as returned; several reference missing /home/claude/hs/work inputs, so this is not a guaranteed full asset regeneration kit. The Blend itself opened and rendered in Blender 4.3.2. Earlier checks found 16,402 mesh vertices / 16,318 polygons, 120 shape keys, 90 FACE_PANEL properties and 165 drivers; see prior R8 renders. Actual 50/50 Face1/Face4 blend and reversible jaw test were run, but not full visual stress tests. Hair curves are per-face alternatives and do not follow all facial sliders. Eyelid/brow/lash riders are separate from full face animation. R9 must investigate and validate; not production approved.
 

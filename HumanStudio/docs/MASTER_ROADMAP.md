@@ -9,7 +9,18 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - P2.3M: procedural skin and body texture maps; authoring diagnostics and Material Lab. No claim of final material art signoff for every configuration. Existing body UV/bake confidence is preserved.
 - P2.3R: V2 head, neutral eye/oral components and tested OLD V2 neck bridge; engineering reference/archive, superseded as face direction by R8. Body remains frozen.
 - R0/R1: modular Humanoit-derived public MIT code where audited; offline asset schema/editor/JS runtime; static GLB export and test evidence. No private character runtime, no completed rig, production hair, cloth or dynamic physics.
-- R8: Antonia-based 4-identity face candidate. Native shape keys, drivers, per-component selectors, makeup and hair. Good progress but not complete art acceptance. R9 is the only active task.
+- R8: Antonia-based 4-identity face candidate. Native shape keys, drivers, per-component selectors, makeup and hair. Good progress but not complete art acceptance. R9 followed; the owner declared the face stage (R3) complete on 2026-12-24.
+- R4.1 tissue foundation: anatomical regions, tissue data, Blender Tissue Lab, static muscle and fat test shapes, matching JavaScript layer. Engineering checks passed, experimental, owner's art review pending. See 08_R4_Tissue.
+
+## R4 status
+| Step | State |
+|---|---|
+| R4.1 Anatomical regions and tissue data | Engineering checks passed, art review pending |
+| R4.1 Static muscle and fat experiments (shoulder, upper arm, thigh, belly, buttocks) | Experimental, art review pending |
+| R4.2 Corrections from the review, then the remaining muscles and fat areas | Not started, needs the review |
+| R4.3 Fine muscle definition as normal or displacement maps | Not started. The mesh alone cannot show forms under about 30 mm |
+| Tissue sliders in the web editor | JavaScript layer ready, not connected |
+| Skeleton (R5), soft-tissue solver (R6) | Not started. Tissue data prepared for both |
 
 ## Phase sequence after explicit R9 approval
 1. Head/body integration: adapt the approved new head to the existing body, not the other way around. Measure actual neck cross-sections, plan interface with a short dedicated connector where needed; preserve facial identity, body geometry/UVs/parameters and both source masters. Map boundary semantically, maintain continuous surface/normals/skin, avoid shelves at the nape or lateral protrusions, and test shape combinations including height, shoulder width, neck length/circumference and torso proportions. Refit individual eyes, brows, lashes and oral components as required. No blind index reuse. Validate against default and stress states. Stop for art acceptance.

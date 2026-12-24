@@ -1,6 +1,11 @@
 # Human Studio — English engineering handoff
 
-Current face candidate: Opus R8. Current task: R9 face-customizer validation. The existing standard body is frozen; head/body integration must wait for art approval.
+Current state (2026-12-24): the owner has declared the face stage R3 complete. The newest face is R9, kept outside this repository. The current task is R4 tissue: R4.1 has passed its engineering checks and waits for the owner's art review. The standard body is frozen; head/body integration must wait for the owner's order.
+
+- New work: [R4.1 Tissue Lab](08_R4_Tissue/README.md) and [its report](08_R4_Tissue/docs/R4_1_REPORT.md)
+- [Which asset is the valid one](docs/ASSET_INVENTORY.md)
+
+The notes below describe the earlier R8 handoff and stay for reference. Where they differ from the lines above, the lines above count.
 
 ## Start here
 1. Read [R9 assignment](docs/OPUS_NEXT_TASK_R9.md), [engineering handoff](docs/ENGINEERING_HANDOFF.md) and [master roadmap](docs/MASTER_ROADMAP.md).
@@ -14,4 +19,4 @@ Current face candidate: Opus R8. Current task: R9 face-customizer validation. Th
 All packaged filenames and scanned editable text have been localized. Parameter IDs and numerical values are not changed; compatibility fields such as `zh` retain their original keys and now carry English display strings. Legacy notes were machine-translated, with key user-facing labels corrected. Original historical Chinese screenshots are replaced by English evidence notes where applicable; their source images are retained in the preceding Git revision. The actual unannotated model renders and all geometry are preserved. The retained original manifest describes the preceding archive; new portable runtime hashes were regenerated and verified after localization.
 
 ## License and production scope
-This is an engineering and art-review candidate, not a commercial release. Public visibility does not grant rights to reuse third-party assets. Preserve attribution and verify asset-specific rights before commercial distribution. Do not change the accepted body or develop later stages before R9 approval.
+This is an engineering and art-review candidate, not a commercial release. Public visibility does not grant rights to reuse third-party assets. Preserve attribution and verify asset-specific rights before commercial distribution. Do not change the accepted body. (Until 2026-12-24 this line also blocked stages after R9; the owner has since ordered R4.)

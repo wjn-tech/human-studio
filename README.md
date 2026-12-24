@@ -2,10 +2,12 @@
 
 AAA-style autonomous parametric character editor development handoff (English edition).
 
-The R8 face customizer is a candidate for R9 facial art and geometric review. The existing full body system, 92 body parameter IDs, material pipeline, and offline editor remain independent and preserved.
+The newest face customizer is R9, kept outside this repository. The current stage is R4, muscle and fat tissue for the body. The existing full body system, 92 body parameter IDs, material pipeline, and offline editor remain independent and preserved.
 
 - [Start here](HumanStudio/START_HERE.md)
-- [Current R9 assignment](HumanStudio/docs/OPUS_NEXT_TASK_R9.md)
+- [Current stage: R4.1 Tissue Lab](HumanStudio/08_R4_Tissue/README.md)
+- [Which asset is the valid one](HumanStudio/docs/ASSET_INVENTORY.md)
+- [Earlier R9 face assignment](HumanStudio/docs/OPUS_NEXT_TASK_R9.md)
 - [Engineering handoff](HumanStudio/docs/ENGINEERING_HANDOFF.md)
 - [Master roadmap](HumanStudio/docs/MASTER_ROADMAP.md)
 - [Original archive manifest](HumanStudio/FILE_MANIFEST.json)
