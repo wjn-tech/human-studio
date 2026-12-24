@@ -1,0 +1,49 @@
+{
+ "note": "Existing systems after the R4.1 work. No file outside 08_R4_Tissue and the root .gitattributes and .gitignore was changed.",
+ "existing_files": {
+  "compared": 1785,
+  "changed": 0,
+  "method": "SHA-256 of every file in folders 01 to 06, before and after"
+ },
+ "body_engine": {
+  "states": 473,
+  "different": 0,
+  "method": "SHA-256 of all vertices, untouched takeover copy against working copy, same Python. Other NumPy versions round 32 states differently by up to 3e-17 m, with or without this work."
+ },
+ "body_lab": {
+  "blender": [
+   "4.3.0",
+   "5.2.2"
+  ],
+  "result": "passed",
+  "runs": "the project script verify_body_lab.py, once as it is and once with the tissue layer attached at zero"
+ },
+ "runtime_editor": {
+  "result": "passed",
+  "source_assets": 45,
+  "v2_assets": 27,
+  "routes": 1328
+ },
+ "face_R8": {
+  "md5": "944cce76d9a376bbc22749a65d548003",
+  "result": "identical to the value in the R9 registry"
+ },
+ "face_R9": {
+  "file": "Opus_R9_FaceLab/HS_Face_Customizer_R9.blend, read-only copy",
+  "blender": [
+   "4.3.0",
+   "5.2.2"
+  ],
+  "passed": 50,
+  "total": 50,
+  "method": "its own test_lab.py"
+ },
+ "face_and_tissue_panels_together": {
+  "blender": [
+   "4.3.0",
+   "5.2.2"
+  ],
+  "passed": 4,
+  "total": 4
+ }
+}

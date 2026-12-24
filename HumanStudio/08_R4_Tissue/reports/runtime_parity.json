@@ -1,0 +1,11 @@
+{
+ "states": 56,
+ "vertices": 43642,
+ "max_position_difference_m": 2.220446049250313e-16,
+ "max_mass_difference_kg": 6.145084441300241e-13,
+ "neutral_identical": true,
+ "bad_input_refused": "4 of 4",
+ "damaged_file_refused": true,
+ "mean_ms_per_state_body_plus_tissue": 11.82,
+ "pass": true
+}

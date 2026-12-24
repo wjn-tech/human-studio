@@ -1,0 +1,83 @@
+"""Scripted test of the Tissue Lab add-on. Never saves the file.
+    blender -b Female_Integrated_Master_V2.blend --python-exit-code 1 --python tests/test_tissue_lab_blender.py -- report.json"""
+import json
+import shutil
+import sys
+import tempfile
+import time
+from pathlib import Path
+import bpy
+import numpy as np
+ROOT = Path(__file__).resolve().parents[1]; sys.dont_write_bytecode = True
+sys.path.insert(0, str(ROOT/'blender'))
+import hs_tissue_lab as T                                                                   # noqa: E402
+R = {}; sc = bpy.context.scene
+
+
+def ok(name, cond, note=''):
+    R[name] = bool(cond); print(('ok   ' if cond else 'FAIL ')+name, note)
+
+
+tmp = Path(tempfile.mkdtemp())/'08_R4_Tissue'; shutil.copytree(ROOT/'data', tmp/'data', ignore=shutil.ignore_patterns('edits')); (tmp/'runtime').mkdir()
+T.register(); q = sc.hs_tissue_r4
+ok('panel and state registered', hasattr(bpy.types, 'HSTL_PT_main') and q.fat_abdomen == 0)
+q.fat_abdomen = .3; ok('slider before connecting gives a hint, not an error', 'Connect' in q.status); q.fat_abdomen = 0
+body = next(o for o in sc.objects if o.name.startswith('Body Canonical')); co = lambda: np.array([v.co[:] for v in body.data.vertices], np.float32)
+def coords(o):
+    a = np.empty(len(o.data.vertices)*3, np.float32); o.data.vertices.foreach_get('co', a); return a.reshape(-1, 3)
+rest = coords(body).copy(); others = {o.name: coords(o).copy() for o in sc.objects if o.type == 'MESH' and o != body}; uv = np.empty(len(body.data.loops)*2, np.float32); body.data.uv_layers.active.data.foreach_get('uv', uv)
+loops = np.array([l.vertex_index for l in body.data.loops]); attrs = [a.name for a in body.data.attributes]; groups = [g.name for g in body.vertex_groups]; ocol = {o.name: ([a.name for a in o.data.attributes], o.data.color_attributes.active_color_name) for o in sc.objects if o.type == 'MESH' and o != body}; mats = [m.name for m in body.data.materials]
+core = ROOT.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
+bpy.ops.hs_tissue_r4.connect(); lab, model = T.linked(sc); ok('connect starts Body Lab and matches the data', T.linked(sc) is not None and 'Connected' in q.status, q.status)
+ok('connecting changes nothing', np.array_equal(coords(body), rest))
+worst = 0; t0 = time.time(); n = 0
+for k in T.BASES:
+    for a in (-1., .5, 1.):
+        setattr(q, k, a); v, _ = model.deform({}, {k: float(getattr(q, k))}); worst = max(worst, float(np.abs(coords(body)-v.astype(np.float32)).max())); n += 1
+    setattr(q, k, 0.)
+ms = (time.time()-t0)/(n*2)*1e3; ok('every slider writes exactly the engine result', worst == 0., f'{ms:.0f} ms per change incl. check'); ok('sliders back to zero restore the master bit for bit', np.array_equal(coords(body), rest))
+q.split = True; q.fat_thigh_l = 1.; d = np.linalg.norm(coords(body)-rest, axis=1); ok('left offset moves only the left thigh', d[rest[:, 0] < 0].max() == 0 and d[rest[:, 0] > 0].max() > .008)
+q.fat_thigh = .6; ok('shared plus offset is held inside the range', T.values(sc)['fat_thigh']+T.values(sc)['fat_thigh_l'] <= 1.0001); T.set_values(sc, {}); q.split = False
+for i, name, p in T.PRESETS:
+    bpy.ops.hs_tissue_r4.preset(which=i); ok(f'preset {name}', all(abs(getattr(q, k)-p.get(k, 0)) < 1e-6 for k in T.BASES))
+m, c = T.readout(sc); ok('readout gives girths and mass', c['fat_kg'] > 3 and 'Waist' in q.sizes, q.sizes+' '+q.mass)
+bpy.ops.hs_tissue_r4.reset(which='FAT'); ok('reset fat keeps muscle', q.fat_abdomen == 0 and abs(q.muscle_deltoid-.3) < 1e-6); bpy.ops.hs_tissue_r4.reset(which='ALL'); ok('reset all restores the master', np.array_equal(coords(body), rest))
+q.fat_abdomen = .7; sc.hs_body_lab.height = .5; v, dz = model.deform(lab.slider_values(sc), {'fat_abdomen': float(q.fat_abdomen)}); ok('Body Lab slider keeps the tissue shape', np.abs(coords(body)-v.astype(np.float32)).max() == 0)
+bpy.context.view_layer.update(); head = sc.objects[lab._runtime(sc)[1]['head_name']]; ok('head follows the body height', abs(head.matrix_world[2][3]-dz) < 1e-5)
+sc.hs_body_lab.size_param = 'waist'; sc.hs_body_lab.target_cm = 66.; r = bpy.ops.hs_body_lab.solve(); got = model.measure(lab.slider_values(sc))['waist_circ']*100; ok('Body Lab waist target is solved on the body with fat', r == {'FINISHED'} and abs(got-66) < .05, f'{got:.2f} cm')
+bpy.ops.hs_body_lab.reset(); q.fat_abdomen = 0.; ok('both back to zero restore the master', np.array_equal(coords(body), rest))
+shown = 0
+for g, _, _ in T.GROUPS:
+    q.group = g
+    for it in T.field_items(q, None):
+        q.field = it[0]
+        for s in ('BOTH', 'L', 'R'):
+            q.side = s
+            if T.field_names(sc):
+                bpy.ops.hs_tissue_r4.show(which=''); shown += 1
+for i, _ in T.MAPS:
+    bpy.ops.hs_tissue_r4.show(which=i); shown += 1
+ok('every field and map can be shown', shown > 250 and T.VIEW in body.data.color_attributes, f'{shown} views'); bpy.ops.hs_tissue_r4.hide(); ok('hide removes the colours', [a.name for a in body.data.attributes] == attrs and all(([a.name for a in sc.objects[n].data.attributes], sc.objects[n].data.color_attributes.active_color_name) == c for n, c in ocol.items()))
+# painting works on a copy of the data so that the project files stay clean
+q.folder = str(tmp); T._data.clear(); key = str(lab.core_root(sc)); lab._MODELS[key] = (model.body,)+tuple(lab._MODELS[key][1:]); bpy.ops.hs_tissue_r4.connect(); lab, model = T.linked(sc); D = model.data
+q.group = 'fat'; q.field = 'abdomen_lower'; q.side = 'BOTH'
+try:
+    r = bpy.ops.hs_tissue_r4.paint()
+except RuntimeError:
+    r = {'CANCELLED'}
+ok('painting asks for one side', r == {'CANCELLED'}); q.side = 'L'; bpy.ops.hs_tissue_r4.paint(); g = body.vertex_groups.get(T.PAINT+'fat__abdomen_lower_L'); ok('field opens as weight map', g is not None and q.painting)
+old = D.fields['fat__abdomen_lower_L'].copy(); oldr = D.fields['fat__abdomen_lower_R'].copy(); s = np.flatnonzero((rest[:, 0] > .02) & (rest[:, 0] < .05) & (abs(rest[:, 2]-1.03) < .015) & (rest[:, 1] < -.03)); g.add(s.tolist(), .25, 'REPLACE'); bpy.ops.hs_tissue_r4.keep()
+new, newr = D.fields['fat__abdomen_lower_L'], D.fields['fat__abdomen_lower_R']; keep = np.setdiff1d(np.arange(len(old)), s); ok('painted values are saved, the rest is untouched', np.allclose(new[s], .25, atol=1e-6) and np.array_equal(new[keep], old[keep]), f'{len(s)} vertices')
+a = np.abs(newr-oldr) > 1e-4; ok('painting is copied to the other side', a.sum() > .4*len(s) and np.linalg.norm(rest[a].mean(0)*[-1, 1, 1]-rest[s].mean(0)) < .008 and [g.name for g in body.vertex_groups] == groups, f'{(np.abs(newr-oldr) > 1e-4).sum()} vertices'); fresh = T.layer.TissueData(tmp/'data'); ok('edit survives a reload', np.array_equal(fresh.fields['fat__abdomen_lower_L'], new) and set(fresh.edited) == {'fat__abdomen_lower_L', 'fat__abdomen_lower_R'})
+D.save_edit('fat__abdomen_lower_L', None); D.save_edit('fat__abdomen_lower_R', None); ok('dropping the edit returns the built field', np.array_equal(D.fields['fat__abdomen_lower_L'], old))
+bpy.ops.hs_tissue_r4.paint(); bpy.ops.hs_tissue_r4.discard(); ok('discard leaves nothing behind', [g.name for g in body.vertex_groups] == groups and not q.painting)
+r = bpy.ops.hs_tissue_r4.export(); a = (tmp/'runtime/bundle/tissue-shapes.bin').read_bytes(); ok('export writes the same runtime files as the command line', r == {'FINISHED'} and a == (ROOT/'runtime/bundle/tissue-shapes.bin').read_bytes())
+bpy.ops.hs_tissue_r4.hide(); bpy.ops.hs_tissue_r4.reset(which='ALL'); bpy.context.view_layer.update(); u2 = np.empty_like(uv); body.data.uv_layers.active.data.foreach_get('uv', u2)
+ok('UV, faces, materials and all other objects are unchanged', np.array_equal(uv, u2) and np.array_equal(loops, [l.vertex_index for l in body.data.loops]) and mats == [m.name for m in body.data.materials] and all(np.array_equal(coords(sc.objects[n]), a) for n, a in others.items()))
+T.unregister(); ok('disabling returns Body Lab to its own engine', type(lab._runtime(sc)[0]).__name__ == 'Model' and not hasattr(bpy.types.Scene, 'hs_tissue_r4')); shutil.rmtree(tmp.parent)
+rep = dict(blender=bpy.app.version_string, passed=sum(R.values()), total=len(R), ms_per_slider_change=round(ms, 1), tests=R)
+if '--' in sys.argv and len(sys.argv) > sys.argv.index('--')+1:
+    Path(sys.argv[sys.argv.index('--')+1]).write_text(json.dumps(rep, indent=1)+'\n')
+print(rep['passed'], 'of', rep['total'], 'in Blender', rep['blender'])
+if not all(R.values()):
+    raise SystemExit(1)

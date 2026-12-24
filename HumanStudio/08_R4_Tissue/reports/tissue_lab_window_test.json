@@ -1,0 +1,25 @@
+{
+ "blender": "4.3.2",
+ "passed": 18,
+ "total": 18,
+ "tests": {
+  "Connect button": true,
+  "drag the belly slider": true,
+  "Ctrl+Z restores slider and body": true,
+  "Strong button": true,
+  "Soft button": true,
+  "Default button gives the master back": true,
+  "All muscles map": true,
+  "Show on body": true,
+  "slider while a field is shown": true,
+  "small arrow resets muscle": true,
+  "Hide": true,
+  "left and right switch": true,
+  "paint section opens": true,
+  "Start painting": true,
+  "Keep saves the brush stroke for both sides": true,
+  "a reopened file keeps the shape and asks to connect again": true,
+  "connecting the reopened file changes nothing": true,
+  "both panels back to zero give the master": true
+ }
+}
