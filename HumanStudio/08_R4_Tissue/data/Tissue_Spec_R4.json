@@ -1,0 +1,1972 @@
+{
+ "schema": "human-studio-tissue-r4/1",
+ "stage": "R4.1 anatomical semantics and tissue data, static only",
+ "solver_enabled": false,
+ "calibrated_biomechanics": false,
+ "body": {
+  "object_name": "Body Canonical | P2.1 v14 Long Arc Toe Ends",
+  "vertices": 43642,
+  "polygons": 54627,
+  "triangles": 86988,
+  "topology_sha256": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
+  "points_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+  "uv_sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
+  "space": "metres, +Z up, -Y front, +X character left, T-pose"
+ },
+ "ids": {
+  "volume_group": [
+   "neck",
+   "thorax",
+   "abdomen",
+   "pelvis",
+   "breast_L",
+   "breast_R",
+   "gluteal_L",
+   "gluteal_R",
+   "upper_arm_L",
+   "upper_arm_R",
+   "forearm_L",
+   "forearm_R",
+   "hand_L",
+   "hand_R",
+   "thigh_L",
+   "thigh_R",
+   "lower_leg_L",
+   "lower_leg_R",
+   "foot_L",
+   "foot_R"
+  ],
+  "bone": [
+   "none",
+   "clavicle",
+   "scapula",
+   "humerus",
+   "forearm",
+   "hand",
+   "thorax",
+   "spine",
+   "pelvis",
+   "femur",
+   "patella",
+   "tibia",
+   "fibula",
+   "foot",
+   "abdominal_cavity"
+  ],
+  "muscle": [
+   "deltoid_L",
+   "deltoid_R",
+   "biceps_L",
+   "biceps_R",
+   "brachialis_L",
+   "brachialis_R",
+   "triceps_lateral_L",
+   "triceps_lateral_R",
+   "triceps_long_L",
+   "triceps_long_R",
+   "triceps_tendon_L",
+   "triceps_tendon_R",
+   "brachioradialis_L",
+   "brachioradialis_R",
+   "forearm_extensors_L",
+   "forearm_extensors_R",
+   "forearm_flexors_L",
+   "forearm_flexors_R",
+   "sternocleidomastoid_L",
+   "sternocleidomastoid_R",
+   "trapezius_upper_L",
+   "trapezius_upper_R",
+   "trapezius_lower_L",
+   "trapezius_lower_R",
+   "infraspinatus_teres_L",
+   "infraspinatus_teres_R",
+   "latissimus_L",
+   "latissimus_R",
+   "erector_spinae_L",
+   "erector_spinae_R",
+   "pectoralis_major_L",
+   "pectoralis_major_R",
+   "serratus_L",
+   "serratus_R",
+   "rectus_abdominis_L",
+   "rectus_abdominis_R",
+   "external_oblique_L",
+   "external_oblique_R",
+   "gluteus_maximus_L",
+   "gluteus_maximus_R",
+   "gluteus_medius_L",
+   "gluteus_medius_R",
+   "tensor_fasciae_latae_L",
+   "tensor_fasciae_latae_R",
+   "rectus_femoris_L",
+   "rectus_femoris_R",
+   "vastus_lateralis_L",
+   "vastus_lateralis_R",
+   "vastus_medialis_L",
+   "vastus_medialis_R",
+   "sartorius_L",
+   "sartorius_R",
+   "adductors_L",
+   "adductors_R",
+   "biceps_femoris_L",
+   "biceps_femoris_R",
+   "semitendinosus_L",
+   "semitendinosus_R",
+   "gastrocnemius_lateral_L",
+   "gastrocnemius_lateral_R",
+   "gastrocnemius_medial_L",
+   "gastrocnemius_medial_R",
+   "soleus_L",
+   "soleus_R",
+   "tibialis_anterior_L",
+   "tibialis_anterior_R",
+   "peroneals_L",
+   "peroneals_R"
+  ]
+ },
+ "regions": {
+  "trapezius": [
+   "region__trapezius_L",
+   "region__trapezius_R"
+  ],
+  "deltoid": [
+   "region__deltoid_L",
+   "region__deltoid_R"
+  ],
+  "pectoralis_major": [
+   "region__pectoralis_major_L",
+   "region__pectoralis_major_R"
+  ],
+  "latissimus_dorsi": [
+   "region__latissimus_dorsi_L",
+   "region__latissimus_dorsi_R"
+  ],
+  "erector_spinae": [
+   "region__erector_spinae_L",
+   "region__erector_spinae_R"
+  ],
+  "rectus_abdominis": [
+   "region__rectus_abdominis_L",
+   "region__rectus_abdominis_R"
+  ],
+  "external_oblique": [
+   "region__external_oblique_L",
+   "region__external_oblique_R"
+  ],
+  "gluteus_maximus": [
+   "region__gluteus_maximus_L",
+   "region__gluteus_maximus_R"
+  ],
+  "gluteus_medius": [
+   "region__gluteus_medius_L",
+   "region__gluteus_medius_R"
+  ],
+  "upper_arm_anterior": [
+   "region__upper_arm_anterior_L",
+   "region__upper_arm_anterior_R"
+  ],
+  "upper_arm_posterior": [
+   "region__upper_arm_posterior_L",
+   "region__upper_arm_posterior_R"
+  ],
+  "forearm": [
+   "region__forearm_L",
+   "region__forearm_R"
+  ],
+  "thigh_anterior": [
+   "region__thigh_anterior_L",
+   "region__thigh_anterior_R"
+  ],
+  "thigh_posterior": [
+   "region__thigh_posterior_L",
+   "region__thigh_posterior_R"
+  ],
+  "thigh_medial": [
+   "region__thigh_medial_L",
+   "region__thigh_medial_R"
+  ],
+  "lower_leg_anterior": [
+   "region__lower_leg_anterior_L",
+   "region__lower_leg_anterior_R"
+  ],
+  "lower_leg_posterior": [
+   "region__lower_leg_posterior_L",
+   "region__lower_leg_posterior_R"
+  ],
+  "neck": [
+   "region__neck_L",
+   "region__neck_R"
+  ],
+  "rib_cage": [
+   "region__rib_cage_L",
+   "region__rib_cage_R"
+  ],
+  "waist": [
+   "region__waist_L",
+   "region__waist_R"
+  ],
+  "pelvis": [
+   "region__pelvis_L",
+   "region__pelvis_R"
+  ],
+  "joint_shoulder": [
+   "region__joint_shoulder_L",
+   "region__joint_shoulder_R"
+  ],
+  "joint_elbow": [
+   "region__joint_elbow_L",
+   "region__joint_elbow_R"
+  ],
+  "joint_wrist": [
+   "region__joint_wrist_L",
+   "region__joint_wrist_R"
+  ],
+  "joint_hip": [
+   "region__joint_hip_L",
+   "region__joint_hip_R"
+  ],
+  "joint_knee": [
+   "region__joint_knee_L",
+   "region__joint_knee_R"
+  ],
+  "joint_ankle": [
+   "region__joint_ankle_L",
+   "region__joint_ankle_R"
+  ],
+  "joint_neck_base": [
+   "region__joint_neck_base_L",
+   "region__joint_neck_base_R"
+  ]
+ },
+ "fields": {
+  "volume__neck": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__thorax": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__abdomen": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__pelvis": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__breast_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__breast_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__gluteal_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__gluteal_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__upper_arm_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__upper_arm_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__forearm_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__forearm_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__hand_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__hand_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__thigh_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__thigh_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__lower_leg_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__lower_leg_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__foot_L": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "volume__foot_R": {
+   "unit": "0..1",
+   "kind": "volume group",
+   "meaning": "Share of this vertex in the volume-preservation group. All groups sum to 1."
+  },
+  "muscle__deltoid_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__deltoid_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__biceps_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__biceps_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__brachialis_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__brachialis_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_lateral_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_lateral_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_long_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_long_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_tendon_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__triceps_tendon_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__brachioradialis_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__brachioradialis_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__forearm_extensors_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__forearm_extensors_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__forearm_flexors_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__forearm_flexors_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__sternocleidomastoid_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__sternocleidomastoid_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__trapezius_upper_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__trapezius_upper_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__trapezius_lower_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__trapezius_lower_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__infraspinatus_teres_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__infraspinatus_teres_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__latissimus_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__latissimus_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__erector_spinae_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__erector_spinae_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__pectoralis_major_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__pectoralis_major_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__serratus_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__serratus_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__rectus_abdominis_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__rectus_abdominis_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__external_oblique_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__external_oblique_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gluteus_maximus_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gluteus_maximus_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gluteus_medius_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gluteus_medius_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__tensor_fasciae_latae_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__tensor_fasciae_latae_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__rectus_femoris_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__rectus_femoris_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__vastus_lateralis_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__vastus_lateralis_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__vastus_medialis_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__vastus_medialis_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__sartorius_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__sartorius_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__adductors_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__adductors_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__biceps_femoris_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__biceps_femoris_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__semitendinosus_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__semitendinosus_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gastrocnemius_lateral_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gastrocnemius_lateral_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gastrocnemius_medial_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__gastrocnemius_medial_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__soleus_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__soleus_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__tibialis_anterior_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__tibialis_anterior_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__peroneals_L": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "muscle__peroneals_R": {
+   "unit": "0..1",
+   "kind": "muscle region",
+   "meaning": "Skin over this muscle. 0.5 lies on the outline."
+  },
+  "fat__abdomen_lower_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__abdomen_lower_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__abdomen_upper_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__abdomen_upper_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__flank_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__flank_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__lumbar_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__lumbar_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_back_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_back_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__gluteal_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__gluteal_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__outer_thigh_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__outer_thigh_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__inner_thigh_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__inner_thigh_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__front_thigh_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__front_thigh_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__back_thigh_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__back_thigh_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__inner_knee_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__inner_knee_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__calf_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__calf_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_arm_back_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_arm_back_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_arm_front_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__upper_arm_front_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__shoulder_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__shoulder_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__forearm_L": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "fat__forearm_R": {
+   "unit": "0..1",
+   "kind": "fat area",
+   "meaning": "Shape of this subcutaneous fat area after skin adherence is taken into account."
+  },
+  "tissue__skeletal_influence": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "How strongly bone shapes the skin here. exp(-((d-2.5 mm)/9 mm)^1.3), d = distance from skin to the bone proxies."
+  },
+  "tissue__muscle_influence": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "How strongly muscle shapes the skin here. Muscle coverage times thickness of the muscle layer."
+  },
+  "tissue__fat_influence": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "How much subcutaneous fat can build up here, after skin adherence."
+  },
+  "tissue__skin_attachment": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "How firmly the skin is tied to deep fascia or bone. 1 = fixed. From the listed adherence zones, nearby bone, palm and sole."
+  },
+  "tissue__mobility": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "How freely the soft tissue can slide or swing. q/(1+q), q = (fat + 0.35 muscle)/9 mm * (1-attachment) * (1-0.7 skeletal)."
+  },
+  "tissue__thickness_mm": {
+   "unit": "mm proxy",
+   "kind": "tissue property",
+   "meaning": "Skin to bone proxy, or to the inner side of the muscle wall on the belly."
+  },
+  "tissue__fat_thickness_mm": {
+   "unit": "mm proxy",
+   "kind": "tissue property",
+   "meaning": "Fat layer proxy on the default body."
+  },
+  "tissue__muscle_thickness_mm": {
+   "unit": "mm proxy",
+   "kind": "tissue property",
+   "meaning": "Muscle layer proxy on the default body."
+  },
+  "tissue__stiffness": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "Relative resistance for a future solver: 0.16 fat share + 0.52 muscle share + 0.92 rest, raised by attachment and bone. No Pascal value."
+  },
+  "tissue__damping": {
+   "unit": "0..1",
+   "kind": "tissue property",
+   "meaning": "Relative damping for a future solver. Rises with the thickness and share of fat. No physical unit."
+  },
+  "region__trapezius_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: trapezius_upper, trapezius_lower"
+  },
+  "region__trapezius_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: trapezius_upper, trapezius_lower"
+  },
+  "region__deltoid_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: deltoid"
+  },
+  "region__deltoid_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: deltoid"
+  },
+  "region__pectoralis_major_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: pectoralis_major"
+  },
+  "region__pectoralis_major_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: pectoralis_major"
+  },
+  "region__latissimus_dorsi_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: latissimus"
+  },
+  "region__latissimus_dorsi_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: latissimus"
+  },
+  "region__erector_spinae_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: erector_spinae"
+  },
+  "region__erector_spinae_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: erector_spinae"
+  },
+  "region__rectus_abdominis_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: rectus_abdominis"
+  },
+  "region__rectus_abdominis_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: rectus_abdominis"
+  },
+  "region__external_oblique_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: external_oblique"
+  },
+  "region__external_oblique_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: external_oblique"
+  },
+  "region__gluteus_maximus_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gluteus_maximus"
+  },
+  "region__gluteus_maximus_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gluteus_maximus"
+  },
+  "region__gluteus_medius_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gluteus_medius, tensor_fasciae_latae"
+  },
+  "region__gluteus_medius_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gluteus_medius, tensor_fasciae_latae"
+  },
+  "region__upper_arm_anterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: biceps, brachialis"
+  },
+  "region__upper_arm_anterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: biceps, brachialis"
+  },
+  "region__upper_arm_posterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: triceps_lateral, triceps_long, triceps_tendon"
+  },
+  "region__upper_arm_posterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: triceps_lateral, triceps_long, triceps_tendon"
+  },
+  "region__forearm_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: brachioradialis, forearm_extensors, forearm_flexors"
+  },
+  "region__forearm_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: brachioradialis, forearm_extensors, forearm_flexors"
+  },
+  "region__thigh_anterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: rectus_femoris, vastus_lateralis, vastus_medialis"
+  },
+  "region__thigh_anterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: rectus_femoris, vastus_lateralis, vastus_medialis"
+  },
+  "region__thigh_posterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: biceps_femoris, semitendinosus"
+  },
+  "region__thigh_posterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: biceps_femoris, semitendinosus"
+  },
+  "region__thigh_medial_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: adductors, sartorius"
+  },
+  "region__thigh_medial_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: adductors, sartorius"
+  },
+  "region__lower_leg_anterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: tibialis_anterior, peroneals"
+  },
+  "region__lower_leg_anterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: tibialis_anterior, peroneals"
+  },
+  "region__lower_leg_posterior_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gastrocnemius_lateral, gastrocnemius_medial, soleus"
+  },
+  "region__lower_leg_posterior_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Union of: gastrocnemius_lateral, gastrocnemius_medial, soleus"
+  },
+  "region__neck_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Neck down to its base."
+  },
+  "region__rib_cage_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Skin over the rib cage, bounded below by the costal arch."
+  },
+  "region__waist_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Band between the costal arch and the iliac crest."
+  },
+  "region__pelvis_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Between iliac crest and groin / gluteal fold."
+  },
+  "region__neck_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Neck down to its base."
+  },
+  "region__rib_cage_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Skin over the rib cage, bounded below by the costal arch."
+  },
+  "region__waist_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Band between the costal arch and the iliac crest."
+  },
+  "region__pelvis_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Between iliac crest and groin / gluteal fold."
+  },
+  "region__joint_shoulder_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_shoulder_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_elbow_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_elbow_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_wrist_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_wrist_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_hip_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_hip_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_knee_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_knee_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_ankle_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_ankle_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition around the joint, for blending morphs, skinning and correctives."
+  },
+  "region__joint_neck_base_L": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition between neck and trunk."
+  },
+  "region__joint_neck_base_R": {
+   "unit": "0..1",
+   "kind": "body region",
+   "meaning": "Transition between neck and trunk."
+  },
+  "collision__self_contact": {
+   "unit": "0..1",
+   "kind": "collision region",
+   "meaning": "Measured on the default pose by rays in a 38 degree cone: skin that faces other skin within 12 cm (inner thighs, armpit, gluteal fold, fingers)."
+  },
+  "compression__seat": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Sitting: lower gluteal area and upper back of the thigh. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__back_support": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Leaning back or lying on the back. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__waistband": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Belt or waistband. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__hip_band": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Low waistband on the hips. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__chest_band": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Band under the bust. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__shoulder_strap": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Bag or garment strap. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__sole": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Standing. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__palm": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Gripping and leaning on the hand. Area only; how far it gives way follows fat thickness and stiffness."
+  },
+  "compression__capacity": {
+   "unit": "0..1",
+   "kind": "compression region",
+   "meaning": "Relative room to give way under pressure: fat thickness * (1-attachment) * (1-stiffness)."
+  }
+ },
+ "constants": {
+  "skin_mm": 1.6,
+  "abdominal_wall_mm": 13.0
+ },
+ "adherence_zones": [
+  {
+   "name": "axilla_L",
+   "source": "K",
+   "code": "AX",
+   "strength": 0.5,
+   "radius_mm": 14
+  },
+  {
+   "name": "axilla_R",
+   "source": "K",
+   "code": "AX",
+   "strength": 0.5,
+   "radius_mm": 14
+  },
+  {
+   "name": "deltoid_insertion_L",
+   "source": "K",
+   "code": "D",
+   "strength": 0.3,
+   "radius_mm": 11
+  },
+  {
+   "name": "deltoid_insertion_R",
+   "source": "K",
+   "code": "D",
+   "strength": 0.3,
+   "radius_mm": 11
+  },
+  {
+   "name": "bicipital_groove_L",
+   "source": "K",
+   "code": "BG",
+   "strength": 0.35,
+   "radius_mm": 9
+  },
+  {
+   "name": "bicipital_groove_R",
+   "source": "K",
+   "code": "BG",
+   "strength": 0.35,
+   "radius_mm": 9
+  },
+  {
+   "name": "medial_condyle_olecranon_L",
+   "source": "K",
+   "code": "MHC-OL",
+   "strength": 0.75,
+   "radius_mm": 10
+  },
+  {
+   "name": "medial_condyle_olecranon_R",
+   "source": "K",
+   "code": "MHC-OL",
+   "strength": 0.75,
+   "radius_mm": 10
+  },
+  {
+   "name": "lateral_condyle_olecranon_L",
+   "source": "K",
+   "code": "LHC-OL",
+   "strength": 0.7,
+   "radius_mm": 10
+  },
+  {
+   "name": "lateral_condyle_olecranon_R",
+   "source": "K",
+   "code": "LHC-OL",
+   "strength": 0.7,
+   "radius_mm": 10
+  },
+  {
+   "name": "antecubital_crease_L",
+   "source": "K",
+   "code": "AC",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "antecubital_crease_R",
+   "source": "K",
+   "code": "AC",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "ulna_border_L",
+   "source": "K",
+   "code": "UL",
+   "strength": 0.6,
+   "radius_mm": 8
+  },
+  {
+   "name": "ulna_border_R",
+   "source": "K",
+   "code": "UL",
+   "strength": 0.6,
+   "radius_mm": 8
+  },
+  {
+   "name": "sternum",
+   "source": "K",
+   "code": "ST",
+   "strength": 0.8,
+   "radius_mm": 11
+  },
+  {
+   "name": "inframammary_fold_L",
+   "source": "K",
+   "code": "IM",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "inframammary_fold_R",
+   "source": "K",
+   "code": "IM",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "pectoral_lower_edge_L",
+   "source": "K",
+   "code": "IP",
+   "strength": 0.35,
+   "radius_mm": 10
+  },
+  {
+   "name": "pectoral_lower_edge_R",
+   "source": "K",
+   "code": "IP",
+   "strength": 0.35,
+   "radius_mm": 10
+  },
+  {
+   "name": "lateral_breast_L",
+   "source": "K",
+   "code": "LB",
+   "strength": 0.35,
+   "radius_mm": 10
+  },
+  {
+   "name": "lateral_breast_R",
+   "source": "K",
+   "code": "LB",
+   "strength": 0.35,
+   "radius_mm": 10
+  },
+  {
+   "name": "lateral_rectus_L",
+   "source": "K",
+   "code": "LR",
+   "strength": 0.22,
+   "radius_mm": 9
+  },
+  {
+   "name": "lateral_rectus_R",
+   "source": "K",
+   "code": "LR",
+   "strength": 0.22,
+   "radius_mm": 9
+  },
+  {
+   "name": "linea_alba",
+   "source": "A",
+   "code": "",
+   "strength": 0.3,
+   "radius_mm": 8
+  },
+  {
+   "name": "umbilicus",
+   "source": "A",
+   "code": "",
+   "strength": 0.9,
+   "radius_mm": 6
+  },
+  {
+   "name": "iliac_crest_L",
+   "source": "K",
+   "code": "IC",
+   "strength": 0.45,
+   "radius_mm": 10
+  },
+  {
+   "name": "iliac_crest_R",
+   "source": "K",
+   "code": "IC",
+   "strength": 0.45,
+   "radius_mm": 10
+  },
+  {
+   "name": "inguinal_ligament_L",
+   "source": "K",
+   "code": "IL",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "inguinal_ligament_R",
+   "source": "K",
+   "code": "IL",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "inguinal_ligament_outer_L",
+   "source": "K",
+   "code": "IL",
+   "strength": 0.45,
+   "radius_mm": 9
+  },
+  {
+   "name": "inguinal_ligament_outer_R",
+   "source": "K",
+   "code": "IL",
+   "strength": 0.45,
+   "radius_mm": 9
+  },
+  {
+   "name": "pubic_symphysis",
+   "source": "K",
+   "code": "PSYM",
+   "strength": 0.4,
+   "radius_mm": 14
+  },
+  {
+   "name": "scapular_spine_L",
+   "source": "K",
+   "code": "SC",
+   "strength": 0.5,
+   "radius_mm": 10
+  },
+  {
+   "name": "scapular_spine_R",
+   "source": "K",
+   "code": "SC",
+   "strength": 0.5,
+   "radius_mm": 10
+  },
+  {
+   "name": "spinous_midline",
+   "source": "K",
+   "code": "MLT",
+   "strength": 0.85,
+   "radius_mm": 9
+  },
+  {
+   "name": "sacral_triangle",
+   "source": "A",
+   "code": "",
+   "strength": 0.55,
+   "radius_mm": 20
+  },
+  {
+   "name": "gluteal_cleft",
+   "source": "A",
+   "code": "",
+   "strength": 1.0,
+   "radius_mm": 10
+  },
+  {
+   "name": "gluteal_crease_L",
+   "source": "K,R",
+   "code": "GC",
+   "strength": 0.9,
+   "radius_mm": 8
+  },
+  {
+   "name": "gluteal_crease_R",
+   "source": "K,R",
+   "code": "GC",
+   "strength": 0.9,
+   "radius_mm": 8
+  },
+  {
+   "name": "ischiopubic_ramus_L",
+   "source": "K",
+   "code": "IPR",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "ischiopubic_ramus_R",
+   "source": "K",
+   "code": "IPR",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "greater_trochanter_L",
+   "source": "K",
+   "code": "GT",
+   "strength": 0.35,
+   "radius_mm": 16
+  },
+  {
+   "name": "greater_trochanter_R",
+   "source": "K",
+   "code": "GT",
+   "strength": 0.35,
+   "radius_mm": 16
+  },
+  {
+   "name": "lateral_gluteal_depression_L",
+   "source": "R",
+   "code": "",
+   "strength": 0.5,
+   "radius_mm": 15
+  },
+  {
+   "name": "lateral_gluteal_depression_R",
+   "source": "R",
+   "code": "",
+   "strength": 0.5,
+   "radius_mm": 15
+  },
+  {
+   "name": "inferolateral_iliotibial_tract_L",
+   "source": "R",
+   "code": "",
+   "strength": 0.5,
+   "radius_mm": 11
+  },
+  {
+   "name": "inferolateral_iliotibial_tract_R",
+   "source": "R",
+   "code": "",
+   "strength": 0.5,
+   "radius_mm": 11
+  },
+  {
+   "name": "mid_medial_thigh_L",
+   "source": "K,R",
+   "code": "MT",
+   "strength": 0.35,
+   "radius_mm": 12
+  },
+  {
+   "name": "mid_medial_thigh_R",
+   "source": "K,R",
+   "code": "MT",
+   "strength": 0.35,
+   "radius_mm": 12
+  },
+  {
+   "name": "distal_posterior_thigh_L",
+   "source": "R",
+   "code": "",
+   "strength": 0.35,
+   "radius_mm": 14
+  },
+  {
+   "name": "distal_posterior_thigh_R",
+   "source": "R",
+   "code": "",
+   "strength": 0.35,
+   "radius_mm": 14
+  },
+  {
+   "name": "suprapatellar_L",
+   "source": "K",
+   "code": "SP",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "suprapatellar_R",
+   "source": "K",
+   "code": "SP",
+   "strength": 0.6,
+   "radius_mm": 9
+  },
+  {
+   "name": "patella_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.85,
+   "radius_mm": 14
+  },
+  {
+   "name": "patella_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.85,
+   "radius_mm": 14
+  },
+  {
+   "name": "popliteal_fossa_L",
+   "source": "K",
+   "code": "PF",
+   "strength": 0.7,
+   "radius_mm": 11
+  },
+  {
+   "name": "popliteal_fossa_R",
+   "source": "K",
+   "code": "PF",
+   "strength": 0.7,
+   "radius_mm": 11
+  },
+  {
+   "name": "inferior_knee_medial_L",
+   "source": "K",
+   "code": "IKN",
+   "strength": 0.5,
+   "radius_mm": 10
+  },
+  {
+   "name": "inferior_knee_medial_R",
+   "source": "K",
+   "code": "IKN",
+   "strength": 0.5,
+   "radius_mm": 10
+  },
+  {
+   "name": "shin_L",
+   "source": "K",
+   "code": "ML",
+   "strength": 0.85,
+   "radius_mm": 14
+  },
+  {
+   "name": "shin_R",
+   "source": "K",
+   "code": "ML",
+   "strength": 0.85,
+   "radius_mm": 14
+  },
+  {
+   "name": "lateral_leg_L",
+   "source": "K",
+   "code": "LL",
+   "strength": 0.3,
+   "radius_mm": 9
+  },
+  {
+   "name": "lateral_leg_R",
+   "source": "K",
+   "code": "LL",
+   "strength": 0.3,
+   "radius_mm": 9
+  },
+  {
+   "name": "gastrocnemius_end_L",
+   "source": "K",
+   "code": "GA",
+   "strength": 0.3,
+   "radius_mm": 9
+  },
+  {
+   "name": "gastrocnemius_end_R",
+   "source": "K",
+   "code": "GA",
+   "strength": 0.3,
+   "radius_mm": 9
+  },
+  {
+   "name": "achilles_heel_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.75,
+   "radius_mm": 10
+  },
+  {
+   "name": "achilles_heel_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.75,
+   "radius_mm": 10
+  },
+  {
+   "name": "malleolus_inner_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.9,
+   "radius_mm": 12
+  },
+  {
+   "name": "malleolus_inner_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.9,
+   "radius_mm": 12
+  },
+  {
+   "name": "malleolus_outer_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.9,
+   "radius_mm": 12
+  },
+  {
+   "name": "malleolus_outer_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.9,
+   "radius_mm": 12
+  },
+  {
+   "name": "wrist_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "wrist_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.7,
+   "radius_mm": 9
+  },
+  {
+   "name": "clavicle_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.65,
+   "radius_mm": 8
+  },
+  {
+   "name": "clavicle_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.65,
+   "radius_mm": 8
+  },
+  {
+   "name": "acromion_L",
+   "source": "A",
+   "code": "",
+   "strength": 0.65,
+   "radius_mm": 12
+  },
+  {
+   "name": "acromion_R",
+   "source": "A",
+   "code": "",
+   "strength": 0.65,
+   "radius_mm": 12
+  }
+ ],
+ "muscles": {
+  "deltoid": 5,
+  "biceps": 5,
+  "brachialis": 3,
+  "triceps_lateral": 5,
+  "triceps_long": 5,
+  "triceps_tendon": 3,
+  "brachioradialis": 4,
+  "forearm_extensors": 4,
+  "forearm_flexors": 4,
+  "sternocleidomastoid": 3,
+  "trapezius_upper": 3,
+  "trapezius_lower": 3,
+  "infraspinatus_teres": 3,
+  "latissimus": 4,
+  "erector_spinae": 5,
+  "pectoralis_major": 4,
+  "serratus": 2,
+  "rectus_abdominis": 4,
+  "external_oblique": 3,
+  "gluteus_maximus": 4,
+  "gluteus_medius": 3,
+  "tensor_fasciae_latae": 3,
+  "rectus_femoris": 5,
+  "vastus_lateralis": 5,
+  "vastus_medialis": 5,
+  "sartorius": 5,
+  "adductors": 4,
+  "biceps_femoris": 5,
+  "semitendinosus": 5,
+  "gastrocnemius_lateral": 4,
+  "gastrocnemius_medial": 4,
+  "soleus": 3,
+  "tibialis_anterior": 4,
+  "peroneals": 3
+ },
+ "region_from_muscles": {
+  "trapezius": [
+   "trapezius_upper",
+   "trapezius_lower"
+  ],
+  "deltoid": [
+   "deltoid"
+  ],
+  "pectoralis_major": [
+   "pectoralis_major"
+  ],
+  "latissimus_dorsi": [
+   "latissimus"
+  ],
+  "erector_spinae": [
+   "erector_spinae"
+  ],
+  "rectus_abdominis": [
+   "rectus_abdominis"
+  ],
+  "external_oblique": [
+   "external_oblique"
+  ],
+  "gluteus_maximus": [
+   "gluteus_maximus"
+  ],
+  "gluteus_medius": [
+   "gluteus_medius",
+   "tensor_fasciae_latae"
+  ],
+  "upper_arm_anterior": [
+   "biceps",
+   "brachialis"
+  ],
+  "upper_arm_posterior": [
+   "triceps_lateral",
+   "triceps_long",
+   "triceps_tendon"
+  ],
+  "forearm": [
+   "brachioradialis",
+   "forearm_extensors",
+   "forearm_flexors"
+  ],
+  "thigh_anterior": [
+   "rectus_femoris",
+   "vastus_lateralis",
+   "vastus_medialis"
+  ],
+  "thigh_posterior": [
+   "biceps_femoris",
+   "semitendinosus"
+  ],
+  "thigh_medial": [
+   "adductors",
+   "sartorius"
+  ],
+  "lower_leg_anterior": [
+   "tibialis_anterior",
+   "peroneals"
+  ],
+  "lower_leg_posterior": [
+   "gastrocnemius_lateral",
+   "gastrocnemius_medial",
+   "soleus"
+  ]
+ },
+ "fat_areas": {
+  "abdomen_lower": {
+   "base": 10.0,
+   "gain": 24.0,
+   "lean": 5.0
+  },
+  "abdomen_upper": {
+   "base": 8.0,
+   "gain": 15.0,
+   "lean": 4.0
+  },
+  "flank": {
+   "base": 8.0,
+   "gain": 21.0,
+   "lean": 4.0
+  },
+  "lumbar": {
+   "base": 7.0,
+   "gain": 12.0,
+   "lean": 2.5
+  },
+  "upper_back": {
+   "base": 6.0,
+   "gain": 9.0,
+   "lean": 2.0
+  },
+  "gluteal": {
+   "base": 19.0,
+   "gain": 22.0,
+   "lean": 8.0
+  },
+  "outer_thigh": {
+   "base": 14.0,
+   "gain": 15.0,
+   "lean": 5.0
+  },
+  "inner_thigh": {
+   "base": 12.0,
+   "gain": 8.0,
+   "lean": 4.0
+  },
+  "front_thigh": {
+   "base": 9.5,
+   "gain": 8.0,
+   "lean": 3.5
+  },
+  "back_thigh": {
+   "base": 11.0,
+   "gain": 11.0,
+   "lean": 4.0
+  },
+  "inner_knee": {
+   "base": 8.0,
+   "gain": 6.0,
+   "lean": 2.5
+  },
+  "calf": {
+   "base": 6.5,
+   "gain": 6.0,
+   "lean": 2.0
+  },
+  "upper_arm_back": {
+   "base": 9.0,
+   "gain": 12.0,
+   "lean": 3.2
+  },
+  "upper_arm_front": {
+   "base": 5.0,
+   "gain": 6.5,
+   "lean": 2.0
+  },
+  "shoulder": {
+   "base": 5.5,
+   "gain": 6.0,
+   "lean": 2.0
+  },
+  "forearm": {
+   "base": 4.0,
+   "gain": 4.0,
+   "lean": 1.2
+  }
+ },
+ "sources": {
+  "K": "Kirwan 2023, PMC10448935, table 4: names and places of zones of adherence",
+  "R": "Five lower-body zones of adherence as listed in PMC4186292 and Cleve Clin J Med 87(6):367",
+  "U": "J Transl Med 2025, PMC11869708: ultrasound thickness in women; proportions between areas only",
+  "A": "General surface anatomy, placed by eye on this sculpt"
+ },
+ "limits": [
+  "Artistic and engineering proxies. Not medically validated and not anatomically exact.",
+  "Thickness is the distance from this skin to simple bone tubes, not a scan.",
+  "Stiffness, damping and mobility are relative numbers without physical units.",
+  "The static fat shapes show a standing or T-pose body at rest under gravity. A later solver must start from them as its rest state and must not add gravity a second time.",
+  "Limb edges of this mesh are about 10 mm long, so forms narrower than about 30 mm cannot be shown by the mesh alone."
+ ],
+ "files": {
+  "Tissue_Fields_R4.npz": "4db9eda1edae3c247b7fa5303c884ea327bca67381b52cbc103a4ad2d3a2209a",
+  "Tissue_Shapes_R4.npz": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd",
+  "Tissue_Controls_R4.json": "5f1584280618d0c78c9ddf5c132e3bd91320d9217a65f5d881dd860a6bc094a4",
+  "Tissue_Proxies_R4.json": "90080fbfc61c035e65b28149d70a00e07844d0c81f2b3f46a9bcdcd85d723162"
+ }
+}

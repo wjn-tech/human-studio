@@ -1,0 +1,689 @@
+{
+ "schema": "human-studio-tissue-r4/1",
+ "rule": "effective left value = shared value + left offset, same for right; each effective value stays within [-1, 1]",
+ "controls": {
+  "muscle_deltoid": {
+   "label": "Shoulder (deltoid)",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 15.25,
+    "-1": 5.49
+   },
+   "parts": {
+    "deltoid": 15.5
+   },
+   "covered_by": "fat_upper_arm",
+   "cover_share": 0.85
+  },
+  "muscle_deltoid_l": {
+   "label": "Shoulder (deltoid), left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_deltoid",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_deltoid_r": {
+   "label": "Shoulder (deltoid), right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_deltoid",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_biceps": {
+   "label": "Front of upper arm",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 12.09,
+    "-1": 3.87
+   },
+   "parts": {
+    "biceps": 11.0,
+    "brachialis": 4.0
+   },
+   "covered_by": "fat_upper_arm",
+   "cover_share": 0.85
+  },
+  "muscle_biceps_l": {
+   "label": "Front of upper arm, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_biceps",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_biceps_r": {
+   "label": "Front of upper arm, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_biceps",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_triceps": {
+   "label": "Back of upper arm",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 12.07,
+    "-1": 3.86
+   },
+   "parts": {
+    "triceps_lateral": 9.5,
+    "triceps_long": 10.5,
+    "triceps_tendon": 1.0
+   },
+   "covered_by": "fat_upper_arm",
+   "cover_share": 0.85
+  },
+  "muscle_triceps_l": {
+   "label": "Back of upper arm, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_triceps",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_triceps_r": {
+   "label": "Back of upper arm, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_triceps",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_quadriceps": {
+   "label": "Front of thigh",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 16.34,
+    "-1": 6.54
+   },
+   "parts": {
+    "rectus_femoris": 9.0,
+    "vastus_lateralis": 14.0,
+    "vastus_medialis": 12.0
+   },
+   "covered_by": "fat_thigh",
+   "cover_share": 0.85
+  },
+  "muscle_quadriceps_l": {
+   "label": "Front of thigh, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_quadriceps",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_quadriceps_r": {
+   "label": "Front of thigh, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_quadriceps",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_hamstrings": {
+   "label": "Back of thigh",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 12.91,
+    "-1": 5.17
+   },
+   "parts": {
+    "biceps_femoris": 11.0,
+    "semitendinosus": 10.5
+   },
+   "covered_by": "fat_thigh",
+   "cover_share": 0.85
+  },
+  "muscle_hamstrings_l": {
+   "label": "Back of thigh, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_hamstrings",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_hamstrings_r": {
+   "label": "Back of thigh, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_hamstrings",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_adductors": {
+   "label": "Inner thigh",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 6.97,
+    "-1": 3.14
+   },
+   "parts": {
+    "adductors": 7.0,
+    "sartorius": 1.5
+   },
+   "covered_by": "fat_thigh",
+   "cover_share": 0.85
+  },
+  "muscle_adductors_l": {
+   "label": "Inner thigh, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_adductors",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_adductors_r": {
+   "label": "Inner thigh, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_adductors",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_gluteal": {
+   "label": "Glutes",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "counterpart, needed to compare muscle with fat in the same place",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 14.94,
+    "-1": 6.72
+   },
+   "parts": {
+    "gluteus_maximus": 15.0,
+    "gluteus_medius": 7.0
+   },
+   "covered_by": "fat_gluteal",
+   "cover_share": 0.85
+  },
+  "muscle_gluteal_l": {
+   "label": "Glutes, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_gluteal",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_gluteal_r": {
+   "label": "Glutes, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_gluteal",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_abdominal": {
+   "label": "Abdominals",
+   "tissue": "muscle",
+   "status": "experimental",
+   "role": "counterpart, needed to compare muscle with fat in the same place",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 4.87,
+    "-1": 1.46
+   },
+   "parts": {
+    "rectus_abdominis": 5.0,
+    "external_oblique": 3.6
+   },
+   "covered_by": "fat_abdomen",
+   "cover_share": 0.85
+  },
+  "muscle_abdominal_l": {
+   "label": "Abdominals, left offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_abdominal",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "muscle_abdominal_r": {
+   "label": "Abdominals, right offset",
+   "tissue": "muscle",
+   "status": "experimental",
+   "parent": "muscle_abdominal",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_abdomen": {
+   "label": "Belly and waist",
+   "tissue": "fat",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 38.54,
+    "-1": 9.06
+   },
+   "parts": {
+    "abdomen_lower": 1.0,
+    "abdomen_upper": 1.0,
+    "flank": 1.0,
+    "lumbar": 1.0
+   }
+  },
+  "fat_abdomen_l": {
+   "label": "Belly and waist, left offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_abdomen",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_abdomen_r": {
+   "label": "Belly and waist, right offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_abdomen",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_gluteal": {
+   "label": "Buttocks",
+   "tissue": "fat",
+   "status": "experimental",
+   "role": "requested test region",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 24.12,
+    "-1": 8.36
+   },
+   "parts": {
+    "gluteal": 1.0,
+    "outer_thigh": 0.6
+   }
+  },
+  "fat_gluteal_l": {
+   "label": "Buttocks, left offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_gluteal",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_gluteal_r": {
+   "label": "Buttocks, right offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_gluteal",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_upper_arm": {
+   "label": "Upper arm",
+   "tissue": "fat",
+   "status": "experimental",
+   "role": "counterpart, needed to compare muscle with fat in the same place",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 14.27,
+    "-1": 3.89
+   },
+   "parts": {
+    "upper_arm_back": 1.0,
+    "upper_arm_front": 1.0,
+    "shoulder": 0.8
+   }
+  },
+  "fat_upper_arm_l": {
+   "label": "Upper arm, left offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_upper_arm",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_upper_arm_r": {
+   "label": "Upper arm, right offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_upper_arm",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_thigh": {
+   "label": "Thigh",
+   "tissue": "fat",
+   "status": "experimental",
+   "role": "counterpart, needed to compare muscle with fat in the same place",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.6,
+    0.8
+   ],
+   "default": 0.0,
+   "peak_mm": {
+    "+1": 17.52,
+    "-1": 5.76
+   },
+   "parts": {
+    "front_thigh": 1.0,
+    "outer_thigh": 1.0,
+    "inner_thigh": 1.0,
+    "back_thigh": 1.0,
+    "inner_knee": 1.0
+   }
+  },
+  "fat_thigh_l": {
+   "label": "Thigh, left offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_thigh",
+   "side": "L",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  },
+  "fat_thigh_r": {
+   "label": "Thigh, right offset",
+   "tissue": "fat",
+   "status": "experimental",
+   "parent": "fat_thigh",
+   "side": "R",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.5,
+    0.5
+   ],
+   "default": 0.0
+  }
+ }
+}

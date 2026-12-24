@@ -1,0 +1,2720 @@
+{
+ "schema": "human-studio-tissue-r4/1",
+ "note": "Engineering proxies on the default body, metres. Not a skeleton rig (R5) and not a solver mesh (R6). Bone names under a muscle path mean the bone proxy nearest to the skin there, not a medical attachment.",
+ "bones": [
+  {
+   "name": "clavicle_L",
+   "bone": "clavicle",
+   "points": [
+    [
+     0.01924,
+     -0.02026,
+     1.40902
+    ],
+    [
+     0.05499,
+     0.00044,
+     1.41542
+    ],
+    [
+     0.09411,
+     0.01026,
+     1.41041
+    ],
+    [
+     0.13138,
+     0.02674,
+     1.42096
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.006,
+    0.006,
+    0.006
+   ]
+  },
+  {
+   "name": "clavicle_R",
+   "bone": "clavicle",
+   "points": [
+    [
+     -0.01858,
+     -0.02013,
+     1.40903
+    ],
+    [
+     -0.0557,
+     0.00194,
+     1.41557
+    ],
+    [
+     -0.09432,
+     0.01012,
+     1.41038
+    ],
+    [
+     -0.13164,
+     0.02739,
+     1.42117
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.006,
+    0.006,
+    0.006
+   ]
+  },
+  {
+   "name": "acromion_spine_L",
+   "bone": "scapula",
+   "points": [
+    [
+     0.13994,
+     0.03622,
+     1.42163
+    ],
+    [
+     0.12877,
+     0.05299,
+     1.41879
+    ],
+    [
+     0.09599,
+     0.07496,
+     1.40175
+    ],
+    [
+     0.06521,
+     0.08075,
+     1.38919
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.005,
+    0.005,
+    0.005
+   ]
+  },
+  {
+   "name": "acromion_spine_R",
+   "bone": "scapula",
+   "points": [
+    [
+     -0.14015,
+     0.03654,
+     1.42172
+    ],
+    [
+     -0.12901,
+     0.053,
+     1.41857
+    ],
+    [
+     -0.09628,
+     0.07418,
+     1.40152
+    ],
+    [
+     -0.06516,
+     0.08033,
+     1.38984
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.005,
+    0.005,
+    0.005
+   ]
+  },
+  {
+   "name": "scapula_medial_L",
+   "bone": "scapula",
+   "points": [
+    [
+     0.0617,
+     0.0801,
+     1.38792
+    ],
+    [
+     0.06226,
+     0.07003,
+     1.33835
+    ],
+    [
+     0.07021,
+     0.0551,
+     1.29309
+    ]
+   ],
+   "radii": [
+    0.004,
+    0.004,
+    0.004
+   ]
+  },
+  {
+   "name": "scapula_medial_R",
+   "bone": "scapula",
+   "points": [
+    [
+     -0.06123,
+     0.08018,
+     1.38731
+    ],
+    [
+     -0.06275,
+     0.07021,
+     1.33843
+    ],
+    [
+     -0.07016,
+     0.05554,
+     1.29281
+    ]
+   ],
+   "radii": [
+    0.004,
+    0.004,
+    0.004
+   ]
+  },
+  {
+   "name": "scapula_lateral_L",
+   "bone": "scapula",
+   "points": [
+    [
+     0.07021,
+     0.0551,
+     1.29309
+    ],
+    [
+     0.09461,
+     0.05774,
+     1.33749
+    ],
+    [
+     0.146,
+     0.04,
+     1.382
+    ]
+   ],
+   "radii": [
+    0.004,
+    0.005,
+    0.012
+   ]
+  },
+  {
+   "name": "scapula_lateral_R",
+   "bone": "scapula",
+   "points": [
+    [
+     -0.07016,
+     0.05554,
+     1.29281
+    ],
+    [
+     -0.09422,
+     0.05723,
+     1.337
+    ],
+    [
+     -0.146,
+     0.04,
+     1.382
+    ]
+   ],
+   "radii": [
+    0.004,
+    0.005,
+    0.012
+   ]
+  },
+  {
+   "name": "scapula_blade_L",
+   "bone": "scapula",
+   "points": [
+    [
+     0.07747,
+     0.07057,
+     1.36839
+    ],
+    [
+     0.0802,
+     0.0625,
+     1.33619
+    ]
+   ],
+   "radii": [
+    0.005,
+    0.005
+   ]
+  },
+  {
+   "name": "scapula_blade_R",
+   "bone": "scapula",
+   "points": [
+    [
+     -0.07731,
+     0.07066,
+     1.36836
+    ],
+    [
+     -0.081,
+     0.06198,
+     1.336
+    ]
+   ],
+   "radii": [
+    0.005,
+    0.005
+   ]
+  },
+  {
+   "name": "humerus_L",
+   "bone": "humerus",
+   "points": [
+    [
+     0.158,
+     0.034,
+     1.386
+    ],
+    [
+     0.186,
+     0.032,
+     1.382
+    ],
+    [
+     0.28,
+     0.03,
+     1.377
+    ],
+    [
+     0.38,
+     0.03,
+     1.378
+    ],
+    [
+     0.426,
+     0.031,
+     1.378
+    ]
+   ],
+   "radii": [
+    0.02,
+    0.012,
+    0.0095,
+    0.011,
+    0.014
+   ]
+  },
+  {
+   "name": "humerus_R",
+   "bone": "humerus",
+   "points": [
+    [
+     -0.158,
+     0.034,
+     1.386
+    ],
+    [
+     -0.186,
+     0.032,
+     1.382
+    ],
+    [
+     -0.28,
+     0.03,
+     1.377
+    ],
+    [
+     -0.38,
+     0.03,
+     1.378
+    ],
+    [
+     -0.426,
+     0.031,
+     1.378
+    ]
+   ],
+   "radii": [
+    0.02,
+    0.012,
+    0.0095,
+    0.011,
+    0.014
+   ]
+  },
+  {
+   "name": "epicondyles_L",
+   "bone": "humerus",
+   "points": [
+    [
+     0.42452,
+     0.02894,
+     1.36155
+    ],
+    [
+     0.426,
+     0.031,
+     1.378
+    ],
+    [
+     0.4242,
+     0.03201,
+     1.3941
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.01,
+    0.006
+   ]
+  },
+  {
+   "name": "epicondyles_R",
+   "bone": "humerus",
+   "points": [
+    [
+     -0.42429,
+     0.02809,
+     1.3619
+    ],
+    [
+     -0.426,
+     0.031,
+     1.378
+    ],
+    [
+     -0.42413,
+     0.03134,
+     1.39408
+    ]
+   ],
+   "radii": [
+    0.006,
+    0.01,
+    0.006
+   ]
+  },
+  {
+   "name": "ulna_L",
+   "bone": "forearm",
+   "points": [
+    [
+     0.43835,
+     0.0487,
+     1.37699
+    ],
+    [
+     0.46908,
+     0.04561,
+     1.37796
+    ],
+    [
+     0.54383,
+     0.04113,
+     1.37893
+    ],
+    [
+     0.6231,
+     0.03352,
+     1.3812
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.007,
+    0.006,
+    0.005
+   ]
+  },
+  {
+   "name": "ulna_R",
+   "bone": "forearm",
+   "points": [
+    [
+     -0.43896,
+     0.04903,
+     1.3754
+    ],
+    [
+     -0.46914,
+     0.04565,
+     1.37806
+    ],
+    [
+     -0.54377,
+     0.04115,
+     1.3796
+    ],
+    [
+     -0.62302,
+     0.03366,
+     1.38152
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.007,
+    0.006,
+    0.005
+   ]
+  },
+  {
+   "name": "radius_L",
+   "bone": "forearm",
+   "points": [
+    [
+     0.448,
+     0.022,
+     1.392
+    ],
+    [
+     0.53,
+     0.018,
+     1.392
+    ],
+    [
+     0.62407,
+     0.00949,
+     1.39168
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.007,
+    0.007
+   ]
+  },
+  {
+   "name": "radius_R",
+   "bone": "forearm",
+   "points": [
+    [
+     -0.448,
+     0.022,
+     1.392
+    ],
+    [
+     -0.53,
+     0.018,
+     1.392
+    ],
+    [
+     -0.62407,
+     0.00949,
+     1.39163
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.007,
+    0.007
+   ]
+  },
+  {
+   "name": "sternum",
+   "bone": "thorax",
+   "points": [
+    [
+     0.0,
+     -0.03026,
+     1.38938
+    ],
+    [
+     0.0,
+     -0.08469,
+     1.31993
+    ],
+    [
+     0.0,
+     -0.101,
+     1.24949
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.009,
+    0.007
+   ]
+  },
+  {
+   "name": "spinous_processes",
+   "bone": "spine",
+   "points": [
+    [
+     0.0,
+     0.05478,
+     1.46783
+    ],
+    [
+     0.0,
+     0.06617,
+     1.42795
+    ],
+    [
+     0.0,
+     0.06537,
+     1.38074
+    ],
+    [
+     0.0,
+     0.05625,
+     1.32166
+    ],
+    [
+     0.0,
+     0.04802,
+     1.26215
+    ],
+    [
+     0.0,
+     0.02477,
+     1.20254
+    ],
+    [
+     0.0,
+     0.01251,
+     1.14001
+    ],
+    [
+     0.0,
+     0.0308,
+     1.07624
+    ],
+    [
+     0.0,
+     0.06387,
+     1.01607
+    ]
+   ],
+   "radii": [
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.004,
+    0.004
+   ]
+  },
+  {
+   "name": "cervical_bodies",
+   "bone": "spine",
+   "points": [
+    [
+     0.0,
+     0.026,
+     1.488
+    ],
+    [
+     0.0,
+     0.03,
+     1.44
+    ]
+   ],
+   "radii": [
+    0.017,
+    0.018
+   ]
+  },
+  {
+   "name": "lumbar_bodies",
+   "bone": "spine",
+   "points": [
+    [
+     0.0,
+     -0.01,
+     1.18
+    ],
+    [
+     0.0,
+     -0.004,
+     1.08
+    ],
+    [
+     0.0,
+     0.02,
+     1.01
+    ]
+   ],
+   "radii": [
+    0.024,
+    0.026,
+    0.026
+   ]
+  },
+  {
+   "name": "sacrum",
+   "bone": "pelvis",
+   "points": [
+    [
+     0.0,
+     0.06302,
+     0.99902
+    ],
+    [
+     0.0,
+     0.07177,
+     0.95362
+    ],
+    [
+     0.0,
+     0.06373,
+     0.92975
+    ]
+   ],
+   "radii": [
+    0.01,
+    0.009,
+    0.005
+   ]
+  },
+  {
+   "name": "iliac_crest_L",
+   "bone": "pelvis",
+   "points": [
+    [
+     0.04746,
+     0.07229,
+     1.00904
+    ],
+    [
+     0.07957,
+     0.03932,
+     1.03198
+    ],
+    [
+     0.11209,
+     -0.00196,
+     1.03844
+    ],
+    [
+     0.11382,
+     -0.04774,
+     0.99785
+    ]
+   ],
+   "radii": [
+    0.007,
+    0.007,
+    0.007,
+    0.007
+   ]
+  },
+  {
+   "name": "iliac_crest_R",
+   "bone": "pelvis",
+   "points": [
+    [
+     -0.04721,
+     0.07213,
+     1.00917
+    ],
+    [
+     -0.07901,
+     0.03953,
+     1.032
+    ],
+    [
+     -0.11172,
+     -0.0017,
+     1.0385
+    ],
+    [
+     -0.11392,
+     -0.04715,
+     0.998
+    ]
+   ],
+   "radii": [
+    0.007,
+    0.007,
+    0.007,
+    0.007
+   ]
+  },
+  {
+   "name": "ilium_L",
+   "bone": "pelvis",
+   "points": [
+    [
+     0.10726,
+     -0.00417,
+     1.02115
+    ],
+    [
+     0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.024
+   ]
+  },
+  {
+   "name": "ilium_R",
+   "bone": "pelvis",
+   "points": [
+    [
+     -0.10687,
+     -0.00374,
+     1.02094
+    ],
+    [
+     -0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.024
+   ]
+  },
+  {
+   "name": "pubis_L",
+   "bone": "pelvis",
+   "points": [
+    [
+     0.00558,
+     -0.03847,
+     0.93075
+    ],
+    [
+     0.05,
+     -0.012,
+     0.915
+    ],
+    [
+     0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.011,
+    0.02
+   ]
+  },
+  {
+   "name": "pubis_R",
+   "bone": "pelvis",
+   "points": [
+    [
+     -0.00497,
+     -0.03848,
+     0.93071
+    ],
+    [
+     -0.05,
+     -0.012,
+     0.915
+    ],
+    [
+     -0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.011,
+    0.02
+   ]
+  },
+  {
+   "name": "ischium_L",
+   "bone": "pelvis",
+   "points": [
+    [
+     0.055,
+     0.036,
+     0.882
+    ],
+    [
+     0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.015,
+    0.02
+   ]
+  },
+  {
+   "name": "ischium_R",
+   "bone": "pelvis",
+   "points": [
+    [
+     -0.055,
+     0.036,
+     0.882
+    ],
+    [
+     -0.092,
+     0.004,
+     0.945
+    ]
+   ],
+   "radii": [
+    0.015,
+    0.02
+   ]
+  },
+  {
+   "name": "femur_L",
+   "bone": "femur",
+   "points": [
+    [
+     0.09,
+     0.002,
+     0.922
+    ],
+    [
+     0.134,
+     0.006,
+     0.872
+    ],
+    [
+     0.118,
+     0.0,
+     0.74
+    ],
+    [
+     0.104,
+     0.004,
+     0.6
+    ],
+    [
+     0.098,
+     0.008,
+     0.54
+    ]
+   ],
+   "radii": [
+    0.022,
+    0.015,
+    0.0135,
+    0.015,
+    0.024
+   ]
+  },
+  {
+   "name": "femur_R",
+   "bone": "femur",
+   "points": [
+    [
+     -0.09,
+     0.002,
+     0.922
+    ],
+    [
+     -0.134,
+     0.006,
+     0.872
+    ],
+    [
+     -0.118,
+     0.0,
+     0.74
+    ],
+    [
+     -0.104,
+     0.004,
+     0.6
+    ],
+    [
+     -0.098,
+     0.008,
+     0.54
+    ]
+   ],
+   "radii": [
+    0.022,
+    0.015,
+    0.0135,
+    0.015,
+    0.024
+   ]
+  },
+  {
+   "name": "greater_trochanter_L",
+   "bone": "femur",
+   "points": [
+    [
+     0.14822,
+     0.00313,
+     0.88446
+    ],
+    [
+     0.134,
+     0.006,
+     0.872
+    ]
+   ],
+   "radii": [
+    0.014,
+    0.014
+   ]
+  },
+  {
+   "name": "greater_trochanter_R",
+   "bone": "femur",
+   "points": [
+    [
+     -0.14768,
+     0.00293,
+     0.88492
+    ],
+    [
+     -0.134,
+     0.006,
+     0.872
+    ]
+   ],
+   "radii": [
+    0.014,
+    0.014
+   ]
+  },
+  {
+   "name": "femoral_condyles_L",
+   "bone": "femur",
+   "points": [
+    [
+     0.07106,
+     0.01477,
+     0.53327
+    ],
+    [
+     0.098,
+     0.01,
+     0.528
+    ],
+    [
+     0.12431,
+     0.01405,
+     0.52752
+    ]
+   ],
+   "radii": [
+    0.017,
+    0.024,
+    0.017
+   ]
+  },
+  {
+   "name": "femoral_condyles_R",
+   "bone": "femur",
+   "points": [
+    [
+     -0.07115,
+     0.01346,
+     0.53326
+    ],
+    [
+     -0.098,
+     0.01,
+     0.528
+    ],
+    [
+     -0.12361,
+     0.01254,
+     0.52698
+    ]
+   ],
+   "radii": [
+    0.017,
+    0.024,
+    0.017
+   ]
+  },
+  {
+   "name": "patella_L",
+   "bone": "patella",
+   "points": [
+    [
+     0.09445,
+     -0.03257,
+     0.5527
+    ],
+    [
+     0.09622,
+     -0.02847,
+     0.53797
+    ],
+    [
+     0.10042,
+     -0.02758,
+     0.51886
+    ]
+   ],
+   "radii": [
+    0.01,
+    0.013,
+    0.008
+   ]
+  },
+  {
+   "name": "patella_R",
+   "bone": "patella",
+   "points": [
+    [
+     -0.09355,
+     -0.03266,
+     0.55234
+    ],
+    [
+     -0.09515,
+     -0.02875,
+     0.5381
+    ],
+    [
+     -0.09976,
+     -0.02767,
+     0.519
+    ]
+   ],
+   "radii": [
+    0.01,
+    0.013,
+    0.008
+   ]
+  },
+  {
+   "name": "tibial_plateau_L",
+   "bone": "tibia",
+   "points": [
+    [
+     0.07843,
+     0.01547,
+     0.49873
+    ],
+    [
+     0.106,
+     0.012,
+     0.492
+    ],
+    [
+     0.13223,
+     0.01826,
+     0.48938
+    ]
+   ],
+   "radii": [
+    0.014,
+    0.022,
+    0.013
+   ]
+  },
+  {
+   "name": "tibial_plateau_R",
+   "bone": "tibia",
+   "points": [
+    [
+     -0.0781,
+     0.01535,
+     0.49945
+    ],
+    [
+     -0.106,
+     0.012,
+     0.492
+    ],
+    [
+     -0.13157,
+     0.01754,
+     0.48908
+    ]
+   ],
+   "radii": [
+    0.014,
+    0.022,
+    0.013
+   ]
+  },
+  {
+   "name": "shin_crest_L",
+   "bone": "tibia",
+   "points": [
+    [
+     0.11118,
+     -0.00804,
+     0.47251
+    ],
+    [
+     0.11998,
+     -0.00399,
+     0.41022
+    ],
+    [
+     0.12343,
+     0.00143,
+     0.32121
+    ],
+    [
+     0.12846,
+     0.0089,
+     0.22071
+    ],
+    [
+     0.12357,
+     0.00367,
+     0.11774
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.008,
+    0.008,
+    0.008,
+    0.008
+   ]
+  },
+  {
+   "name": "shin_crest_R",
+   "bone": "tibia",
+   "points": [
+    [
+     -0.11064,
+     -0.00801,
+     0.47242
+    ],
+    [
+     -0.11839,
+     -0.00385,
+     0.40993
+    ],
+    [
+     -0.12296,
+     0.00135,
+     0.32122
+    ],
+    [
+     -0.128,
+     0.0091,
+     0.22075
+    ],
+    [
+     -0.12346,
+     0.00372,
+     0.11764
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.008,
+    0.008,
+    0.008,
+    0.008
+   ]
+  },
+  {
+   "name": "shin_medial_face_L",
+   "bone": "tibia",
+   "points": [
+    [
+     0.09285,
+     0.00942,
+     0.45842
+    ],
+    [
+     0.10041,
+     0.01518,
+     0.38078
+    ],
+    [
+     0.11231,
+     0.01748,
+     0.28151
+    ],
+    [
+     0.12158,
+     0.01832,
+     0.1802
+    ],
+    [
+     0.1152,
+     0.01146,
+     0.092
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.009,
+    0.009,
+    0.009,
+    0.009
+   ]
+  },
+  {
+   "name": "shin_medial_face_R",
+   "bone": "tibia",
+   "points": [
+    [
+     -0.09298,
+     0.0092,
+     0.4582
+    ],
+    [
+     -0.10029,
+     0.01479,
+     0.3809
+    ],
+    [
+     -0.11209,
+     0.01734,
+     0.28149
+    ],
+    [
+     -0.12134,
+     0.0188,
+     0.18013
+    ],
+    [
+     -0.11546,
+     0.01103,
+     0.09234
+    ]
+   ],
+   "radii": [
+    0.009,
+    0.009,
+    0.009,
+    0.009,
+    0.009
+   ]
+  },
+  {
+   "name": "fibula_L",
+   "bone": "fibula",
+   "points": [
+    [
+     0.14634,
+     0.03115,
+     0.47216
+    ],
+    [
+     0.15966,
+     0.04018,
+     0.37887
+    ],
+    [
+     0.14995,
+     0.03055,
+     0.22206
+    ],
+    [
+     0.1501,
+     0.01782,
+     0.08209
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.005,
+    0.005,
+    0.008
+   ]
+  },
+  {
+   "name": "fibula_R",
+   "bone": "fibula",
+   "points": [
+    [
+     -0.14602,
+     0.03198,
+     0.47242
+    ],
+    [
+     -0.1588,
+     0.0394,
+     0.3789
+    ],
+    [
+     -0.14984,
+     0.0308,
+     0.22215
+    ],
+    [
+     -0.15059,
+     0.01637,
+     0.08147
+    ]
+   ],
+   "radii": [
+    0.008,
+    0.005,
+    0.005,
+    0.008
+   ]
+  }
+ ],
+ "muscles": {
+  "deltoid_L": {
+   "path_vertices": [
+    12671,
+    13000,
+    13002,
+    13030,
+    13036,
+    13103,
+    13107,
+    13203,
+    13359
+   ],
+   "length_m": 0.1519,
+   "width_mm": 116.8,
+   "origin_bone": "scapula",
+   "insertion_bone": "humerus"
+  },
+  "deltoid_R": {
+   "path_vertices": [
+    5032,
+    5023,
+    5021,
+    5000,
+    4904,
+    4885,
+    4894,
+    4888,
+    4589
+   ],
+   "length_m": 0.1519,
+   "width_mm": 116.3,
+   "origin_bone": "scapula",
+   "insertion_bone": "humerus"
+  },
+  "biceps_L": {
+   "path_vertices": [
+    13009,
+    13063,
+    13439,
+    15552,
+    13476,
+    13468,
+    13515,
+    15774,
+    13563
+   ],
+   "length_m": 0.25,
+   "width_mm": 42.4,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "biceps_R": {
+   "path_vertices": [
+    4346,
+    15697,
+    4275,
+    622,
+    596,
+    626,
+    627,
+    15135,
+    561
+   ],
+   "length_m": 0.2499,
+   "width_mm": 42.4,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "brachialis_L": {
+   "path_vertices": [
+    14999,
+    13371,
+    13370,
+    13372,
+    13490,
+    13427,
+    15608,
+    13541,
+    13544
+   ],
+   "length_m": 0.1359,
+   "width_mm": 20.9,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "brachialis_R": {
+   "path_vertices": [
+    4588,
+    4585,
+    4581,
+    4575,
+    602,
+    15244,
+    557,
+    563,
+    548
+   ],
+   "length_m": 0.1357,
+   "width_mm": 20.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "triceps_lateral_L": {
+   "path_vertices": [
+    12913,
+    16034,
+    13099,
+    13175,
+    13178,
+    13180,
+    13212,
+    13274,
+    15715
+   ],
+   "length_m": 0.208,
+   "width_mm": 39.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "triceps_lateral_R": {
+   "path_vertices": [
+    4931,
+    4982,
+    4499,
+    15327,
+    4490,
+    15270,
+    4476,
+    4478,
+    4402
+   ],
+   "length_m": 0.2079,
+   "width_mm": 39.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "triceps_long_L": {
+   "path_vertices": [
+    12906,
+    12951,
+    13071,
+    13115,
+    13150,
+    13157,
+    13166,
+    15571,
+    15048
+   ],
+   "length_m": 0.2216,
+   "width_mm": 47.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "triceps_long_R": {
+   "path_vertices": [
+    4765,
+    4795,
+    4630,
+    4625,
+    4421,
+    15253,
+    4410,
+    15072,
+    4373
+   ],
+   "length_m": 0.222,
+   "width_mm": 47.7,
+   "origin_bone": "humerus",
+   "insertion_bone": "humerus"
+  },
+  "triceps_tendon_L": {
+   "path_vertices": [
+    13191,
+    14993,
+    13137,
+    13227,
+    13232,
+    16096,
+    13265,
+    13238,
+    13571
+   ],
+   "length_m": 0.1099,
+   "width_mm": 20.2,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "triceps_tendon_R": {
+   "path_vertices": [
+    4415,
+    4405,
+    4452,
+    4447,
+    15196,
+    4386,
+    4385,
+    4384,
+    4380
+   ],
+   "length_m": 0.1097,
+   "width_mm": 20.0,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "brachioradialis_L": {
+   "path_vertices": [
+    13430,
+    13541,
+    13435,
+    13820,
+    13874,
+    13884,
+    13926,
+    13938,
+    14130
+   ],
+   "length_m": 0.2304,
+   "width_mm": 20.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "brachioradialis_R": {
+   "path_vertices": [
+    551,
+    533,
+    384,
+    497,
+    492,
+    493,
+    15610,
+    431,
+    147
+   ],
+   "length_m": 0.2304,
+   "width_mm": 21.1,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "forearm_extensors_L": {
+   "path_vertices": [
+    13409,
+    13694,
+    13698,
+    13726,
+    13734,
+    13782,
+    13785,
+    13966,
+    15325
+   ],
+   "length_m": 0.2014,
+   "width_mm": 45.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "forearm_extensors_R": {
+   "path_vertices": [
+    4516,
+    526,
+    354,
+    350,
+    266,
+    319,
+    15214,
+    72,
+    95
+   ],
+   "length_m": 0.2013,
+   "width_mm": 45.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "forearm_flexors_L": {
+   "path_vertices": [
+    13391,
+    15916,
+    13825,
+    13827,
+    13722,
+    15084,
+    13774,
+    13960,
+    14056
+   ],
+   "length_m": 0.203,
+   "width_mm": 57.9,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "forearm_flexors_R": {
+   "path_vertices": [
+    15141,
+    506,
+    458,
+    455,
+    342,
+    303,
+    299,
+    155,
+    23
+   ],
+   "length_m": 0.203,
+   "width_mm": 57.8,
+   "origin_bone": "humerus",
+   "insertion_bone": "forearm"
+  },
+  "sternocleidomastoid_L": {
+   "path_vertices": [
+    7526,
+    7523,
+    7517,
+    7525,
+    7524,
+    7585,
+    7583,
+    16217,
+    16219
+   ],
+   "length_m": 0.08,
+   "width_mm": 25.8,
+   "origin_bone": "clavicle",
+   "insertion_bone": "spine"
+  },
+  "sternocleidomastoid_R": {
+   "path_vertices": [
+    7116,
+    7114,
+    7113,
+    7442,
+    7442,
+    7127,
+    16140,
+    7128,
+    16369
+   ],
+   "length_m": 0.0812,
+   "width_mm": 26.6,
+   "origin_bone": "clavicle",
+   "insertion_bone": "spine"
+  },
+  "trapezius_upper_L": {
+   "path_vertices": [
+    16194,
+    7555,
+    7558,
+    7571,
+    12596,
+    12654,
+    12652,
+    12665,
+    12671
+   ],
+   "length_m": 0.1431,
+   "width_mm": 100.8,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "trapezius_upper_R": {
+   "path_vertices": [
+    16196,
+    7553,
+    7532,
+    7434,
+    16142,
+    5054,
+    5052,
+    5028,
+    5032
+   ],
+   "length_m": 0.1448,
+   "width_mm": 100.6,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "trapezius_lower_L": {
+   "path_vertices": [
+    7406,
+    7401,
+    7370,
+    7249,
+    7302,
+    7322,
+    7298,
+    7299,
+    12627
+   ],
+   "length_m": 0.1277,
+   "width_mm": 162.4,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "trapezius_lower_R": {
+   "path_vertices": [
+    7403,
+    7373,
+    7358,
+    7353,
+    7205,
+    7200,
+    7176,
+    7135,
+    7141
+   ],
+   "length_m": 0.1276,
+   "width_mm": 162.4,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "infraspinatus_teres_L": {
+   "path_vertices": [
+    7318,
+    7320,
+    7323,
+    7458,
+    7455,
+    12725,
+    12745,
+    12857,
+    12872
+   ],
+   "length_m": 0.0937,
+   "width_mm": 77.0,
+   "origin_bone": "scapula",
+   "insertion_bone": "scapula"
+  },
+  "infraspinatus_teres_R": {
+   "path_vertices": [
+    7196,
+    7188,
+    7189,
+    4788,
+    6676,
+    6668,
+    4949,
+    4773,
+    4948
+   ],
+   "length_m": 0.0936,
+   "width_mm": 77.1,
+   "origin_bone": "scapula",
+   "insertion_bone": "scapula"
+  },
+  "latissimus_L": {
+   "path_vertices": [
+    11032,
+    12011,
+    12061,
+    12319,
+    12329,
+    15546,
+    12277,
+    14977,
+    12874
+   ],
+   "length_m": 0.2684,
+   "width_mm": 185.6,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "latissimus_R": {
+   "path_vertices": [
+    11033,
+    11145,
+    6803,
+    6963,
+    6659,
+    6636,
+    4655,
+    14844,
+    4815
+   ],
+   "length_m": 0.2691,
+   "width_mm": 187.1,
+   "origin_bone": "spine",
+   "insertion_bone": "scapula"
+  },
+  "erector_spinae_L": {
+   "path_vertices": [
+    10793,
+    10856,
+    11017,
+    11052,
+    12002,
+    6884,
+    34761,
+    7244,
+    7480
+   ],
+   "length_m": 0.4582,
+   "width_mm": 36.8,
+   "origin_bone": "pelvis",
+   "insertion_bone": "thorax"
+  },
+  "erector_spinae_R": {
+   "path_vertices": [
+    5408,
+    10843,
+    10997,
+    11151,
+    6894,
+    6874,
+    34743,
+    7360,
+    7478
+   ],
+   "length_m": 0.4583,
+   "width_mm": 36.8,
+   "origin_bone": "pelvis",
+   "insertion_bone": "spine"
+  },
+  "pectoralis_major_L": {
+   "path_vertices": [
+    14391,
+    14419,
+    14465,
+    14542,
+    14543,
+    14618,
+    14711,
+    12777,
+    13064
+   ],
+   "length_m": 0.2436,
+   "width_mm": 201.9,
+   "origin_bone": "thorax",
+   "insertion_bone": "humerus"
+  },
+  "pectoralis_major_R": {
+   "path_vertices": [
+    14325,
+    14312,
+    14292,
+    14267,
+    14223,
+    14178,
+    14140,
+    4855,
+    5068
+   ],
+   "length_m": 0.2465,
+   "width_mm": 202.2,
+   "origin_bone": "thorax",
+   "insertion_bone": "humerus"
+  },
+  "serratus_L": {
+   "path_vertices": [
+    14752,
+    14752,
+    14921,
+    14833,
+    14833,
+    14835,
+    14939,
+    14939,
+    12369
+   ],
+   "length_m": 0.0584,
+   "width_mm": 105.5,
+   "origin_bone": "thorax",
+   "insertion_bone": "thorax"
+  },
+  "serratus_R": {
+   "path_vertices": [
+    4695,
+    4695,
+    4684,
+    4684,
+    4670,
+    4672,
+    4661,
+    4668,
+    4660
+   ],
+   "length_m": 0.0583,
+   "width_mm": 105.7,
+   "origin_bone": "thorax",
+   "insertion_bone": "thorax"
+  },
+  "rectus_abdominis_L": {
+   "path_vertices": [
+    6216,
+    6288,
+    11073,
+    11092,
+    11099,
+    11198,
+    12130,
+    12173,
+    12160
+   ],
+   "length_m": 0.3157,
+   "width_mm": 50.5,
+   "origin_bone": "pelvis",
+   "insertion_bone": "thorax"
+  },
+  "rectus_abdominis_R": {
+   "path_vertices": [
+    6228,
+    6290,
+    6384,
+    6397,
+    6446,
+    6456,
+    6584,
+    6580,
+    7079
+   ],
+   "length_m": 0.3157,
+   "width_mm": 50.6,
+   "origin_bone": "pelvis",
+   "insertion_bone": "thorax"
+  },
+  "external_oblique_L": {
+   "path_vertices": [
+    14733,
+    12411,
+    12442,
+    12403,
+    12390,
+    14718,
+    12209,
+    11845,
+    11844
+   ],
+   "length_m": 0.1987,
+   "width_mm": 103.9,
+   "origin_bone": "thorax",
+   "insertion_bone": "pelvis"
+  },
+  "external_oblique_R": {
+   "path_vertices": [
+    4680,
+    14653,
+    14668,
+    4760,
+    14685,
+    6037,
+    14658,
+    14665,
+    14637
+   ],
+   "length_m": 0.1985,
+   "width_mm": 103.7,
+   "origin_bone": "thorax",
+   "insertion_bone": "pelvis"
+  },
+  "gluteus_maximus_L": {
+   "path_vertices": [
+    5397,
+    10786,
+    5333,
+    5334,
+    11217,
+    11219,
+    11236,
+    11275,
+    11337
+   ],
+   "length_m": 0.2154,
+   "width_mm": 145.8,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "gluteus_maximus_R": {
+   "path_vertices": [
+    5405,
+    5374,
+    4256,
+    3262,
+    2980,
+    2982,
+    3020,
+    3087,
+    3143
+   ],
+   "length_m": 0.2149,
+   "width_mm": 146.0,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "gluteus_medius_L": {
+   "path_vertices": [
+    11761,
+    11757,
+    11763,
+    11751,
+    11755,
+    11797,
+    11402,
+    11398,
+    11370
+   ],
+   "length_m": 0.1586,
+   "width_mm": 104.3,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "gluteus_medius_R": {
+   "path_vertices": [
+    4241,
+    4240,
+    4234,
+    4222,
+    4218,
+    3738,
+    3190,
+    3182,
+    3178
+   ],
+   "length_m": 0.1586,
+   "width_mm": 104.0,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "tensor_fasciae_latae_L": {
+   "path_vertices": [
+    11837,
+    11819,
+    11469,
+    11522,
+    11463,
+    11461,
+    11436,
+    11433,
+    11453
+   ],
+   "length_m": 0.224,
+   "width_mm": 52.1,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "tensor_fasciae_latae_R": {
+   "path_vertices": [
+    3760,
+    3747,
+    3609,
+    3612,
+    3566,
+    3560,
+    3554,
+    3565,
+    3600
+   ],
+   "length_m": 0.2238,
+   "width_mm": 52.2,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "rectus_femoris_L": {
+   "path_vertices": [
+    11909,
+    11493,
+    10747,
+    10705,
+    10545,
+    10462,
+    10449,
+    10424,
+    9939
+   ],
+   "length_m": 0.3976,
+   "width_mm": 37.6,
+   "origin_bone": "abdominal_cavity",
+   "insertion_bone": "patella"
+  },
+  "rectus_femoris_R": {
+   "path_vertices": [
+    6063,
+    16017,
+    3691,
+    15149,
+    3550,
+    3536,
+    3454,
+    3427,
+    3307
+   ],
+   "length_m": 0.3975,
+   "width_mm": 37.5,
+   "origin_bone": "abdominal_cavity",
+   "insertion_bone": "patella"
+  },
+  "vastus_lateralis_L": {
+   "path_vertices": [
+    11463,
+    11457,
+    10635,
+    10404,
+    10394,
+    10386,
+    10365,
+    10343,
+    9972
+   ],
+   "length_m": 0.3119,
+   "width_mm": 94.9,
+   "origin_bone": "femur",
+   "insertion_bone": "patella"
+  },
+  "vastus_lateralis_R": {
+   "path_vertices": [
+    3564,
+    3595,
+    3601,
+    3577,
+    15393,
+    3339,
+    3396,
+    3374,
+    2686
+   ],
+   "length_m": 0.3113,
+   "width_mm": 94.6,
+   "origin_bone": "femur",
+   "insertion_bone": "patella"
+  },
+  "vastus_medialis_L": {
+   "path_vertices": [
+    9267,
+    9265,
+    9257,
+    15676,
+    9244,
+    9241,
+    9228,
+    9211,
+    9764
+   ],
+   "length_m": 0.1981,
+   "width_mm": 52.9,
+   "origin_bone": "femur",
+   "insertion_bone": "patella"
+  },
+  "vastus_medialis_R": {
+   "path_vertices": [
+    3982,
+    3519,
+    3965,
+    15446,
+    3962,
+    3424,
+    3420,
+    3323,
+    3313
+   ],
+   "length_m": 0.1978,
+   "width_mm": 52.8,
+   "origin_bone": "femur",
+   "insertion_bone": "patella"
+  },
+  "sartorius_L": {
+   "path_vertices": [
+    11949,
+    10671,
+    5996,
+    5983,
+    5975,
+    5601,
+    5534,
+    15703,
+    7713
+   ],
+   "length_m": 0.5289,
+   "width_mm": 18.7,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "sartorius_R": {
+   "path_vertices": [
+    6046,
+    6023,
+    16028,
+    15449,
+    4023,
+    3935,
+    3866,
+    2228,
+    2192
+   ],
+   "length_m": 0.5283,
+   "width_mm": 18.1,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "adductors_L": {
+   "path_vertices": [
+    5849,
+    5864,
+    5841,
+    5821,
+    5837,
+    5503,
+    5539,
+    5525,
+    5517
+   ],
+   "length_m": 0.2388,
+   "width_mm": 95.4,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "adductors_R": {
+   "path_vertices": [
+    5802,
+    5808,
+    5792,
+    15672,
+    5826,
+    3891,
+    3877,
+    3834,
+    3802
+   ],
+   "length_m": 0.2381,
+   "width_mm": 95.1,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "biceps_femoris_L": {
+   "path_vertices": [
+    10586,
+    10625,
+    10624,
+    10137,
+    10111,
+    10116,
+    15865,
+    9635,
+    9601
+   ],
+   "length_m": 0.3472,
+   "width_mm": 72.3,
+   "origin_bone": "femur",
+   "insertion_bone": "femur"
+  },
+  "biceps_femoris_R": {
+   "path_vertices": [
+    3013,
+    3097,
+    3066,
+    15460,
+    2875,
+    2802,
+    2893,
+    2744,
+    2448
+   ],
+   "length_m": 0.347,
+   "width_mm": 72.0,
+   "origin_bone": "femur",
+   "insertion_bone": "femur"
+  },
+  "semitendinosus_L": {
+   "path_vertices": [
+    6008,
+    9275,
+    5695,
+    5442,
+    10017,
+    9226,
+    9217,
+    5112,
+    7717
+   ],
+   "length_m": 0.3532,
+   "width_mm": 56.0,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "semitendinosus_R": {
+   "path_vertices": [
+    3049,
+    3282,
+    16172,
+    3237,
+    3224,
+    2854,
+    2918,
+    2223,
+    2175
+   ],
+   "length_m": 0.3529,
+   "width_mm": 55.9,
+   "origin_bone": "pelvis",
+   "insertion_bone": "femur"
+  },
+  "gastrocnemius_lateral_L": {
+   "path_vertices": [
+    9493,
+    9482,
+    9554,
+    9296,
+    16126,
+    8548,
+    8533,
+    8536,
+    8421
+   ],
+   "length_m": 0.1916,
+   "width_mm": 72.8,
+   "origin_bone": "tibia",
+   "insertion_bone": "fibula"
+  },
+  "gastrocnemius_lateral_R": {
+   "path_vertices": [
+    1955,
+    1938,
+    2342,
+    1646,
+    639,
+    636,
+    634,
+    650,
+    1252
+   ],
+   "length_m": 0.1913,
+   "width_mm": 72.5,
+   "origin_bone": "tibia",
+   "insertion_bone": "fibula"
+  },
+  "gastrocnemius_medial_L": {
+   "path_vertices": [
+    9111,
+    9081,
+    15275,
+    9029,
+    8368,
+    8362,
+    8354,
+    8383,
+    8387
+   ],
+   "length_m": 0.2088,
+   "width_mm": 77.4,
+   "origin_bone": "tibia",
+   "insertion_bone": "tibia"
+  },
+  "gastrocnemius_medial_R": {
+   "path_vertices": [
+    2022,
+    1989,
+    1980,
+    1983,
+    1708,
+    1706,
+    1699,
+    1282,
+    1292
+   ],
+   "length_m": 0.209,
+   "width_mm": 77.7,
+   "origin_bone": "tibia",
+   "insertion_bone": "tibia"
+  },
+  "soleus_L": {
+   "path_vertices": [
+    8402,
+    8407,
+    15360,
+    7866,
+    7771,
+    16111,
+    7813,
+    7741,
+    7744
+   ],
+   "length_m": 0.1726,
+   "width_mm": 77.5,
+   "origin_bone": "fibula",
+   "insertion_bone": "fibula"
+  },
+  "soleus_R": {
+   "path_vertices": [
+    1266,
+    1261,
+    1352,
+    854,
+    761,
+    809,
+    804,
+    15261,
+    720
+   ],
+   "length_m": 0.1726,
+   "width_mm": 77.8,
+   "origin_bone": "fibula",
+   "insertion_bone": "fibula"
+  },
+  "tibialis_anterior_L": {
+   "path_vertices": [
+    9829,
+    9782,
+    9402,
+    9397,
+    8949,
+    8942,
+    8242,
+    8235,
+    8317
+   ],
+   "length_m": 0.3396,
+   "width_mm": 32.5,
+   "origin_bone": "tibia",
+   "insertion_bone": "tibia"
+  },
+  "tibialis_anterior_R": {
+   "path_vertices": [
+    2587,
+    2563,
+    2329,
+    1603,
+    1595,
+    15632,
+    1231,
+    1167,
+    1224
+   ],
+   "length_m": 0.3396,
+   "width_mm": 32.3,
+   "origin_bone": "tibia",
+   "insertion_bone": "tibia"
+  },
+  "peroneals_L": {
+   "path_vertices": [
+    9755,
+    9671,
+    9339,
+    9349,
+    8903,
+    8867,
+    8067,
+    16088,
+    8023
+   ],
+   "length_m": 0.34,
+   "width_mm": 28.2,
+   "origin_bone": "fibula",
+   "insertion_bone": "fibula"
+  },
+  "peroneals_R": {
+   "path_vertices": [
+    2486,
+    2490,
+    2310,
+    1495,
+    1493,
+    1410,
+    1030,
+    920,
+    877
+   ],
+   "length_m": 0.3398,
+   "width_mm": 28.0,
+   "origin_bone": "fibula",
+   "insertion_bone": "fibula"
+  }
+ },
+ "collision_capsules": [
+  {
+   "body": "upper_arm_L",
+   "a": [
+    0.175,
+    0.0339,
+    1.3833
+   ],
+   "b": [
+    0.425,
+    0.0319,
+    1.3788
+   ],
+   "radius_a": 0.0363,
+   "radius_b": 0.0269
+  },
+  {
+   "body": "forearm_L",
+   "a": [
+    0.44,
+    0.0325,
+    1.3794
+   ],
+   "b": [
+    0.625,
+    0.0205,
+    1.3876
+   ],
+   "radius_a": 0.027,
+   "radius_b": 0.0201
+  },
+  {
+   "body": "thigh_L",
+   "a": [
+    0.097,
+    -0.0047,
+    0.84
+   ],
+   "b": [
+    0.0945,
+    0.004,
+    0.56
+   ],
+   "radius_a": 0.0828,
+   "radius_b": 0.0507
+  },
+  {
+   "body": "lower_leg_L",
+   "a": [
+    0.1195,
+    0.0343,
+    0.44
+   ],
+   "b": [
+    0.1316,
+    0.0191,
+    0.11
+   ],
+   "radius_a": 0.0504,
+   "radius_b": 0.0292
+  },
+  {
+   "body": "upper_arm_R",
+   "a": [
+    -0.175,
+    0.0339,
+    1.3833
+   ],
+   "b": [
+    -0.425,
+    0.0319,
+    1.3788
+   ],
+   "radius_a": 0.036,
+   "radius_b": 0.0266
+  },
+  {
+   "body": "forearm_R",
+   "a": [
+    -0.44,
+    0.0325,
+    1.3794
+   ],
+   "b": [
+    -0.625,
+    0.0205,
+    1.3876
+   ],
+   "radius_a": 0.0271,
+   "radius_b": 0.02
+  },
+  {
+   "body": "thigh_R",
+   "a": [
+    -0.097,
+    -0.0047,
+    0.84
+   ],
+   "b": [
+    -0.0945,
+    0.004,
+    0.56
+   ],
+   "radius_a": 0.0826,
+   "radius_b": 0.0502
+  },
+  {
+   "body": "lower_leg_R",
+   "a": [
+    -0.1195,
+    0.0343,
+    0.44
+   ],
+   "b": [
+    -0.1316,
+    0.0191,
+    0.11
+   ],
+   "radius_a": 0.0504,
+   "radius_b": 0.0291
+  },
+  {
+   "body": "trunk",
+   "part": 0,
+   "a": [
+    0.0,
+    0.004,
+    1.36
+   ],
+   "b": [
+    0.0,
+    -0.0329,
+    1.24
+   ],
+   "radius_a": 0.0879,
+   "radius_b": 0.0873
+  },
+  {
+   "body": "trunk",
+   "part": 1,
+   "a": [
+    0.0,
+    -0.0329,
+    1.24
+   ],
+   "b": [
+    0.0,
+    -0.0341,
+    1.12
+   ],
+   "radius_a": 0.0873,
+   "radius_b": 0.0636
+  },
+  {
+   "body": "trunk",
+   "part": 2,
+   "a": [
+    0.0,
+    -0.0341,
+    1.12
+   ],
+   "b": [
+    0.0,
+    0.0157,
+    0.96
+   ],
+   "radius_a": 0.0636,
+   "radius_b": 0.0909
+  }
+ ],
+ "collision_pairs": [
+  [
+   "upper_arm_L",
+   "trunk"
+  ],
+  [
+   "upper_arm_R",
+   "trunk"
+  ],
+  [
+   "forearm_L",
+   "trunk"
+  ],
+  [
+   "forearm_R",
+   "trunk"
+  ],
+  [
+   "thigh_L",
+   "thigh_R"
+  ],
+  [
+   "lower_leg_L",
+   "lower_leg_R"
+  ]
+ ]
+}
