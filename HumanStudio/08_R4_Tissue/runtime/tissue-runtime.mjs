@@ -1,0 +1,100 @@
+/** Human Studio R4.1 tissue layer for the standalone runtime. Same order and same numbers as tissue/layer.py.
+ *
+ *   const body   = await createBodyRuntime(readBody);            // the existing, unchanged R1 runtime
+ *   const tissue = await loadTissue(readBundle);                 // readBundle(name) -> ArrayBuffer | Uint8Array
+ *   const rt     = createTissueRuntime(body, tissue);
+ *   const {v, h} = rt.deform({height: .3}, {muscle_deltoid: .6, fat_abdomen: .4});
+ *
+ * Static shapes only. No solver, no rig. With all tissue controls at zero the body result is returned unchanged. */
+const FORMAT = 'humanstudio.tissue.r4';
+const u8 = b => b instanceof ArrayBuffer ? new Uint8Array(b) : new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
+async function sha256(b) {
+  if (!globalThis.crypto?.subtle) throw Error('Tissue data check needs Web Crypto');
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', b)), x => x.toString(16).padStart(2, '0')).join('');
+}
+
+export async function loadTissue(read) {
+  const m = JSON.parse(new TextDecoder().decode(u8(await read('tissue-bundle.json'))));
+  if (m.format !== FORMAT) throw Error('Not a tissue bundle: ' + m.format);
+  const bin = {};
+  for (const [name, f] of Object.entries(m.files)) {
+    const b = u8(await read(name));
+    if (b.byteLength !== f.bytes || await sha256(b) !== f.sha256) throw Error('Tissue file damaged: ' + name);
+    bin[name] = b.slice().buffer;                                             // own, aligned copy
+  }
+  const block = (file, r, width = 1) => ({index: new Uint16Array(bin[file], r.idx, r.n), value: new Float32Array(bin[file], r.val, r.val === bin[file].byteLength ? 0 : r.n * width)});
+  const shapes = {};
+  for (const [k, r] of Object.entries(m.shapes)) {
+    if (k === 'guard_inner_thigh') continue;
+    const [name, part] = k.split('.'); (shapes[name] ??= {})[part] = block('tissue-shapes.bin', r, 3);
+  }
+  const g = m.shapes.guard_inner_thigh, guard = new Uint16Array(bin['tissue-shapes.bin'], g.idx, g.n);
+  /** One field as a dense Float32Array, for heat maps, masks and later solvers. */
+  const field = name => {
+    const r = m.fields[name]; if (!r) throw Error('Unknown tissue field: ' + name);
+    const {index, value} = block('tissue-fields.bin', r), out = new Float32Array(m.vertexCount);
+    for (let i = 0; i < index.length; i++) out[index[i]] = value[i];
+    return out;
+  };
+  const ids = name => {
+    const r = m.ids[name]; if (!r) throw Error('Unknown id map: ' + name);
+    return {names: r.names, value: new Int16Array(bin['tissue-ids.bin'], r.order * m.vertexCount * 2, m.vertexCount)};
+  };
+  return Object.freeze({manifest: m, controls: m.controls, bases: Object.keys(m.controls).filter(k => !m.controls[k].parent), shapes, guard, field, ids, fieldNames: Object.keys(m.fields)});
+}
+
+export function resolve(tissue, values = {}) {
+  const p = {};
+  for (const [k, a] of Object.entries(values)) {
+    if (!tissue.controls[k]) throw Error(k + ': unknown tissue control');
+    if (typeof a !== 'number' || !Number.isFinite(a) || Math.abs(a) > 1 + 1e-9) throw Error(k + ': outside [-1, 1]');
+    p[k] = Math.min(1, Math.max(-1, a));
+  }
+  const out = [];
+  for (const b of tissue.bases) for (const s of 'lr') {
+    const e = (p[b] ?? 0) + (p[b + '_' + s] ?? 0);
+    if (Math.abs(e) > 1 + 1e-6) throw Error(`${b}: shared value plus ${s === 'l' ? 'left' : 'right'} offset is ${e.toFixed(2)}, outside [-1, 1]`);
+    if (e) out.push({base: b, side: s, value: Math.min(1, Math.max(-1, e))});
+  }
+  return out;
+}
+
+export function createTissueRuntime(body, tissue) {
+  const canon = body.canonical(), base = canon.v, tri = canon.triangles, rim = canon.bodyRim, n = tissue.manifest.vertexCount;
+  if (base.length !== n * 3) throw Error('Tissue data belongs to another mesh');
+  const ready = (async () => {                                                // full identity check against the loaded mesh
+    const c = canon.faceCounts, f = canon.cornerIndices, a = new Int32Array(c.length + f.length); a.set(c); a.set(f, c.length);
+    if (await sha256(new Uint8Array(a.buffer)) !== tissue.manifest.topologySha256) throw Error('Tissue data belongs to another topology');
+    if (await sha256(new Uint8Array(Float32Array.from(base).buffer)) !== tissue.manifest.pointsSha256) throw Error('Tissue data was built on another default body');
+    return true;
+  })();
+  ready.catch(() => {});
+  function apply(v, values) {
+    const act = resolve(tissue, values); if (!act.length) return v;
+    const D = new Float64Array(n * 3), amount = new Map(act.map(a => [a.base + '_' + a.side, a.value]));
+    for (const {base: b, side, value: a} of act) {
+      const z = tissue.shapes[b + '_' + side], c = tissue.controls[b], {index, value: d} = a < 0 ? z.neg : z.pos;
+      const fat = a > 0 && c.covered_by ? Math.max(0, amount.get(c.covered_by + '_' + side) ?? 0) : 0;
+      if (a < 0) for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += -a * d[3 * i + j]; }
+      else if (fat > 0 && z.soft) { const s = z.soft.value, w = c.cover_share * fat; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) { const e = d[3 * i + j]; D[o + j] += a * (e + w * (s[3 * i + j] - e)); } } }
+      else for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += a * d[3 * i + j]; }
+    }
+    const q = new Float64Array(n * 3); for (let i = 0; i < q.length; i++) q[i] = v[i] + D[i];
+    const margin = tissue.manifest.guard.margin;                              // thighs press together, they do not cross
+    for (const g of tissue.guard) {
+      const s = Math.sign(base[3 * g]), a = s * v[3 * g], i = a - s * q[3 * g];
+      if (i > 0) { const r = Math.max(a - margin, 1e-5); q[3 * g] = s * (a - i / (1 + (i / r) ** 4) ** .25); }
+    }
+    for (const r of rim) for (let j = 0; j < 3; j++) q[3 * r + j] = v[3 * r + j];
+    return q;
+  }
+  const volume = v => { let V = 0; for (let t = 0; t < tri.length; t += 3) { const a = tri[t] * 3, b = tri[t + 1] * 3, c = tri[t + 2] * 3; V += v[a] * (v[b + 1] * v[c + 2] - v[b + 2] * v[c + 1]) + v[a + 1] * (v[b + 2] * v[c] - v[b] * v[c + 2]) + v[a + 2] * (v[b] * v[c + 1] - v[b + 1] * v[c]); } return V / 6; };
+  function deform(params = {}, values = {}) { const {v, h} = body.deform(params); return {v: apply(v, values), h}; }
+  /** Volume (cm3) and mass (kg) added by muscle and by fat, each measured alone on the same body. */
+  function composition(params = {}, values = {}) {
+    const {v} = body.deform(params), V = volume(v), out = {};
+    for (const kind of ['muscle', 'fat']) { const part = Object.fromEntries(Object.entries(values).filter(([k]) => tissue.controls[k].tissue === kind)); const d = Object.keys(part).length ? (volume(apply(v, part)) - V) * 1e6 : 0; out[kind + '_cm3'] = d; out[kind + '_kg'] = d * tissue.manifest.density[kind] * 1e-3; }
+    out.added_kg = out.muscle_kg + out.fat_kg; return out;
+  }
+  return Object.freeze({ready, deform, apply, composition, tissue});
+}
