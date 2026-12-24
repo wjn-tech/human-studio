@@ -1,0 +1,489 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""Human Studio Tissue Lab R4.1: look at, paint and test the tissue data of the frozen body.
+
+Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
+Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 1, 0), "blender": (4, 3, 0),
+           "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
+import importlib.util
+import sys
+from pathlib import Path
+
+import bpy
+import numpy as np
+from bpy.props import BoolProperty, EnumProperty, FloatProperty, PointerProperty, StringProperty
+
+HERE = Path(__file__).resolve().parent
+
+
+def _part(name):
+    """The numeric code: bundled in the installed zip, or taken from the project's tissue folder."""
+    full = f'{__name__}.{name}'
+    if full in sys.modules:
+        return sys.modules[full]
+    f = next(p for p in (HERE/f'{name}.py', HERE.parents[1]/'tissue'/f'{name}.py') if p.is_file())
+    s = importlib.util.spec_from_file_location(full, f); m = importlib.util.module_from_spec(s); sys.modules[full] = m; s.loader.exec_module(m); return m
+
+
+layer = _part('layer')
+MUSCLES = [('muscle_deltoid', 'Shoulder'), ('muscle_biceps', 'Upper arm, front'), ('muscle_triceps', 'Upper arm, back'), ('muscle_quadriceps', 'Thigh, front'), ('muscle_hamstrings', 'Thigh, back'),
+           ('muscle_adductors', 'Thigh, inside'), ('muscle_gluteal', 'Glutes'), ('muscle_abdominal', 'Abdominals')]
+FATS = [('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_upper_arm', 'Upper arm'), ('fat_thigh', 'Thigh')]
+BASES = [k for k, _ in MUSCLES+FATS]
+_mix = lambda m, f: {**{k: m for k, _ in MUSCLES}, **{k: f for k, _ in FATS}}
+PRESETS = [('DEFAULT', 'Default', {}), ('ATHLETIC', 'Athletic', _mix(.6, -.3)), ('STRONG', 'Strong', _mix(1., 0.)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.))]
+GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
+          ('fat', 'Fat areas', 'Where fat builds up'), ('volume', 'Volume groups', 'Which vertices keep volume together'), ('collision', 'Contact', 'Where skin can touch skin'), ('compression', 'Pressure areas', 'Seat, straps, bands, sole, palm')]
+MAPS = [('COVER', 'Neutral, covered'), ('ALL_MUSCLES', 'All muscles, coloured'), ('ALL_FAT', 'All fat areas, coloured'), ('ALL_VOLUMES', 'All volume groups, coloured'), ('ALL_BONES', 'Nearest bone, coloured')]
+VIEW, PAINT, STORE, KEEP, BRUSH = 'HS_Tissue_View', 'HS paint: ', '_hs_r4_shading', '_hs_r4_color', '_hs_r4_brush'
+STOPS = np.array([[.10, .16, .29], [.20, .30, .57], [.08, .62, .64], [.65, .78, .34], [.99, .89, .38]])
+_data, _busy, _items, _rest, _timer = {}, set(), {}, {}, [False]
+
+
+# ---- connection ---------------------------------------------------------------------------------------------------------
+def body_lab():
+    for n, m in tuple(sys.modules.items()):
+        if n.rsplit('.', 1)[-1] == 'body_lab' and callable(getattr(m, '_apply_geometry', None)) and callable(getattr(m, '_runtime', None)):
+            return m
+    return None
+
+
+def project_folder(scene):
+    """The 08_R4_Tissue folder: chosen by hand, next to the .blend, or around this add-on."""
+    s = scene.hs_tissue_r4.folder; base = Path(bpy.path.abspath('//')) if bpy.data.filepath else None; c = [Path(bpy.path.abspath(s))] if s else []
+    if base:
+        c += [base, base/'08_R4_Tissue', *(p/'08_R4_Tissue' for p in list(base.parents)[:3])]
+    c += [HERE.parents[1]]
+    for p in c:
+        if (p/'data/Tissue_Spec_R4.json').is_file():
+            return p.resolve()
+    raise ValueError('Tissue data not found. Choose the folder 08_R4_Tissue.')
+
+
+def connect(scene):
+    """Attach the tissue layer to the running Body Lab, starting Body Lab from the project if needed. Returns (lab, model)."""
+    folder = project_folder(scene); lab = body_lab()
+    if lab is None or not hasattr(bpy.types.Scene, 'hs_body_lab'):
+        core = folder.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
+        if not (core/'canonical/manifest.json').is_file():
+            raise ValueError('Body core not found next to 08_R4_Tissue. Enable Body Lab first.')
+        if str(core/'blender_addon') not in sys.path:
+            sys.path.insert(0, str(core/'blender_addon'))
+        import body_lab as lab
+        if not hasattr(bpy.types.Scene, 'hs_body_lab'):
+            lab.register()
+        if not scene.hs_body_lab.core_path:
+            scene.hs_body_lab.core_path = str(core)
+    try:
+        root = lab.core_root(scene)
+    except ValueError:
+        core = folder.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; scene.hs_body_lab.core_path = str(core); root = lab.core_root(scene)
+    run = lab._runtime(scene); model = run[0]
+    if type(model).__name__ != 'TissueModel':
+        data = layer.TissueData(folder/'data', run[2]['counts'], run[2]['flat'], model.base); model = layer.TissueModel(model, data); lab._MODELS[str(root)] = (model,)+tuple(run[1:])
+    b = scene.objects.get(run[1]['body_name'])
+    if b is None:
+        raise ValueError('This file has no Human Studio body.')
+    lab._check_body(b, run[2], model.base, run[4]); _data[scene.name_full] = (lab, model, b.data.session_uid); return lab, model
+
+
+def linked(scene):
+    q = _data.get(scene.name_full); lab = body_lab()
+    if not q or lab is not q[0] or not hasattr(scene, 'hs_body_lab'):
+        return None
+    try:                                                          # a reloaded file or another mesh has to pass the check in connect() again
+        run = lab._runtime(scene); b = scene.objects.get(run[1]['body_name']); return q[:2] if run[0] is q[1] and b and b.data.session_uid == q[2] else None
+    except (ValueError, KeyError, OSError, ImportError, RuntimeError):
+        return None
+
+
+def need(scene):
+    return linked(scene) or connect(scene)
+
+
+def body_of(scene):
+    lab, _ = need(scene); return scene.objects[lab._runtime(scene)[1]['body_name']]
+
+
+# ---- sliders ------------------------------------------------------------------------------------------------------------
+def values(scene):
+    q = scene.hs_tissue_r4; out = {}
+    for k in BASES:
+        out[k] = getattr(q, k)
+        if q.split:
+            for s in 'lr':
+                e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(1., max(-1., e))-out[k]
+    return {k: float(a) for k, a in out.items() if a}
+
+
+def apply(scene, full=False):
+    """Write the body. Tissue never touches head, neck seam, hands or feet, so a tissue slider only rewrites the body mesh."""
+    lab, model = need(scene); model.tissue = values(scene); body = body_of(scene)
+    if full or body.get(lab._BOUND_CANONICAL) is None:
+        lab._apply_geometry(scene, lab.slider_values(scene))
+    else:
+        v, _ = model.deform(lab.slider_values(scene)); body.data.vertices.foreach_set('co', lab._world_to_local(v, body).ravel()); body.data.update()
+    scene.hs_tissue_r4.status = ''; later(scene)
+
+
+def later(scene):
+    if bpy.app.background:
+        return
+    if not _timer[0]:
+        _timer[0] = True; bpy.app.timers.register(_tick, first_interval=.18)
+
+
+def _tick():
+    _timer[0] = False
+    for sc in bpy.data.scenes:
+        if linked(sc):
+            try:
+                readout(sc)
+            except (ValueError, KeyError, RuntimeError) as e:
+                sc.hs_tissue_r4.status = str(e)
+    redraw(); return None
+
+
+def readout(scene):
+    """Girths in cm and added mass in kg, as short text for the panel."""
+    lab, model = need(scene); p = lab.slider_values(scene); m = model.measure(p); lab._MEASUREMENTS[scene.as_pointer()] = m
+    key = tuple(sorted(p.items())); base = _rest.get('m') if _rest.get('k') == key else None
+    if base is None:
+        base = model.body.measure(p); _rest.update(k=key, m=base)
+    c = model.composition(p); q = scene.hs_tissue_r4
+    q.sizes = '|'.join(f'{n}:{m[k]*100:.1f}:{(m[k]-base[k])*100:+.1f}' for n, k in (('Upper arm', 'upper_arm_circ'), ('Waist', 'waist_circ'), ('Hips', 'hip_circ'), ('Thigh', 'thigh_circ')))
+    q.mass = f"{c['muscle_kg']:+.1f}|{c['fat_kg']:+.1f}"; return m, c
+
+
+def redraw():
+    wm = bpy.context.window_manager
+    for w in (wm.windows if wm else ()):
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D':
+                a.tag_redraw()
+
+
+def _changed(self, ctx):
+    sc = self.id_data
+    if sc.name_full in _busy:
+        return
+    try:
+        if linked(sc):
+            apply(sc)
+        else:
+            self.status = 'Press Connect first.'
+    except (ValueError, KeyError, RuntimeError, OSError) as e:
+        self.status = str(e)
+
+
+def set_values(scene, p):
+    ptr = scene.name_full; q = scene.hs_tissue_r4; _busy.add(ptr)
+    try:
+        for k in BASES:
+            setattr(q, k, float(p.get(k, 0.)))
+            for s in 'lr':
+                setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
+    finally:
+        _busy.discard(ptr)
+    apply(scene)
+
+
+# ---- looking at the data ------------------------------------------------------------------------------------------------
+def nice(k):
+    side = {'_L': ', left', '_R': ', right'}.get(k[-2:], ''); return (k[:-2] if side else k).replace('_mm', ' (mm)').replace('_', ' ').capitalize()+side
+
+
+def field_items(self, ctx):
+    sc = self.id_data; q = linked(sc); g = self.group
+    if not q:
+        return [('NONE', 'Connect first', '')]
+    key = (g, len(q[1].data.spec['fields']))
+    if key not in _items:
+        names = [k.split('__', 1)[1] for k in q[1].data.spec['fields'] if k.startswith(g+'__')]; out = []; seen = set()
+        for n in names:
+            b = n[:-2] if n[-2:] in ('_L', '_R') else n
+            if b not in seen:
+                seen.add(b); out.append((b, nice(b), q[1].data.spec['fields'].get(f'{g}__{n}', {}).get('meaning', '')))
+        _items[key] = out
+    return _items[key]
+
+
+def field_names(scene):
+    """The stored fields behind the current choice, after the side switch."""
+    q = scene.hs_tissue_r4; f = need(scene)[1].data.spec['fields']; k = f'{q.group}__{q.field}'
+    if k in f:
+        return [k]
+    return [f'{k}_{s}' for s in ('LR' if q.side == 'BOTH' else q.side) if f'{k}_{s}' in f]
+
+
+def heat(w):
+    x = np.linspace(0, 1, len(STOPS)); c = np.stack([np.interp(np.clip(w, 0, 1), x, STOPS[:, i]) for i in range(3)], 1); return np.where(c <= .04045, c/12.92, ((c+.055)/1.055)**2.4)
+
+
+def hue(i, s=.62, v=.92):
+    import colorsys
+    return np.array(colorsys.hsv_to_rgb((i*.381966+.02) % 1, s, v))**2.2
+
+
+def paint_colors(scene, rgb):
+    me = body_of(scene).data; a = me.color_attributes.get(VIEW)
+    if a is None:
+        a = me.color_attributes.new(VIEW, 'FLOAT_COLOR', 'POINT')
+    a.data.foreach_set('color', np.c_[rgb, np.ones(len(rgb))].astype(np.float32).ravel()); me.color_attributes.active_color = a; me.update()
+    for o in others(scene):                                       # their own mask colours would show up in this view mode
+        cs = o.data.color_attributes
+        if len(cs) and VIEW not in cs:
+            o[KEEP] = cs.active_color_name; c = cs.new(VIEW, 'BYTE_COLOR', 'POINT'); c.data.foreach_set('color', np.tile(np.array([.40, .39, .38, 1.], np.float32), len(o.data.vertices))); cs.active_color = cs[VIEW]
+    for sp in spaces():
+        if STORE not in scene:
+            scene[STORE] = [sp.shading.type, sp.shading.color_type]
+        sp.shading.type = 'SOLID'; sp.shading.color_type = 'VERTEX'
+
+
+def others(scene):
+    lab, _ = need(scene); return [o for o in (scene.objects.get(n) for n in lab._runtime(scene)[1]['head_objects']) if o and o.type == 'MESH']
+
+
+def spaces():
+    wm = bpy.context.window_manager; return [a.spaces.active for w in (wm.windows if wm else ()) for a in w.screen.areas if a.type == 'VIEW_3D']
+
+
+def show_field(scene):
+    d = need(scene)[1].data; ks = field_names(scene)
+    if not ks:
+        raise ValueError('This field has no such side.')
+    w = np.max([d.fields[k] for k in ks], axis=0); unit = d.spec['fields'][ks[0]]['unit']; top = 1. if unit == '0..1' else float(np.ceil(w.max()/5)*5); paint_colors(scene, heat(w/top))
+    scene.hs_tissue_r4.legend = f"{nice(scene.hs_tissue_r4.field)}: dark blue 0, yellow {top:g}{'' if unit == '0..1' else ' mm'}"; return w
+
+
+def show_map(scene, kind):
+    m = need(scene)[1]; d = m.data; f = d.fields; n = d.spec['body']['vertices']
+    if kind == 'COVER':                                          # the project's opaque training cover, on rest coordinates
+        x, _, z = np.asarray(m.base, float).T; r = layer.ramp; a = (r(z, .755, .766)*(1-r(z, 1.433, 1.441))*(1-r(np.abs(x), .275, .281)))[:, None]
+        paint_colors(scene, np.array([.40, .39, .38])*(1-a)+np.array([.155, .170, .200])*a); scene.hs_tissue_r4.legend = ''; return
+    if kind in ('ALL_VOLUMES', 'ALL_BONES'):
+        i = f['id__volume_group' if kind == 'ALL_VOLUMES' else 'id__nearest_bone'].astype(int); c = np.array([hue(k) for k in range(int(i.max())+1)])[i]
+    else:
+        pre = 'muscle__' if kind == 'ALL_MUSCLES' else 'fat__'; names = sorted({k[:-2] for k in f if k.startswith(pre)}); num, den = np.zeros((n, 3)), np.zeros(n)
+        for j, k in enumerate(names):
+            w = np.maximum(f[k+'_L'], f[k+'_R']).astype(float)**2; num += w[:, None]*hue(j); den += w
+        a = np.clip(den, 0, 1)[:, None]; c = num/np.maximum(den, 1e-6)[:, None]*a+.22*(1-a)
+    paint_colors(scene, c); scene.hs_tissue_r4.legend = dict(MAPS)[kind]
+
+
+def hide_view(scene):
+    me = body_of(scene).data; a = me.color_attributes.get(VIEW)
+    if a is not None:
+        me.color_attributes.remove(a)
+    for o in others(scene):
+        if KEEP in o:
+            cs = o.data.color_attributes
+            if VIEW in cs:
+                cs.remove(cs[VIEW])
+            if o[KEEP] in cs:
+                cs.active_color_name = o[KEEP]
+            del o[KEEP]
+    if STORE in scene:
+        t, c = scene[STORE]
+        for sp in spaces():
+            sp.shading.type = t; sp.shading.color_type = c
+        del scene[STORE]
+    scene.hs_tissue_r4.legend = ''
+
+
+# ---- painting -----------------------------------------------------------------------------------------------------------
+def start_paint(ctx):
+    sc = ctx.scene; d = need(sc)[1].data; ks = field_names(sc)
+    if len(ks) != 1:
+        raise ValueError('Choose Left or Right first. One side is painted at a time.')
+    if d.spec['fields'][ks[0]]['unit'] != '0..1':
+        raise ValueError('Thickness in mm follows from the bones and fat areas. Paint a 0 to 1 field instead.')
+    b = body_of(sc); stop_paint(b); g = b.vertex_groups.new(name=PAINT+ks[0]); w = d.fields[ks[0]]; q = np.rint(w*255).astype(int)
+    for v in np.unique(q[q > 0]):
+        g.add(np.flatnonzero(q == v).tolist(), float(v)/255., 'REPLACE')
+    b.vertex_groups.active_index = g.index
+    t = sc.tool_settings; sc[BRUSH] = [t.use_auto_normalize, t.use_multipaint, t.use_lock_relative]; t.use_auto_normalize = t.use_multipaint = t.use_lock_relative = False
+    if not bpy.app.background:
+        hide_view(sc); ctx.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+    sc.hs_tissue_r4.painting = ks[0]
+
+
+def stop_paint(b):
+    if b.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    for g in [g for g in b.vertex_groups if g.name.startswith(PAINT)]:
+        b.vertex_groups.remove(g)
+    for sc in bpy.data.scenes:
+        if BRUSH in sc:
+            t = sc.tool_settings; t.use_auto_normalize, t.use_multipaint, t.use_lock_relative = map(bool, sc[BRUSH]); del sc[BRUSH]
+
+
+def read_group(b, g):
+    w = np.zeros(len(b.data.vertices), np.float32); i = g.index
+    for v in b.data.vertices:
+        for e in v.groups:
+            if e.group == i:
+                w[v.index] = e.weight; break
+    return w
+
+
+def keep_paint(ctx):
+    sc = ctx.scene; d = need(sc)[1].data; k = sc.hs_tissue_r4.painting; b = body_of(sc); g = b.vertex_groups.get(PAINT+k)
+    if not k or g is None:
+        raise ValueError('Nothing is being painted.')
+    if b.mode != 'OBJECT':
+        bpy.ops.object.mode_set(mode='OBJECT')
+    new, old = read_group(b, g), d.fields[k]; moved = np.abs(new-np.rint(old*255)/255.) > 1/510.; out = np.where(moved, new, old).astype(np.float32); names = {k: out}
+    if sc.hs_tissue_r4.mirror and k[-2:] in ('_L', '_R') and moved.any():
+        o = k[:-1]+('R' if k.endswith('L') else 'L')
+        if o in d.fields:
+            names[o] = mirrored(need(sc)[1].base, out, moved, d.fields[o])
+    if moved.any():
+        for n, w in names.items():
+            d.save_edit(n, w)
+    stop_paint(b); sc.hs_tissue_r4.painting = ''; show_field(sc); return int(moved.sum())
+
+
+def mirrored(base, w, moved, other):
+    """Copy the painted part to the other side by position. The mesh itself is not mirrored vertex by vertex."""
+    from mathutils.kdtree import KDTree
+    base = np.asarray(base, float); t = KDTree(len(base))
+    for i, p in enumerate(base):
+        t.insert(p, i)
+    t.balance(); out = np.array(other, np.float32)
+    for i in np.flatnonzero(np.isin(np.arange(len(base)), [j for i in np.flatnonzero(moved) for _, j, r in t.find_n(base[i]*[-1, 1, 1], 6) if r < .012])):
+        n = t.find_n(base[i]*[-1, 1, 1], 4); a = np.array([1./(r+1e-4) for _, _, r in n]); out[i] = float((a*w[[j for _, j, _ in n]]).sum()/a.sum())
+    return np.clip(out, 0, 1)
+
+
+# ---- Blender classes ----------------------------------------------------------------------------------------------------
+class HSTissueState(bpy.types.PropertyGroup):
+    folder: StringProperty(name='Tissue folder', subtype='DIR_PATH', description='The folder 08_R4_Tissue. Leave empty when this file lies inside the project')
+    split: BoolProperty(name='Left and right separately', default=False, update=_changed, description='Adds an offset for each side on top of the shared slider')
+    group: EnumProperty(name='Show', items=GROUPS)
+    field: EnumProperty(name='Field', items=field_items)
+    side: EnumProperty(name='Side', items=[('BOTH', 'Both', ''), ('L', 'Left', "The character's left"), ('R', 'Right', "The character's right")])
+    mirror: BoolProperty(name='Copy to the other side', default=True)
+    painting: StringProperty()
+    status: StringProperty()
+    legend: StringProperty()
+    sizes: StringProperty()
+    mass: StringProperty()
+    open_edit: BoolProperty(name='Paint and export', default=False)
+
+
+for _k, _n in MUSCLES+FATS:
+    _w = 'muscle' if _k.startswith('muscle') else 'fat'
+    HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=-1., max=1., default=0., step=5, precision=2, update=_changed, description=f'{_n}: less {_w} to the left, more {_w} to the right. Zero is the approved body')
+    for _s, _t in (('l', 'Left'), ('r', 'Right')):
+        HSTissueState.__annotations__[f'{_k}_{_s}'] = FloatProperty(name=_t, min=-1., max=1., default=0., step=5, precision=2, update=_changed, description=f'{_n}, extra for the {_t.lower()} side')
+
+
+def _op(idname, label, text, run, undo=True, **props):
+    def execute(self, ctx):
+        try:
+            msg = run(self, ctx)
+        except (ValueError, KeyError, RuntimeError, OSError, StopIteration) as e:
+            ctx.scene.hs_tissue_r4.status = str(e); self.report({'ERROR'}, str(e)); return {'CANCELLED'}
+        ctx.scene.hs_tissue_r4.status = msg or ''; redraw(); return {'FINISHED'}
+    return type('HSTL_OT_'+idname.split('.')[1], (bpy.types.Operator,), dict(bl_idname=idname, bl_label=label, bl_description=text, bl_options={'REGISTER', 'UNDO'} if undo else {'REGISTER'}, __annotations__=props, execute=execute))
+
+
+def _connect(self, ctx):
+    connect(ctx.scene); apply(ctx.scene, True); readout(ctx.scene); return 'Connected, data matches'
+
+
+def _preset(self, ctx):
+    set_values(ctx.scene, next(p for i, _, p in PRESETS if i == self.which))
+
+
+def _reset(self, ctx):
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_'))}; set_values(ctx.scene, {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(self.which.lower())})
+
+
+def _show(self, ctx):
+    show_map(ctx.scene, self.which) if self.which else show_field(ctx.scene)
+
+
+def _keep(self, ctx):
+    n = keep_paint(ctx); return f'Saved {n} vertices, see README' if n else 'Nothing was changed.'
+
+
+def _discard(self, ctx):
+    stop_paint(body_of(ctx.scene)); ctx.scene.hs_tissue_r4.painting = ''
+
+
+def _export(self, ctx):
+    m = _part('export_runtime').export(need(ctx.scene)[1].data, project_folder(ctx.scene)/'runtime/bundle'); return f"Runtime files written: {len(m['fields'])} fields."
+
+
+OPS = [_op('hs_tissue_r4.connect', 'Connect', 'Load the tissue data and attach it to Body Lab', _connect),
+       _op('hs_tissue_r4.preset', 'Build', 'Set all muscle and fat sliders at once', _preset, which=EnumProperty(items=[(i, n, '') for i, n, _ in PRESETS])),
+       _op('hs_tissue_r4.reset', 'Reset', 'Back to zero', _reset, which=EnumProperty(items=[('ALL', 'All', ''), ('MUSCLE', 'Muscle', ''), ('FAT', 'Fat', '')])),
+       _op('hs_tissue_r4.show', 'Show on body', 'Colour the body with this data. Geometry and materials are not changed', _show, which=StringProperty(default='')),
+       _op('hs_tissue_r4.hide', 'Hide', 'Remove the colours', lambda s, c: hide_view(c.scene)),
+       _op('hs_tissue_r4.paint', 'Start painting', 'Open the chosen field as a weight map', lambda s, c: start_paint(c)),
+       _op('hs_tissue_r4.keep', 'Keep', 'Save the painted field next to the built data', _keep),
+       _op('hs_tissue_r4.discard', 'Discard', 'Leave painting without saving', _discard),
+       _op('hs_tissue_r4.export', 'Export for the runtime', 'Write the files for the standalone editor and game runtime', _export, undo=False)]
+
+
+class HSTL_PT_main(bpy.types.Panel):
+    bl_label, bl_idname, bl_space_type, bl_region_type, bl_category, bl_order = 'Tissue Lab R4 (experimental)', 'HSTL_PT_main', 'VIEW_3D', 'UI', 'Human Studio', 0
+
+    def draw(self, ctx):
+        L = self.layout; sc = ctx.scene; q = sc.hs_tissue_r4; ok = linked(sc)
+        if not ok:
+            L.operator('hs_tissue_r4.connect', icon='LINKED'); L.prop(q, 'folder')
+            if q.status:
+                L.label(text=q.status, icon='INFO')
+            return
+        L.label(text=q.status or ('Changed. Default = approved body' if values(sc) else 'Approved body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
+        r = L.row(align=True)
+        for i, n, _ in PRESETS:
+            r.operator('hs_tissue_r4.preset', text=n).which = i
+        for title, rows, which in (('Muscle', MUSCLES, 'MUSCLE'), ('Fat', FATS, 'FAT')):
+            b = L.box(); h = b.row(); h.label(text=title); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = which; c = b.column(align=True)
+            for k, _ in rows:
+                c.prop(q, k, slider=True)
+                if q.split:
+                    s = c.row(align=True); s.prop(q, k+'_l', slider=True); s.prop(q, k+'_r', slider=True); c.separator(factor=.6)
+        L.prop(q, 'split')
+        if q.sizes:
+            b = L.box(); g = b.column(align=True); g.scale_y = .82
+            for t in q.sizes.split('|'):
+                n, a, d = t.split(':'); w = g.split(factor=.42); w.label(text=n); w.label(text=f'{a} cm   {d}')
+            m, f = (q.mass or '+0.0|+0.0').split('|'); w = g.split(factor=.42); w.label(text='Added, est.'); w.label(text=f'muscle {m} kg'); w = g.split(factor=.42); w.label(text=''); w.label(text=f'fat {f} kg')
+        b = L.box(); b.label(text='Look at the data'); c = b.column(align=True); c.prop(q, 'group', text=''); c.prop(q, 'field', text=''); s = c.row(align=True); s.prop(q, 'side', expand=True)
+        r = b.row(align=True); r.operator('hs_tissue_r4.show', icon='HIDE_OFF').which = ''; r.operator('hs_tissue_r4.hide', icon='HIDE_ON'); g = b.grid_flow(columns=2, align=True)
+        for i, n in MAPS[1:]:
+            g.operator('hs_tissue_r4.show', text=n.replace(', coloured', '')).which = i
+        b.operator('hs_tissue_r4.show', text='Neutral, covered').which = 'COVER'
+        if q.legend:
+            b.label(text=q.legend)
+        b = L.box(); b.prop(q, 'open_edit', icon='TRIA_DOWN' if q.open_edit else 'TRIA_RIGHT', emboss=False)
+        if q.open_edit or q.painting:
+            if q.painting:
+                b.label(text='Painting: '+nice(q.painting.split('__')[1]), icon='BRUSH_DATA'); b.prop(q, 'mirror'); r = b.row(align=True); r.operator('hs_tissue_r4.keep', icon='CHECKMARK'); r.operator('hs_tissue_r4.discard', icon='X')
+            else:
+                b.operator('hs_tissue_r4.paint', icon='BRUSH_DATA')
+            b.operator('hs_tissue_r4.export', icon='EXPORT')
+
+
+CLASSES = [HSTissueState, *OPS, HSTL_PT_main]
+
+
+def register():
+    for c in CLASSES:
+        bpy.utils.register_class(c)
+    bpy.types.Scene.hs_tissue_r4 = PointerProperty(type=HSTissueState)
+
+
+def unregister():
+    for lab, model, _ in list(_data.values()):                    # give Body Lab its own model back
+        for k, t in list(lab._MODELS.items()):
+            if t[0] is model:
+                lab._MODELS[k] = (model.body,)+tuple(t[1:])
+    _data.clear(); del bpy.types.Scene.hs_tissue_r4
+    for c in reversed(CLASSES):
+        bpy.utils.unregister_class(c)
