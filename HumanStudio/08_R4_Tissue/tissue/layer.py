@@ -245,7 +245,7 @@ class TissueModel:
     def __init__(self, model, data):
         self.body, self.data = model, data
         self.tissue = {}                                # the current controls; Body Lab calls deform(sliders) without them
-        self._tri = np.asarray(model.tri, np.int64)
+        self._corners = tuple(np.ascontiguousarray(np.asarray(model.tri, np.int64)[:, k]) for k in range(3))
 
     def __getattr__(self, k):
         if k in ('body', 'data'):
@@ -308,24 +308,27 @@ class TissueModel:
 
     def _volume(self, v):
         """Volume inside the skin. The neck is open; measured from the middle of its rim the missing lid counts zero."""
-        v = v-v[self.body.body_rim].mean(0); a, b, c = v[self._tri[:, 0]], v[self._tri[:, 1]], v[self._tri[:, 2]]
-        return float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum()/6)
+        x, y, z = (v-v[self.body.body_rim].mean(0)).T.copy(); a, b, c = self._corners; xb, xc, yb, yc, zb, zc = x[b], x[c], y[b], y[c], z[b], z[c]
+        return float((x[a]@(yb*zc-zb*yc)+y[a]@(zb*xc-xb*zc)+z[a]@(xb*yc-yb*xc))/6)
 
     def composition(self, sliders=None, tissue=None):
         """Volume and mass added by the tissue controls. Muscle and fat are measured one at a time on the same body.
         weight_kg is an estimate of the whole figure: skin volume of the body without tissue, plus the head, plus added tissue."""
         t = self.tissue if tissue is None else tissue; v, _ = self.body.deform(sliders); v = np.asarray(v, float); V = self._volume(v); out = {}
-        for kind, rho in (('muscle', MUSCLE_DENSITY), ('fat', FAT_DENSITY)):
-            part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] in (kind, f'main_{kind}', 'switch')}
-            dv = (self._volume(self.apply(v, part, sliders))-V)*1e6 if self.data.resolve(part) else 0.
-            out[f'{kind}_cm3'], out[f'{kind}_kg'] = dv, dv*rho*1e-3
+        for kind in ('muscle', 'fat'):
+            out[f'{kind}_cm3'], out[f'{kind}_kg'] = self._added(kind, v, V, t, sliders)
         out['added_kg'] = out['muscle_kg']+out['fat_kg']; out['weight_kg'] = (V*1e3+self.data.coupling['mass']['head_litres'])*BODY_DENSITY+out['added_kg']
         return out
+
+    def _added(self, kind, v, V, t, sliders):
+        part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] in (kind, f'main_{kind}', 'switch')}
+        dv = (self._volume(self.apply(v, part, sliders))-V)*1e6 if self.data.resolve(part) else 0.; return dv, dv*(MUSCLE_DENSITY if kind == 'muscle' else FAT_DENSITY)*1e-3
 
     def keep_weight(self, target_kg, sliders=None, tissue=None, by='body_fat'):
         """The value of the main slider that brings the figure to this weight, for example after a change of muscle.
         Returns (value, weight). Stops at the end of the range when the weight cannot be reached."""
-        t = dict(self.tissue if tissue is None else tissue); lo, hi = self.data.controls[by]['hard']; f = lambda x: self.composition(sliders, {**t, by: x})['weight_kg']-target_kg
+        t = dict(self.tissue if tissue is None else tissue); lo, hi = self.data.controls[by]['hard']; kind = self.data.controls[by]['tissue'][5:]; other = {'fat': 'muscle', 'muscle': 'fat'}[kind]
+        v = np.asarray(self.body.deform(sliders)[0], float); V = self._volume(v); rest = (V*1e3+self.data.coupling['mass']['head_litres'])*BODY_DENSITY+self._added(other, v, V, t, sliders)[1]-target_kg; f = lambda x: rest+self._added(kind, v, V, {**t, by: x}, sliders)[1]
         a, b = lo, hi; fa, fb = f(a), f(b)
         if fa >= 0 or fb <= 0:
             x = a if fa >= 0 else b; return x, target_kg+(fa if fa >= 0 else fb)

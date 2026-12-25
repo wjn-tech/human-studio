@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Human Studio Tissue Lab R4.3: look at, paint and test the tissue data of the frozen body.
+"""Human Studio Tissue Lab R4.4: look at, paint and test the tissue data of the frozen body.
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 3, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 4, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -32,9 +32,12 @@ MUSCLES = [('muscle_trapezius', 'Neck and trapezius'), ('muscle_deltoid', 'Shoul
 FATS = [('fat_chest', 'Chest and breast'), ('fat_back', 'Back'), ('fat_upper_arm', 'Upper arm'), ('fat_forearm', 'Forearm'), ('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_thigh', 'Thigh'), ('fat_lower_leg', 'Lower leg')]
 TOP = {k: 2. if k.startswith('fat') else 1. for k, _ in MUSCLES+FATS}            # fat goes on to the heavier figure
 BASES = [k for k, _ in MUSCLES+FATS]
-_mix = lambda m, f, d=0.: {**{k: m for k, _ in MUSCLES}, **{k: f for k, _ in FATS}, 'definition': d}
+MAIN = [('body_muscle', 'Muscle', 'All muscles together'), ('body_muscle_place', 'Legs  /  upper body', 'Where the muscle sits. Left: legs and glutes. Right: shoulders, arms, chest and back. The total stays about the same'),
+        ('body_fat', 'Body fat', 'All fat areas together. Above 1 the figure gets heavy'), ('body_fat_place', 'Hips  /  belly', 'Where the fat sits. Left: hips and legs. Right: belly, back and chest. The total stays about the same')]
+_mix = lambda m, f, d=0., mp=0., fp=0.: dict(body_muscle=m, body_fat=f, definition=d, body_muscle_place=mp, body_fat_place=fp)
 PRESETS = [('DEFAULT', 'Default', {}), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
-           ('POWER', 'Powerful', _mix(.9, 1.2)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.)), ('HEAVY', 'Heavy', _mix(.3, 1.6))]
+           ('POWER', 'Powerful', _mix(.9, 1.2)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.)), ('HEAVY', 'Heavy', _mix(.3, 1.6)),
+           ('PEAR', 'Pear', _mix(.15, 1.1, 0., 0., -.9)), ('APPLE', 'Apple', _mix(.15, 1.2, 0., 0., .9)), ('SWIMMER', 'Swimmer', _mix(.6, -.1, .3, .7))]
 GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
           ('fat', 'Fat areas', 'Where fat builds up'), ('volume', 'Volume groups', 'Which vertices keep volume together'), ('collision', 'Contact', 'Where skin can touch skin'), ('compression', 'Pressure areas', 'Seat, straps, bands, sole, palm')]
 MAPS = [('COVER', 'Neutral, covered'), ('ALL_MUSCLES', 'All muscles, coloured'), ('ALL_FAT', 'All fat areas, coloured'), ('ALL_VOLUMES', 'All volume groups, coloured'), ('ALL_BONES', 'Nearest bone, coloured')]
@@ -117,8 +120,21 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
-    out['definition'] = q.definition
-    return {k: float(a) for k, a in out.items() if a}
+    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked))
+    return {k: float(a) for k, a in out.items() if a and (k != 'plain' or len([a for a in out.values() if a]) > 1)}
+
+
+def settle(scene):
+    """Keep the weight: after any change the main fat slider moves until the figure weighs the same again."""
+    q = scene.hs_tissue_r4
+    if not q.keep:
+        return ''
+    lab, model = need(scene); x, kg = model.keep_weight(q.target, lab.slider_values(scene), values(scene)); _busy.add(scene.name_full)
+    try:
+        q.body_fat = x
+    finally:
+        _busy.discard(scene.name_full)
+    return '' if abs(kg-q.target) < .05 else f'End of the fat range: {kg:.1f} instead of {q.target:.1f} kg'
 
 
 def apply(scene, full=False):
@@ -157,7 +173,7 @@ def readout(scene):
         base = model.body.measure(p); _rest.update(k=key, m=base)
     c = model.composition(p); q = scene.hs_tissue_r4
     q.sizes = '|'.join(f'{n}:{m[k]*100:.1f}:{(m[k]-base[k])*100:+.1f}' for n, k in (('Chest', 'chest_circ'), ('Waist', 'waist_circ'), ('Hips', 'hip_circ'), ('Upper arm', 'upper_arm_circ'), ('Thigh', 'thigh_circ'), ('Calf', 'calf_circ')))
-    q.mass = f"{c['muscle_kg']:+.1f}|{c['fat_kg']:+.1f}"; return m, c
+    q.mass = f"{c['muscle_kg']:+.1f}|{c['fat_kg']:+.1f}|{c['weight_kg']:.1f}"; return m, c
 
 
 def redraw():
@@ -174,16 +190,28 @@ def _changed(self, ctx):
         return
     try:
         if linked(sc):
-            apply(sc)
+            note = settle(sc); apply(sc); self.status = note
         else:
             self.status = 'Press Connect first.'
     except (ValueError, KeyError, RuntimeError, OSError) as e:
         self.status = str(e)
 
 
+def _keep_changed(self, ctx):
+    sc = self.id_data
+    if self.keep and sc.name_full not in _busy:
+        if linked(sc):
+            self.target = readout(sc)[1]['weight_kg']
+        else:
+            self.keep = False; self.status = 'Press Connect first.'
+
+
 def set_values(scene, p):
     ptr = scene.name_full; q = scene.hs_tissue_r4; _busy.add(ptr)
     try:
+        q.keep = q.keep and bool(p)                     # Default and Reset all give the approved body back exactly
+        for k, _, _ in MAIN:
+            setattr(q, k, float(p.get(k, 0.)))
         for k in BASES:
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
@@ -191,7 +219,7 @@ def set_values(scene, p):
         q.definition = float(p.get('definition', 0.))
     finally:
         _busy.discard(ptr)
-    apply(scene)
+    note = settle(scene); apply(scene); q.status = note; return note
 
 
 # ---- looking at the data ------------------------------------------------------------------------------------------------
@@ -475,6 +503,11 @@ class HSTissueState(bpy.types.PropertyGroup):
     folder: StringProperty(name='Tissue folder', subtype='DIR_PATH', description='The folder 08_R4_Tissue. Leave empty when this file lies inside the project')
     definition: FloatProperty(name='Definition', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How visible the fine lines between the muscles are. More muscle shows more, fat hides them. A map, no vertex moves')
     lines: BoolProperty(name='Show the fine lines', default=True, update=_changed, description='Switches the 3D view to a neutral material view while Definition is up. The project materials are not changed')
+    linked: BoolProperty(name='Areas act on each other', default=True, update=_changed, description='Neighbouring fat areas pull each other along, tissue follows the size of the frame, and fat covers the edges of the body sliders. Off = plain addition')
+    keep: BoolProperty(name='Keep the weight', default=False, update=_keep_changed, description='Body fat follows by itself, so that the estimated weight stays the same while muscle and proportions change')
+    target: FloatProperty()
+    open_muscle: BoolProperty(name='Single muscles', default=False)
+    open_fat: BoolProperty(name='Single fat areas', default=False)
     split: BoolProperty(name='Left and right separately', default=False, update=_changed, description='Adds an offset for each side on top of the shared slider')
     group: EnumProperty(name='Show', items=GROUPS)
     field: EnumProperty(name='Field', items=field_items)
@@ -489,6 +522,8 @@ class HSTissueState(bpy.types.PropertyGroup):
     open_edit: BoolProperty(name='Paint and export', default=False)
 
 
+for _k, _n, _d in MAIN:
+    HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=-1., max=2. if _k == 'body_fat' else 1., default=0., step=5, precision=2, update=_changed, description=_d)
 for _k, _n in MUSCLES+FATS:
     _w = 'muscle' if _k.startswith('muscle') else 'fat'
     HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=-1., max=TOP[_k], default=0., step=5, precision=2, update=_changed, description=f'{_n}: less {_w} to the left, more {_w} to the right. Zero is the approved body'+('. Above 1 the figure gets heavy' if _w == 'fat' else ''))
@@ -511,12 +546,12 @@ def _connect(self, ctx):
 
 
 def _preset(self, ctx):
-    set_values(ctx.scene, next(p for i, _, p in PRESETS if i == self.which))
+    return set_values(ctx.scene, next(p for i, _, p in PRESETS if i == self.which))
 
 
 def _reset(self, ctx):
-    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'definition'))}; w = (self.which.lower(), 'definition' if self.which == 'MUSCLE' else '-')
-    set_values(ctx.scene, {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)})
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition'))}; w = ('body_', 'definition') if self.which == 'MAIN' else (self.which.lower()+'_',)
+    v = {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)}; return set_values(ctx.scene, v if any(v.values()) else {})
 
 
 def _show(self, ctx):
@@ -537,7 +572,7 @@ def _export(self, ctx):
 
 OPS = [_op('hs_tissue_r4.connect', 'Connect', 'Load the tissue data and attach it to Body Lab', _connect),
        _op('hs_tissue_r4.preset', 'Build', 'Set all muscle and fat sliders at once', _preset, which=EnumProperty(items=[(i, n, '') for i, n, _ in PRESETS])),
-       _op('hs_tissue_r4.reset', 'Reset', 'Back to zero', _reset, which=EnumProperty(items=[('ALL', 'All', ''), ('MUSCLE', 'Muscle', ''), ('FAT', 'Fat', '')])),
+       _op('hs_tissue_r4.reset', 'Reset', 'Back to zero', _reset, which=EnumProperty(items=[('ALL', 'All', ''), ('MAIN', 'Main sliders', ''), ('MUSCLE', 'Muscle', ''), ('FAT', 'Fat', '')])),
        _op('hs_tissue_r4.show', 'Show on body', 'Colour the body with this data. Geometry and materials are not changed', _show, which=StringProperty(default='')),
        _op('hs_tissue_r4.hide', 'Hide', 'Remove the colours', lambda s, c: (c.scene.pop(COVERED, None), hide_view(c.scene), lines(c.scene)) and None),
        _op('hs_tissue_r4.paint', 'Start painting', 'Open the chosen field as a weight map', lambda s, c: start_paint(c)),
@@ -560,20 +595,29 @@ class HSTL_PT_main(bpy.types.Panel):
         r = L.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
         for i, n, _ in PRESETS:
             r.operator('hs_tissue_r4.preset', text=n).which = i
-        for title, rows, which in (('Muscle', MUSCLES, 'MUSCLE'), ('Fat', FATS, 'FAT')):
-            b = L.box(); h = b.row(); h.label(text=title); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = which; c = b.column(align=True)
+        b = L.box(); h = b.row(); h.label(text='Build'); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = 'MAIN'; c = b.column(align=True)
+        for k, _, _ in MAIN:
+            s = c.row(align=True); s.enabled = not (q.keep and k == 'body_fat'); s.prop(q, k, slider=True)
+            if k == 'body_muscle_place':
+                c.separator(factor=.6)
+        s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
+        b.prop(q, 'keep', text=f'Keep {q.target:.1f} kg' if q.keep else 'Keep the weight'); b.prop(q, 'linked')
+        for rows, which, key in ((MUSCLES, 'MUSCLE', 'open_muscle'), (FATS, 'FAT', 'open_fat')):
+            b = L.box(); h = b.row(); is_open = getattr(q, key); h.prop(q, key, icon='TRIA_DOWN' if is_open else 'TRIA_RIGHT', emboss=False); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = which
+            if not is_open:
+                continue
+            c = b.column(align=True)
             for k, _ in rows:
                 c.prop(q, k, slider=True)
                 if q.split:
                     s = c.row(align=True); s.prop(q, k+'_l', slider=True); s.prop(q, k+'_r', slider=True); c.separator(factor=.6)
-            if which == 'MUSCLE':
-                s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
-        L.prop(q, 'split')
+        if q.open_muscle or q.open_fat:
+            L.prop(q, 'split')
         if q.sizes:
             b = L.box(); g = b.column(align=True); g.scale_y = .82
             for t in q.sizes.split('|'):
                 n, a, d = t.split(':'); w = g.split(factor=.42); w.label(text=n); w.label(text=f'{a} cm   {d}')
-            m, f = (q.mass or '+0.0|+0.0').split('|'); w = g.split(factor=.42); w.label(text='Added, est.'); w.label(text=f'muscle {m} kg'); w = g.split(factor=.42); w.label(text=''); w.label(text=f'fat {f} kg')
+            m, f, kg = (q.mass+'||').split('|')[:3]; w = g.split(factor=.42); w.label(text='Weight, est.'); w.label(text=f'{kg} kg'); w = g.split(factor=.42); w.label(text='Added'); w.label(text=f'muscle {m} kg'); w = g.split(factor=.42); w.label(text=''); w.label(text=f'fat {f} kg')
         b = L.box(); b.prop(q, 'open_data', icon='TRIA_DOWN' if q.open_data else 'TRIA_RIGHT', emboss=False)
         if q.open_data:
             c = b.column(align=True); c.prop(q, 'group', text=''); c.prop(q, 'field', text=''); s = c.row(align=True); s.prop(q, 'side', expand=True)

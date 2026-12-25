@@ -11,7 +11,7 @@ def ok(n, c, note=''):
     print(('ok   ' if c else 'FAIL ')+n, note); bad.extend([] if c else [n])
 
 
-bpy.ops.preferences.addon_install(filepath=str(ROOT/'blender/hs_tissue_lab_r4_3.zip'), overwrite=True); r = bpy.ops.preferences.addon_enable(module='hs_tissue_lab')
+bpy.ops.preferences.addon_install(filepath=str(ROOT/'blender/hs_tissue_lab_r4_4.zip'), overwrite=True); r = bpy.ops.preferences.addon_enable(module='hs_tissue_lab')
 import hs_tissue_lab as T                                                                   # noqa: E402
 ok('zip installs and enables', r == {'FINISHED'} and ROOT not in Path(T.__file__).resolve().parents, T.__file__)
 bpy.context.preferences.filepaths.use_scripts_auto_execute = False; bpy.ops.wm.open_mainfile(filepath=F, use_scripts=False, load_ui=False); sc = bpy.context.scene; q = sc.hs_tissue_r4
