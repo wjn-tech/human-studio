@@ -7,7 +7,8 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | R4.1: tissue data, first muscle and fat shapes | Approved by the owner on 2026-12-25. Locked |
 | R4.2: muscles for the rest of the body, fine definition | Approved by the owner on 2026-12-25. Locked |
 | R4.3: fat for the whole body, heavier figures | Approved by the owner on 2026-12-25. Locked |
-| R4.4: muscle, fat and proportions act on each other | Passed its engineering checks. **Waiting for the owner's art review** |
+| R4.4: muscle, fat and proportions act on each other | Approved by the owner on 2026-12-25 |
+| R4.5: corrective shapes for difficult combinations | In work |
 
 ## Open it
 

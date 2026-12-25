@@ -1,5 +1,7 @@
 # R4.4 report: muscle, fat and body proportions act on each other
 
+**Approved by the owner on 25 December 2026.** The text below is the report as it was handed in.
+
 25 December 2026. Branch `r4.4-coupling`, based on the approved R4.3 (tag `r4.3-approved`).
 
 ## Result
