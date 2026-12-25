@@ -29,5 +29,14 @@
 | 25 | Values above 1 have their own limit for stretched edges (1.95 instead of 1.35). All other checks stay. | A belly of twice the size cannot keep a 35 percent limit. | Yes |
 | 26 | The knots of needle-thin triangles beside the spine move as rigid pieces. | Any bending there shows as specks. | Not needed after a retopology |
 | 27 | Neck, face, hands and feet get no fat in R4.3. | The neck seam is protected until the head-body integration. | With that stage |
-| 28 | The AccuRIG skeleton is a test and reference. The product gets its own skeleton. | Its licence terms for bones and weights are not clear enough, and the project needs its own bone list. | After written clearance |
+| 28 | (Changed on 2026-12-25.) The owner cleared AccuRIG for commercial use. The example skeleton is in the repository and is the starting point for R5. | Decision of the owner. Bone names, joints that follow the Body Lab sliders and corrective shapes are still R5 work. | R5 decides on the final bone list |
 | 29 | Male body (R4.6, R4.7) on hold. | Order of the owner, no reference yet. | Owner decides |
+| 30 | R4.4 keeps every approved shape. Coupling only changes how strongly each shape is used, and adds small corrective shapes. | Everything stays an ordinary morph target for game engines, and nothing approved is touched. | Yes |
+| 31 | One switch turns the coupling off and gives R4.3 bit for bit. Tests compare it with recorded states. | The approved state can always be reached and checked. | Yes |
+| 32 | Four main sliders on top of the single ones: how much and where, for fat and for muscle. Moving tissue around keeps its mass. | One slider for the amount and one for the place are easier than 24, and the place must not change the weight. | Shares are plain numbers |
+| 33 | Neighbouring fat areas influence each other only when they differ by more than about 1. | Small, deliberate differences must stay as set. | Yes |
+| 34 | Tissue thickness follows the size of the frame at that place, between 0.80 and 1.20, not the height. | A tall slender body does not get thicker fat by itself. | Yes |
+| 35 | Under belly fat the edges of the rib, waist and pelvis sliders are covered. The waist slider keeps about two thirds of its effect there. | Fat hides the edges of the frame. The old result had steps at the flank. | Yes |
+| 36 | The slope between hip and waist is its own corrective shape, for both fat stages. | Changing the approved hip or belly shape was not an option. | Yes |
+| 37 | Weight is estimated as model volume times 1.0 kg per litre plus the added tissue. | Good enough to compare figures. The default figure is stylised and comes to about 41 kg at 1.70 m. | With measured data |
+| 38 | The stretch limit for values above 1 is 2.0 instead of 1.95. | A full figure on a small frame needs a little more. The highest value found is 1.97. | Yes |

@@ -1,6 +1,6 @@
 # Check of the example skeleton
 
-25 December 2026. The owner rigged `HumanStudio_Body_For_Rigging.fbx` with AccuRIG 1.10 and returned `rigged.zip`. Status: **experimental, reference for R5, not a product asset.**
+25 December 2026. The owner rigged `HumanStudio_Body_For_Rigging.fbx` with AccuRIG 1.10 and returned `rigged.zip`. Status: **experimental, reference for R5, no finished product rig. Cleared for commercial use by the owner on 25 December 2026.**
 
 ## Result
 
@@ -34,6 +34,14 @@ Seven poses were tried on the default body and on a body with all fat at 1.5: ar
 
 ## Licence
 
-AccuRIG is a free tool. Reallusion staff say in their [forum](https://forum.reallusion.com/Topic551972.aspx) that it may be used for commercial projects. The [software licence](https://www.reallusion.com/Content/EULA/AP/EULA_AP.htm) (6 January 2026) does not name AccuRIG and does not say who owns the generated bones and weights. So nothing of it is in this repository or in the product. The project gets its own skeleton. To use this one, ask Reallusion for a written answer first.
+AccuRIG is a free tool. Reallusion staff say in their [forum](https://forum.reallusion.com/Topic551972.aspx) that it may be used for commercial projects. The [software licence](https://www.reallusion.com/Content/EULA/AP/EULA_AP.htm) (6 January 2026) does not name AccuRIG and does not say who owns the generated bones and weights. The owner decided on 25 December 2026 that AccuRIG is commercially usable, so the skeleton is part of the project from now on.
+
+## Files
+
+| File | Content |
+|---|---|
+| `Example_Skeleton_AccuRIG.npz` | The 101 bones and the weights, bound to the vertex numbers of the project body |
+| `example_rig.py` | Small loader with poses. It moves any body of the Tissue Lab |
+| `HumanStudio_Body_Posable_Example.blend` | The default body with the skeleton, ready to pose in Blender |
 
 `rigged.zip` stays where the owner put it and is ignored by Git.

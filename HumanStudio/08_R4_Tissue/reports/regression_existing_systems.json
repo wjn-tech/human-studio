@@ -1,8 +1,9 @@
 {
- "note": "Existing systems after the new default body and the R4.3 work. New since the takeover: 01_Face_R9, 08_R4_Tissue, 09_R5_Rig_Example, docs/default_body_2026-12-25.",
+ "note": "Existing systems after the R4.4 work. New since the takeover: 01_Face_R9, 08_R4_Tissue, 09_R5_Rig_Example, docs/default_body_2026-12-25.",
  "existing_files": {
   "compared": 1785,
   "changed": 36,
+  "changed_since_R4_3": 0,
   "reason": "All of them by the new default body the owner ordered on 2026-12-25 (chest spike removed), none by the tissue work",
   "list": [
    "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend",
@@ -44,11 +45,6 @@
   ],
   "method": "SHA-256 of every file in folders 01 to 06 against the takeover state"
  },
- "body_engine": {
-  "states": 473,
-  "different_outside_the_eleven_vertices": 0,
-  "method": "all vertices, old default body against new default body"
- },
  "body_lab": {
   "blender": [
    "4.3.0",
@@ -62,11 +58,6 @@
   "source_assets": 45,
   "v2_assets": 27,
   "routes": 1328
- },
- "face_R9": {
-  "file": "01_Face_R9/HS_Face_Customizer_R9.blend",
-  "sha256_start": "9ec2948e",
-  "result": "file unchanged since its test (50 of 50)"
  },
  "face_and_tissue_panels_together": {
   "blender": [

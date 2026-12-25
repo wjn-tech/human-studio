@@ -14,7 +14,9 @@ Checked on 2026-12-25 by content and hash, not by file name. Paths start at `Hum
 | Soft-tissue groundwork | P2.2, 34 channels | `.../R1_input/HumanStudio_R1/assets/bundle/body/soft_tissue/` | same topology 4ed7f336 |
 | Tissue shapes, approved | **R4.1**, `data/Tissue_Shapes_R4.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | 4d7f7cd6 |
 | Tissue shapes and lines, approved | **R4.2**, `data/Tissue_Shapes_R4_2.npz`, `data/Tissue_Detail_R4_2.npz`, `data/detail/`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | 7a0d5c76, 91604e2f |
-| Tissue shapes, in review | **R4.3**, `data/Tissue_Shapes_R4_3.npz` | `08_R4_Tissue/` | af8cd079 |
+| Tissue shapes, approved | **R4.3**, `data/Tissue_Shapes_R4_3.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | af8cd079 |
+| Tissue coupling, in review | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz` | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
+| Example skeleton, reference for R5 | `Example_Skeleton_AccuRIG.npz`, `HumanStudio_Body_Posable_Example.blend`, cleared by the owner on 2026-12-25 | `09_R5_Rig_Example/` | a689acec, 457ec38a |
 | Body copy for rigging | `HumanStudio_Body_For_Rigging.blend` and `.fbx` | `09_R5_Rig_Example/` | b99216f5, aca7b918 |
 
 Not valid for new work: the old default body (points 93b72862) in the archives, the V2 head inside the body master (size reference only), the older zips in `05_Art_Master_Backups/` other than the high-poly reference, and the experiments in `07_Research_and_Tests/`.
@@ -23,4 +25,4 @@ Not valid for new work: the old default body (points 93b72862) in the archives, 
 
 - The skin maps and colours of the R8 and R9 faces were sampled from four reference pictures without cleared rights. The owner has decided to repaint them later. Until then the R9 face stays internal.
 - The approved body has small mesh faults at the left armpit, the back beside the spine and the right ankle. See `08_R4_Tissue/review/sheets/R4_1_11_faults_in_master.jpg`. They are documented and not changed. The spike at the right side of the chest is repaired in the default body. The ankle needs sculpting by hand.
-- The licence terms for skeletons made with AccuRIG are not clear. The example skeleton is a reference only and not in this repository.
+- AccuRIG: cleared for commercial use by the owner on 2026-12-25.

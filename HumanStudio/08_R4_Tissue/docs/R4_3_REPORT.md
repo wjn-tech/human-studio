@@ -1,5 +1,7 @@
 # R4.3 report: fat for the whole body and heavier figures
 
+**Approved by the owner on 25 December 2026: "Natural, and heavy enough."** The text below is the report as it was handed in.
+
 25 December 2026. Branch `r4.3-fat`, based on the approved R4.2 (tag `r4.2-approved`).
 
 ## Result

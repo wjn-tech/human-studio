@@ -12,7 +12,8 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - R8: Antonia-based 4-identity face candidate. Native shape keys, drivers, per-component selectors, makeup and hair. Good progress but not complete art acceptance. R9 followed; the owner declared the face stage (R3) complete on 2026-12-24.
 - R4.1 tissue foundation: anatomical regions, tissue data, Blender Tissue Lab, static muscle and fat test shapes, matching JavaScript layer. Engineering checks passed, approved by the owner on 2026-12-25. See 08_R4_Tissue.
 - R4.2 muscle shapes: chest, neck and trapezius, back, forearm, calf and shin, plus fine muscle lines as a height map. Engineering checks passed, approved by the owner on 2026-12-25.
-- R4.3 fat for chest, back, forearm and lower leg, and a heavier stage for all fat areas. Engineering checks passed, art review open.
+- R4.3 fat for chest, back, forearm and lower leg, and a heavier stage for all fat areas. Engineering checks passed, approved by the owner on 2026-12-25.
+- R4.4 coupling: four main sliders for muscle and fat, neighbouring areas and the body frame act on each other, weight estimate. Engineering checks passed, art review open.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -20,15 +21,15 @@ A standalone, modular character creator and game-production pipeline: appealing 
 |---|---|
 | R4.1 Anatomical regions, tissue data, first muscle and fat shapes (shoulder, upper arm, thigh, belly, buttocks) | Approved by the owner on 2026-12-25 |
 | R4.2 Muscle distribution and static muscle shapes for the rest of the body, with fine definition as a detail map | Approved by the owner on 2026-12-25 |
-| R4.3 Fat distribution for the rest of the body, heavier figures | Built and tested on 2026-12-25, waiting for the owner's art review |
-| R4.4 Coupling of muscle, fat and proportions | Not started |
+| R4.3 Fat distribution for the rest of the body, heavier figures | Approved by the owner on 2026-12-25 |
+| R4.4 Coupling of muscle, fat and proportions | Built and tested on 2026-12-25, waiting for the owner's art review |
 | R4.5 Combined correctives | Not started |
 | R4.6, R4.7 Male body and male parameters | On hold by the owner's order of 2026-12-25, no reference yet |
 | R4.8 Full validation | Not started |
 | Chest repair as default body | Done on 2026-12-25 in all systems |
 | R9 face colours | To be repainted later (owner, 2026-12-25). Not a current task |
 | Tissue sliders in the web editor | JavaScript layer ready, including the fine lines, not connected |
-| Skeleton (R5) | Not started. An example skeleton by the owner was tested, see 09_R5_Rig_Example |
+| Skeleton (R5) | Not started. An example skeleton from the owner was tested and is cleared for commercial use, see 09_R5_Rig_Example |
 | Soft-tissue solver (R6) | Not started. Tissue data prepared |
 
 ## Phase sequence after explicit R9 approval
