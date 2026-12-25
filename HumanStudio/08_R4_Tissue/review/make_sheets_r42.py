@@ -72,5 +72,6 @@ def s10():
 
 
 if __name__ == '__main__':
+    raise SystemExit('The approved sheets are kept as they are. To render them again, check out the Git tag r4.2-approved.')
     for k in (sys.argv[1:] or [f'{i:02d}' for i in range(1, 11)]):
         globals()['s'+k]()

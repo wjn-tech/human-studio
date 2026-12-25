@@ -45,8 +45,9 @@ ok('zero tissue on a changed body is the engine result bit for bit', np.array_eq
 a = m.deform({}, {'fat_abdomen': 1., 'muscle_deltoid': .5})[0].copy(); m.deform({}, {'fat_abdomen': -1.}); ok('the same input always gives the same result', np.array_equal(a, m.deform({}, {'fat_abdomen': 1., 'muscle_deltoid': .5})[0]) and np.array_equal(m.deform({}, {})[0], m.base))
 flat = np.array(m.flat).copy(); flat[[0, 1]] = flat[[1, 0]]; ok('another vertex order or topology is refused', refused(lambda: TissueData(None, m.counts, flat, m.base))); moved = base.copy(); moved[5] += 1e-3; ok('another default body is refused', refused(lambda: TissueData(None, m.counts, m.flat, moved)))
 tmp = Path(tempfile.mkdtemp())/'data'; shutil.copytree(D.root, tmp, ignore=shutil.ignore_patterns('edits')); p = tmp/'Tissue_Shapes_R4.npz'; z = bytearray(p.read_bytes()); z[len(z)//2] ^= 1; p.write_bytes(z); ok('a damaged file is refused', refused(lambda: TissueData(tmp))); shutil.rmtree(tmp.parent)
-ok('values out of range, not finite or unknown are refused', all(refused(lambda t=t: m.deform({}, t)) for t in ({'definition': -.1}, {'repair_master': 1.1}, {'fat_abdomen': 1.2}, {'fat_abdomen': float('nan')}, {'nope': .1}, {'fat_thigh': .8, 'fat_thigh_l': .5})))
-ok('the approved R4.1 shapes are still the approved file, byte for byte', hashlib.sha256((D.root/'Tissue_Shapes_R4.npz').read_bytes()).hexdigest() == spec['approved']['sha256'] and not set(np.load(D.root/'Tissue_Shapes_R4.npz').files) & set(np.load(D.root/'Tissue_Shapes_R4_2.npz').files))
+ok('values out of range, not finite or unknown are refused', all(refused(lambda t=t: m.deform({}, t)) for t in ({'definition': -.1}, {'repair_master': 1.}, {'fat_abdomen': 2.1}, {'muscle_biceps': 1.1}, {'fat_abdomen': float('nan')}, {'nope': .1}, {'muscle_biceps': .8, 'muscle_biceps_l': .5}, {'fat_thigh': 1.8, 'fat_thigh_l': .5})))
+APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7'}
+names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved R4.1 and R4.2 shapes and lines are still the approved files, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
 # ---- 2 the fields
 want = ['neck', 'trapezius', 'deltoid', 'pectoralis_major', 'rib_cage', 'latissimus_dorsi', 'erector_spinae', 'rectus_abdominis', 'external_oblique', 'waist', 'pelvis', 'gluteus_maximus', 'gluteus_medius', 'upper_arm_anterior', 'upper_arm_posterior',
         'forearm', 'thigh_anterior', 'thigh_posterior', 'thigh_medial', 'lower_leg_anterior', 'lower_leg_posterior', 'joint_shoulder', 'joint_elbow', 'joint_wrist', 'joint_hip', 'joint_knee', 'joint_ankle', 'joint_neck_base']
@@ -86,17 +87,17 @@ hand, foot, neck = np.abs(base[:, 0]) > .66, base[:, 2] < .085, base[:, 2] > 1.4
 q = max(float((norm(full['muscle_trapezius'][a])[neck]/np.maximum(rimd[neck], 1e-4)).max()) for a in (-1., 1.)); ok('hands, feet and the neck seam never move, neck muscles fade out before the seam', still < 1e-9 and q < .25 and all((full[b][a][m.body_rim] == 0).all() for b in B for a in (-1., 1.)) and all(norm(full['muscle_trapezius'][a][hand | foot]).max() < 1e-9 for a in (-1., 1.)), neck_move_per_mm_from_seam=round(q, 3))
 arm, leg, trunk = np.abs(base[:, 0]) > .20, base[:, 2] < .72, (base[:, 2] > .98) & (base[:, 2] < 1.30) & (np.abs(base[:, 0]) < .16)
 far = dict(muscle_deltoid=leg | trunk, muscle_biceps=leg | trunk, muscle_triceps=leg | trunk, fat_upper_arm=leg | trunk, muscle_quadriceps=arm | trunk & (base[:, 2] > 1.05), muscle_hamstrings=arm | trunk, muscle_adductors=arm | trunk, fat_thigh=arm | trunk & (base[:, 2] > 1.05), muscle_gluteal=arm | leg & (base[:, 2] < .66), fat_gluteal=arm | leg & (base[:, 2] < .66), muscle_abdominal=arm | leg, fat_abdomen=arm | leg, muscle_chest=arm | (base[:, 2] < 1.15), muscle_trapezius=arm | (base[:, 2] < 1.30), muscle_upper_back=arm | (base[:, 2] < 1.15),
-           muscle_lats=arm | leg, muscle_lower_back=arm | leg, muscle_forearm=np.abs(base[:, 0]) < .35, muscle_calf=base[:, 2] > .60, muscle_shin=base[:, 2] > .60)
+           muscle_lats=arm | leg, muscle_lower_back=arm | leg, muscle_forearm=np.abs(base[:, 0]) < .35, muscle_calf=base[:, 2] > .60, muscle_shin=base[:, 2] > .60, fat_back=leg | (np.abs(base[:, 0]) > .25), fat_chest=leg | (np.abs(base[:, 0]) > .25) | (base[:, 2] < 1.02), fat_forearm=np.abs(base[:, 0]) < .30, fat_lower_leg=base[:, 2] > .66)
 leak = max(float(norm(full[b][a][q]).max(initial=0)) for b, q in far.items() for a in (-1., 1.)); ok('unrelated body parts do not move', leak < 5e-5, largest_move_elsewhere_mm=round(leak*1e3, 4))
-limb = [b for b in B if b not in ('muscle_abdominal', 'fat_abdomen')]; ok('a one-sided limb control never moves the other side', all((D0({b+'_l': 1.})[base[:, 0] < 0] == 0).all() and (D0({b+'_r': 1.})[base[:, 0] > 0] == 0).all() for b in limb))
+limb = [b for b in B if b not in ('muscle_abdominal', 'fat_abdomen', 'fat_back', 'fat_chest')]; ok('a one-sided limb control never moves the other side', all((D0({b+'_l': 1.})[base[:, 0] < 0] == 0).all() and (D0({b+'_r': 1.})[base[:, 0] > 0] == 0).all() for b in limb))
 ok('left plus right equals the shared control', all(np.abs(D0({b+'_l': .7, b+'_r': .7})-D0({b: .7})).max() < 1e-12 for b in B))
 asp = {}
 for k in ('deltoid', 'biceps', 'triceps_lateral', 'rectus_femoris', 'vastus_lateralis', 'biceps_femoris', 'semitendinosus', 'gluteus_maximus'):
     w = F[f'muscle__{k}_L'].astype(float); i = w > .5; x = base[i]-base[i].mean(0); e = np.sqrt(np.sort(np.linalg.eigvalsh(np.cov(x.T, aweights=w[i])))[::-1]); fib = F['vector__fibre_direction'][i]; u = np.linalg.eigh(np.cov(x.T))[1][:, -1]; asp[k] = [round(float(e[0]/e[1]), 2), round(float(np.degrees(np.arccos(np.clip(np.abs(fib@u), 0, 1))).mean()), 1)]
 NUM['muscle_length_to_width_and_fibre_angle'] = asp; ok('limb muscles are long forms along their fibres, not round spots', all(asp[k][0] > 1.8 and asp[k][1] < 25 for k in asp if k not in ('deltoid', 'gluteus_maximus')))
 # ---- 4 measurements: bones stay, girths follow
-q0 = m.measure({}, tissue={}); steps = np.linspace(-1, 1, 9); girth = dict(muscle_biceps='upper_arm_circ', muscle_triceps='upper_arm_circ', fat_upper_arm='upper_arm_circ', muscle_quadriceps='thigh_circ', muscle_hamstrings='thigh_circ', muscle_adductors='thigh_circ', fat_thigh='thigh_circ', muscle_gluteal='hip_circ', fat_gluteal='hip_circ', fat_abdomen='waist_circ', muscle_abdominal='waist_circ', muscle_chest='chest_circ', muscle_trapezius='neck_circ', muscle_upper_back='chest_circ', muscle_lats='underbust_circ', muscle_lower_back='waist_circ', muscle_forearm='forearm_circ', muscle_calf='calf_circ', muscle_shin='calf_circ')
-cur = {b: [m.measure({}, tissue={b: float(a)})[g]*100 for a in steps] for b, g in girth.items()}; NUM['girth_cm_from_minus1_to_1'] = {b: [round(x, 2) for x in c] for b, c in cur.items()}; ok('girths grow steadily along every slider', all((np.diff(c) > 0).all() for c in cur.values()))
+q0 = m.measure({}, tissue={}); steps = lambda b: np.linspace(-1, D.controls[b]['hard'][1], 9 if b in MUS else 13); girth = dict(muscle_biceps='upper_arm_circ', muscle_triceps='upper_arm_circ', fat_upper_arm='upper_arm_circ', muscle_quadriceps='thigh_circ', muscle_hamstrings='thigh_circ', muscle_adductors='thigh_circ', fat_thigh='thigh_circ', muscle_gluteal='hip_circ', fat_gluteal='hip_circ', fat_abdomen='waist_circ', muscle_abdominal='waist_circ', muscle_chest='chest_circ', muscle_trapezius='neck_circ', muscle_upper_back='chest_circ', muscle_lats='underbust_circ', muscle_lower_back='waist_circ', muscle_forearm='forearm_circ', muscle_calf='calf_circ', muscle_shin='calf_circ', fat_back='underbust_circ', fat_chest='chest_circ', fat_forearm='forearm_circ', fat_lower_leg='calf_circ')
+cur = {b: [m.measure({}, tissue={b: float(a)})[g]*100 for a in steps(b)] for b, g in girth.items()}; assert set(girth) == set(B)-{'muscle_deltoid'}; NUM['girth_cm_from_minus1_to_the_end'] = {b: [round(x, 2) for x in c] for b, c in cur.items()}; ok('girths grow steadily along every slider', all((np.diff(c) > 0).all() for c in cur.values()))
 # rib_length is a tape over the skin, not a bone, so it is left out
 length = [k for k in q0 if any(s in k for s in ('length', 'height', 'inseam')) and not any(s in k for s in ('circ', 'waist_height', 'hip_height', 'bust', 'rib_length', 'ratio'))]; allon = m.measure({}, tissue={b: 1. for b in B}); drift = {k: abs(allon[k]-q0[k])*1e3 for k in length}; k = max(drift, key=drift.get)
 NUM['length_drift_mm'] = {a: round(c, 2) for a, c in drift.items()}; ok('height and bone lengths stay', abs(allon['height']-q0['height']) < 1e-9 and drift[k] < 6, lengths_checked=len(length), largest_length_drift_mm=round(drift[k], 2), largest_length_drift=k)
@@ -152,7 +153,8 @@ for t in np.unique(T0, axis=0):
     hv[k] = (a[i, j]*(1-fx)+a[i, j+1]*fx)*(1-fy)+(a[i+1, j]*(1-fx)+a[i+1, j+1]*fx)*fy
 hi, lo = np.full(N, -9.), np.full(N, 9.); np.maximum.at(hi, lv, hv); np.minimum.at(lo, lv, hv); gap = (hi-lo)[hi > -9]; ok('height map has no step across UV seams', gap.max() < .12, largest_seam_step_mm=round(float(gap.max()), 3), seam_step_p99_mm=round(float(np.quantile(gap[gap > 0], .99)), 4))
 quiet = hand | foot | (base[:, 2] > 1.48); ok('height map is flat on hands, feet and neck and stays shallow', np.abs(np.r_[hi[quiet], lo[quiet]]).max() < 1e-3 and all(a.min() >= -1.6 and a.max() <= .6 for a in img.values()), deepest_line_mm=round(min(a.min() for a in img.values()), 2), highest_line_mm=round(max(a.max() for a in img.values()), 2))
-# ---- 8 the optional repair of the approved body
+# ---- 8 the default body without the chest spike (owner, 2026-12-25)
+DOC = ROOT.parent/'docs/default_body_2026-12-25'; z = np.load(DOC/'points.npz'); core = np.asarray(m.base, np.float32); before = core.copy(); before[z['vertex']] = z['old']; other = np.setdiff1d(np.arange(N), z['vertex'])
 def facing(v):
     n = np.cross(v[tri[:, 1]]-v[tri[:, 0]], v[tri[:, 2]]-v[tri[:, 0]]); u = n/np.maximum(norm(n), 1e-14)[:, None]; s = np.zeros_like(base)
     for i in range(3):
@@ -160,9 +162,34 @@ def facing(v):
     for _ in range(12):
         s = adj@s; s /= np.maximum(norm(s), 1e-14)[:, None]
     q = s[tri].mean(1); return (u*q).sum(1)/np.maximum(norm(q), 1e-14)
-rp = m.deform({}, {'repair_master': 1.})[0]; mv = norm(rp-base); spots = D.controls['repair_master']['spots']; near = np.min([norm(base-s['at']) for s in spots], axis=0); f0, f1 = facing(base), facing(rp); back0 = np.flatnonzero(f0 < 0); local = near[tri].min(1) < .05
-r = strict({}, {'repair_master': 1.}); rev = np.array(r['possible_reversed_triangle_indices'], int); ok('repair is off by default, stays inside its spot and makes no new fault', D.controls['repair_master']['default'] == 0 and len(spots) == 1 and mv[near > .05].max() == 0 and not set(r['failures'])-{'possible_reversed_triangles_requires_review'} and (f0[rev] < 0).all() and not set(np.flatnonzero(f1 < 0))-set(back0), backward_triangles_in_spot=[int((f0[local] < 0).sum()), int((f1[local] < 0).sum())], sharpest_facing_in_spot=[round(float(f0[local].min()), 2), round(float(f1[local].min()), 2)], repaired_vertices=int((mv > 1e-6).sum()), repair_largest_move_mm=round(float(mv.max()*1e3), 1))
-# ---- 9 speed
+sha_ = lambda v: hashlib.sha256(np.ascontiguousarray(v, '<f4').tobytes()).hexdigest(); f0, f1 = facing(before.astype(float)), facing(base); near = np.isin(tri, z['vertex']).any(1)
+ok('the default body is the repaired one: eleven vertices differ, all others are the old body', len(z['vertex']) == 11 and np.array_equal(core[z['vertex']], z['new'].astype(np.float32)) and sha_(before).startswith('93b72862dc98') and sha_(core).startswith('7cbd2f0e0fe3') == (spec['body']['points_sha256'] == sha_(core)) and spec['body']['points_sha256'] == sha_(core), default_body_largest_move_mm=round(float(norm((core-before)[z['vertex']]).max()*1e3), 2))
+ok('the spike is gone and no other triangle turned', f0[near].min() < .45 and f1[near].min() > .85 and not set(np.flatnonzero(f1 < 0))-set(np.flatnonzero(f0 < 0)), sharpest_facing_at_the_spike_before_after=[round(float(f0[near].min()), 2), round(float(f1[near].min()), 2)])
+# ---- 9 the heavier figure: fat from 1 to 2
+heavy = lambda f, a=0.: {**{b: f for b in FAT}, **({b: a for b in MUS} if a else {})}; edge = lambda r: r['edge_length_ratio_P01_P50_P95_P99']
+# legs and belly: the guard at the middle answers in between, so those are not exactly linear
+ok('the step from 1 to the heavier figure has no jump', max(float(norm(D0({b: 1.+1e-6})-D0({b: 1.})).max()) for b in FAT) < 1e-6 and all(np.abs(D0({b: 1.4})-D0({b: 1.})-.4*(D0({b: 2.})-D0({b: 1.}))).max() < (1e-9 if b.endswith(('arm', 'back', 'chest')) else 2.5e-3) for b in FAT))
+grow = {b: float(norm(D0({b: 2.})-D0({b: 1.})).max()*1e3) for b in FAT}; ok('every fat control goes on growing outward above 1', all(g > 4 for g in grow.values()) and all((np.sign((d := D0({b: 2.})-D0({b: 1.}))[(n := norm(d)) > .15*n.max()]*nrm[n > .15*n.max()]).sum(1) > 0).mean() > .9 for b in FAT), growth_1_to_2_mm={b: round(g, 1) for b, g in grow.items()})
+side = np.abs(base[:, 0]) > .03; allf = D0(heavy(2.))+base; crossed = max(float((-allf[(base[:, 0] > .004) & (base[:, 2] < .80), 0]).max()), float(allf[(base[:, 0] < -.004) & (base[:, 2] < .80), 0].max())); ok('the thighs never cross the middle, also at 2', crossed <= 0, closest_to_the_middle_mm=round(-crossed*1e3, 2))
+hard, worst2, hs = [], 0., 0; LIMIT = 1.95                                                     # own limit for the heavy half: skin that grows this much is stretched, so the project's 1.35 cannot hold
+for t in [{b: a} for b in FAT for a in (1.5, 2.)]+[heavy(a) for a in (1.25, 1.5, 1.75, 2.)]+[heavy(a, c) for a in (1.5, 2.) for c in (-1., .6, 1.)]+[{FAT[x]: 2., FAT[y]: 2.} for x in range(len(FAT)) for y in range(x)]+[{FAT[x]: 2., FAT[y]: -1.} for x in range(len(FAT)) for y in range(len(FAT)) if x != y]+[{b: 1., b+'_l': 1.} for b in FAT]+[{b: 1., b+'_r': 1.} for b in FAT]:
+    r = strict({}, t); hs += 1; worst2 = max(worst2, edge(r)[-1]); f = [x for x in r['failures'] if not x.startswith('edge_strain')]; hard += [(t, f, edge(r)[-1])] if f or edge(r)[-1] > LIMIT else []
+ok('heavier figures: no reversed triangle, no new contact, stretch inside its own limit', not hard, heavy_states=hs, heavy_failures=len(hard), heavy_edge_stretch_p99=round(worst2, 2), heavy_edge_stretch_limit=LIMIT); print(hard[:4])
+rng = np.random.default_rng(43); hc = hp = 0; hn = max(20, count//3); hst = 0.
+for i in range(hn):
+    while True:
+        s = {k: round(float(rng.uniform(-.85, .85)), 3) for k in rng.choice(ids, rng.integers(2, 10), replace=False)}
+        try:
+            m.sliders(s); break
+        except ValueError:
+            pass
+    t = {**{k: round(float(rng.uniform(-1, 1)), 3) for k in MUS}, **{k: round(float(rng.uniform(-.5, 2)), 3) for k in FAT}}; r = strict(s, t); f = {x for x in r['failures'] if not x.startswith('edge_strain')}; hst = max(hst, edge(r)[-1])
+    if f:
+        c = bool(f-set(strict(s, {})['failures'])); hc += c; hp += not c
+        if c:
+            print('heavy random', i, f)
+ok('heavier figures on random legal bodies cause no new fault', hc == 0, heavy_random_states=hn, heavy_random_failures=hc, heavy_random_failures_already_there=hp, heavy_random_stretch_p99=round(hst, 2))
+# ---- 10 speed
 full_on = {b: .5 for b in B}; body, _ = m.body.deform({}); T = []
 for _ in range(40):
     s = time.perf_counter(); m.apply(body, full_on); T.append(time.perf_counter()-s)

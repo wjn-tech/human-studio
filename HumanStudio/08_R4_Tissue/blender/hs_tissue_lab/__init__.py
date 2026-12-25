@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Human Studio Tissue Lab R4.2: look at, paint and test the tissue data of the frozen body.
+"""Human Studio Tissue Lab R4.3: look at, paint and test the tissue data of the frozen body.
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 2, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 3, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -29,10 +29,12 @@ layer = _part('layer')
 MUSCLES = [('muscle_trapezius', 'Neck and trapezius'), ('muscle_deltoid', 'Shoulder'), ('muscle_biceps', 'Upper arm, front'), ('muscle_triceps', 'Upper arm, back'), ('muscle_forearm', 'Forearm'),
            ('muscle_chest', 'Chest'), ('muscle_abdominal', 'Abdominals'), ('muscle_upper_back', 'Upper back'), ('muscle_lats', 'Side of the back'), ('muscle_lower_back', 'Lower back'),
            ('muscle_gluteal', 'Glutes'), ('muscle_quadriceps', 'Thigh, front'), ('muscle_hamstrings', 'Thigh, back'), ('muscle_adductors', 'Thigh, inside'), ('muscle_calf', 'Calf'), ('muscle_shin', 'Shin')]
-FATS = [('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_upper_arm', 'Upper arm'), ('fat_thigh', 'Thigh')]
+FATS = [('fat_chest', 'Chest and breast'), ('fat_back', 'Back'), ('fat_upper_arm', 'Upper arm'), ('fat_forearm', 'Forearm'), ('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_thigh', 'Thigh'), ('fat_lower_leg', 'Lower leg')]
+TOP = {k: 2. if k.startswith('fat') else 1. for k, _ in MUSCLES+FATS}            # fat goes on to the heavier figure
 BASES = [k for k, _ in MUSCLES+FATS]
 _mix = lambda m, f, d=0.: {**{k: m for k, _ in MUSCLES}, **{k: f for k, _ in FATS}, 'definition': d}
-PRESETS = [('DEFAULT', 'Default', {}), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.))]
+PRESETS = [('DEFAULT', 'Default', {}), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
+           ('POWER', 'Powerful', _mix(.9, 1.2)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.)), ('HEAVY', 'Heavy', _mix(.3, 1.6))]
 GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
           ('fat', 'Fat areas', 'Where fat builds up'), ('volume', 'Volume groups', 'Which vertices keep volume together'), ('collision', 'Contact', 'Where skin can touch skin'), ('compression', 'Pressure areas', 'Seat, straps, bands, sole, palm')]
 MAPS = [('COVER', 'Neutral, covered'), ('ALL_MUSCLES', 'All muscles, coloured'), ('ALL_FAT', 'All fat areas, coloured'), ('ALL_VOLUMES', 'All volume groups, coloured'), ('ALL_BONES', 'Nearest bone, coloured')]
@@ -114,8 +116,8 @@ def values(scene):
         out[k] = getattr(q, k)
         if q.split:
             for s in 'lr':
-                e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(1., max(-1., e))-out[k]
-    out['definition'] = q.definition; out['repair_master'] = float(q.repair)
+                e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
+    out['definition'] = q.definition
     return {k: float(a) for k, a in out.items() if a}
 
 
@@ -186,7 +188,7 @@ def set_values(scene, p):
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
                 setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
-        q.definition = float(p.get('definition', 0.)); q.repair = q.repair and bool(p)      # Default and Reset all give the approved master back
+        q.definition = float(p.get('definition', 0.))
     finally:
         _busy.discard(ptr)
     apply(scene)
@@ -473,7 +475,6 @@ class HSTissueState(bpy.types.PropertyGroup):
     folder: StringProperty(name='Tissue folder', subtype='DIR_PATH', description='The folder 08_R4_Tissue. Leave empty when this file lies inside the project')
     definition: FloatProperty(name='Definition', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How visible the fine lines between the muscles are. More muscle shows more, fat hides them. A map, no vertex moves')
     lines: BoolProperty(name='Show the fine lines', default=True, update=_changed, description='Switches the 3D view to a neutral material view while Definition is up. The project materials are not changed')
-    repair: BoolProperty(name='Repair the chest spike', default=False, update=_changed, description='The approved body has one small spike at the right side of the chest. This moves the few vertices around it. Off = approved body')
     split: BoolProperty(name='Left and right separately', default=False, update=_changed, description='Adds an offset for each side on top of the shared slider')
     group: EnumProperty(name='Show', items=GROUPS)
     field: EnumProperty(name='Field', items=field_items)
@@ -490,7 +491,7 @@ class HSTissueState(bpy.types.PropertyGroup):
 
 for _k, _n in MUSCLES+FATS:
     _w = 'muscle' if _k.startswith('muscle') else 'fat'
-    HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=-1., max=1., default=0., step=5, precision=2, update=_changed, description=f'{_n}: less {_w} to the left, more {_w} to the right. Zero is the approved body')
+    HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=-1., max=TOP[_k], default=0., step=5, precision=2, update=_changed, description=f'{_n}: less {_w} to the left, more {_w} to the right. Zero is the approved body'+('. Above 1 the figure gets heavy' if _w == 'fat' else ''))
     for _s, _t in (('l', 'Left'), ('r', 'Right')):
         HSTissueState.__annotations__[f'{_k}_{_s}'] = FloatProperty(name=_t, min=-1., max=1., default=0., step=5, precision=2, update=_changed, description=f'{_n}, extra for the {_t.lower()} side')
 
@@ -567,7 +568,7 @@ class HSTL_PT_main(bpy.types.Panel):
                     s = c.row(align=True); s.prop(q, k+'_l', slider=True); s.prop(q, k+'_r', slider=True); c.separator(factor=.6)
             if which == 'MUSCLE':
                 s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
-        L.prop(q, 'split'); L.prop(q, 'repair')
+        L.prop(q, 'split')
         if q.sizes:
             b = L.box(); g = b.column(align=True); g.scale_y = .82
             for t in q.sizes.split('|'):

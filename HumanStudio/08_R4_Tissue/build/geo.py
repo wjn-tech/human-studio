@@ -10,7 +10,16 @@ from scipy.spatial import cKDTree
 from scipy.interpolate import PchipInterpolator
 
 ROOT = Path(__file__).resolve().parents[2]
+BEFORE = ROOT/'docs/default_body_2026-12-25/points.npz'
 CORE = ROOT/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
+
+
+def elsewhere(doc):
+    """Guard for the scripts behind approved data: they only run with a folder other than data/."""
+    import sys
+    a = sys.argv[1:]
+    if len(a) != 1 or a[0].startswith('-') or Path(a[0]).resolve() == (Path(__file__).resolve().parents[1]/'data').resolve():
+        raise SystemExit(doc)
 
 
 def smooth(t):
@@ -25,14 +34,19 @@ def unit(a):
 
 class Body:
     """The frozen canonical surface with the operators the build needs. Never written to."""
-    def __init__(self, core=CORE):
+    def __init__(self, core=CORE, current=True):
+        """current=False: the default body as it was before 2026-12-25. The approved R4.1 and R4.2 data were built on it."""
         try:
             from mathutils.bvhtree import BVHTree
         except ImportError:                 # the bpy wheel exposes mathutils only after bpy itself is loaded
             import bpy                      # noqa: F401
             from mathutils.bvhtree import BVHTree
         d = np.load(Path(core)/'canonical/body.npz', allow_pickle=False)
-        self.v = d['v'].astype(np.float64); self.t = d['tri'].astype(np.int64); self.rim = d['body_rim'].astype(np.int64)
+        self.v = d['v'].astype(np.float64)
+        if not current:
+            with np.load(BEFORE, allow_pickle=False) as p:
+                self.v[p['vertex']] = p['old'].astype(np.float64)
+        self.t = d['tri'].astype(np.int64); self.rim = d['body_rim'].astype(np.int64)
         self.v.setflags(write=False)
         v, t = self.v, self.t
         q = v[t]; fn = np.cross(q[:, 1]-q[:, 0], q[:, 2]-q[:, 0]); self.tri_area = .5*np.linalg.norm(fn, axis=1); self.fn = unit(fn)

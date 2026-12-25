@@ -7,6 +7,8 @@
 Evaluation order: 1. the frozen engine makes the body from its 92 parameters. 2. the tissue shapes are added as plain offsets,
 so they also work as ordinary morph targets in a game engine. 3. the thigh guard keeps the inner thighs from crossing. With all
 tissue controls at zero steps 2 and 3 are skipped and the result is the engine's own array, bit for bit.
+Fat controls go from -1 to 2. Up to 1 they use their own shape. From 1 to 2 a second, separately sculpted shape is added on top,
+because a heavy figure is not a lean figure scaled up.
 
 Turning the offsets with the skin normal of the changed body was tested and rejected: on a compressed waist the normals
 converge and fold the mesh, while the existing parameters hardly rotate the skin in the tissue areas."""
@@ -62,13 +64,15 @@ class TissueData:
             raise TissueError('the default body differs from the one the tissue data was built on')
         self.controls = json.loads((self.root/'Tissue_Controls_R4.json').read_text(encoding='utf8'))['controls']
         self._fields = None; self.edited = {}; self._detail = None
-        self.shapes = {}
+        self.shapes = {}; known = {f'{k}_{s}' for k, c in self.controls.items() if not c.get('parent') for s in 'lr'} | {f"{c['beyond']}_{s}" for c in self.controls.values() if c.get('beyond') for s in 'lr'}
         for f in self.spec['shape_files']:                       # R4.1 is approved and stays its own file; later stages add files
             with np.load(self.root/f, allow_pickle=False) as d:
                 for k in d.files:
                     name, part = k.rsplit('.', 1)
                     if name == 'guard_inner_thigh':
                         self.guard = _frozen(d[k].astype(np.int64)); continue
+                    if name not in known:                        # an approved file may hold shapes that are no longer used
+                        continue
                     self.shapes.setdefault(name, {})[part] = _frozen(d[k].astype(np.int64 if part == 'i' else np.float64))
 
     @property
@@ -126,10 +130,11 @@ class TissueData:
         for b in self.bases():
             for s in 'lr':
                 e = p.get(b, 0.)+p.get(f'{b}_{s}', 0.)
-                if abs(e) > 1+1e-6:
-                    raise TissueError(f'{b}: shared value plus {"left" if s == "l" else "right"} offset is {e:.2f}, outside [-1, 1]')
+                lo, hi = self.controls[b]['hard']
+                if e > hi+1e-6 or e < lo-1e-6:
+                    raise TissueError(f'{b}: shared value plus {"left" if s == "l" else "right"} offset is {e:.2f}, outside [{lo:g}, {hi:g}]')
                 if e:
-                    out[b, s] = min(1., max(-1., e))
+                    out[b, s] = min(hi, max(lo, e))
         return out
 
     @property
@@ -147,9 +152,9 @@ class TissueData:
             return None
         r = self.spec['detail']['weight']; n = self.spec['body']['vertices']; num, den = np.zeros(n), np.zeros(n); fats = self.bases('fat')
         for s in 'lr':
-            mean = sum(max(act.get((k, s), 0.), 0.) for k in fats)/len(fats)
+            mean = sum(min(max(act.get((k, s), 0.), 0.), 1.) for k in fats)/len(fats)
             for b in (b for b in self.bases('muscle') if f'{b}_{s}' in self.detail):
-                m = act.get((b, s), 0.); f = max(act.get((self.controls[b].get('covered_by'), s), 0.), .8*mean, 0.); i, w = self.detail[f'{b}_{s}']
+                m = act.get((b, s), 0.); f = min(max(act.get((self.controls[b].get('covered_by'), s), 0.), .8*mean, 0.), 1.); i, w = self.detail[f'{b}_{s}']
                 a = d*(r['base']+(1-r['base'])*m**r['power'] if m >= 0 else r['base']*(1+m))*(1-f)**2; num[i] += w*a; den[i] += w
         return num/np.maximum(den, 1e-6)*np.minimum(den, 1.)
 
@@ -166,10 +171,12 @@ class TissueData:
             if a < 0:
                 D[i] += -a*z['neg']; continue
             d = z['pos']
-            fat = active.get((c.get('covered_by'), s), 0.) if c.get('covered_by') else 0.
+            fat = min(active.get((c.get('covered_by'), s), 0.), 1.) if c.get('covered_by') else 0.
             if fat > 0 and 'soft' in z:                # under a fat layer the muscle still adds volume but loses its outline
                 d = d+c['cover_share']*fat*(z['soft']-d)
-            D[i] += a*d
+            D[i] += min(a, 1.)*d if c.get('beyond') else a*d
+            if a > 1 and c.get('beyond'):
+                h = self.shapes[f"{c['beyond']}_{s}"]; D[h['i']] += (a-1)*h['pos']
         return D
 
 

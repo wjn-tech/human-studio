@@ -1,7 +1,7 @@
 {
- "passed": 36,
- "total": 36,
- "seconds": 189,
+ "passed": 42,
+ "total": 42,
+ "seconds": 384,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -11,7 +11,7 @@
   "another default body is refused": true,
   "a damaged file is refused": true,
   "values out of range, not finite or unknown are refused": true,
-  "the approved R4.1 shapes are still the approved file, byte for byte": true,
+  "the approved R4.1 and R4.2 shapes and lines are still the approved files, byte for byte": true,
   "every requested region exists for left and right": true,
   "every requested tissue property exists": true,
   "every field has a value per vertex, a unit and a written meaning": true,
@@ -38,7 +38,13 @@
   "definition weight has no jumps": true,
   "height map has no step across UV seams": true,
   "height map is flat on hands, feet and neck and stays shallow": true,
-  "repair is off by default, stays inside its spot and makes no new fault": true,
+  "the default body is the repaired one: eleven vertices differ, all others are the old body": true,
+  "the spike is gone and no other triangle turned": true,
+  "the step from 1 to the heavier figure has no jump": true,
+  "every fat control goes on growing outward above 1": true,
+  "the thighs never cross the middle, also at 2": true,
+  "heavier figures: no reversed triangle, no new contact, stretch inside its own limit": true,
+  "heavier figures on random legal bodies cause no new fault": true,
   "all sliders together stay interactive": true
  },
  "numbers": {
@@ -252,6 +258,46 @@
     "peak_mm": 17.5,
     "outward_share": 1.0,
     "moved_vertices": 4676
+   },
+   "fat_back -1": {
+    "peak_mm": 3.9,
+    "outward_share": 1.0,
+    "moved_vertices": 3408
+   },
+   "fat_back +1": {
+    "peak_mm": 11.5,
+    "outward_share": 1.0,
+    "moved_vertices": 3788
+   },
+   "fat_chest -1": {
+    "peak_mm": 4.0,
+    "outward_share": 1.0,
+    "moved_vertices": 1585
+   },
+   "fat_chest +1": {
+    "peak_mm": 11.7,
+    "outward_share": 1.0,
+    "moved_vertices": 2006
+   },
+   "fat_forearm -1": {
+    "peak_mm": 1.8,
+    "outward_share": 1.0,
+    "moved_vertices": 1149
+   },
+   "fat_forearm +1": {
+    "peak_mm": 5.2,
+    "outward_share": 1.0,
+    "moved_vertices": 1248
+   },
+   "fat_lower_leg -1": {
+    "peak_mm": 2.4,
+    "outward_share": 1.0,
+    "moved_vertices": 4546
+   },
+   "fat_lower_leg +1": {
+    "peak_mm": 7.2,
+    "outward_share": 1.0,
+    "moved_vertices": 4757
    }
   },
   "lowest_outward_share": 0.957,
@@ -291,7 +337,7 @@
     24.4
    ]
   },
-  "girth_cm_from_minus1_to_1": {
+  "girth_cm_from_minus1_to_the_end": {
    "muscle_biceps": [
     19.89,
     20.01,
@@ -323,7 +369,11 @@
     21.66,
     22.95,
     24.26,
-    25.59
+    25.59,
+    27.63,
+    29.7,
+    31.77,
+    33.86
    ],
    "muscle_quadriceps": [
     46.27,
@@ -367,7 +417,11 @@
     48.98,
     50.64,
     52.3,
-    53.97
+    53.97,
+    57.02,
+    60.02,
+    62.94,
+    65.81
    ],
    "muscle_gluteal": [
     89.43,
@@ -389,7 +443,11 @@
     92.53,
     94.13,
     95.8,
-    97.53
+    97.53,
+    100.65,
+    103.91,
+    107.28,
+    110.76
    ],
    "fat_abdomen": [
     45.07,
@@ -400,7 +458,11 @@
     52.96,
     57.42,
     61.96,
-    66.58
+    66.58,
+    72.41,
+    78.33,
+    84.33,
+    90.42
    ],
    "muscle_abdominal": [
     48.23,
@@ -414,15 +476,15 @@
     50.01
    ],
    "muscle_chest": [
-    78.44,
-    78.5,
-    78.56,
-    78.62,
-    78.68,
-    78.89,
-    79.1,
-    79.32,
-    79.54
+    77.81,
+    77.87,
+    77.93,
+    77.99,
+    78.05,
+    78.26,
+    78.48,
+    78.69,
+    78.92
    ],
    "muscle_trapezius": [
     28.17,
@@ -436,15 +498,15 @@
     29.55
    ],
    "muscle_upper_back": [
-    78.67,
-    78.67,
-    78.67,
-    78.68,
-    78.68,
-    78.7,
-    78.73,
-    78.76,
-    78.79
+    78.04,
+    78.04,
+    78.05,
+    78.05,
+    78.05,
+    78.07,
+    78.09,
+    78.12,
+    78.15
    ],
    "muscle_lats": [
     59.02,
@@ -500,40 +562,100 @@
     34.71,
     34.86,
     35.02
+   ],
+   "fat_back": [
+    58.44,
+    58.74,
+    59.06,
+    59.37,
+    59.69,
+    60.64,
+    61.62,
+    62.62,
+    63.64,
+    64.73,
+    65.97,
+    67.32,
+    68.78
+   ],
+   "fat_chest": [
+    76.64,
+    76.99,
+    77.34,
+    77.69,
+    78.05,
+    79.13,
+    80.23,
+    81.34,
+    82.47,
+    84.89,
+    87.43,
+    90.08,
+    92.82
+   ],
+   "fat_forearm": [
+    16.51,
+    16.74,
+    16.97,
+    17.21,
+    17.44,
+    18.13,
+    18.81,
+    19.5,
+    20.19,
+    21.11,
+    22.03,
+    22.95,
+    23.87
+   ],
+   "fat_lower_leg": [
+    33.49,
+    33.73,
+    33.96,
+    34.2,
+    34.43,
+    35.13,
+    35.84,
+    36.55,
+    37.26,
+    38.37,
+    39.48,
+    40.59,
+    41.71
    ]
   },
   "length_drift_mm": {
    "height": 0.0,
    "torso_length": 0.43,
    "leg_length": 0.43,
-   "arm_length_left": 1.74,
+   "arm_length_left": 1.85,
    "hand_length_left": 0.0,
    "foot_length_left": 0.0,
-   "arm_length_right": 1.68,
+   "arm_length_right": 1.81,
    "hand_length_right": 0.0,
    "foot_length_right": 0.0,
-   "arm_length": 1.71,
+   "arm_length": 1.83,
    "hand_length": 0.0,
    "foot_length": 0.0,
    "neck_length": 0.0,
-   "upper_arm_length_left": 1.32,
-   "forearm_length_left": 0.42,
-   "thigh_length_left": 0.43,
-   "calf_length_left": 0.12,
-   "upper_arm_length_right": 1.27,
-   "forearm_length_right": 0.41,
-   "thigh_length_right": 0.45,
-   "calf_length_right": 0.12,
-   "upper_arm_length": 1.3,
-   "forearm_length": 0.41,
-   "thigh_length": 0.44,
-   "calf_length": 0.12,
+   "upper_arm_length_left": 1.46,
+   "forearm_length_left": 0.39,
+   "thigh_length_left": 0.3,
+   "calf_length_left": 0.22,
+   "upper_arm_length_right": 1.43,
+   "forearm_length_right": 0.37,
+   "thigh_length_right": 0.33,
+   "calf_length_right": 0.19,
+   "upper_arm_length": 1.45,
+   "forearm_length": 0.38,
+   "thigh_length": 0.32,
+   "calf_length": 0.21,
    "palm_length_left": 0.0,
    "palm_length_right": 0.0,
    "palm_length": 0.0
   },
   "lengths_checked": 28,
-  "largest_length_drift_mm": 1.74,
+  "largest_length_drift_mm": 1.85,
   "largest_length_drift": "arm_length_left",
   "same_girth_pairs": {
    "upper arm +3 cm": {
@@ -597,7 +719,7 @@
     ]
    }
   },
-  "strict_states": 238,
+  "strict_states": 332,
   "strict_failures": 0,
   "random_states": 300,
   "random_failures_from_tissue": 0,
@@ -608,17 +730,31 @@
   "seam_step_p99_mm": 0.0162,
   "deepest_line_mm": -1.5,
   "highest_line_mm": 0.42,
-  "backward_triangles_in_spot": [
-   0,
-   0
-  ],
-  "sharpest_facing_in_spot": [
+  "default_body_largest_move_mm": 12.12,
+  "sharpest_facing_at_the_spike_before_after": [
    0.4,
-   0.9
+   0.93
   ],
-  "repaired_vertices": 11,
-  "repair_largest_move_mm": 12.1,
-  "tissue_ms": 1.86,
-  "engine_ms": 3.0
+  "growth_1_to_2_mm": {
+   "fat_abdomen": 55.7,
+   "fat_gluteal": 31.5,
+   "fat_upper_arm": 22.1,
+   "fat_thigh": 30.9,
+   "fat_back": 24.3,
+   "fat_chest": 29.9,
+   "fat_forearm": 6.9,
+   "fat_lower_leg": 10.8
+  },
+  "closest_to_the_middle_mm": 1.05,
+  "heavy_states": 126,
+  "heavy_failures": 0,
+  "heavy_edge_stretch_p99": 1.85,
+  "heavy_edge_stretch_limit": 1.95,
+  "heavy_random_states": 100,
+  "heavy_random_failures": 0,
+  "heavy_random_failures_already_there": 0,
+  "heavy_random_stretch_p99": 1.72,
+  "tissue_ms": 1.82,
+  "engine_ms": 2.65
  }
 }

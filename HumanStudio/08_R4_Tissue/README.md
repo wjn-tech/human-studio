@@ -5,31 +5,31 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | Stage | Status |
 |---|---|
 | R4.1: tissue data, first muscle and fat shapes | Approved by the owner on 2026-12-25. Locked |
-| R4.2: muscles for the rest of the body, fine definition | Passed its engineering checks. **Waiting for the owner's art review** |
+| R4.2: muscles for the rest of the body, fine definition | Approved by the owner on 2026-12-25. Locked |
+| R4.3: fat for the whole body, heavier figures | Passed its engineering checks. **Waiting for the owner's art review** |
 
 ## Open it
 
-1. Open `HS_Tissue_Lab_R4_2.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
-2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_2.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
+1. Open `HS_Tissue_Lab_R4_3.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
+2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_3.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
 3. Press **N** in the 3D view, open the tab **Human Studio**, press **Connect**.
-4. Press one of the six builds or move the sliders. **Default** gives the approved body back exactly.
+4. Press one of the nine builds or move the sliders. **Default** gives the approved body back exactly. Muscle goes from -1 to 1, fat from -1 to 2. Above 1 the figure gets heavy.
 5. **Definition** shows the fine lines between the muscles. The view then changes to a neutral material with side light. The eye beside the slider switches it off.
-6. **Repair the chest spike** fixes one small old fault of the approved body. It is off by default.
-7. Under *Look at the data* pick a group and a field, then **Show on body**. **Hide** removes the colours.
+6. Under *Look at the data* pick a group and a field, then **Show on body**. **Hide** removes the colours.
 
-Start with the pictures in `review/sheets/` and the report in `docs/R4_2_REPORT.md`.
+Start with the pictures in `review/sheets/` and the report in `docs/R4_3_REPORT.md`.
 
 ## Painting a field
 
 Choose one side, open *Paint and export*, press **Start painting**, paint, press **Keep**. The result is stored in `data/edits/` and used at once for views and export. The built data is never overwritten.
 
-The slider shapes do not follow, because the R4.1 shapes are approved and locked. To try a painted field on the shapes, build into another folder: `python build/build.py OUT_FOLDER` (about one minute, needs SciPy).
+The slider shapes do not follow, because the R4.1 and R4.2 shapes are approved and locked. To try a painted field on the shapes, build into another folder: `python build/build.py OUT_FOLDER` (about one minute, needs SciPy).
 
 ## Folders
 
 | Folder | Content |
 |---|---|
-| `data/` | 196 fields, 20 muscle and fat controls, shapes, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
+| `data/` | 196 fields, 24 muscle and fat controls, shapes, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
 | `tissue/` | Python layer on top of the body engine, NumPy only |
 | `runtime/` | The same layer in JavaScript, plus exported files for a standalone runtime |
 | `blender/` | The Tissue Lab add-on, as source and as zip |
@@ -61,7 +61,8 @@ Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, time
 | Command | Writes |
 |---|---|
 | `python build/build.py OUT_FOLDER` | A complete R4.1 data folder elsewhere. Refuses to write into `data/` |
-| `python build/build_r42.py`, then `python build/detail.py` | The R4.2 shapes, controls and lines in `data/` |
+| `python build/build_r42.py OUT_FOLDER`, then `python build/detail.py OUT_FOLDER` | The R4.2 shapes and lines elsewhere. Refuse to write into `data/` |
+| `python build/build_r43.py` | The R4.3 shapes, controls and specification in `data/` |
 | `python -m tissue.export_runtime` | `runtime/bundle/` |
 | `python build/make_zip.py` | The add-on zip |
 | `blender MASTER.blend --python build/make_blend.py` | The lab file |

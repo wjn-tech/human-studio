@@ -28,8 +28,8 @@ def dome(v, peak=.5, edge=0., power=.95):
 
 
 class Build:
-    def __init__(self, log=print):
-        self.b = b = Body(); self.log = log; self.F = {}; self.meta = {}
+    def __init__(self, log=print, current=False):
+        self.b = b = Body(current=current); self.log = log; self.F = {}; self.meta = {}
         self.x, self.y, self.z = b.v.T
         self.P = {(k, s): Patch(b, k, c, sg) for k, c in MUSCLES.items() for sg, s in SIDES}
         self.FP = {(k, s): Patch(b, k, d['curves'], sg) for k, d in FAT.items() for sg, s in SIDES}

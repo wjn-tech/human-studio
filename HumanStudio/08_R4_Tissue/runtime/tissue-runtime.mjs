@@ -58,8 +58,9 @@ export function resolve(tissue, values = {}) {
   const out = [];
   for (const b of tissue.bases) for (const s of 'lr') {
     const e = (p[b] ?? 0) + (p[b + '_' + s] ?? 0);
-    if (Math.abs(e) > 1 + 1e-6) throw Error(`${b}: shared value plus ${s === 'l' ? 'left' : 'right'} offset is ${e.toFixed(2)}, outside [-1, 1]`);
-    if (e) out.push({base: b, side: s, value: Math.min(1, Math.max(-1, e))});
+    const [lo, hi] = tissue.controls[b].hard;
+    if (e > hi + 1e-6 || e < lo - 1e-6) throw Error(`${b}: shared value plus ${s === 'l' ? 'left' : 'right'} offset is ${e.toFixed(2)}, outside [${lo}, ${hi}]`);
+    if (e) out.push({base: b, side: s, value: Math.min(hi, Math.max(lo, e))});
   }
   return out;
 }
@@ -79,10 +80,11 @@ export function createTissueRuntime(body, tissue) {
     const D = new Float64Array(n * 3), amount = new Map(act.map(a => [a.base + '_' + a.side, a.value]));
     for (const {base: b, side, value: a} of act) {
       const z = tissue.shapes[b + '_' + side], c = tissue.controls[b], {index, value: d} = a < 0 ? z.neg : z.pos;
-      const fat = a > 0 && c.covered_by ? Math.max(0, amount.get(c.covered_by + '_' + side) ?? 0) : 0;
+      const fat = a > 0 && c.covered_by ? Math.min(1, Math.max(0, amount.get(c.covered_by + '_' + side) ?? 0)) : 0, x = c.beyond ? Math.min(a, 1) : a;
       if (a < 0) for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += -a * d[3 * i + j]; }
       else if (fat > 0 && z.soft) { const s = z.soft.value, w = c.cover_share * fat; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) { const e = d[3 * i + j]; D[o + j] += a * (e + w * (s[3 * i + j] - e)); } } }
-      else for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += a * d[3 * i + j]; }
+      else for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += x * d[3 * i + j]; }
+      if (a > 1 && c.beyond) { const {index, value} = tissue.shapes[c.beyond + '_' + side].pos; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += (a - 1) * value[3 * i + j]; } }
     }
     const q = new Float64Array(n * 3); for (let i = 0; i < q.length; i++) q[i] = v[i] + D[i];
     const margin = tissue.manifest.guard.margin;                              // thighs press together, they do not cross
@@ -98,10 +100,10 @@ export function createTissueRuntime(body, tissue) {
     const amount = new Map(resolve(tissue, values).map(a => [a.base + '_' + a.side, a.value])), d = amount.get('definition_l') ?? 0; if (!(d > 0)) return null;
     const r = tissue.manifest.detail.weight, num = new Float64Array(n), den = new Float64Array(n), kind = t => tissue.bases.filter(b => tissue.controls[b].tissue === t), fats = kind('fat');
     for (const s of 'lr') {
-      let mean = 0; for (const k of fats) mean += Math.max(amount.get(k + '_' + s) ?? 0, 0); mean /= fats.length;
+      let mean = 0; for (const k of fats) mean += Math.min(1, Math.max(amount.get(k + '_' + s) ?? 0, 0)); mean /= fats.length;
       for (const b of kind('muscle')) {
         const z = tissue.detail[b + '_' + s]; if (!z) continue;
-        const m = amount.get(b + '_' + s) ?? 0, f = Math.max(amount.get(tissue.controls[b].covered_by + '_' + s) ?? 0, .8 * mean, 0), a = d * (m >= 0 ? r.base + (1 - r.base) * m ** r.power : r.base * (1 + m)) * (1 - f) ** 2;
+        const m = amount.get(b + '_' + s) ?? 0, f = Math.min(1, Math.max(amount.get(tissue.controls[b].covered_by + '_' + s) ?? 0, .8 * mean, 0)), a = d * (m >= 0 ? r.base + (1 - r.base) * m ** r.power : r.base * (1 + m)) * (1 - f) ** 2;
         for (let i = 0; i < z.index.length; i++) { num[z.index[i]] += z.value[i] * a; den[z.index[i]] += z.value[i]; }
       }
     }

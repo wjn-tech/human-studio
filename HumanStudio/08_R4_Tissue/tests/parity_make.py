@@ -10,15 +10,15 @@ from tissue import load                                                         
 def states(m, seed=4, n=24):
     """Neutral, every control at both ends, one-sided controls, and random mixes on random bodies."""
     B = m.data.bases('muscle', 'fat'); ids = [k for k, p in m.params.items() if not p.get('parent')]; r = np.random.default_rng(seed); out = [({}, {}), ({'height': .5, 'waist': -.4}, {})]
-    out += [({}, {b: a}) for b in B for a in (-1., 1.)]+[({}, {b+'_l': 1.}) for b in B[:3]]+[({}, {b: .4, b+'_r': -.7}) for b in B[-3:]]
-    out += [({}, {'repair_master': 1.}), ({'height': -.3}, {'repair_master': .4, 'muscle_calf': .8}), ({}, {'definition': 1.}), ({}, {'definition': .6, 'muscle_abdominal': 1., 'fat_abdomen': .3, 'fat_thigh_l': .8})]
+    out += [({}, {b: a}) for b in B for a in (-1., m.data.controls[b]['hard'][1])]+[({}, {b+'_l': 1.}) for b in B[:3]]+[({}, {b: .4, b+'_r': -.7}) for b in B[-3:]]
+    out += [({}, {b: 2. for b in m.data.bases('fat')}), ({'height': -.3}, {'fat_lower_leg': 1.4, 'muscle_calf': .8, 'fat_back': 1.2, 'fat_back_l': .6}), ({}, {'definition': 1.}), ({}, {'definition': .6, 'muscle_abdominal': 1., 'fat_abdomen': .3, 'fat_thigh_l': .8})]
     while len(out) < 2+2*len(B)+6+4+n:
         s = {str(k): round(float(r.uniform(-.8, .8)), 3) for k in r.choice(ids, r.integers(2, 9), replace=False)}
         try:
             m.body.sliders(s)
         except ValueError:
             continue
-        out.append((s, {**{b: round(float(r.uniform(-1, 1)), 3) for b in B}, 'definition': round(float(r.uniform(0, 1)), 3), 'repair_master': round(float(r.uniform(0, 1)), 3)}))
+        out.append((s, {**{b: round(float(r.uniform(-1, m.data.controls[b]['hard'][1])), 3) for b in B}, 'definition': round(float(r.uniform(0, 1)), 3)}))
     return out
 
 

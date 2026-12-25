@@ -1,6 +1,8 @@
-"""Add the R4.2 data to data/. The approved R4.1 shape file and all R4.1 fields are read and never rewritten. About one minute.
+"""Build the R4.2 shapes again, for comparison. They were approved on 2026-12-25, so this script refuses to write into data/.
 
-    python build/build_r42.py        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
+    python build/build.py OUT_FOLDER; python build/build_r42.py OUT_FOLDER; python build/detail.py OUT_FOLDER
+
+The result is byte-identical to the approved files. It uses the default body from before the chest repair, as the approved build did."""
 import hashlib
 import json
 import sys
@@ -53,4 +55,4 @@ def main(out=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])

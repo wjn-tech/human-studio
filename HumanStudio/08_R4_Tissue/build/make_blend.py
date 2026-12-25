@@ -1,4 +1,4 @@
-"""Make HS_Tissue_Lab_R4_2.blend from the authoritative master. The master is opened, never saved.
+"""Make HS_Tissue_Lab_R4_3.blend from the authoritative master. The master is opened, never saved.
     blender Female_Integrated_Master_V2.blend --python build/make_blend.py -- [OUT.blend]
 The copy leaves out two hidden, heavy reference objects (high-poly art master, old training suit). Both stay in the master."""
 import sys
@@ -7,7 +7,7 @@ import bpy
 HERE = Path(__file__).resolve().parents[1]
 CORE = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
 START = '''"""Starts the Tissue Lab panel from the project folder. Runs only if you allow scripts in this file.
-Other way: install blender/hs_tissue_lab_r4_2.zip in Edit > Preferences > Add-ons > Install from Disk."""
+Other way: install blender/hs_tissue_lab_r4_3.zip in Edit > Preferences > Add-ons > Install from Disk."""
 import sys
 from pathlib import Path
 import bpy
@@ -30,16 +30,16 @@ def unregister():
 if __name__ == "__main__":
     register()
 '''
-README = """HUMAN STUDIO  R4.2  TISSUE LAB        R4.1 shapes approved, the new R4.2 shapes wait for the owner's art review
+README = """HUMAN STUDIO  R4.3  TISSUE LAB        R4.1 and R4.2 shapes approved, the new R4.3 fat shapes wait for the owner's art review
 
 1. Keep this file inside HumanStudio/08_R4_Tissue. It reads the data next to it and the body core in 03_Body_Blender.
 2. Press N in the 3D view, open the tab Human Studio, panel Tissue Lab R4. Press Connect.
-3. Move the Muscle and Fat sliders. The six build buttons set all of them at once.
-   Definition shows the fine lines between the muscles. Repair the chest spike fixes one small fault of the approved body and is off by default.
+3. Move the Muscle and Fat sliders. The build buttons set all of them at once.
+   Fat goes from -1 to 2. From 1 to 2 the figure gets heavy. Definition shows the fine lines between the muscles.
 4. Look at the data: pick a group and a field, then Show on body. Hide removes the colours.
 
 All sliders at zero give the approved master exactly. The head is the older V2 head, kept only as a size reference.
-Full notes: docs/R4_2_REPORT.md
+Full notes: docs/R4_3_REPORT.md
 """
 
 
@@ -50,14 +50,14 @@ def prepare():
             d = o.data; bpy.data.objects.remove(o, do_unlink=True)
             if d.users == 0:
                 bpy.data.meshes.remove(d)
-    for name, text, reg in (('HS_TISSUE_LAB_START.py', START, True), ('START HERE | Tissue Lab R4.2', README, False)):
+    for name, text, reg in (('HS_TISSUE_LAB_START.py', START, True), ('START HERE | Tissue Lab R4.3', README, False)):
         t = bpy.data.texts.get(name) or bpy.data.texts.new(name); t.clear(); t.write(text); t.use_module = reg
     sys.path.insert(0, str(HERE/'blender')); sys.dont_write_bytecode = True
     import hs_tissue_lab as T
     if not hasattr(bpy.types.Scene, 'hs_tissue_r4'):
         T.register()
     s = bpy.context.scene; T.connect(s); T.apply(s, True); T.readout(s); s.hs_body_lab.core_path = CORE; s.hs_tissue_r4.status = ''
-    b = T.body_of(s); s.name = 'Tissue Lab R4.2'
+    b = T.body_of(s); s.name = 'Tissue Lab R4.3'
     for o in s.objects:
         o.select_set(False)
     bpy.context.view_layer.objects.active = b
@@ -82,7 +82,7 @@ def finish(out):
 
 
 if __name__ == '__main__':
-    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Tissue_Lab_R4_2.blend'; prepare()
+    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Tissue_Lab_R4_3.blend'; prepare()
     if bpy.app.background:
         finish(target)
     else:

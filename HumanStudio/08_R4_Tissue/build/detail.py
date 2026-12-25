@@ -4,7 +4,7 @@ One map for the whole body, in millimetres, plus one soft area per muscle contro
 W = how visible the definition is there (muscle up, fat down, slider 'definition'); the surface detail is map * W.
 Lines are the outlines of the muscle sheets, so they follow this body. Depth and width are artistic values.
 
-    python build/detail.py        after build_r42.py. About two minutes. Writes data/detail/ and data/Tissue_Detail_R4_2.npz"""
+    python build/detail.py OUT_FOLDER        after build_r42.py. About two minutes. Approved on 2026-12-25, so it does not write into data/"""
 import hashlib
 import json
 import sys
@@ -156,4 +156,4 @@ def main(out=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])

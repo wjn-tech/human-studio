@@ -1,6 +1,6 @@
 {
  "schema": "human-studio-tissue-r4/2",
- "stage": "R4.2 muscle distribution, static only",
+ "stage": "R4.3 fat distribution and heavier figures, static only",
  "solver_enabled": false,
  "calibrated_biomechanics": false,
  "body": {
@@ -9,9 +9,10 @@
   "polygons": 54627,
   "triangles": 86988,
   "topology_sha256": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
-  "points_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+  "points_sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
   "uv_sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
-  "space": "metres, +Z up, -Y front, +X character left, T-pose"
+  "space": "metres, +Z up, -Y front, +X character left, T-pose",
+  "default_body": "since 2026-12-25 without the chest spike, see docs/default_body_2026-12-25"
  },
  "ids": {
   "volume_group": [
@@ -1964,26 +1965,45 @@
   "Limb edges of this mesh are about 10 mm long, so forms narrower than about 30 mm cannot be shown by the mesh alone."
  ],
  "files": {
-  "Tissue_Fields_R4.npz": "4db9eda1edae3c247b7fa5303c884ea327bca67381b52cbc103a4ad2d3a2209a",
+  "Tissue_Fields_R4.npz": "65c155b192e9a2f90da29481a4392cedeeef1825ce7ab04ce9200aecc1cf7c45",
   "Tissue_Shapes_R4.npz": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd",
   "Tissue_Shapes_R4_2.npz": "7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8",
-  "Tissue_Controls_R4.json": "b8b31676aa30eab96a270bed047af14d7f801c60f097b61e29aa9386a09966da",
-  "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a",
-  "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7"
+  "Tissue_Shapes_R4_3.npz": "af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d",
+  "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7",
+  "Tissue_Controls_R4.json": "ce0f51e364567fe8be3637bd0e76180270839d21c8b38e48208c0d4f43c8d400",
+  "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a"
  },
  "shape_files": [
   "Tissue_Shapes_R4.npz",
-  "Tissue_Shapes_R4_2.npz"
+  "Tissue_Shapes_R4_2.npz",
+  "Tissue_Shapes_R4_3.npz"
  ],
- "approved": {
-  "file": "Tissue_Shapes_R4.npz",
-  "on": "2026-12-25",
-  "by": "project owner",
-  "sha256": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd"
- },
+ "approved": [
+  {
+   "stage": "R4.1",
+   "file": "Tissue_Shapes_R4.npz",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd"
+  },
+  {
+   "stage": "R4.2",
+   "file": "Tissue_Shapes_R4_2.npz",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8"
+  },
+  {
+   "stage": "R4.2",
+   "file": "Tissue_Detail_R4_2.npz",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7"
+  }
+ ],
  "detail": {
   "stage": "R4.2",
-  "status": "experimental",
+  "status": "approved by the owner on 2026-12-25",
   "kind": "height map on Body_UV_v14, UDIM, 16-bit grey, colour space Non-Color",
   "unit": "mm",
   "zero": 32768,

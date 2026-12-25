@@ -1,5 +1,7 @@
 # R4.2 report: muscles for the rest of the body and fine definition
 
+**Approved by the owner on 25 December 2026, with the chest repair as the new default body.** The text below is the report as it was handed in.
+
 25 December 2026. Branch `r4.2-muscle-shapes`, based on the approved R4.1 (tag `r4.1-approved`).
 
 ## Result

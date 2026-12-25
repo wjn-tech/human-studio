@@ -32,23 +32,23 @@ bpy.ops.hs_tissue_r4.connect(); lab, model = T.linked(sc); ok('connect starts Bo
 ok('connecting changes nothing', np.array_equal(coords(body), rest))
 worst = 0; t0 = time.time(); n = 0
 for k in T.BASES:
-    for a in (-1., .5, 1.):
+    for a in (-1., .5, T.TOP[k]):
         setattr(q, k, a); v, _ = model.deform({}, {k: float(getattr(q, k))}); worst = max(worst, float(np.abs(coords(body)-v.astype(np.float32)).max())); n += 1
     setattr(q, k, 0.)
 ms = (time.time()-t0)/(n*2)*1e3; ok('every slider writes exactly the engine result', worst == 0., f'{ms:.0f} ms per change incl. check'); ok('sliders back to zero restore the master bit for bit', np.array_equal(coords(body), rest))
 q.split = True; q.fat_thigh_l = 1.; d = np.linalg.norm(coords(body)-rest, axis=1); ok('left offset moves only the left thigh', d[rest[:, 0] < 0].max() == 0 and d[rest[:, 0] > 0].max() > .008)
-q.fat_thigh = .6; ok('shared plus offset is held inside the range', T.values(sc)['fat_thigh']+T.values(sc)['fat_thigh_l'] <= 1.0001); T.set_values(sc, {}); q.split = False
+q.fat_thigh = 1.6; a = T.values(sc); q.muscle_calf = .6; q.muscle_calf_r = 1.; c = T.values(sc); ok('shared plus offset is held inside the range', abs(a['fat_thigh']+a['fat_thigh_l']-2) < 1e-4 and abs(c['muscle_calf']+c['muscle_calf_r']-1) < 1e-4); T.set_values(sc, {}); q.split = False
 slots = lambda: {o.name: [(s.link, s.material.name if s.material else '') for s in o.material_slots] for o in sc.objects}; slot0 = slots(); on = lambda: all(s.material.name == T.LINES for s in body.material_slots); names0 = {m.name for m in bpy.data.materials}, {i.name for i in bpy.data.images}
 q.muscle_abdominal = .8; q.definition = .6; at = body.data.attributes.get(T.WEIGHT); w = np.empty(len(rest), np.float32); at.data.foreach_get('value', w) if at else None; want = model.data.detail_weight({'muscle_abdominal': float(q.muscle_abdominal), 'definition': float(q.definition)}).astype(np.float32)
 ok('Definition shows the lines in a view of its own', at is not None and np.array_equal(w, want) and on() and [m.name for m in body.data.materials] == mats and bpy.data.images[T.LINES].source == 'TILED')
 q.muscle_abdominal = 0.; ok('Definition moves no vertex', np.array_equal(coords(body), rest)); T.show_map(sc, 'ALL_MUSCLES'); ok('data colours take over from the lines', slots() == slot0 and T.VIEW in body.data.color_attributes); bpy.ops.hs_tissue_r4.hide(); ok('Hide brings the lines back', on() and T.VIEW not in body.data.color_attributes)
 q.lines = False; ok('the eye switches the lines off', slots() == slot0); q.lines = True; q.definition = 0.
 ok('Definition at zero leaves nothing behind', slots() == slot0 and T.SLOTS not in body and [a.name for a in body.data.attributes] == attrs and ({m.name for m in bpy.data.materials}, {i.name for i in bpy.data.images}) == names0)
-q.repair = True; v, _ = model.deform({}, {'repair_master': 1.}); ok('repair switch writes the engine result', np.array_equal(coords(body), v.astype(np.float32)) and not np.array_equal(coords(body), rest)); bpy.ops.hs_tissue_r4.preset(which='ATHLETIC'); a = q.repair; bpy.ops.hs_tissue_r4.preset(which='DEFAULT'); ok('builds keep the repair, Default gives the master back', a and not q.repair and np.array_equal(coords(body), rest))
+ok('the chest repair is part of the body now, its switch is gone', not hasattr(q, 'repair') and 'repair_master' not in model.data.controls)
 for i, name, p in T.PRESETS:
     bpy.ops.hs_tissue_r4.preset(which=i); ok(f'preset {name}', all(abs(getattr(q, k)-p.get(k, 0)) < 1e-6 for k in [*T.BASES, 'definition']))
-m, c = T.readout(sc); ok('readout gives girths and mass', c['fat_kg'] > 3 and 'Waist' in q.sizes, q.sizes+' '+q.mass)
-bpy.ops.hs_tissue_r4.reset(which='FAT'); ok('reset fat keeps muscle', q.fat_abdomen == 0 and abs(q.muscle_deltoid-.3) < 1e-6); bpy.ops.hs_tissue_r4.reset(which='ALL'); ok('reset all restores the master', np.array_equal(coords(body), rest))
+m, c = T.readout(sc); ok('readout gives girths and mass', c['fat_kg'] > 9 and 'Waist' in q.sizes, q.sizes+' '+q.mass)
+bpy.ops.hs_tissue_r4.reset(which='FAT'); ok('reset fat keeps muscle', q.fat_abdomen == 0 and abs(q.muscle_deltoid-T.PRESETS[-1][2]['muscle_deltoid']) < 1e-6); bpy.ops.hs_tissue_r4.reset(which='ALL'); ok('reset all restores the master', np.array_equal(coords(body), rest))
 ok('the panel shows every control of the data', set(T.BASES) == set(model.data.bases('muscle', 'fat')))
 q.fat_abdomen = .7; sc.hs_body_lab.height = .5; v, dz = model.deform(lab.slider_values(sc), {'fat_abdomen': float(q.fat_abdomen)}); ok('Body Lab slider keeps the tissue shape', np.abs(coords(body)-v.astype(np.float32)).max() == 0)
 bpy.context.view_layer.update(); head = sc.objects[lab._runtime(sc)[1]['head_name']]; ok('head follows the body height', abs(head.matrix_world[2][3]-dz) < 1e-5)

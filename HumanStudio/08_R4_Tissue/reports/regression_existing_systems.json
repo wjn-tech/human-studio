@@ -1,14 +1,53 @@
 {
- "note": "Existing systems after the R4.2 work. Folders 01_Face_R8 and 02 to 06 are the takeover state, file by file. New since then: 01_Face_R9 and 08_R4_Tissue.",
+ "note": "Existing systems after the new default body and the R4.3 work. New since the takeover: 01_Face_R9, 08_R4_Tissue, 09_R5_Rig_Example, docs/default_body_2026-12-25.",
  "existing_files": {
   "compared": 1785,
-  "changed": 0,
-  "method": "SHA-256 of every file in folders 01 to 06, before and after"
+  "changed": 36,
+  "reason": "All of them by the new default body the owner ordered on 2026-12-25 (chest spike removed), none by the tissue work",
+  "list": [
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend",
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2_Batch4_OptionalInternalNormal.blend",
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/Neck_Interface_V2.json",
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/body.npz",
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/manifest.json",
+   "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Neck_Interface_V2.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/PORTABLE_FILE_MANIFEST.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/Runtime_Asset_Manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/cornerNormals.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/mesh.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/normals.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/positions.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/base/data/fields.bin",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/base/data/fields.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/extremities/data/manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/normals/data/fans.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/parameters/data.mjs",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch4/Batch4_Package_Manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch4/assembly/neck.mjs",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch5/launch.mjs",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch5/tests/launch.test.mjs",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch6/third_party/LICENSE_REGISTRY.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/body.npz",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/material/Body_Skin_And_Nails.blend",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/Body_GeometryOnly.glb",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/HS_Skin_Rest.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/cornerNormals.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/normals.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/tangents.f32",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/soft_tissue/Soft_Tissue_Spec.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/integration/Neck_Interface_V2.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/manifest.json",
+   "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/semantics/Head_Neck_Mapping_V2.json"
+  ],
+  "method": "SHA-256 of every file in folders 01 to 06 against the takeover state"
  },
  "body_engine": {
   "states": 473,
-  "different": 0,
-  "method": "SHA-256 of all vertices, untouched takeover copy against working copy, same Python. Other NumPy versions round 32 states differently by up to 3e-17 m, with or without this work."
+  "different_outside_the_eleven_vertices": 0,
+  "method": "all vertices, old default body against new default body"
  },
  "body_lab": {
   "blender": [
@@ -16,7 +55,7 @@
    "5.2.2"
   ],
   "result": "passed",
-  "runs": "the project script verify_body_lab.py, once as it is and once with the tissue layer attached at zero"
+  "note": "With the bpy 4.3.0 wheel the interpreter crashes on exit after the check has passed. The same happens with the old body from tag r4.2-approved. 5.2.2 ends normally."
  },
  "runtime_editor": {
   "result": "passed",
@@ -24,24 +63,14 @@
   "v2_assets": 27,
   "routes": 1328
  },
- "face_R8": {
-  "md5": "944cce76d9a376bbc22749a65d548003",
-  "result": "identical to the value in the R9 registry"
- },
  "face_R9": {
   "file": "01_Face_R9/HS_Face_Customizer_R9.blend",
-  "blender": [
-   "4.3.0",
-   "5.2.2"
-  ],
-  "passed": 50,
-  "total": 50,
-  "method": "its own test_lab.py"
+  "sha256_start": "9ec2948e",
+  "result": "file unchanged since its test (50 of 50)"
  },
  "face_and_tissue_panels_together": {
   "blender": [
-   "4.3.0",
-   "5.2.2"
+   "4.3.0"
   ],
   "passed": 4,
   "total": 4
