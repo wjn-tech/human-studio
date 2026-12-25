@@ -1,54 +1,76 @@
-# R4.1 Tissue Lab
+# R4 Tissue Lab
 
-Anatomical regions, tissue data and first static muscle and fat shapes for the frozen Human Studio body.
-**Status: R4.1 passed its engineering checks and was approved by the owner on 2026-12-25.**
+Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data, static shapes and fine muscle lines.
+
+| Stage | Status |
+|---|---|
+| R4.1: tissue data, first muscle and fat shapes | Approved by the owner on 2026-12-25. Locked |
+| R4.2: muscles for the rest of the body, fine definition | Passed its engineering checks. **Waiting for the owner's art review** |
 
 ## Open it
 
-1. Open `HS_Tissue_Lab_R4_1.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
-2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_1.zip` once in Edit > Preferences > Add-ons > Install from Disk.
+1. Open `HS_Tissue_Lab_R4_2.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
+2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_2.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
 3. Press **N** in the 3D view, open the tab **Human Studio**, press **Connect**.
-4. Move the muscle and fat sliders, or press Default, Athletic, Strong, Soft or Full. All sliders at zero give the approved body exactly.
-5. Under *Look at the data* pick a group and a field, then **Show on body**. **Hide** removes the colours.
+4. Press one of the six builds or move the sliders. **Default** gives the approved body back exactly.
+5. **Definition** shows the fine lines between the muscles. The view then changes to a neutral material with side light. The eye beside the slider switches it off.
+6. **Repair the chest spike** fixes one small old fault of the approved body. It is off by default.
+7. Under *Look at the data* pick a group and a field, then **Show on body**. **Hide** removes the colours.
 
-Start with the pictures in `review/sheets/` and the report in `docs/R4_1_REPORT.md`.
+Start with the pictures in `review/sheets/` and the report in `docs/R4_2_REPORT.md`.
 
 ## Painting a field
 
 Choose one side, open *Paint and export*, press **Start painting**, paint, press **Keep**. The result is stored in `data/edits/` and used at once for views and export. The built data is never overwritten.
-The slider shapes follow only after a rebuild (`build/build.py`, about one minute). The rebuild needs SciPy, which Blender does not include. Fat areas and skin attachment change the shapes directly, muscle areas change how strongly the muscle swells there.
+
+The slider shapes do not follow, because the R4.1 shapes are approved and locked. To try a painted field on the shapes, build into another folder: `python build/build.py OUT_FOLDER` (about one minute, needs SciPy).
 
 ## Folders
 
 | Folder | Content |
 |---|---|
-| `data/` | 196 fields, 12 controls, 24 one-sided shapes, bone and collision proxies, specification with hashes |
+| `data/` | 196 fields, 20 muscle and fat controls, shapes, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
 | `tissue/` | Python layer on top of the body engine, NumPy only |
 | `runtime/` | The same layer in JavaScript, plus exported files for a standalone runtime |
 | `blender/` | The Tissue Lab add-on, as source and as zip |
 | `build/` | Scripts that build all data from the frozen body |
 | `tests/`, `reports/` | Automated tests and their results |
-| `review/` | Review sheets and the script that renders them |
-| `docs/` | Report and technical decisions |
+| `review/` | Review sheets and the scripts that render them |
+| `docs/` | Reports and technical decisions |
 
 ## Use from code
 
 ```python
 from tissue import load                     # with 08_R4_Tissue on the Python path
 model = load()
-points, head_offset = model.deform({'height': .3}, {'muscle_deltoid': .6, 'fat_abdomen': .4})
+values = {'muscle_calf': .6, 'fat_abdomen': .4, 'definition': .5}
+points, head_offset = model.deform({'height': .3}, values)
+weight = model.data.detail_weight(values)   # one number per vertex, None when the lines are off
 ```
 
 ```js
 const tissue = await loadTissue(readFile);  // runtime/tissue-runtime.mjs
 const body = createTissueRuntime(bodyRuntime, tissue);
+const {v} = body.deform({height: .3}, values), weight = body.detailWeight(values);
 ```
+
+Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, times the weight, as bump, normal or displacement on `Body_UV_v14`.
+
+## Rebuild
+
+| Command | Writes |
+|---|---|
+| `python build/build.py OUT_FOLDER` | A complete R4.1 data folder elsewhere. Refuses to write into `data/` |
+| `python build/build_r42.py`, then `python build/detail.py` | The R4.2 shapes, controls and lines in `data/` |
+| `python -m tissue.export_runtime` | `runtime/bundle/` |
+| `python build/make_zip.py` | The add-on zip |
+| `blender MASTER.blend --python build/make_blend.py` | The lab file |
 
 ## Tests
 
 | Command | Checks |
 |---|---|
-| `python tests/test_tissue.py report.json 300` | data, shapes, measurements, strict geometry, random bodies (bpy wheel and SciPy) |
+| `python tests/test_tissue.py report.json 300` | data, shapes, lines, measurements, strict geometry, random bodies (bpy wheel and SciPy) |
 | `python tests/parity_make.py OUT` then `node tests/parity_check.mjs OUT` | Python against JavaScript |
 | `blender -b MASTER.blend --python tests/test_tissue_lab_blender.py -- report.json` | the add-on |
 | `blender -b --python tests/test_installed_zip.py -- FILE.blend` | the installed zip with file scripts blocked |
