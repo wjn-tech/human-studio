@@ -1,7 +1,7 @@
 {
- "passed": 42,
- "total": 42,
- "seconds": 384,
+ "passed": 58,
+ "total": 58,
+ "seconds": 381,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -11,7 +11,7 @@
   "another default body is refused": true,
   "a damaged file is refused": true,
   "values out of range, not finite or unknown are refused": true,
-  "the approved R4.1 and R4.2 shapes and lines are still the approved files, byte for byte": true,
+  "the approved R4.1, R4.2 and R4.3 shapes and lines are still the approved files, byte for byte": true,
   "every requested region exists for left and right": true,
   "every requested tissue property exists": true,
   "every field has a value per vertex, a unit and a written meaning": true,
@@ -45,6 +45,22 @@
   "the thighs never cross the middle, also at 2": true,
   "heavier figures: no reversed triangle, no new contact, stretch inside its own limit": true,
   "heavier figures on random legal bodies cause no new fault": true,
+  "the switch plain gives the approved R4.3 result bit for bit": true,
+  "on the default body even states are the approved shapes, with or without coupling": true,
+  "single sliders up to 1 keep their approved shape, except for the soft transition at the hip": true,
+  "a main slider equals all its single sliders": true,
+  "moving tissue around keeps its mass": true,
+  "a full area lifts its lean neighbour, small differences stay as set": true,
+  "coupling never carries a one-sided setting to the other side": true,
+  "thickness follows the size of the frame, not the height": true,
+  "fat covers the edges of the body sliders at the waist": true,
+  "no ledge between full hips and a lean belly, or the other way round": true,
+  "main sliders move the skin without jumps: half the step, half the move": true,
+  "girths grow steadily with body fat, wherever it sits, until an area is full": true,
+  "the kept weight is met, and the end of the range is reported": true,
+  "hands, feet and neck seam stay still with coupling too": true,
+  "body types on small, default and large frames: no reversed triangle, no new contact": true,
+  "random body types on random legal bodies cause no new fault": true,
   "all sliders together stay interactive": true
  },
  "numbers": {
@@ -370,10 +386,10 @@
     22.95,
     24.26,
     25.59,
-    27.63,
-    29.7,
-    31.77,
-    33.86
+    27.59,
+    29.53,
+    31.44,
+    33.36
    ],
    "muscle_quadriceps": [
     46.27,
@@ -418,10 +434,10 @@
     50.64,
     52.3,
     53.97,
-    57.02,
-    60.02,
-    62.94,
-    65.81
+    56.96,
+    59.79,
+    62.52,
+    65.19
    ],
    "muscle_gluteal": [
     89.43,
@@ -440,14 +456,14 @@
     89.99,
     90.49,
     91.0,
-    92.53,
-    94.13,
-    95.8,
-    97.53,
-    100.65,
-    103.91,
-    107.28,
-    110.76
+    92.6,
+    94.32,
+    96.1,
+    97.93,
+    100.84,
+    103.73,
+    106.69,
+    109.72
    ],
    "fat_abdomen": [
     45.07,
@@ -459,10 +475,10 @@
     57.42,
     61.96,
     66.58,
-    72.41,
-    78.33,
-    84.33,
-    90.42
+    72.34,
+    78.08,
+    83.84,
+    89.64
    ],
    "muscle_abdominal": [
     48.23,
@@ -573,10 +589,10 @@
     61.62,
     62.62,
     63.64,
-    64.73,
-    65.97,
-    67.32,
-    68.78
+    64.83,
+    66.31,
+    67.95,
+    69.68
    ],
    "fat_chest": [
     76.64,
@@ -589,9 +605,9 @@
     81.34,
     82.47,
     84.89,
-    87.43,
-    90.08,
-    92.82
+    87.4,
+    90.0,
+    92.68
    ],
    "fat_forearm": [
     16.51,
@@ -603,10 +619,10 @@
     18.81,
     19.5,
     20.19,
-    21.11,
-    22.03,
-    22.95,
-    23.87
+    21.09,
+    21.95,
+    22.8,
+    23.65
    ],
    "fat_lower_leg": [
     33.49,
@@ -618,10 +634,10 @@
     35.84,
     36.55,
     37.26,
-    38.37,
-    39.48,
-    40.59,
-    41.71
+    38.34,
+    39.39,
+    40.42,
+    41.44
    ]
   },
   "length_drift_mm": {
@@ -696,7 +712,7 @@
     "correlation": 0.02,
     "added_kg": [
      1.06,
-     1.13
+     1.16
     ]
    },
    "hips +3 cm": {
@@ -704,15 +720,15 @@
      "muscle_gluteal": 0.7314431667327881
     },
     "fat": {
-     "fat_gluteal": 0.4802072048187256
+     "fat_gluteal": 0.4546692371368408
     },
     "girth_cm": [
      94.0,
      94.0
     ],
-    "mean_skin_difference_mm": 2.45,
-    "largest_skin_difference_mm": 5.4,
-    "correlation": 0.666,
+    "mean_skin_difference_mm": 2.36,
+    "largest_skin_difference_mm": 5.61,
+    "correlation": 0.664,
     "added_kg": [
      0.4,
      0.41
@@ -749,12 +765,79 @@
   "heavy_states": 126,
   "heavy_failures": 0,
   "heavy_edge_stretch_p99": 1.85,
-  "heavy_edge_stretch_limit": 1.95,
+  "heavy_edge_stretch_limit": 2.0,
   "heavy_random_states": 100,
   "heavy_random_failures": 0,
   "heavy_random_failures_already_there": 0,
   "heavy_random_stretch_p99": 1.72,
-  "tissue_ms": 1.82,
-  "engine_ms": 2.65
+  "golden_states": 12,
+  "softer_hip_line_largest_change_mm": 3.99,
+  "largest_mass_change_percent": 4.2,
+  "lean_back_next_to_full_belly": -0.3,
+  "frame_small": {
+   "ribs": 0.86,
+   "waist": 0.93,
+   "pelvis": 0.93,
+   "thigh_l": 0.91,
+   "calf_l": 0.89,
+   "upper_arm_l": 1.0,
+   "forearm_l": 1.0
+  },
+  "frame_large": {
+   "ribs": 1.15,
+   "waist": 1.07,
+   "pelvis": 1.07,
+   "thigh_l": 1.09,
+   "calf_l": 1.11,
+   "upper_arm_l": 1.0,
+   "forearm_l": 1.0
+  },
+  "sharpest_bend_at_the_waist_before_after": {
+   "small frame": [
+    3.71,
+    0.85
+   ],
+   "large frame": [
+    2.33,
+    1.24
+   ],
+   "waist -0.85": [
+    2.44,
+    0.95
+   ],
+   "ribs -0.8": [
+    4.06,
+    1.05
+   ],
+   "waist +0.8": [
+    2.05,
+    1.47
+   ]
+  },
+  "sharpest_bend_at_the_hip_before_after": {
+   "hips and legs 1.2": [
+    4.86,
+    2.21
+   ],
+   "hips and legs 1.8": [
+    4.56,
+    3.13
+   ],
+   "belly 1.2": [
+    2.17,
+    1.07
+   ]
+  },
+  "largest_move_per_60th_of_the_way_mm": 5.09,
+  "largest_weight_error_kg": 0.0086,
+  "weight_estimate_default_kg": 40.8,
+  "body_type_states": 144,
+  "body_type_failures": 0,
+  "body_type_stretch_p99": 1.97,
+  "body_type_random_states": 150,
+  "body_type_random_failures": 0,
+  "body_type_random_failures_already_there": 0,
+  "tissue_ms": 1.94,
+  "engine_ms": 1.69
  }
 }

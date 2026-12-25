@@ -1,7 +1,7 @@
-"""Add the R4.3 data to data/: four new fat controls, the heavier second stage of all fat controls, and the current status of every control.
-The approved files Tissue_Shapes_R4.npz, Tissue_Shapes_R4_2.npz and Tissue_Detail_R4_2.npz are read and never rewritten. About one minute.
+"""Build the R4.3 fat shapes again, for comparison. They were approved on 2026-12-25, so this script refuses to write into data/.
+Copy data/ to OUT_FOLDER first. The shapes come out byte-identical, the controls and the specification in the state of R4.3. About one minute.
 
-    python build/build_r43.py        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
+    python build/build_r43.py OUT_FOLDER        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
 import hashlib
 import json
 import sys
@@ -109,4 +109,4 @@ def main(out=None, q=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])
