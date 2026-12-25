@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Human Studio Tissue Lab R4.1: look at, paint and test the tissue data of the frozen body.
+"""Human Studio Tissue Lab R4.2: look at, paint and test the tissue data of the frozen body.
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 1, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 2, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -26,16 +26,18 @@ def _part(name):
 
 
 layer = _part('layer')
-MUSCLES = [('muscle_deltoid', 'Shoulder'), ('muscle_biceps', 'Upper arm, front'), ('muscle_triceps', 'Upper arm, back'), ('muscle_quadriceps', 'Thigh, front'), ('muscle_hamstrings', 'Thigh, back'),
-           ('muscle_adductors', 'Thigh, inside'), ('muscle_gluteal', 'Glutes'), ('muscle_abdominal', 'Abdominals')]
+MUSCLES = [('muscle_trapezius', 'Neck and trapezius'), ('muscle_deltoid', 'Shoulder'), ('muscle_biceps', 'Upper arm, front'), ('muscle_triceps', 'Upper arm, back'), ('muscle_forearm', 'Forearm'),
+           ('muscle_chest', 'Chest'), ('muscle_abdominal', 'Abdominals'), ('muscle_upper_back', 'Upper back'), ('muscle_lats', 'Side of the back'), ('muscle_lower_back', 'Lower back'),
+           ('muscle_gluteal', 'Glutes'), ('muscle_quadriceps', 'Thigh, front'), ('muscle_hamstrings', 'Thigh, back'), ('muscle_adductors', 'Thigh, inside'), ('muscle_calf', 'Calf'), ('muscle_shin', 'Shin')]
 FATS = [('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_upper_arm', 'Upper arm'), ('fat_thigh', 'Thigh')]
 BASES = [k for k, _ in MUSCLES+FATS]
-_mix = lambda m, f: {**{k: m for k, _ in MUSCLES}, **{k: f for k, _ in FATS}}
-PRESETS = [('DEFAULT', 'Default', {}), ('ATHLETIC', 'Athletic', _mix(.6, -.3)), ('STRONG', 'Strong', _mix(1., 0.)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.))]
+_mix = lambda m, f, d=0.: {**{k: m for k, _ in MUSCLES}, **{k: f for k, _ in FATS}, 'definition': d}
+PRESETS = [('DEFAULT', 'Default', {}), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.))]
 GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
           ('fat', 'Fat areas', 'Where fat builds up'), ('volume', 'Volume groups', 'Which vertices keep volume together'), ('collision', 'Contact', 'Where skin can touch skin'), ('compression', 'Pressure areas', 'Seat, straps, bands, sole, palm')]
 MAPS = [('COVER', 'Neutral, covered'), ('ALL_MUSCLES', 'All muscles, coloured'), ('ALL_FAT', 'All fat areas, coloured'), ('ALL_VOLUMES', 'All volume groups, coloured'), ('ALL_BONES', 'Nearest bone, coloured')]
 VIEW, PAINT, STORE, KEEP, BRUSH = 'HS_Tissue_View', 'HS paint: ', '_hs_r4_shading', '_hs_r4_color', '_hs_r4_brush'
+LINES, WEIGHT, COVERED, SLOTS, LIGHT = 'HS Tissue Lab | definition view', 'HS_Definition', '_hs_r4_cover', '_hs_r4_slots', '_hs_r4_light'
 STOPS = np.array([[.10, .16, .29], [.20, .30, .57], [.08, .62, .64], [.65, .78, .34], [.99, .89, .38]])
 _data, _busy, _items, _rest, _timer = {}, set(), {}, {}, [False]
 
@@ -113,6 +115,7 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(1., max(-1., e))-out[k]
+    out['definition'] = q.definition; out['repair_master'] = float(q.repair)
     return {k: float(a) for k, a in out.items() if a}
 
 
@@ -123,7 +126,7 @@ def apply(scene, full=False):
         lab._apply_geometry(scene, lab.slider_values(scene))
     else:
         v, _ = model.deform(lab.slider_values(scene)); body.data.vertices.foreach_set('co', lab._world_to_local(v, body).ravel()); body.data.update()
-    scene.hs_tissue_r4.status = ''; later(scene)
+    scene.hs_tissue_r4.status = ''; lines(scene); later(scene)
 
 
 def later(scene):
@@ -151,7 +154,7 @@ def readout(scene):
     if base is None:
         base = model.body.measure(p); _rest.update(k=key, m=base)
     c = model.composition(p); q = scene.hs_tissue_r4
-    q.sizes = '|'.join(f'{n}:{m[k]*100:.1f}:{(m[k]-base[k])*100:+.1f}' for n, k in (('Upper arm', 'upper_arm_circ'), ('Waist', 'waist_circ'), ('Hips', 'hip_circ'), ('Thigh', 'thigh_circ')))
+    q.sizes = '|'.join(f'{n}:{m[k]*100:.1f}:{(m[k]-base[k])*100:+.1f}' for n, k in (('Chest', 'chest_circ'), ('Waist', 'waist_circ'), ('Hips', 'hip_circ'), ('Upper arm', 'upper_arm_circ'), ('Thigh', 'thigh_circ'), ('Calf', 'calf_circ')))
     q.mass = f"{c['muscle_kg']:+.1f}|{c['fat_kg']:+.1f}"; return m, c
 
 
@@ -183,6 +186,7 @@ def set_values(scene, p):
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
                 setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
+        q.definition = float(p.get('definition', 0.)); q.repair = q.repair and bool(p)      # Default and Reset all give the approved master back
     finally:
         _busy.discard(ptr)
     apply(scene)
@@ -226,7 +230,7 @@ def hue(i, s=.62, v=.92):
 
 
 def paint_colors(scene, rgb):
-    me = body_of(scene).data; a = me.color_attributes.get(VIEW)
+    drop_lines(scene); me = body_of(scene).data; a = me.color_attributes.get(VIEW)
     if a is None:
         a = me.color_attributes.new(VIEW, 'FLOAT_COLOR', 'POINT')
     a.data.foreach_set('color', np.c_[rgb, np.ones(len(rgb))].astype(np.float32).ravel()); me.color_attributes.active_color = a; me.update()
@@ -234,10 +238,51 @@ def paint_colors(scene, rgb):
         cs = o.data.color_attributes
         if len(cs) and VIEW not in cs:
             o[KEEP] = cs.active_color_name; c = cs.new(VIEW, 'BYTE_COLOR', 'POINT'); c.data.foreach_set('color', np.tile(np.array([.40, .39, .38, 1.], np.float32), len(o.data.vertices))); cs.active_color = cs[VIEW]
+    shade(scene, 'SOLID', 'VERTEX')
+
+
+def shade(scene, kind, color=None):
     for sp in spaces():
         if STORE not in scene:
             scene[STORE] = [sp.shading.type, sp.shading.color_type]
-        sp.shading.type = 'SOLID'; sp.shading.color_type = 'VERTEX'
+        sp.shading.type = kind
+        if color:
+            sp.shading.color_type = color
+        if kind == 'MATERIAL':                                    # side light, so that shallow lines can be seen
+            if LIGHT not in scene:
+                scene[LIGHT] = [sp.shading.studio_light, str(sp.shading.studiolight_rotate_z), str(sp.shading.studiolight_intensity)]
+            sp.shading.studio_light = 'studio.exr'; sp.shading.studiolight_intensity = 1.
+    if kind == 'MATERIAL' and not bpy.app.background and not bpy.app.timers.is_registered(follow):
+        bpy.app.timers.register(follow, first_interval=.01)
+
+
+def follow():
+    """Keep the light of the definition view beside the camera, also when the view is turned."""
+    from mathutils import Vector
+    on = False
+    for w in bpy.context.window_manager.windows:
+        if LIGHT not in w.scene:
+            continue
+        on = True
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D' and a.spaces.active.shading.type == 'MATERIAL':
+                sp = a.spaces.active; d = sp.region_3d.view_rotation@Vector((0, 0, 1)); z = float((1.2-np.arctan2(d.x, -d.y)+np.pi) % (2*np.pi)-np.pi)
+                if abs(sp.shading.studiolight_rotate_z-z) > .02:
+                    sp.shading.studiolight_rotate_z = z
+    return .15 if on else None
+
+
+def unshade(scene):
+    if LIGHT in scene:
+        n, r, i = scene[LIGHT]
+        for sp in spaces():
+            sp.shading.type = 'MATERIAL'; sp.shading.studio_light = n; sp.shading.studiolight_rotate_z = float(r); sp.shading.studiolight_intensity = float(i)
+        del scene[LIGHT]
+    if STORE in scene:
+        t, c = scene[STORE]
+        for sp in spaces():
+            sp.shading.type = t; sp.shading.color_type = c
+        del scene[STORE]
 
 
 def others(scene):
@@ -246,6 +291,78 @@ def others(scene):
 
 def spaces():
     wm = bpy.context.window_manager; return [a.spaces.active for w in (wm.windows if wm else ()) for a in w.screen.areas if a.type == 'VIEW_3D']
+
+
+# ---- the fine lines -----------------------------------------------------------------------------------------------------
+def line_material(folder, spec):
+    """Neutral clay with the project's opaque training cover and the height map as bump. A view of its own: no project material is changed."""
+    m = bpy.data.materials.new(LINES); m.use_nodes = True; ns, ls = m.node_tree.nodes, m.node_tree.links; p = ns['Principled BSDF']; p.inputs['Roughness'].default_value = .48
+    def node(kind, *links, out=0, **attrs):
+        n = ns.new(kind)
+        for k, a in attrs.items():
+            setattr(n, k, a)
+        for i, a in enumerate(links):
+            if a is not None:
+                ls.new(a, n.inputs[i]) if hasattr(a, 'links') else setattr(n.inputs[i], 'default_value', a)
+        return n.outputs[out]
+    math = lambda op, a, b=None: node('ShaderNodeMath', a, b, operation=op); step = lambda a, lo, hi, x, y: node('ShaderNodeMapRange', a, lo, hi, x, y, interpolation_type='SMOOTHERSTEP')
+    r = ns.new('ShaderNodeSeparateXYZ'); ls.new(node('ShaderNodeAttribute', attribute_name='HS_Skin_Rest', out='Vector'), r.inputs[0])
+    cover = math('MULTIPLY', math('MULTIPLY', step(r.outputs[2], .755, .766, 0., 1.), step(r.outputs[2], 1.433, 1.441, 1., 0.)), step(math('ABSOLUTE', r.outputs[0]), .275, .281, 1., 0.))
+    mix = ns.new('ShaderNodeMix'); mix.data_type = 'RGBA'; ls.new(cover, mix.inputs[0]); mix.inputs[6].default_value = (.40, .39, .38, 1.); mix.inputs[7].default_value = (.155, .170, .200, 1.); ls.new(mix.outputs[2], p.inputs['Base Color'])
+    f = folder/'data/detail'; tiles = sorted(int(k.split('.')[-2]) for k in spec['detail_files']); im = bpy.data.images.load(str(f/f'Definition_Height_R4_2.{tiles[0]}.png')); im.name = LINES; im.source = 'TILED'; im.colorspace_settings.name = 'Non-Color'
+    for t in tiles[1:]:
+        im.tiles.new(t)
+    im.filepath = str(f/'Definition_Height_R4_2.<UDIM>.png'); d = spec['detail']
+    tx = node('ShaderNodeTexImage', node('ShaderNodeUVMap', uv_map='Body_UV_v14'), image=im, interpolation='Cubic')
+    h = math('MULTIPLY', math('MULTIPLY', math('SUBTRACT', tx, d['zero']/65535), 65535/32767*d['range_mm']*1e-3), node('ShaderNodeAttribute', attribute_name=WEIGHT, out='Fac'))
+    b = ns.new('ShaderNodeBump'); b.inputs['Strength'].default_value = 1.; b.inputs['Distance'].default_value = 1.; ls.new(h, b.inputs['Height']); ls.new(b.outputs[0], p.inputs['Normal']); return m
+
+
+def lines(scene):
+    """Show or refresh the fine lines while the slider Definition is up. Data colours have priority."""
+    q = scene.hs_tissue_r4; d = need(scene)[1].data; w = d.detail_weight(values(scene)) if q.lines and not q.painting else None; me = body_of(scene).data
+    if w is None or (me.color_attributes.get(VIEW) is not None and q.legend):
+        if lines_shown(scene):
+            drop_lines(scene); unshade(scene)
+            if scene.pop(COVERED, None):
+                show_map(scene, 'COVER')
+        return
+    if me.color_attributes.get(VIEW) is not None:
+        hide_view(scene); scene[COVERED] = True
+    m = bpy.data.materials.get(LINES)
+    if m is None:
+        m = line_material(project_folder(scene), d.spec)
+    a = me.attributes.get(WEIGHT)
+    if a is None:
+        a = me.attributes.new(WEIGHT, 'FLOAT', 'POINT')
+    a.data.foreach_set('value', w.astype(np.float32)); me.update()
+    if not lines_shown(scene):                                    # the object's own slots cover the mesh materials, which stay as they are
+        for o in scene.objects:
+            if o.type == 'MESH' and len(o.material_slots):
+                o[SLOTS] = [f'{s.link}|{s.material.name if s.link == "OBJECT" and s.material else ""}' for s in o.material_slots]
+                for s in o.material_slots:
+                    s.link = 'OBJECT'; s.material = m
+        shade(scene, 'MATERIAL')
+
+
+def lines_shown(scene):
+    return SLOTS in body_of(scene)
+
+
+def drop_lines(scene):
+    me = body_of(scene).data; a = me.attributes.get(WEIGHT)
+    if a is not None:
+        me.attributes.remove(a)
+    for o in scene.objects:
+        if SLOTS in o:
+            for s, was in zip(o.material_slots, list(o[SLOTS])):
+                link, name = was.split('|', 1); s.material = bpy.data.materials.get(name) if name else None; s.link = link
+            del o[SLOTS]
+    m, im = bpy.data.materials.get(LINES), bpy.data.images.get(LINES)
+    if m:
+        bpy.data.materials.remove(m)
+    if im:
+        bpy.data.images.remove(im)
 
 
 def show_field(scene):
@@ -283,12 +400,7 @@ def hide_view(scene):
             if o[KEEP] in cs:
                 cs.active_color_name = o[KEEP]
             del o[KEEP]
-    if STORE in scene:
-        t, c = scene[STORE]
-        for sp in spaces():
-            sp.shading.type = t; sp.shading.color_type = c
-        del scene[STORE]
-    scene.hs_tissue_r4.legend = ''
+    unshade(scene); scene.hs_tissue_r4.legend = ''
 
 
 # ---- painting -----------------------------------------------------------------------------------------------------------
@@ -304,7 +416,7 @@ def start_paint(ctx):
     b.vertex_groups.active_index = g.index
     t = sc.tool_settings; sc[BRUSH] = [t.use_auto_normalize, t.use_multipaint, t.use_lock_relative]; t.use_auto_normalize = t.use_multipaint = t.use_lock_relative = False
     if not bpy.app.background:
-        hide_view(sc); ctx.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
+        drop_lines(sc); hide_view(sc); ctx.view_layer.objects.active = b; b.select_set(True); bpy.ops.object.mode_set(mode='WEIGHT_PAINT')
     sc.hs_tissue_r4.painting = ks[0]
 
 
@@ -359,6 +471,9 @@ def mirrored(base, w, moved, other):
 # ---- Blender classes ----------------------------------------------------------------------------------------------------
 class HSTissueState(bpy.types.PropertyGroup):
     folder: StringProperty(name='Tissue folder', subtype='DIR_PATH', description='The folder 08_R4_Tissue. Leave empty when this file lies inside the project')
+    definition: FloatProperty(name='Definition', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How visible the fine lines between the muscles are. More muscle shows more, fat hides them. A map, no vertex moves')
+    lines: BoolProperty(name='Show the fine lines', default=True, update=_changed, description='Switches the 3D view to a neutral material view while Definition is up. The project materials are not changed')
+    repair: BoolProperty(name='Repair the chest spike', default=False, update=_changed, description='The approved body has one small spike at the right side of the chest. This moves the few vertices around it. Off = approved body')
     split: BoolProperty(name='Left and right separately', default=False, update=_changed, description='Adds an offset for each side on top of the shared slider')
     group: EnumProperty(name='Show', items=GROUPS)
     field: EnumProperty(name='Field', items=field_items)
@@ -369,6 +484,7 @@ class HSTissueState(bpy.types.PropertyGroup):
     legend: StringProperty()
     sizes: StringProperty()
     mass: StringProperty()
+    open_data: BoolProperty(name='Look at the data', default=False)
     open_edit: BoolProperty(name='Paint and export', default=False)
 
 
@@ -390,7 +506,7 @@ def _op(idname, label, text, run, undo=True, **props):
 
 
 def _connect(self, ctx):
-    connect(ctx.scene); apply(ctx.scene, True); readout(ctx.scene); return 'Connected, data matches'
+    connect(ctx.scene); drop_lines(ctx.scene); apply(ctx.scene, True); readout(ctx.scene); return 'Connected, data matches'
 
 
 def _preset(self, ctx):
@@ -398,7 +514,8 @@ def _preset(self, ctx):
 
 
 def _reset(self, ctx):
-    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_'))}; set_values(ctx.scene, {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(self.which.lower())})
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'definition'))}; w = (self.which.lower(), 'definition' if self.which == 'MUSCLE' else '-')
+    set_values(ctx.scene, {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)})
 
 
 def _show(self, ctx):
@@ -410,7 +527,7 @@ def _keep(self, ctx):
 
 
 def _discard(self, ctx):
-    stop_paint(body_of(ctx.scene)); ctx.scene.hs_tissue_r4.painting = ''
+    stop_paint(body_of(ctx.scene)); ctx.scene.hs_tissue_r4.painting = ''; lines(ctx.scene)
 
 
 def _export(self, ctx):
@@ -421,7 +538,7 @@ OPS = [_op('hs_tissue_r4.connect', 'Connect', 'Load the tissue data and attach i
        _op('hs_tissue_r4.preset', 'Build', 'Set all muscle and fat sliders at once', _preset, which=EnumProperty(items=[(i, n, '') for i, n, _ in PRESETS])),
        _op('hs_tissue_r4.reset', 'Reset', 'Back to zero', _reset, which=EnumProperty(items=[('ALL', 'All', ''), ('MUSCLE', 'Muscle', ''), ('FAT', 'Fat', '')])),
        _op('hs_tissue_r4.show', 'Show on body', 'Colour the body with this data. Geometry and materials are not changed', _show, which=StringProperty(default='')),
-       _op('hs_tissue_r4.hide', 'Hide', 'Remove the colours', lambda s, c: hide_view(c.scene)),
+       _op('hs_tissue_r4.hide', 'Hide', 'Remove the colours', lambda s, c: (c.scene.pop(COVERED, None), hide_view(c.scene), lines(c.scene)) and None),
        _op('hs_tissue_r4.paint', 'Start painting', 'Open the chosen field as a weight map', lambda s, c: start_paint(c)),
        _op('hs_tissue_r4.keep', 'Keep', 'Save the painted field next to the built data', _keep),
        _op('hs_tissue_r4.discard', 'Discard', 'Leave painting without saving', _discard),
@@ -439,7 +556,7 @@ class HSTL_PT_main(bpy.types.Panel):
                 L.label(text=q.status, icon='INFO')
             return
         L.label(text=q.status or ('Changed. Default = approved body' if values(sc) else 'Approved body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
-        r = L.row(align=True)
+        r = L.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
         for i, n, _ in PRESETS:
             r.operator('hs_tissue_r4.preset', text=n).which = i
         for title, rows, which in (('Muscle', MUSCLES, 'MUSCLE'), ('Fat', FATS, 'FAT')):
@@ -448,17 +565,21 @@ class HSTL_PT_main(bpy.types.Panel):
                 c.prop(q, k, slider=True)
                 if q.split:
                     s = c.row(align=True); s.prop(q, k+'_l', slider=True); s.prop(q, k+'_r', slider=True); c.separator(factor=.6)
-        L.prop(q, 'split')
+            if which == 'MUSCLE':
+                s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
+        L.prop(q, 'split'); L.prop(q, 'repair')
         if q.sizes:
             b = L.box(); g = b.column(align=True); g.scale_y = .82
             for t in q.sizes.split('|'):
                 n, a, d = t.split(':'); w = g.split(factor=.42); w.label(text=n); w.label(text=f'{a} cm   {d}')
             m, f = (q.mass or '+0.0|+0.0').split('|'); w = g.split(factor=.42); w.label(text='Added, est.'); w.label(text=f'muscle {m} kg'); w = g.split(factor=.42); w.label(text=''); w.label(text=f'fat {f} kg')
-        b = L.box(); b.label(text='Look at the data'); c = b.column(align=True); c.prop(q, 'group', text=''); c.prop(q, 'field', text=''); s = c.row(align=True); s.prop(q, 'side', expand=True)
-        r = b.row(align=True); r.operator('hs_tissue_r4.show', icon='HIDE_OFF').which = ''; r.operator('hs_tissue_r4.hide', icon='HIDE_ON'); g = b.grid_flow(columns=2, align=True)
-        for i, n in MAPS[1:]:
-            g.operator('hs_tissue_r4.show', text=n.replace(', coloured', '')).which = i
-        b.operator('hs_tissue_r4.show', text='Neutral, covered').which = 'COVER'
+        b = L.box(); b.prop(q, 'open_data', icon='TRIA_DOWN' if q.open_data else 'TRIA_RIGHT', emboss=False)
+        if q.open_data:
+            c = b.column(align=True); c.prop(q, 'group', text=''); c.prop(q, 'field', text=''); s = c.row(align=True); s.prop(q, 'side', expand=True)
+            r = b.row(align=True); r.operator('hs_tissue_r4.show', icon='HIDE_OFF').which = ''; r.operator('hs_tissue_r4.hide', icon='HIDE_ON'); g = b.grid_flow(columns=2, align=True)
+            for i, n in MAPS[1:]:
+                g.operator('hs_tissue_r4.show', text=n.replace(', coloured', '')).which = i
+            b.operator('hs_tissue_r4.show', text='Neutral, covered').which = 'COVER'
         if q.legend:
             b.label(text=q.legend)
         b = L.box(); b.prop(q, 'open_edit', icon='TRIA_DOWN' if q.open_edit else 'TRIA_RIGHT', emboss=False)
@@ -480,6 +601,11 @@ def register():
 
 
 def unregister():
+    if bpy.app.timers.is_registered(follow):
+        bpy.app.timers.unregister(follow)
+    for sc in bpy.data.scenes:
+        if linked(sc):
+            drop_lines(sc)
     for lab, model, _ in list(_data.values()):                    # give Body Lab its own model back
         for k, t in list(lab._MODELS.items()):
             if t[0] is model:
