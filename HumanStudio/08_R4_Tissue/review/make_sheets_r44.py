@@ -83,5 +83,4 @@ def s07():
 
 
 if __name__ == '__main__':
-    for k in (sys.argv[1:] or [f'{i:02d}' for i in range(1, 8)]):
-        globals()['s'+k]()
+    raise SystemExit('The approved sheets are kept as they are. To render them again, check out the Git tag r4.4-approved.')

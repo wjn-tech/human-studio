@@ -1,0 +1,333 @@
+{
+ "note": "Positions of the approved R4.4 layer (tag r4.4-approved). The control edges = -1 must give them bit for bit.",
+ "states": [
+  {
+   "sliders": {},
+   "tissue": {
+    "fat_abdomen": 2.0
+   },
+   "sha256": "d3c165ca6782d4b2ff0c4af7ae50a241911ed62ab4cb7292c1c015519f46cad7"
+  },
+  {
+   "sliders": {},
+   "tissue": {
+    "fat_chest": 2.0,
+    "fat_abdomen": -1.0
+   },
+   "sha256": "ff0f2936f936da2f86907dcbd8cf570a8d203c082a74c711aa4ac23b59836cda"
+  },
+  {
+   "sliders": {},
+   "tissue": {
+    "muscle_deltoid": 1.0,
+    "muscle_biceps": 1.0,
+    "muscle_triceps": 1.0,
+    "muscle_quadriceps": 1.0,
+    "muscle_hamstrings": 1.0,
+    "muscle_adductors": 1.0,
+    "muscle_gluteal": 1.0,
+    "muscle_abdominal": 1.0,
+    "fat_abdomen": 1.0,
+    "fat_gluteal": 1.0,
+    "fat_upper_arm": 1.0,
+    "fat_thigh": 1.0,
+    "muscle_chest": 1.0,
+    "muscle_trapezius": 1.0,
+    "muscle_upper_back": 1.0,
+    "muscle_lats": 1.0,
+    "muscle_lower_back": 1.0,
+    "muscle_forearm": 1.0,
+    "muscle_calf": 1.0,
+    "muscle_shin": 1.0,
+    "fat_back": 1.0,
+    "fat_chest": 1.0,
+    "fat_forearm": 1.0,
+    "fat_lower_leg": 1.0
+   },
+   "sha256": "ecb11375725668e40e56f3b2be98f97294aec714cf91f95739896fdd87f99f00"
+  },
+  {
+   "sliders": {},
+   "tissue": {
+    "fat_abdomen": 1.6,
+    "fat_gluteal": 1.6,
+    "fat_upper_arm": 1.6,
+    "fat_thigh": 1.6,
+    "fat_back": 1.6,
+    "fat_chest": 1.6,
+    "fat_forearm": 1.6,
+    "fat_lower_leg": 1.6
+   },
+   "sha256": "885648292b3e634fdb45ff93f0d5a430c2e208ae2507706f5874c53abbb0164e"
+  },
+  {
+   "sliders": {
+    "rib_width": -0.6,
+    "waist": -0.6
+   },
+   "tissue": {
+    "fat_abdomen": 1.6,
+    "fat_gluteal": 1.6,
+    "fat_upper_arm": 1.6,
+    "fat_thigh": 1.6,
+    "fat_back": 1.6,
+    "fat_chest": 1.6,
+    "fat_forearm": 1.6,
+    "fat_lower_leg": 1.6
+   },
+   "sha256": "ef6e37b97be4967dcb3e870ccaabc987a49c226f4f841cacc01dd6d741d54654"
+  },
+  {
+   "sliders": {
+    "body_width": 0.7,
+    "thigh_circ": 0.6
+   },
+   "tissue": {
+    "fat_thigh": 1.4,
+    "fat_thigh_l": 0.5,
+    "muscle_calf": 0.8
+   },
+   "sha256": "70ebb42961187fd1fd5a4b22e7451a2115d605e3448a251cfa6d824767c9ae94"
+  },
+  {
+   "sliders": {
+    "rib_depth": 0.8,
+    "rib_length": 0.7
+   },
+   "tissue": {
+    "body_fat": 1.5,
+    "body_fat_place": -0.8
+   },
+   "sha256": "fdfd726e5749fddb620ee0c1c731519b68ff4a77ee4b55e06eb9bd9d996011d4"
+  },
+  {
+   "sliders": {
+    "thigh_circ": 0.8,
+    "glute_volume": -0.8
+   },
+   "tissue": {
+    "body_muscle": 1.0,
+    "body_fat": 0.4,
+    "body_muscle_place": -0.5
+   },
+   "sha256": "6ea84071b88bcf180c45058ff88544818bd254ea424d465d71d8d38af5e81123"
+  },
+  {
+   "sliders": {},
+   "tissue": {
+    "body_fat": 1.8,
+    "body_fat_place": -1.0
+   },
+   "sha256": "497a99a6936ae28f9d56135a0c7e4a43aa5e0d1eaea2ff9a8d77fe0c94f5f5fc"
+  },
+  {
+   "sliders": {
+    "waist": -0.8
+   },
+   "tissue": {
+    "fat_gluteal_l": 1.0,
+    "fat_gluteal": 1.0,
+    "fat_abdomen": -0.5
+   },
+   "sha256": "0b37d7e516a1353cf961987f40f9a2426f5557810679881142462a3f66ba9f00"
+  },
+  {
+   "sliders": {
+    "height": -0.604,
+    "waist": -0.387
+   },
+   "tissue": {
+    "muscle_deltoid": -0.188,
+    "muscle_biceps": 0.938,
+    "muscle_triceps": -0.675,
+    "muscle_quadriceps": 0.715,
+    "muscle_hamstrings": -0.674,
+    "muscle_adductors": -0.324,
+    "muscle_gluteal": 0.355,
+    "muscle_abdominal": 0.233,
+    "muscle_chest": 0.91,
+    "muscle_trapezius": -0.177,
+    "muscle_upper_back": 0.879,
+    "muscle_lats": 0.853,
+    "muscle_lower_back": 0.431,
+    "muscle_forearm": -0.961,
+    "muscle_calf": 0.595,
+    "muscle_shin": 0.802,
+    "fat_abdomen": 0.572,
+    "fat_gluteal": -0.409,
+    "fat_upper_arm": -0.458,
+    "fat_thigh": 1.536,
+    "fat_back": -0.738,
+    "fat_chest": 0.639,
+    "fat_forearm": -0.39,
+    "fat_lower_leg": -0.096
+   },
+   "sha256": "3b33302e42f92032e8abbfd0a29983ef12aac18170bf2eb1f967975744d96b9e"
+  },
+  {
+   "sliders": {
+    "height": 0.763,
+    "waist": -0.357
+   },
+   "tissue": {
+    "muscle_deltoid": 0.367,
+    "muscle_biceps": 0.535,
+    "muscle_triceps": -0.424,
+    "muscle_quadriceps": -0.707,
+    "muscle_hamstrings": 0.544,
+    "muscle_adductors": -0.093,
+    "muscle_gluteal": -0.424,
+    "muscle_abdominal": -0.577,
+    "muscle_chest": 0.967,
+    "muscle_trapezius": 0.293,
+    "muscle_upper_back": 0.046,
+    "muscle_lats": -0.772,
+    "muscle_lower_back": 0.825,
+    "muscle_forearm": -0.334,
+    "muscle_calf": 0.581,
+    "muscle_shin": 0.811,
+    "fat_abdomen": -0.382,
+    "fat_gluteal": 1.934,
+    "fat_upper_arm": 1.683,
+    "fat_thigh": 0.698,
+    "fat_back": 1.173,
+    "fat_chest": -0.168,
+    "fat_forearm": 1.171,
+    "fat_lower_leg": 0.293
+   },
+   "sha256": "950e29e8c582c01b692c78cd042009e2835b38c9029938800709b03c474247e8"
+  },
+  {
+   "sliders": {
+    "height": -0.279,
+    "waist": 0.315
+   },
+   "tissue": {
+    "muscle_deltoid": -0.234,
+    "muscle_biceps": 0.409,
+    "muscle_triceps": 0.703,
+    "muscle_quadriceps": -0.458,
+    "muscle_hamstrings": -0.587,
+    "muscle_adductors": -0.359,
+    "muscle_gluteal": -0.153,
+    "muscle_abdominal": 0.457,
+    "muscle_chest": -0.125,
+    "muscle_trapezius": 0.387,
+    "muscle_upper_back": 0.991,
+    "muscle_lats": -0.533,
+    "muscle_lower_back": 0.517,
+    "muscle_forearm": -0.046,
+    "muscle_calf": -0.164,
+    "muscle_shin": 0.203,
+    "fat_abdomen": -0.646,
+    "fat_gluteal": -0.054,
+    "fat_upper_arm": -0.178,
+    "fat_thigh": 0.831,
+    "fat_back": -0.325,
+    "fat_chest": -0.858,
+    "fat_forearm": -0.878,
+    "fat_lower_leg": 1.324
+   },
+   "sha256": "aee54c9932ddd9552f167ceb120592251bc31a1805fdd10bcf144fd20585778b"
+  },
+  {
+   "sliders": {
+    "height": 0.294,
+    "waist": 0.559
+   },
+   "tissue": {
+    "muscle_deltoid": 0.354,
+    "muscle_biceps": -0.895,
+    "muscle_triceps": 0.402,
+    "muscle_quadriceps": 0.094,
+    "muscle_hamstrings": 0.924,
+    "muscle_adductors": -0.54,
+    "muscle_gluteal": -0.844,
+    "muscle_abdominal": 0.666,
+    "muscle_chest": -0.155,
+    "muscle_trapezius": -0.06,
+    "muscle_upper_back": 0.434,
+    "muscle_lats": -0.634,
+    "muscle_lower_back": -0.098,
+    "muscle_forearm": 0.605,
+    "muscle_calf": 0.188,
+    "muscle_shin": 0.806,
+    "fat_abdomen": 1.596,
+    "fat_gluteal": -0.18,
+    "fat_upper_arm": 1.387,
+    "fat_thigh": 0.908,
+    "fat_back": -0.637,
+    "fat_chest": -0.209,
+    "fat_forearm": 1.261,
+    "fat_lower_leg": 1.538
+   },
+   "sha256": "93b132b6e10510e69511d4dd328d90ab106eafe81cd682cf673e6717736d1e0e"
+  },
+  {
+   "sliders": {
+    "height": -0.552,
+    "waist": 0.327
+   },
+   "tissue": {
+    "muscle_deltoid": -0.348,
+    "muscle_biceps": -0.633,
+    "muscle_triceps": -0.803,
+    "muscle_quadriceps": -0.803,
+    "muscle_hamstrings": -0.074,
+    "muscle_adductors": -0.768,
+    "muscle_gluteal": 0.212,
+    "muscle_abdominal": 0.65,
+    "muscle_chest": -0.155,
+    "muscle_trapezius": 0.239,
+    "muscle_upper_back": 0.673,
+    "muscle_lats": 0.648,
+    "muscle_lower_back": -0.373,
+    "muscle_forearm": 0.131,
+    "muscle_calf": -0.05,
+    "muscle_shin": -0.76,
+    "fat_abdomen": -0.401,
+    "fat_gluteal": -0.747,
+    "fat_upper_arm": -0.333,
+    "fat_thigh": 1.874,
+    "fat_back": 1.721,
+    "fat_chest": 1.47,
+    "fat_forearm": 1.539,
+    "fat_lower_leg": 1.758
+   },
+   "sha256": "e7b448d7db6523219334febf99c8cb905179c5d33b2aeebfab9477590150a6b8"
+  },
+  {
+   "sliders": {
+    "height": -0.499,
+    "waist": 0.129
+   },
+   "tissue": {
+    "muscle_deltoid": -0.247,
+    "muscle_biceps": -0.615,
+    "muscle_triceps": -0.726,
+    "muscle_quadriceps": 0.737,
+    "muscle_hamstrings": 0.277,
+    "muscle_adductors": 0.416,
+    "muscle_gluteal": 0.782,
+    "muscle_abdominal": -0.623,
+    "muscle_chest": 0.986,
+    "muscle_trapezius": -0.017,
+    "muscle_upper_back": -0.312,
+    "muscle_lats": 0.875,
+    "muscle_lower_back": -0.479,
+    "muscle_forearm": 0.719,
+    "muscle_calf": -0.676,
+    "muscle_shin": 0.201,
+    "fat_abdomen": 0.861,
+    "fat_gluteal": -0.003,
+    "fat_upper_arm": 0.833,
+    "fat_thigh": 1.82,
+    "fat_back": 0.12,
+    "fat_chest": -0.642,
+    "fat_forearm": 0.373,
+    "fat_lower_leg": -0.693
+   },
+   "sha256": "a52bd48cf62ca68c5676ae3e8838d3728f3bba95751ccff6ac22e847ddaee4ff"
+  }
+ ]
+}

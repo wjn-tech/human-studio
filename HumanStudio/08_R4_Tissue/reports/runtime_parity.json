@@ -1,13 +1,13 @@
 {
- "states": 97,
+ "states": 105,
  "vertices": 43642,
  "max_position_difference_m": 4.440892098500626e-16,
- "max_mass_difference_kg": 1.8181012251261564e-12,
+ "max_mass_difference_kg": 1.7550405573274475e-12,
  "max_definition_weight_difference": 2.7755575615628914e-17,
  "definition_states": 26,
  "neutral_identical": true,
- "bad_input_refused": "10 of 10",
+ "bad_input_refused": "11 of 11",
  "damaged_file_refused": true,
- "mean_ms_per_state_body_plus_tissue": 6.67,
+ "mean_ms_per_state_body_plus_tissue": 8.13,
  "pass": true
 }

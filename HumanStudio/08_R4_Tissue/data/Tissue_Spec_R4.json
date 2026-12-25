@@ -1,6 +1,6 @@
 {
- "schema": "human-studio-tissue-r4/3",
- "stage": "R4.4 coupling of muscle, fat and body proportions, static only",
+ "schema": "human-studio-tissue-r4/4",
+ "stage": "R4.5 correctives for combinations, static only",
  "solver_enabled": false,
  "calibrated_biomechanics": false,
  "body": {
@@ -1972,8 +1972,10 @@
   "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7",
   "Tissue_Coupling_R4.npz": "03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45",
   "Tissue_Coupling_R4.json": "c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48",
-  "Tissue_Controls_R4.json": "65d20bf93a17671e140d81a72641094f33d158e245ee7c911db4f88f15c0846b",
-  "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a"
+  "Tissue_Controls_R4.json": "93f7e3b1409f3b3ab60229df71f7593fb2a0438066435fb0858885f6940472f9",
+  "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a",
+  "Tissue_Correctives_R4_5.npz": "8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac",
+  "Tissue_Correctives_R4_5.json": "4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1"
  },
  "shape_files": [
   "Tissue_Shapes_R4.npz",
@@ -2008,6 +2010,20 @@
    "on": "2026-12-25",
    "by": "project owner",
    "sha256": "af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d"
+  },
+  {
+   "stage": "R4.4",
+   "file": "Tissue_Coupling_R4.json",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48"
+  },
+  {
+   "stage": "R4.4",
+   "file": "Tissue_Coupling_R4.npz",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45"
   }
  ],
  "detail": {

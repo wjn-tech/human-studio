@@ -8,6 +8,7 @@
  *   const w      = rt.detailWeight({muscle_abdominal: .8, definition: .6});   // per vertex, null when the fine lines are off
  *
  * Main sliders: body_fat, body_fat_place, body_muscle, body_muscle_place. Areas act on each other (R4.4); plain: 1 switches that off.
+ * edges: transitions of the body sliders (R4.5). -1 = as they are, 0 = smooth where muscle or fat is used, 1 = smooth everywhere.
  *
  * The fine lines are a height map: normal or bump strength = map height * w. Files and scale: manifest.detail.
  * Static shapes only. No solver, no rig. With all tissue controls at zero the body result is returned unchanged. */
@@ -34,7 +35,7 @@ export async function loadTissue(read) {
     const [name, part] = k.split('.'); (shapes[name] ??= {})[part] = block('tissue-shapes.bin', r, 3);
   }
   const detail = Object.fromEntries(Object.entries(m.detail?.areas ?? {}).map(([k, r]) => [k, block('tissue-detail.bin', r)]));
-  const cover = Object.fromEntries(Object.entries(m.coupling.correctives).map(([k, r]) => [k, block('tissue-coupling.bin', r, 3)]));
+  const cover = Object.fromEntries([['coupling', m.coupling.correctives], ['correctives', m.correct.shapes]].flatMap(([f, t]) => Object.entries(t).map(([k, r]) => [k, block(`tissue-${f}.bin`, r, 3)])));
   const rings = Object.entries(m.coupling.frame.rings).map(([name, r]) => ({name, axes: [0, 1, 2].filter(a => a !== r.axis), index: Uint32Array.from(r.vertices), radius: r.radius}));
   const g = m.shapes.guard_inner_thigh, guard = new Uint16Array(bin['tissue-shapes.bin'], g.idx, g.n);
   /** One field as a dense Float32Array, for heat maps, masks and later solvers. */
@@ -119,17 +120,28 @@ export function createTissueRuntime(body, tissue) {
     return (b, s) => { const k = tissue.coupling.frame.of[b]; return out[k] ?? out[k + '_' + s] ?? 1; };
   }
   /** Weights of the corrective shapes: covered edges of the body sliders, and bridges between full and lean areas. */
-  function correctives(amount, params, on) {
+  function correctives(amount, params, on, edges, tissueOnly) {
     const at = (k, s) => amount.get(k + '_' + s) ?? 0, c = tissue.coupling.covered, b = tissue.coupling.bridge, out = {}, f = on ? Math.min(1, Math.max(0, (at(c.by, 'l') + at(c.by, 'r')) / 2)) : 0;
     if (f) for (const k of c.sliders) if (params[k]) out[k] = on * f * params[k];
     if (on) for (const [n, q] of Object.entries(b.shapes)) for (const s of 'lr') for (const [stage, lo] of [['', 0], ['_heavy', 1]]) {
       const part = k => Math.min(1, Math.max(0, at(k, s) - lo)); let d = 0; for (const k of q.full) d += part(k); d = d / q.full.length - part(q.lean);
       if (d > 0) out[n + stage + '_' + s] = on * d * d / (d + b.soft);
     }
+    const r = tissue.manifest.correct, h = r.hip; on *= Math.min(1, 1 + edges); if (!on) return out;
+    for (const s of 'lr') { const w = Math.min(1, (at(h.by, s) - h.start) / (h.end - h.start)); if (w > 0) out['hip_line_' + s] = on * h.top * w; }
+    if (tissueOnly) return out;
+    const much = (a, s) => Math.max(...r.areas[a].map(k => Math.abs(at(k, s)))), full = a => { const x = Math.min(1, a / r.full_at); return x * (2 - x); }, there = {};
+    for (const a of Object.keys(r.areas)) if (r.split.includes(a)) for (const s of 'lr') there[a + '_' + s] = full(much(a, s)); else there[a] = full((much(a, 'l') + much(a, 'r')) / 2);
+    for (const k of r.edges) {
+      const j = k.indexOf('.'), slider = k.slice(0, j), area = k.slice(j + 1), w = Math.max(there[area], edges) - (area === 'waist' && c.sliders.includes(slider) && Object.values(params).length ? f : 0);
+      if (w > 0 && params[slider]) out[k] = on * w * params[slider];
+    }
     return out;
   }
-  function apply(v, values, params = {}) {
-    const act = resolve(tissue, values).filter(a => tissue.shapes[a.base + '_' + a.side]); if (!act.length) return v;
+  const idle = (values, params) => !resolve(tissue, values).length && !(values.edges > 0 && Object.values(params).some(x => x));
+  /** tissueOnly leaves out the shapes that only fair the body itself, used for the mass of muscle and fat. */
+  function apply(v, values, params = {}, tissueOnly = false) {
+    const act = resolve(tissue, values).filter(a => tissue.shapes[a.base + '_' + a.side]); if (!act.length && idle(values, params)) return v;
     const D = new Float64Array(n * 3), amount = new Map(act.map(a => [a.base + '_' + a.side, a.value])), on = 1 - (values.plain ?? 0), size = on ? frame(v, on) : () => 1;
     for (const {base: b, side, value: a} of act) {
       const g = size(b, side);
@@ -140,7 +152,7 @@ export function createTissueRuntime(body, tissue) {
       else for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += x * d[3 * i + j]; }
       if (a > 1 && c.beyond) { const {index, value} = tissue.shapes[c.beyond + '_' + side].pos; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += (a - 1) * g * value[3 * i + j]; } }
     }
-    for (const [k, w] of Object.entries(correctives(amount, params, on))) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += w * value[3 * i + j]; } }
+    for (const [k, w] of Object.entries(correctives(amount, params, on, tissueOnly ? 0 : values.edges ?? 0, tissueOnly))) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += w * value[3 * i + j]; } }
     const q = new Float64Array(n * 3); for (let i = 0; i < q.length; i++) q[i] = v[i] + D[i];
     const margin = tissue.manifest.guard.margin;                              // thighs press together, they do not cross
     for (const g of tissue.guard) {
@@ -174,7 +186,7 @@ export function createTissueRuntime(body, tissue) {
   /** Volume (cm3) and mass (kg) added by muscle and by fat, each measured alone on the same body. weight_kg estimates the whole figure. */
   function composition(params = {}, values = {}) {
     const {v} = body.deform(params), V = volume(v), out = {};
-    for (const kind of ['muscle', 'fat']) { const part = Object.fromEntries(Object.entries(values).filter(([k]) => [kind, 'main_' + kind, 'switch'].includes(tissue.controls[k].tissue))); const d = resolve(tissue, part).length ? (volume(apply(v, part, params)) - V) * 1e6 : 0; out[kind + '_cm3'] = d; out[kind + '_kg'] = d * tissue.manifest.density[kind] * 1e-3; }
+    for (const kind of ['muscle', 'fat']) { const part = Object.fromEntries(Object.entries(values).filter(([k]) => [kind, 'main_' + kind, 'switch'].includes(tissue.controls[k].tissue))); const d = resolve(tissue, part).length ? (volume(apply(v, part, params, true)) - V) * 1e6 : 0; out[kind + '_cm3'] = d; out[kind + '_kg'] = d * tissue.manifest.density[kind] * 1e-3; }
     out.added_kg = out.muscle_kg + out.fat_kg; out.weight_kg = (V * 1e3 + tissue.coupling.mass.head_litres) * tissue.manifest.density.body + out.added_kg; return out;
   }
   return Object.freeze({ready, deform, apply, composition, detailWeight, tissue});

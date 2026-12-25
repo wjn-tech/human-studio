@@ -1,5 +1,5 @@
 {
- "schema": "human-studio-tissue-r4/3",
+ "schema": "human-studio-tissue-r4/4",
  "rule": "effective left value = main slider with its pattern + shared value + left offset, same for right, held inside the range of the control; then neighbouring fat areas pull each other along",
  "controls": {
   "muscle_deltoid": {
@@ -1476,7 +1476,7 @@
    "label": "Body fat",
    "tissue": "main_fat",
    "stage": "R4.4",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "main control, moves no vertex itself",
    "hard": [
     -1.0,
@@ -1493,7 +1493,7 @@
    "label": "Where fat sits",
    "tissue": "main_fat",
    "stage": "R4.4",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "main control, moves no vertex itself",
    "hard": [
     -1.0,
@@ -1510,7 +1510,7 @@
    "label": "Muscle",
    "tissue": "main_muscle",
    "stage": "R4.4",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "main control, moves no vertex itself",
    "hard": [
     -1.0,
@@ -1527,7 +1527,7 @@
    "label": "Where muscle sits",
    "tissue": "main_muscle",
    "stage": "R4.4",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "main control, moves no vertex itself",
    "hard": [
     -1.0,
@@ -1544,7 +1544,7 @@
    "label": "Areas do not act on each other",
    "tissue": "switch",
    "stage": "R4.4",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "main control, moves no vertex itself",
    "hard": [
     0.0,
@@ -1556,6 +1556,23 @@
    ],
    "default": 0.0,
    "range_note": "1 = plain addition as in R4.3"
+  },
+  "edges": {
+   "label": "Smooth transitions",
+   "tissue": "switch",
+   "stage": "R4.5",
+   "status": "experimental",
+   "role": "switch, moves no vertex itself",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -1.0,
+    1.0
+   ],
+   "default": 0.0,
+   "range_note": "-1 off, as in R4.4. 0 where muscle or fat is used. 1 on the bare body too"
   }
  }
 }

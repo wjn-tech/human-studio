@@ -46,8 +46,8 @@ a = m.deform({}, {'fat_abdomen': 1., 'muscle_deltoid': .5})[0].copy(); m.deform(
 flat = np.array(m.flat).copy(); flat[[0, 1]] = flat[[1, 0]]; ok('another vertex order or topology is refused', refused(lambda: TissueData(None, m.counts, flat, m.base))); moved = base.copy(); moved[5] += 1e-3; ok('another default body is refused', refused(lambda: TissueData(None, m.counts, m.flat, moved)))
 tmp = Path(tempfile.mkdtemp())/'data'; shutil.copytree(D.root, tmp, ignore=shutil.ignore_patterns('edits')); p = tmp/'Tissue_Shapes_R4.npz'; z = bytearray(p.read_bytes()); z[len(z)//2] ^= 1; p.write_bytes(z); ok('a damaged file is refused', refused(lambda: TissueData(tmp))); shutil.rmtree(tmp.parent)
 ok('values out of range, not finite or unknown are refused', all(refused(lambda t=t: m.deform({}, t)) for t in ({'definition': -.1}, {'repair_master': 1.}, {'fat_abdomen': 2.1}, {'muscle_biceps': 1.1}, {'fat_abdomen': float('nan')}, {'nope': .1}, {'muscle_biceps': .8, 'muscle_biceps_l': .5}, {'fat_thigh': 1.8, 'fat_thigh_l': .5})))
-APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d'}
-names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved R4.1, R4.2 and R4.3 shapes and lines are still the approved files, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
+APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Coupling_R4.json': 'c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48', 'Tissue_Coupling_R4.npz': '03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d'}
+names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved files of R4.1 to R4.4 are unchanged, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
 # ---- 2 the fields
 want = ['neck', 'trapezius', 'deltoid', 'pectoralis_major', 'rib_cage', 'latissimus_dorsi', 'erector_spinae', 'rectus_abdominis', 'external_oblique', 'waist', 'pelvis', 'gluteus_maximus', 'gluteus_medius', 'upper_arm_anterior', 'upper_arm_posterior',
         'forearm', 'thigh_anterior', 'thigh_posterior', 'thigh_medial', 'lower_leg_anterior', 'lower_leg_posterior', 'joint_shoulder', 'joint_elbow', 'joint_wrist', 'joint_hip', 'joint_knee', 'joint_ankle', 'joint_neck_base']
@@ -191,7 +191,7 @@ for i in range(hn):
 ok('heavier figures on random legal bodies cause no new fault', hc == 0, heavy_random_states=hn, heavy_random_failures=hc, heavy_random_failures_already_there=hp, heavy_random_stretch_p99=round(hst, 2))
 # ---- 10 areas, muscle, fat and proportions act on each other
 G = json.loads((Path(__file__).parent/'golden_r43.json').read_text()); ok('the switch plain gives the approved R4.3 result bit for bit', all(hashlib.sha256(np.ascontiguousarray(m.deform(q['sliders'], {**q['tissue'], 'plain': 1.})[0], '<f8').tobytes()).hexdigest() == q['sha256'] for q in G['states']), golden_states=len(G['states']))
-DC = lambda t, s=None: m.deform(s or {}, t)[0]-m.body.deform(s or {})[0]; C = D.coupling; kg = lambda t, k='fat_kg': m.composition({}, t)[k]
+DC = lambda t, s=None: m.deform(s or {}, {'edges': -1., **t})[0]-m.body.deform(s or {})[0]; C = D.coupling; kg = lambda t, k='fat_kg': m.composition({}, t)[k]
 ok('on the default body even states are the approved shapes, with or without coupling', all(np.array_equal(DC(t), D0(t)) for t in ({b: 1. for b in B}, {b: 1.6 for b in FAT}, {b: -1. for b in FAT}, {b: .7 for b in MUS})))
 d = {b: norm(DC({b: 1.})-D0({b: 1.})) for b in B}; ok('single sliders up to 1 keep their approved shape, except for the soft transition at the hip', max(float(e.max()) for e in d.values()) < .0045 and all(not e.any() or (k in ('fat_abdomen', 'fat_gluteal', 'fat_thigh') and not e[(base[:, 2] < .86) | (base[:, 2] > 1.07)].any()) for k, e in d.items()), softer_hip_line_largest_change_mm=round(max(float(e.max()) for e in d.values())*1e3, 2))
 ok('a main slider equals all its single sliders', all(np.abs(DC({f'body_{k}': a})-DC({b: a for b in D.bases(k)})).max() < 1e-12 for k, v in (('fat', (-1., .4, 1., 1.7)), ('muscle', (-1., .5, 1.))) for a in v))
@@ -245,7 +245,38 @@ for i in range(cn):
     if f:
         c = bool(f-set(strict(s, {})['failures'])); cc += c; cp += not c
 ok('random body types on random legal bodies cause no new fault', cc == 0, body_type_random_states=cn, body_type_random_failures=cc, body_type_random_failures_already_there=cp)
-# ---- 11 speed
+# ---- 11 correctives for combinations (R4.5)
+G = json.loads((Path(__file__).parent/'golden_r44.json').read_text()); ok('Smooth switched off gives the approved R4.4 result bit for bit', all(hashlib.sha256(np.ascontiguousarray(m.deform(q['sliders'], {**q['tissue'], 'edges': -1.})[0], '<f8').tobytes()).hexdigest() == q['sha256'] for q in G['states']), golden_states_r44=len(G['states']))
+some = dict(rib_depth=.8, thigh_circ=.6, waist=-.5); ok('the default body and the bare body library stay exact', np.array_equal(m.deform({}, {'edges': 1.})[0], m.base) and np.array_equal(m.deform(some, {})[0], m.body.deform(some)[0]) and np.array_equal(m.deform(some, {'edges': -1.})[0], m.body.deform(some)[0]))
+deg = np.asarray(adj.sum(1)).ravel(); mean = lambda d: (adj@d)/deg[:, None]
+def sharp(s, t, zone):                                                 # sharpest bend the body sliders add to the figure with this tissue, mm per edge ring
+    d = m.deform(s, t)[0]-m.deform({}, t)[0]; d = mean(d); q = norm(d-mean(d)); q = mean(q[:, None])[:, 0]*1e3; return float(q[zone].max())
+back, x_, y_, z_ = base[:, 1] > .02, np.abs(base[:, 0]), base[:, 1], base[:, 2]; full_ = {'body_fat': 1.}
+ZONE = dict(ribs=(z_ > 1.24) & (z_ < 1.42) & back & (x_ > .03) & (x_ < .17), waist=(z_ > 1.03) & (z_ < 1.15) & (x_ > .03) & (x_ < .2), seat=(z_ > .90) & (z_ < 1.02) & (x_ > .06) & (x_ < .2) & (y_ > -.02), thigh=(z_ > .70) & (z_ < .84) & (x_ > .11))
+CASE = {'rib depth +0.8, fat': (dict(rib_depth=.8), full_, 'ribs'), 'rib depth -0.8, muscle': (dict(rib_depth=-.8), {'body_muscle': .8}, 'ribs'), 'rib length +0.8, fat': (dict(rib_length=.8), full_, 'waist'), 'buttocks -0.8, fat': (dict(glute_volume=-.8), full_, 'seat'), 'thigh +0.8, fat': (dict(thigh_circ=.8), full_, 'thigh'), 'thigh +0.8, muscle': (dict(thigh_circ=.8), {'body_muscle': .8}, 'thigh')}
+sb = {n: [round(sharp(s, {**t, 'edges': e}, ZONE[z]), 2) for e in (-1., 0.)] for n, (s, t, z) in CASE.items()}
+ok('the edges of the body sliders disappear under muscle and fat', all(b < .66*a for a, b in sb.values()), sharpest_bend_of_the_slider_before_after=sb)
+hb = {n: [round(bend({}, {**t, 'edges': e}, .88, 1.05), 2) for e in (-1., 0.)] for n, t in (('hips and legs 1.5', dict(body_fat=1.5, body_fat_place=-1.)), ('hips and legs 1.8', dict(body_fat=1.8, body_fat_place=-1.)), ('hips and legs 2', dict(body_fat=2., body_fat_place=-1.)), ('even 2', dict(body_fat=2.)), ('belly 2', dict(body_fat=2., body_fat_place=1.)))}
+ok('the corner above very full hips is gone', all(b < 2.2 and b < .7*a for a, b in hb.values()), sharpest_bend_at_full_hips_before_after=hb)
+gk = ('chest_circ', 'waist_circ', 'hip_circ', 'thigh_circ', 'calf_circ'); shift = {}
+for k in sorted({q[1] for q in D._edges}):
+    for a in (-.8, .8):
+        try:
+            e = [m.measure({k: a}, tissue={**full_, 'edges': x}) for x in (-1., 0.)]
+        except ValueError:
+            continue
+        shift[f'{k} {a:+}'] = max(abs(e[1][g]-e[0][g])*100 for g in gk)
+ok('smoothing hardly changes the measured girths', max(shift.values()) < 1.6, largest_girth_change_by_smoothing_cm=round(max(shift.values()), 2), largest_girth_change_at=max(shift, key=shift.get))
+S1 = dict(thigh_circ=.8, calf_circ=.7, glute_volume=-.6); one = m.deform(S1, {'fat_thigh': .5, 'fat_thigh_l': .5, 'fat_lower_leg': .4, 'fat_lower_leg_l': .6})[0]; two = m.deform(S1, {'fat_thigh': .5, 'fat_lower_leg': .4})[0]; k = (base[:, 0] < -.01) & (base[:, 2] < .80); ok('smoothing on one leg follows that leg alone', np.array_equal(one[k], two[k]) and np.abs(one-two).max() > .003)
+way = []
+for path in (lambda x: dict(body_fat=x), lambda x: dict(body_muscle=-1+2*x), lambda x: dict(body_fat=2*x, body_fat_place=-1.), lambda x: dict(body_fat=1., edges=-1+2*x)):
+    big_ = []
+    for steps_ in (60, 120):
+        q = [m.deform(dict(rib_depth=.8, thigh_circ=.7), path(float(x)))[0] for x in np.linspace(0, 1, steps_+1)]; big_.append(max(float(norm(b-a).max()) for a, b in zip(q, q[1:])))
+    way.append(big_)
+ok('smoothing comes in without a jump', all(b < .56*a for a, b in way), largest_move_with_smoothing_mm=round(max(a for a, _ in way)*1e3, 2))
+a, b_ = (m.composition(some, {**full_, 'body_muscle': .4, 'edges': e}) for e in (0., 1.)); ok('smoothing the body does not count as muscle or fat', all(abs(a[q]-b_[q]) < 1e-9 for q in a) and m.composition(some, {'edges': 1.})['added_kg'] == 0)
+# ---- 12 speed
 full_on = {b: .5 for b in B}; body, _ = m.body.deform({}); T = []
 for _ in range(40):
     s = time.perf_counter(); m.apply(body, full_on); T.append(time.perf_counter()-s)

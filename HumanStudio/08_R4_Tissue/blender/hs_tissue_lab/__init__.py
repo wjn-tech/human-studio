@@ -1,9 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-"""Human Studio Tissue Lab R4.4: look at, paint and test the tissue data of the frozen body.
+"""Human Studio Tissue Lab R4.5: look at, paint and test the tissue data of the frozen body.
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 4, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 5, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -120,8 +120,8 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
-    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked))
-    return {k: float(a) for k, a in out.items() if a and (k != 'plain' or len([a for a in out.values() if a]) > 1)}
+    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges]); used = any(a for k, a in out.items() if k not in ('plain', 'edges'))
+    return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0))}
 
 
 def settle(scene):
@@ -504,6 +504,8 @@ class HSTissueState(bpy.types.PropertyGroup):
     definition: FloatProperty(name='Definition', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How visible the fine lines between the muscles are. More muscle shows more, fat hides them. A map, no vertex moves')
     lines: BoolProperty(name='Show the fine lines', default=True, update=_changed, description='Switches the 3D view to a neutral material view while Definition is up. The project materials are not changed')
     linked: BoolProperty(name='Areas act on each other', default=True, update=_changed, description='Neighbouring fat areas pull each other along, tissue follows the size of the frame, and fat covers the edges of the body sliders. Off = plain addition')
+    edges: EnumProperty(name='Smooth transitions', default='USED', update=_changed, description='Some Body Lab sliders end in a visible edge, for example rib depth at the shoulder blades. This smooths it', items=[
+        ('USED', 'Where muscle or fat is', 'Smooth as soon as an area has more or less muscle or fat than the default body'), ('ALL', 'Everywhere', 'Smooth on the bare body too. The default body itself does not change'), ('OFF', 'Off', 'The edges stay, as in R4.4')])
     keep: BoolProperty(name='Keep the weight', default=False, update=_keep_changed, description='Body fat follows by itself, so that the estimated weight stays the same while muscle and proportions change')
     target: FloatProperty()
     open_muscle: BoolProperty(name='Single muscles', default=False)
@@ -591,7 +593,7 @@ class HSTL_PT_main(bpy.types.Panel):
             if q.status:
                 L.label(text=q.status, icon='INFO')
             return
-        L.label(text=q.status or ('Changed. Default = approved body' if values(sc) else 'Approved body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
+        L.label(text=q.status or ('Changed. Default = approved body' if set(values(sc))-{'edges'} else 'Approved body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
         r = L.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
         for i, n, _ in PRESETS:
             r.operator('hs_tissue_r4.preset', text=n).which = i
@@ -601,7 +603,7 @@ class HSTL_PT_main(bpy.types.Panel):
             if k == 'body_muscle_place':
                 c.separator(factor=.6)
         s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
-        b.prop(q, 'keep', text=f'Keep {q.target:.1f} kg' if q.keep else 'Keep the weight'); b.prop(q, 'linked')
+        b.prop(q, 'keep', text=f'Keep {q.target:.1f} kg' if q.keep else 'Keep the weight'); b.prop(q, 'linked'); b.prop(q, 'edges', text='Smooth')
         for rows, which, key in ((MUSCLES, 'MUSCLE', 'open_muscle'), (FATS, 'FAT', 'open_fat')):
             b = L.box(); h = b.row(); is_open = getattr(q, key); h.prop(q, key, icon='TRIA_DOWN' if is_open else 'TRIA_RIGHT', emboss=False); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = which
             if not is_open:

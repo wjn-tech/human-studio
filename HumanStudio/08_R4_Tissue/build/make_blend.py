@@ -1,4 +1,4 @@
-"""Make HS_Tissue_Lab_R4_4.blend from the authoritative master. The master is opened, never saved.
+"""Make HS_Tissue_Lab_R4_5.blend from the authoritative master. The master is opened, never saved.
     blender Female_Integrated_Master_V2.blend --python build/make_blend.py -- [OUT.blend]
 The copy leaves out two hidden, heavy reference objects (high-poly art master, old training suit). Both stay in the master."""
 import sys
@@ -7,7 +7,7 @@ import bpy
 HERE = Path(__file__).resolve().parents[1]
 CORE = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
 START = '''"""Starts the Tissue Lab panel from the project folder. Runs only if you allow scripts in this file.
-Other way: install blender/hs_tissue_lab_r4_4.zip in Edit > Preferences > Add-ons > Install from Disk."""
+Other way: install blender/hs_tissue_lab_r4_5.zip in Edit > Preferences > Add-ons > Install from Disk."""
 import sys
 from pathlib import Path
 import bpy
@@ -30,7 +30,7 @@ def unregister():
 if __name__ == "__main__":
     register()
 '''
-README = """HUMAN STUDIO  R4.4  TISSUE LAB        R4.1 to R4.3 shapes approved, the new R4.4 coupling waits for the owner's art review
+README = """HUMAN STUDIO  R4.5  TISSUE LAB        R4.1 to R4.4 approved, the smooth transitions of R4.5 wait for the owner's art review
 
 1. Put the mouse over the 3D view and press N. Open the tab Human Studio, then Tissue Lab R4.
 2. Press Connect. If Blender blocked the start script, open the tab Scripting, choose the text HS_TISSUE_LAB_START.py and press Run.
@@ -38,12 +38,13 @@ README = """HUMAN STUDIO  R4.4  TISSUE LAB        R4.1 to R4.3 shapes approved, 
    Fat goes from -1 to 2. From 1 to 2 the figure gets heavy. Definition shows the fine lines between the muscles.
 4. Keep the weight: body fat follows by itself while you change muscle or the build. Compare people of the same weight.
 5. Areas act on each other: switch it off to see the plain addition of R4.3.
-6. Single muscles and Single fat areas open the 24 sliders for fine tuning on top.
-7. The Body Lab sliders for height, waist and so on work at the same time.
-8. Look at the data shows every stored field in colour on the body.
+6. Smooth: hides the edges that some Body Lab sliders leave. Where muscle or fat is, everywhere, or off.
+7. Single muscles and Single fat areas open the 24 sliders for fine tuning on top.
+8. The Body Lab sliders for height, waist and so on work at the same time.
+9. Look at the data shows every stored field in colour on the body.
 
 Neck, head, hands and feet are not moved by any tissue slider. The weight is an estimate from the volume of the figure.
-Full notes: docs/R4_4_REPORT.md
+Full notes: docs/R4_REPORT.md
 """
 
 
@@ -54,14 +55,14 @@ def prepare():
             d = o.data; bpy.data.objects.remove(o, do_unlink=True)
             if d.users == 0:
                 bpy.data.meshes.remove(d)
-    for name, text, reg in (('HS_TISSUE_LAB_START.py', START, True), ('START HERE | Tissue Lab R4.4', README, False)):
+    for name, text, reg in (('HS_TISSUE_LAB_START.py', START, True), ('START HERE | Tissue Lab R4.5', README, False)):
         t = bpy.data.texts.get(name) or bpy.data.texts.new(name); t.clear(); t.write(text); t.use_module = reg
     sys.path.insert(0, str(HERE/'blender')); sys.dont_write_bytecode = True
     import hs_tissue_lab as T
     if not hasattr(bpy.types.Scene, 'hs_tissue_r4'):
         T.register()
     s = bpy.context.scene; T.connect(s); T.apply(s, True); T.readout(s); s.hs_body_lab.core_path = CORE; s.hs_tissue_r4.status = ''
-    b = T.body_of(s); s.name = 'Tissue Lab R4.4'
+    b = T.body_of(s); s.name = 'Tissue Lab R4.5'
     for o in s.objects:
         o.select_set(False)
     bpy.context.view_layer.objects.active = b
@@ -86,7 +87,7 @@ def finish(out):
 
 
 if __name__ == '__main__':
-    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Tissue_Lab_R4_4.blend'; prepare()
+    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Tissue_Lab_R4_5.blend'; prepare()
     if bpy.app.background:
         finish(target)
     else:

@@ -1,7 +1,8 @@
 """Add the R4.4 coupling to data/: main sliders, linked neighbours, frame size, covered waist edges and the weight estimate.
-Reads the approved shapes, never rewrites them. About 15 seconds.
+Approved by the owner on 2026-12-25, so this script refuses to write into data/. Copy data/ to OUT_FOLDER first. The coupling files come
+out byte-identical, the controls and the specification in the state of R4.4.
 
-    python build/build_r44.py        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
+    python build/build_r44.py OUT_FOLDER        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
 import hashlib
 import json
 import sys
@@ -69,4 +70,4 @@ def main(out=None, b=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])

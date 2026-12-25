@@ -1,0 +1,90 @@
+{
+ "passed": 8,
+ "total": 11,
+ "seconds": 639,
+ "date": "2026-12-25",
+ "scope": "female body, static, T-pose. The male half of R4.8 is on hold",
+ "note": "Engineering checks only. Artistic approval is separate.",
+ "tests": {
+  "every body slider at both ends with six kinds of muscle and fat": true,
+  "every stored body preset with six kinds of muscle and fat": true,
+  "random people from all sliders": true,
+  "sliders at the very end of their range, muscle and fat too": true,
+  "another process gives the same bodies bit for bit": true,
+  "six people of the same height and weight are clearly different": false,
+  "muscle and fat mass do not change each other": true,
+  "bone lengths hold, only surface points shift a little": true,
+  "equal settings keep left and right equal": false,
+  "measurement targets are reached on every build": false,
+  "the way from any person to any other has no jump": true
+ },
+ "numbers": {
+  "sliders": {
+   "bodies": 1104,
+   "new_faults": 0,
+   "faults_of_the_body_sliders_alone": 0,
+   "stretch_p99": 1.84,
+   "list": []
+  },
+  "presets": {
+   "bodies": 264,
+   "new_faults": 0,
+   "faults_of_the_body_sliders_alone": 0,
+   "stretch_p99": 1.81,
+   "list": []
+  },
+  "random": {
+   "bodies": 1200,
+   "new_faults": 0,
+   "faults_of_the_body_sliders_alone": 0,
+   "stretch_p99": 1.85,
+   "list": []
+  },
+  "edge": {
+   "bodies": 240,
+   "new_faults": 0,
+   "faults_of_the_body_sliders_alone": 0,
+   "stretch_p99": 1.96,
+   "list": []
+  },
+  "same_weight": {
+   "kg": 50.0,
+   "smallest_difference_mm_rms": 3.2,
+   "waist_cm": {
+    "muscular": 62.6,
+    "soft": 70.7,
+    "hips": 57.0,
+    "belly": 78.6,
+    "broad": 69.5,
+    "narrow": 68.7
+   },
+   "hips_cm": {
+    "muscular": 100.2,
+    "soft": 100.8,
+    "hips": 106.1,
+    "belly": 96.2,
+    "broad": 103.2,
+    "narrow": 98.9
+   }
+  },
+  "largest_length_shift_mm": {
+   "lean": 0.5,
+   "athletic": 1.0,
+   "full": 0.9,
+   "hips": 2.5,
+   "belly": 4.7,
+   "powerful": 2.2
+  },
+  "left_right": {
+   "pairs": 17,
+   "largest_extra_difference_mm": 7.2,
+   "at": "shoulder_slope_left, belly"
+  },
+  "solver": {
+   "targets": 30,
+   "largest_error_cm": 9.0,
+   "at": "('hip_circ', 'powerful: hip_circ: no physical dimension')"
+  },
+  "half_step_ratio": 0.51
+ }
+}

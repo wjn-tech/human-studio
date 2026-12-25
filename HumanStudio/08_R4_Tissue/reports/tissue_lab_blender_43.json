@@ -1,8 +1,8 @@
 {
  "blender": "4.3.0",
- "passed": 56,
- "total": 56,
- "ms_per_slider_change": 5.8,
+ "passed": 58,
+ "total": 58,
+ "ms_per_slider_change": 6.6,
  "tests": {
   "panel and state registered": true,
   "slider before connecting gives a hint, not an error": true,
@@ -36,6 +36,8 @@
   "the switch gives the plain addition of R4.3": true,
   "switch back on restores": true,
   "the switch alone changes nothing": true,
+  "Smooth: off leaves the bare body alone, everywhere fairs it, and fat fairs it by itself": true,
+  "the default body stays the master with every setting of Smooth": true,
   "Keep the weight: fat gives way to muscle": true,
   "a build keeps the weight too": true,
   "the end of the range is reported": true,
