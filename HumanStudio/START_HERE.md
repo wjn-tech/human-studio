@@ -1,8 +1,8 @@
 # Human Studio — English engineering handoff
 
-Current state (2026-12-25): the owner has declared the face stage R3 complete. The valid face is R9. The current task is R4 tissue: R4.1 to R4.4 were approved by the owner on 2026-12-25, R4.5 (corrective shapes for difficult combinations) is in work. The default body has the chest repair since 2026-12-25. The standard body is frozen; head/body integration must wait for the owner's order.
+Current state (2026-12-25): the owner has declared the face stage R3 complete. The valid face is R9. The current task is R4 tissue: R4.1 to R4.4 were approved by the owner on 2026-12-25, R4.5 (corrective shapes for difficult combinations) waits for the art review. The female body range is validated. The male body is on hold. The default body has the chest repair since 2026-12-25. The standard body is frozen; head/body integration must wait for the owner's order.
 
-- New work: [Tissue Lab](08_R4_Tissue/README.md), [R4.4 report](08_R4_Tissue/docs/R4_4_REPORT.md), [R4.3 report](08_R4_Tissue/docs/R4_3_REPORT.md), [R4.2 report](08_R4_Tissue/docs/R4_2_REPORT.md), [R4.1 report](08_R4_Tissue/docs/R4_1_REPORT.md)
+- New work: [Tissue Lab](08_R4_Tissue/README.md), [R4 report](08_R4_Tissue/docs/R4_REPORT.md), [R4.4 report](08_R4_Tissue/docs/R4_4_REPORT.md), [R4.3 report](08_R4_Tissue/docs/R4_3_REPORT.md), [R4.2 report](08_R4_Tissue/docs/R4_2_REPORT.md), [R4.1 report](08_R4_Tissue/docs/R4_1_REPORT.md)
 - [New default body](docs/default_body_2026-12-25/README.md)
 - [Example skeleton](09_R5_Rig_Example/EXAMPLE_SKELETON_CHECK.md)
 - [R9 face](01_Face_R9/ADDED_TO_PROJECT.md)

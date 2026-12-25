@@ -14,6 +14,7 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - R4.2 muscle shapes: chest, neck and trapezius, back, forearm, calf and shin, plus fine muscle lines as a height map. Engineering checks passed, approved by the owner on 2026-12-25.
 - R4.3 fat for chest, back, forearm and lower leg, and a heavier stage for all fat areas. Engineering checks passed, approved by the owner on 2026-12-25.
 - R4.4 coupling: four main sliders for muscle and fat, neighbouring areas and the body frame act on each other, weight estimate. Engineering checks passed, approved by the owner on 2026-12-25.
+- R4.5 correctives: smooth transitions of the body sliders under muscle and fat, new line above full hips. The whole female range is validated. Art review open.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -23,9 +24,10 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | R4.2 Muscle distribution and static muscle shapes for the rest of the body, with fine definition as a detail map | Approved by the owner on 2026-12-25 |
 | R4.3 Fat distribution for the rest of the body, heavier figures | Approved by the owner on 2026-12-25 |
 | R4.4 Coupling of muscle, fat and proportions | Approved by the owner on 2026-12-25 |
-| R4.5 Combined correctives | In work |
+| R4.5 Combined correctives | Built and tested on 2026-12-25, waiting for the owner's art review |
 | R4.6, R4.7 Male body and male parameters | On hold by the owner's order of 2026-12-25, no reference yet |
-| R4.8 Full validation | Not started |
+| R4.8 Full validation | Female half passed on 2026-12-25. Male half waits for the male body |
+| R9 face joined with the body | Next, after R4. The neck goes to the owner for approval before anything is replaced |
 | Chest repair as default body | Done on 2026-12-25 in all systems |
 | R9 face colours | To be repainted later (owner, 2026-12-25). Not a current task |
 | Tissue sliders in the web editor | JavaScript layer ready, including the fine lines, not connected |

@@ -1,7 +1,7 @@
 {
- "passed": 58,
- "total": 58,
- "seconds": 345,
+ "passed": 66,
+ "total": 66,
+ "seconds": 434,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -11,7 +11,7 @@
   "another default body is refused": true,
   "a damaged file is refused": true,
   "values out of range, not finite or unknown are refused": true,
-  "the approved R4.1, R4.2 and R4.3 shapes and lines are still the approved files, byte for byte": true,
+  "the approved files of R4.1 to R4.4 are unchanged, byte for byte": true,
   "every requested region exists for left and right": true,
   "every requested tissue property exists": true,
   "every field has a value per vertex, a unit and a written meaning": true,
@@ -61,6 +61,14 @@
   "hands, feet and neck seam stay still with coupling too": true,
   "body types on small, default and large frames: no reversed triangle, no new contact": true,
   "random body types on random legal bodies cause no new fault": true,
+  "Smooth switched off gives the approved R4.4 result bit for bit": true,
+  "the default body and the bare body library stay exact": true,
+  "the edges of the body sliders disappear under muscle and fat": true,
+  "the corner above very full hips is gone": true,
+  "smoothing hardly changes the measured girths": true,
+  "smoothing on one leg follows that leg alone": true,
+  "smoothing comes in without a jump": true,
+  "smoothing the body does not count as muscle or fat": true,
   "all sliders together stay interactive": true
  },
  "numbers": {
@@ -459,11 +467,11 @@
     92.6,
     94.32,
     96.1,
-    97.93,
-    100.84,
-    103.73,
-    106.69,
-    109.72
+    97.84,
+    100.65,
+    103.48,
+    106.38,
+    109.37
    ],
    "fat_abdomen": [
     45.07,
@@ -772,7 +780,7 @@
   "heavy_random_stretch_p99": 1.72,
   "golden_states": 12,
   "softer_hip_line_largest_change_mm": 3.99,
-  "largest_mass_change_percent": 4.2,
+  "largest_mass_change_percent": 4.1,
   "lean_back_next_to_full_belly": -0.3,
   "frame_small": {
    "ribs": 0.86,
@@ -799,7 +807,7 @@
    ],
    "large frame": [
     2.33,
-    1.24
+    1.27
    ],
    "waist -0.85": [
     2.44,
@@ -817,11 +825,11 @@
   "sharpest_bend_at_the_hip_before_after": {
    "hips and legs 1.2": [
     4.86,
-    2.21
+    1.78
    ],
    "hips and legs 1.8": [
     4.56,
-    3.13
+    1.73
    ],
    "belly 1.2": [
     2.17,
@@ -829,7 +837,7 @@
    ]
   },
   "largest_move_per_60th_of_the_way_mm": 5.09,
-  "largest_weight_error_kg": 0.0086,
+  "largest_weight_error_kg": 0.0085,
   "weight_estimate_default_kg": 40.8,
   "body_type_states": 144,
   "body_type_failures": 0,
@@ -837,7 +845,59 @@
   "body_type_random_states": 150,
   "body_type_random_failures": 0,
   "body_type_random_failures_already_there": 0,
-  "tissue_ms": 2.44,
-  "engine_ms": 1.6
+  "golden_states_r44": 16,
+  "sharpest_bend_of_the_slider_before_after": {
+   "rib depth +0.8, fat": [
+    0.59,
+    0.17
+   ],
+   "rib depth -0.8, muscle": [
+    0.59,
+    0.17
+   ],
+   "rib length +0.8, fat": [
+    0.27,
+    0.07
+   ],
+   "buttocks -0.8, fat": [
+    0.58,
+    0.28
+   ],
+   "thigh +0.8, fat": [
+    0.33,
+    0.18
+   ],
+   "thigh +0.8, muscle": [
+    0.35,
+    0.2
+   ]
+  },
+  "sharpest_bend_at_full_hips_before_after": {
+   "hips and legs 1.5": [
+    3.35,
+    2.12
+   ],
+   "hips and legs 1.8": [
+    3.13,
+    1.73
+   ],
+   "hips and legs 2": [
+    2.89,
+    1.59
+   ],
+   "even 2": [
+    2.27,
+    1.25
+   ],
+   "belly 2": [
+    2.33,
+    1.35
+   ]
+  },
+  "largest_girth_change_by_smoothing_cm": 1.15,
+  "largest_girth_change_at": "thigh_circ -0.8",
+  "largest_move_with_smoothing_mm": 3.42,
+  "tissue_ms": 2.01,
+  "engine_ms": 2.16
  }
 }

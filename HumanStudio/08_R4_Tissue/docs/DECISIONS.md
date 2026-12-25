@@ -40,3 +40,9 @@
 | 36 | The slope between hip and waist is its own corrective shape, for both fat stages. | Changing the approved hip or belly shape was not an option. | Yes |
 | 37 | Weight is estimated as model volume times 1.0 kg per litre plus the added tissue. | Good enough to compare figures. The default figure is stylised and comes to about 41 kg at 1.70 m. | With measured data |
 | 38 | The stretch limit for values above 1 is 2.0 instead of 1.95. | A full figure on a small frame needs a little more. The highest value found is 1.97. | Yes |
+| 39 | R4.4 is approved. R4.5 adds shapes on top and touches none of its files. One control (`edges` = -1) gives R4.4 bit for bit. | Approved states must stay reachable and checkable. | Yes |
+| 40 | The edges of the body sliders are smoothed only where muscle or fat is used. The bare body library stays as approved, smoothing it is a switch. | Changing the approved library is the owner's decision. | Owner decides |
+| 41 | Smoothing uses a thin-plate filter on the skin, 26 to 36 mm wide depending on the area. | It removes narrow bends and keeps the wide form and the girths. A plain blur shrank the slider's effect. | One number per area |
+| 42 | Natural creases (cleft, fold under the buttocks, navel, knee, between the legs) are left out of the smoothing. | They belong to the body. | Yes |
+| 43 | The new line above full hips starts at hip fat 0.8 and is full at 2. | Up to about 1 the approved figure stays practically as it was. | Yes |
+| 44 | R4.8 is done for the female body now. The male half follows with the male body. | The male body is on hold by the owner's order. | With R4.6 and R4.7 |

@@ -8,20 +8,21 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | R4.2: muscles for the rest of the body, fine definition | Approved by the owner on 2026-12-25. Locked |
 | R4.3: fat for the whole body, heavier figures | Approved by the owner on 2026-12-25. Locked |
 | R4.4: muscle, fat and proportions act on each other | Approved by the owner on 2026-12-25 |
-| R4.5: corrective shapes for difficult combinations | In work |
+| R4.5: corrective shapes for difficult combinations | Passed its engineering checks. **Waiting for the owner's art review** |
+| R4.8: validation of the whole female range | Passed |
 
 ## Open it
 
-1. Open `HS_Tissue_Lab_R4_4.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
-2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_4.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
+1. Open `HS_Tissue_Lab_R4_5.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
+2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_5.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
 3. Press **N** in the 3D view, open the tab **Human Studio**, press **Connect**.
 4. Press one of the twelve builds or move the four main sliders: body fat, where the fat sits, muscle, where the muscle sits. **Default** gives the approved body back exactly. Muscle goes from -1 to 1, fat from -1 to 2. Above 1 the figure gets heavy.
 5. Open *Single muscles* or *Single fat areas* for the details. They add to the main sliders.
-6. **Keep the weight** moves the body fat by itself so that the estimated weight stays the same. **Areas act on each other** switches the coupling of R4.4 off and on. Off is exactly the approved R4.3.
+6. **Keep the weight** moves the body fat by itself so that the estimated weight stays the same. **Areas act on each other** switches the coupling of R4.4 off and on. Off is exactly the approved R4.3. **Smooth** hides the edges that some Body Lab sliders leave: where muscle or fat is, everywhere, or off (exactly R4.4).
 7. **Definition** shows the fine lines between the muscles. The view then changes to a neutral material with side light. The eye beside the slider switches it off.
 8. Under *Look at the data* pick a group and a field, then **Show on body**. **Hide** removes the colours.
 
-Start with the pictures in `review/sheets/` and the report in `docs/R4_4_REPORT.md`.
+Start with the pictures in `review/sheets/` and the report in `docs/R4_REPORT.md`.
 
 ## Painting a field
 
@@ -33,7 +34,7 @@ The slider shapes do not follow, because the approved shapes are locked. To try 
 
 | Folder | Content |
 |---|---|
-| `data/` | 196 fields, 24 single and 4 main controls, shapes, coupling, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
+| `data/` | 196 fields, 24 single and 4 main controls, shapes, coupling, correctives, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
 | `tissue/` | Python layer on top of the body engine, NumPy only |
 | `runtime/` | The same layer in JavaScript, plus exported files for a standalone runtime |
 | `blender/` | The Tissue Lab add-on, as source and as zip |
@@ -69,7 +70,8 @@ Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, time
 | `python build/build.py OUT_FOLDER` | A complete R4.1 data folder elsewhere. Refuses to write into `data/` |
 | `python build/build_r42.py OUT_FOLDER`, then `python build/detail.py OUT_FOLDER` | The R4.2 shapes and lines elsewhere. Refuse to write into `data/` |
 | `python build/build_r43.py OUT_FOLDER` | The R4.3 shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
-| `python build/build_r44.py` | The R4.4 coupling, controls and specification in `data/` |
+| `python build/build_r44.py OUT_FOLDER` | The R4.4 coupling elsewhere, copy `data/` there first. Refuses to write into `data/` |
+| `python build/build_r45.py` | The R4.5 corrective shapes, controls and specification in `data/` |
 | `python -m tissue.export_runtime` | `runtime/bundle/` |
 | `python build/make_zip.py` | The add-on zip |
 | `blender MASTER.blend --python build/make_blend.py` | The lab file |
@@ -79,6 +81,7 @@ Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, time
 | Command | Checks |
 |---|---|
 | `python tests/test_tissue.py report.json 300` | data, shapes, lines, measurements, coupling, strict geometry, random bodies (bpy wheel and SciPy) |
+| `python tests/validate_female.py report.json` | the whole female range: all sliders, presets and random people with muscle and fat |
 | `python tests/parity_make.py OUT` then `node tests/parity_check.mjs OUT` | Python against JavaScript |
 | `blender -b MASTER.blend --python tests/test_tissue_lab_blender.py -- report.json` | the add-on |
 | `blender -b --python tests/test_installed_zip.py -- FILE.blend` | the installed zip with file scripts blocked |

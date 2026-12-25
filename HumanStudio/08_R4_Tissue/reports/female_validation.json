@@ -1,7 +1,7 @@
 {
- "passed": 8,
+ "passed": 11,
  "total": 11,
- "seconds": 639,
+ "seconds": 635,
  "date": "2026-12-25",
  "scope": "female body, static, T-pose. The male half of R4.8 is on hold",
  "note": "Engineering checks only. Artistic approval is separate.",
@@ -11,11 +11,11 @@
   "random people from all sliders": true,
   "sliders at the very end of their range, muscle and fat too": true,
   "another process gives the same bodies bit for bit": true,
-  "six people of the same height and weight are clearly different": false,
+  "six people of the same height and weight are clearly different": true,
   "muscle and fat mass do not change each other": true,
   "bone lengths hold, only surface points shift a little": true,
-  "equal settings keep left and right equal": false,
-  "measurement targets are reached on every build": false,
+  "equal settings keep left and right equal": true,
+  "measurement targets are reached on every build": true,
   "the way from any person to any other has no jump": true
  },
  "numbers": {
@@ -49,7 +49,8 @@
   },
   "same_weight": {
    "kg": 50.0,
-   "smallest_difference_mm_rms": 3.2,
+   "most_alike_pair_mm_mean": 5.0,
+   "most_alike_pair_mm_largest": 15.5,
    "waist_cm": {
     "muscular": 62.6,
     "soft": 70.7,
@@ -76,14 +77,14 @@
    "powerful": 2.2
   },
   "left_right": {
-   "pairs": 17,
-   "largest_extra_difference_mm": 7.2,
-   "at": "shoulder_slope_left, belly"
+   "pairs": 16,
+   "largest_extra_difference_mm": 1.8,
+   "at": "upper_arm_circ_left, belly"
   },
   "solver": {
-   "targets": 30,
-   "largest_error_cm": 9.0,
-   "at": "('hip_circ', 'powerful: hip_circ: no physical dimension')"
+   "targets": 36,
+   "largest_error_cm": 0.029,
+   "at": "('thigh_circ', 'powerful')"
   },
   "half_step_ratio": 0.51
  }
