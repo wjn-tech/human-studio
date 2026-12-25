@@ -24,7 +24,7 @@
   "files": [
     {
       "path": "positions.f32",
-      "sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
       "bytes": 523704,
       "role": "mesh.positions"
     },
@@ -54,13 +54,13 @@
     },
     {
       "path": "normals.f32",
-      "sha256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+      "sha256": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff",
       "bytes": 523704,
       "role": "mesh.normals"
     },
     {
       "path": "cornerNormals.f32",
-      "sha256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+      "sha256": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db",
       "bytes": 2354904,
       "role": "mesh.cornerNormals"
     },

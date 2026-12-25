@@ -1,0 +1,119 @@
+{
+ "date": "2026-12-25",
+ "ordered_by": "project owner",
+ "vertices": [
+  4350,
+  4352,
+  4685,
+  4686,
+  4687,
+  4688,
+  4689,
+  4695,
+  4705,
+  14647,
+  14871
+ ],
+ "largest_move_mm": 12.12,
+ "points_sha256": {
+  "old": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+  "new": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+ },
+ "changed_vertex_normals": 32,
+ "changed_corner_normals": 128,
+ "changed_tangents": 128,
+ "changed_glb_normals": 49,
+ "body_lab_fingerprint": {
+  "old": "b16409f9057e2ccfb3b9958cc5cd9c61ac6f13e53e44a17617ac3c1a34926e7b",
+  "new": "208c670a32dec78050a9302722a53db7dd2898e6d5abb16e59b38d8ee73458a0",
+  "replaced_in": {
+   "Female_Integrated_Master_V2.blend": 1,
+   "Female_Integrated_Master_V2_Batch4_OptionalInternalNormal.blend": 1,
+   "Body_Skin_And_Nails.blend": 0
+  }
+ },
+ "files": {
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend": {
+   "old": "050025f43d313995bd8865d7f37b9120883fc11b023c60fdbd55f8db03561ba0",
+   "new": "d11d56197f22ce9308d8a709523d20de616a6f333867334c2041cce9d7e0885a"
+  },
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2_Batch4_OptionalInternalNormal.blend": {
+   "old": "fc08e084aea1e645e6609ce26bee9337e145488a824a74f2d299689eec75a9e7",
+   "new": "99a3e6ca790582d5996fbcc7a76c92cfd9e386903c2403e0cfd953477777d974"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/material/Body_Skin_And_Nails.blend": {
+   "old": "b6475e6e9c3dd2531db89719b1cf2d93e4942a862412f85cb4f00eb4a3409083",
+   "new": "881b83e4b56ac8bcff2985325e829953397435cfa0406318cd50ab8248570726"
+  },
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/body.npz": {
+   "old": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+   "new": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/body.npz": {
+   "old": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+   "new": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32": {
+   "old": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+   "new": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/HS_Skin_Rest.f32": {
+   "old": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+   "new": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/normals.f32": {
+   "old": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+   "new": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/cornerNormals.f32": {
+   "old": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+   "new": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/tangents.f32": {
+   "old": "450d392bc9e0c6dbce61889b98ed6d35ed19281076fc5d30545d0eea891688f2",
+   "new": "55c5a2657e89254d1353029de257f45f99742ad0548b822e10c2c2df7ca3d0a4"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/mesh/Body_GeometryOnly.glb": {
+   "old": "3473a3cafd491251e462f1ffb0411458c9f4c1a40b8d05fbccffe0580c6286e4",
+   "new": "625274565275109305672ab0d68b8d8b60941e2c951d2776284cffaadc2c4ce5"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/positions.f32": {
+   "old": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+   "new": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/normals.f32": {
+   "old": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+   "new": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/cornerNormals.f32": {
+   "old": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+   "new": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db"
+  },
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/base/data/fields.bin": {
+   "old": "7bb5da7a6813e2970dc024eaa3e2066e3eed8435cdcbdabd6eaef72d5b75de20",
+   "new": "976bb1d9e0af9b0df286ce0eab94b74f1b4f3e56b429be78e34206139bd6742b"
+  }
+ },
+ "renewed_hash_lists": [
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/Neck_Interface_V2.json",
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core/canonical/manifest.json",
+  "03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Neck_Interface_V2.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/Runtime_Asset_Manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/assets/body/mesh.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/base/data/fields.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/extremities/data/manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/normals/data/fans.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch3/runtime/parameters/data.mjs",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch4/Batch4_Package_Manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch4/assembly/neck.mjs",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch5/launch.mjs",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch5/tests/launch.test.mjs",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_Batch6/third_party/LICENSE_REGISTRY.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/body/soft_tissue/Soft_Tissue_Spec.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/R1_input/HumanStudio_R1/assets/bundle/manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/integration/Neck_Interface_V2.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/manifest.json",
+  "04_Runtime_Editor/HumanStudio_P23R_Batch5_R1_Editor_Portable_INTERNAL/V2_assets/v2_bundle/semantics/Head_Neck_Mapping_V2.json"
+ ]
+}

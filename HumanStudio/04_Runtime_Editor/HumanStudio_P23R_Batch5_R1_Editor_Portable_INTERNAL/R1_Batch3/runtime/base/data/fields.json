@@ -253,7 +253,7 @@
         43642,
         3
       ],
-      "sha256": "f5ac896e7e0372f379b63638da3a712aafd3bbed911b75f7a6bf49791548d05f"
+      "sha256": "63ac58bcdd9da554d6aaff8af37138450c99a9e2af1db03845968f770bbd3dd9"
     },
     "bodyRim": {
       "offset": 1047408,
@@ -275,7 +275,7 @@
         43642,
         3
       ],
-      "sha256": "ca21751096f44b76b8ff356a0bbddbfb79a1b191de91d975eed107ed504af4d3"
+      "sha256": "3210329694c4a46cb600c64564cdfc3ac134f313ef957531b87f26793499ceda"
     },
     "bustMinus": {
       "offset": 13617480,
@@ -286,7 +286,7 @@
         43642,
         3
       ],
-      "sha256": "b99d28ed501fc09f44390ed72d5a7f26a560e70b73f5aeb73de8b9ddbca710bc"
+      "sha256": "28b507bf507d5991c1321cf8d159b3be89b8d9bfec24be88ed3570d9cdc68ee0"
     },
     "bustPlus": {
       "offset": 14664888,
@@ -297,7 +297,7 @@
         43642,
         3
       ],
-      "sha256": "5a7596b67f3c69b412f6e0bdbe1231579ac139385bb5b39830d59232a0c08489"
+      "sha256": "80257ced59593f983a05fae160cb19418d78c01c0573cc24392af0c9dbce45d3"
     },
     "bustWeight": {
       "offset": 15712296,
@@ -307,7 +307,7 @@
       "shape": [
         43642
       ],
-      "sha256": "95c37241bd6558354737183486c6e471878e8f3d58e6e6e8910d3479cc4b4f74"
+      "sha256": "6669b2ef0300ab78a4f672da0de3ced48d8fcfe5784da08527bc31b7046f46ae"
     },
     "waistWeight": {
       "offset": 16061432,
@@ -347,7 +347,7 @@
       "shape": [
         43642
       ],
-      "sha256": "f029823f791fa5905e3ed21e822fa11a3816f6e548e9c3651ba2de39758340b6"
+      "sha256": "d83795183c3f2a0e07e80c0cbb1e683db25340ab39f62541a46b5f53b2cb24c7"
     },
     "tanh055": {
       "offset": 17457976,
@@ -357,7 +357,7 @@
       "shape": [
         43642
       ],
-      "sha256": "56fb6e0a312e0ebce1875772709449fea35f2002906128883985b2b32547df2d"
+      "sha256": "1ba0ad7a06f92da6ef67149feef8686d5222f7e751fde1e0e585dd0ed48f3c19"
     },
     "tanh075": {
       "offset": 17807112,
@@ -367,16 +367,16 @@
       "shape": [
         43642
       ],
-      "sha256": "5f2717306cf666b18bd94d37d367df11313d8c727f3146ddae73ddc8ce3622f8"
+      "sha256": "f3a4b514b5fe4841ea43c9fe9b3a586d2fa28a6b0cde41b719ab3a13cafbbfaf"
     }
   },
   "binary": {
     "path": "fields.bin",
     "bytes": 18156248,
-    "sha256": "7bb5da7a6813e2970dc024eaa3e2066e3eed8435cdcbdabd6eaef72d5b75de20"
+    "sha256": "976bb1d9e0af9b0df286ce0eab94b74f1b4f3e56b429be78e34206139bd6742b"
   },
   "sourceFiles": {
-    "canonical/body.npz": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
+    "canonical/body.npz": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e",
     "deformation/engine_p22.py": "0e756bbaafc147350a1f1ac5b25339df163cde985d291df08341eccd67e7a5fe",
     "deformation/bust_sculpt.py": "3b38a6e4ef31017848eaa8bae332f2e407af14ec2ebb397c0e7fbbe1caf3f84c",
     "anatomy/fields.py": "9f3cf7f3a507ef571c1ef157ff1120173a8b73cdc31beefbb948e1f743fc44cc",

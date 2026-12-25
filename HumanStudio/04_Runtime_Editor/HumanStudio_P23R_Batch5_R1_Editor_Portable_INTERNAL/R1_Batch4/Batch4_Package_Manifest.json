@@ -251,7 +251,7 @@
     {
       "path": "assembly/neck.mjs",
       "bytes": 14985,
-      "sha256": "4a26a990b2cee0f2f7f5a8010fcbcb6cb339e6c82848fff32df87f66d306a77f"
+      "sha256": "759cb4cd1ad4a313fd60180c24dc5cdb0f8969e30e82d0688bec13576563f7ee"
     },
     {
       "path": "assembly/node-assembly.mjs",

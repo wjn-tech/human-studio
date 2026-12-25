@@ -1,6 +1,6 @@
 {
   "schema": "humanstudio.head.neck.mapping.v2",
-  "sourceInterfaceSHA256": "ee7a7be58007e12da80afd736425266749847de96998cfdcf2435c22d0049046",
+  "sourceInterfaceSHA256": "9a899c965ec0423dbe2c69160b3e6d9809ea00b448ef45597c71bf0b7b56c524",
   "topologySignatures": {
     "head": "a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8",
     "body": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",

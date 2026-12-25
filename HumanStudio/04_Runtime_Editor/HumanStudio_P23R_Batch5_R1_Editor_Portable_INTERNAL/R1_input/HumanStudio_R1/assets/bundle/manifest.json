@@ -18,7 +18,7 @@
       "files": [
         {
           "path": "body/mesh/positions.f32",
-          "sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+          "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
           "bytes": 523704,
           "role": "mesh.positions"
         },
@@ -48,13 +48,13 @@
         },
         {
           "path": "body/mesh/normals.f32",
-          "sha256": "697aba125d9e5d1bba0f16528dac03229fa66d34a3b985dbc4e478fde4e7abd1",
+          "sha256": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff",
           "bytes": 523704,
           "role": "mesh.normals"
         },
         {
           "path": "body/mesh/cornerNormals.f32",
-          "sha256": "d790832994d7974c0a744eba9999c2412f6c01903490a18dd5ca4a7d564c38bf",
+          "sha256": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db",
           "bytes": 2354904,
           "role": "mesh.cornerNormals"
         },
@@ -66,7 +66,7 @@
         },
         {
           "path": "body/mesh/tangents.f32",
-          "sha256": "450d392bc9e0c6dbce61889b98ed6d35ed19281076fc5d30545d0eea891688f2",
+          "sha256": "55c5a2657e89254d1353029de257f45f99742ad0548b822e10c2c2df7ca3d0a4",
           "bytes": 3139872,
           "role": "mesh.tangents"
         },
@@ -102,7 +102,7 @@
         },
         {
           "path": "body/mesh/HS_Skin_Rest.f32",
-          "sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+          "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
           "bytes": 523704,
           "role": "mesh.attribute"
         },
@@ -126,7 +126,7 @@
         },
         {
           "path": "body/mesh/Body_GeometryOnly.glb",
-          "sha256": "3473a3cafd491251e462f1ffb0411458c9f4c1a40b8d05fbccffe0580c6286e4",
+          "sha256": "625274565275109305672ab0d68b8d8b60941e2c951d2776284cffaadc2c4ce5",
           "bytes": 3082780,
           "role": "mesh.previewGLB"
         }
@@ -487,13 +487,13 @@
         },
         {
           "path": "body/core/Human_Studio_Core/canonical/body.npz",
-          "sha256": "2314b25e3c8affc604ffe4cf2bd44a997e1b97626778c376c7e56fe02b1a4ee2",
-          "bytes": 2299983,
+          "sha256": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e",
+          "bytes": 2340380,
           "role": "runtime.data"
         },
         {
           "path": "body/core/Human_Studio_Core/canonical/manifest.json",
-          "sha256": "c9dd936e64cfacb80cd1b557de24c37ffa112889edc5771f7cd87800f3cc7373",
+          "sha256": "6229d48da1bf3ffa98bdf471bba627305cbfe3bdb40da2e3877512a9a21dafb3",
           "bytes": 18187,
           "role": "runtime.metadata"
         },
@@ -1003,8 +1003,8 @@
       "files": [
         {
           "path": "body/material/Body_Skin_And_Nails.blend",
-          "sha256": "b6475e6e9c3dd2531db89719b1cf2d93e4942a862412f85cb4f00eb4a3409083",
-          "bytes": 3709330,
+          "sha256": "881b83e4b56ac8bcff2985325e829953397435cfa0406318cd50ab8248570726",
+          "bytes": 3681351,
           "role": "material.blenderLibrary"
         },
         {
@@ -2572,7 +2572,7 @@
         },
         {
           "path": "body/soft_tissue/Soft_Tissue_Spec.json",
-          "sha256": "a88c117879c3dd4c9ba14ef9f87757d7a91b4850e584c740ca98ce2dc9e736e1",
+          "sha256": "257b6dc1e19c7aac50568c50331541692b14928672720802b742a0f9c10c5c06",
           "bytes": 3748,
           "role": "tissue.spec"
         },

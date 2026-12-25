@@ -29,7 +29,7 @@
   "count": 43642,
   "face_count": 54627,
   "triangle_count": 86988,
-  "xyz_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+  "xyz_sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
   "flat_sha256": "957aec80aec8a8bfb31fb8e45c0d2b82ddcfce3ae3d939061a8434534a0e4b25",
   "counts_sha256": "c261239c303b87c00a106ce99df26d2cb4ae1f7cf54caa52cdaf015feafca2cd",
   "uv_sha256": "b49d7285c66d9df79e04d6b5aa3d27e4e088b38d7c426eeb8e865da09e44567a",
@@ -280,7 +280,7 @@
     },
     "Body Canonical | P2.1 v14 Long Arc Toe Ends": {
       "vertex_count": 43642,
-      "vertices_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438",
+      "vertices_sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
       "matrix": [
         [
           1.0,
@@ -1089,7 +1089,7 @@
         ]
       ],
       "vertex_count": 43642,
-      "vertices_sha256": "93b72862dc98eed234e5a919ea09c6aee0fe403e39e024a88152362638a29438"
+      "vertices_sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
     },
     "Head Canonical V2 | candidate | source-first": {
       "type": "MESH",
