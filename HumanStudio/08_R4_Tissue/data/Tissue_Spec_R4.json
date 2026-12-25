@@ -1,6 +1,6 @@
 {
- "schema": "human-studio-tissue-r4/2",
- "stage": "R4.3 fat distribution and heavier figures, static only",
+ "schema": "human-studio-tissue-r4/3",
+ "stage": "R4.4 coupling of muscle, fat and body proportions, static only",
  "solver_enabled": false,
  "calibrated_biomechanics": false,
  "body": {
@@ -1970,7 +1970,9 @@
   "Tissue_Shapes_R4_2.npz": "7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8",
   "Tissue_Shapes_R4_3.npz": "af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d",
   "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7",
-  "Tissue_Controls_R4.json": "ce0f51e364567fe8be3637bd0e76180270839d21c8b38e48208c0d4f43c8d400",
+  "Tissue_Coupling_R4.npz": "03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45",
+  "Tissue_Coupling_R4.json": "c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48",
+  "Tissue_Controls_R4.json": "65d20bf93a17671e140d81a72641094f33d158e245ee7c911db4f88f15c0846b",
   "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a"
  },
  "shape_files": [
@@ -1999,6 +2001,13 @@
    "on": "2026-12-25",
    "by": "project owner",
    "sha256": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7"
+  },
+  {
+   "stage": "R4.3",
+   "file": "Tissue_Shapes_R4_3.npz",
+   "on": "2026-12-25",
+   "by": "project owner",
+   "sha256": "af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d"
   }
  ],
  "detail": {

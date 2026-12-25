@@ -1,6 +1,6 @@
 {
- "schema": "human-studio-tissue-r4/2",
- "rule": "effective left value = shared value + left offset, same for right; each effective value stays within [-1, 1]",
+ "schema": "human-studio-tissue-r4/3",
+ "rule": "effective left value = main slider with its pattern + shared value + left offset, same for right, held inside the range of the control; then neighbouring fat areas pull each other along",
  "controls": {
   "muscle_deltoid": {
    "label": "Shoulder (deltoid)",
@@ -510,7 +510,7 @@
    },
    "stage": "R4.1",
    "beyond": "fat_abdomen_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "up to 1 the approved shape, from 1 to 2 the heavier figure"
   },
   "fat_abdomen_l": {
@@ -572,7 +572,7 @@
    },
    "stage": "R4.1",
    "beyond": "fat_gluteal_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "up to 1 the approved shape, from 1 to 2 the heavier figure"
   },
   "fat_gluteal_l": {
@@ -635,7 +635,7 @@
    },
    "stage": "R4.1",
    "beyond": "fat_upper_arm_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "up to 1 the approved shape, from 1 to 2 the heavier figure"
   },
   "fat_upper_arm_l": {
@@ -700,7 +700,7 @@
    },
    "stage": "R4.1",
    "beyond": "fat_thigh_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "up to 1 the approved shape, from 1 to 2 the heavier figure"
   },
   "fat_thigh_l": {
@@ -761,7 +761,7 @@
    },
    "covered_by": "fat_chest",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_chest_l": {
    "label": "Chest, left offset",
@@ -822,7 +822,7 @@
    },
    "covered_by": "fat_back",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_trapezius_l": {
    "label": "Neck to shoulder (trapezius), left offset",
@@ -883,7 +883,7 @@
    },
    "covered_by": "fat_back",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_upper_back_l": {
    "label": "Upper back, left offset",
@@ -944,7 +944,7 @@
    },
    "covered_by": "fat_back",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_lats_l": {
    "label": "Side of back (lats), left offset",
@@ -1065,7 +1065,7 @@
    },
    "covered_by": "fat_forearm",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_forearm_l": {
    "label": "Forearm, left offset",
@@ -1127,7 +1127,7 @@
    },
    "covered_by": "fat_lower_leg",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_calf_l": {
    "label": "Calf, left offset",
@@ -1188,7 +1188,7 @@
    },
    "covered_by": "fat_lower_leg",
    "cover_share": 0.85,
-   "cover_status": "experimental, R4.3"
+   "cover_status": "approved by the owner on 2026-12-25"
   },
   "muscle_shin_l": {
    "label": "Shin, left offset",
@@ -1244,7 +1244,7 @@
    "label": "Back",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "fat distribution, R4.3",
    "hard": [
     -1.0,
@@ -1256,7 +1256,7 @@
    ],
    "default": 0.0,
    "beyond": "fat_back_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "from 1 to 2 the heavier figure",
    "peak_mm": {
     "+1": 11.48,
@@ -1268,7 +1268,7 @@
    "label": "Back, left offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_back",
    "side": "L",
    "hard": [
@@ -1285,7 +1285,7 @@
    "label": "Back, right offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_back",
    "side": "R",
    "hard": [
@@ -1302,7 +1302,7 @@
    "label": "Chest and side of the chest",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "fat distribution, R4.3",
    "hard": [
     -1.0,
@@ -1314,7 +1314,7 @@
    ],
    "default": 0.0,
    "beyond": "fat_chest_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "from 1 to 2 the heavier figure",
    "peak_mm": {
     "+1": 11.66,
@@ -1326,7 +1326,7 @@
    "label": "Chest and side of the chest, left offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_chest",
    "side": "L",
    "hard": [
@@ -1343,7 +1343,7 @@
    "label": "Chest and side of the chest, right offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_chest",
    "side": "R",
    "hard": [
@@ -1360,7 +1360,7 @@
    "label": "Forearm",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "fat distribution, R4.3",
    "hard": [
     -1.0,
@@ -1372,7 +1372,7 @@
    ],
    "default": 0.0,
    "beyond": "fat_forearm_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "from 1 to 2 the heavier figure",
    "peak_mm": {
     "+1": 5.24,
@@ -1384,7 +1384,7 @@
    "label": "Forearm, left offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_forearm",
    "side": "L",
    "hard": [
@@ -1401,7 +1401,7 @@
    "label": "Forearm, right offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_forearm",
    "side": "R",
    "hard": [
@@ -1418,7 +1418,7 @@
    "label": "Lower leg",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "role": "fat distribution, R4.3",
    "hard": [
     -1.0,
@@ -1430,7 +1430,7 @@
    ],
    "default": 0.0,
    "beyond": "fat_lower_leg_heavy",
-   "beyond_status": "experimental, R4.3",
+   "beyond_status": "approved by the owner on 2026-12-25",
    "range_note": "from 1 to 2 the heavier figure",
    "peak_mm": {
     "+1": 7.17,
@@ -1442,7 +1442,7 @@
    "label": "Lower leg, left offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_lower_leg",
    "side": "L",
    "hard": [
@@ -1459,7 +1459,7 @@
    "label": "Lower leg, right offset",
    "tissue": "fat",
    "stage": "R4.3",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-25",
    "parent": "fat_lower_leg",
    "side": "R",
    "hard": [
@@ -1471,6 +1471,91 @@
     0.5
    ],
    "default": 0.0
+  },
+  "body_fat": {
+   "label": "Body fat",
+   "tissue": "main_fat",
+   "stage": "R4.4",
+   "status": "experimental",
+   "role": "main control, moves no vertex itself",
+   "hard": [
+    -1.0,
+    2.0
+   ],
+   "soft": [
+    -0.6,
+    1.6
+   ],
+   "default": 0.0,
+   "range_note": "all fat areas together"
+  },
+  "body_fat_place": {
+   "label": "Where fat sits",
+   "tissue": "main_fat",
+   "stage": "R4.4",
+   "status": "experimental",
+   "role": "main control, moves no vertex itself",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.8,
+    0.8
+   ],
+   "default": 0.0,
+   "range_note": "-1 hips and legs, +1 belly, back and chest"
+  },
+  "body_muscle": {
+   "label": "Muscle",
+   "tissue": "main_muscle",
+   "stage": "R4.4",
+   "status": "experimental",
+   "role": "main control, moves no vertex itself",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.8,
+    0.8
+   ],
+   "default": 0.0,
+   "range_note": "all muscles together"
+  },
+  "body_muscle_place": {
+   "label": "Where muscle sits",
+   "tissue": "main_muscle",
+   "stage": "R4.4",
+   "status": "experimental",
+   "role": "main control, moves no vertex itself",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -0.8,
+    0.8
+   ],
+   "default": 0.0,
+   "range_note": "-1 legs, +1 upper body"
+  },
+  "plain": {
+   "label": "Areas do not act on each other",
+   "tissue": "switch",
+   "stage": "R4.4",
+   "status": "experimental",
+   "role": "main control, moves no vertex itself",
+   "hard": [
+    0.0,
+    1.0
+   ],
+   "soft": [
+    0.0,
+    0.8
+   ],
+   "default": 0.0,
+   "range_note": "1 = plain addition as in R4.3"
   }
  }
 }

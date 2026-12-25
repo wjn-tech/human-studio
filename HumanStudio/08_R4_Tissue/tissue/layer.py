@@ -10,6 +10,13 @@ tissue controls at zero steps 2 and 3 are skipped and the result is the engine's
 Fat controls go from -1 to 2. Up to 1 they use their own shape. From 1 to 2 a second, separately sculpted shape is added on top,
 because a heavy figure is not a lean figure scaled up.
 
+Coupling (R4.4) decides the weights of these shapes, it never edits a shape:
+  resolve    main sliders (body fat, muscle, where they sit) plus local sliders, then neighbouring fat areas pull each other along
+  frame      thickness follows the size of the frame: each weight is multiplied by the ring radius of this body over the default one
+  covered    fat hides the edges of the body sliders at the waist: one corrective shape per slider, weight = slider x belly fat
+  bridges    where a full area meets a lean one a corrective shape softens the slope, weight = their difference
+The control 'plain' = 1 switches the four off and gives the plain addition of R4.3 back exactly.
+
 Turning the offsets with the skin normal of the changed body was tested and rejected: on a compressed waist the normals
 converge and fold the mesh, while the existing parameters hardly rotate the skin in the tissue areas."""
 from pathlib import Path
@@ -20,7 +27,8 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]
 CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
-SCHEMA = 'human-studio-tissue-r4/2'
+SCHEMA = 'human-studio-tissue-r4/3'
+BODY_DENSITY = 1.                                   # kg per litre of the whole body with air in the lungs, rounded
 GUARD_MARGIN = .0008                                # metres kept free on each side of the midline between the thighs
 FAT_DENSITY, MUSCLE_DENSITY = .90, 1.06             # g per cm3, common textbook values
 
@@ -64,6 +72,9 @@ class TissueData:
             raise TissueError('the default body differs from the one the tissue data was built on')
         self.controls = json.loads((self.root/'Tissue_Controls_R4.json').read_text(encoding='utf8'))['controls']
         self._fields = None; self.edited = {}; self._detail = None
+        self.coupling = json.loads((self.root/'Tissue_Coupling_R4.json').read_text(encoding='utf8')); self.rings = {k: (_frozen(np.array(q['vertices'], np.int64)), [a for a in range(3) if a != q['axis']], q['radius']) for k, q in self.coupling['frame']['rings'].items()}
+        with np.load(self.root/'Tissue_Coupling_R4.npz', allow_pickle=False) as d:
+            self.cover = {k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in [*self.coupling['covered']['sliders'], *(f'{n}{e}_{s}' for n in self.coupling['bridge']['shapes'] for e in ('', '_heavy') for s in 'lr')]}
         self.shapes = {}; known = {f'{k}_{s}' for k, c in self.controls.items() if not c.get('parent') for s in 'lr'} | {f"{c['beyond']}_{s}" for c in self.controls.values() if c.get('beyond') for s in 'lr'}
         for f in self.spec['shape_files']:                       # R4.1 is approved and stays its own file; later stages add files
             with np.load(self.root/f, allow_pickle=False) as d:
@@ -112,11 +123,12 @@ class TissueData:
         self.edits_file.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(self.edits_file, topology=self.spec['body']['topology_sha256'], **e); self._fields = None
 
     def bases(self, *kinds):
-        """The shared controls, all of them or only these kinds: 'muscle', 'fat', 'detail', 'repair'."""
-        return tuple(k for k, c in self.controls.items() if not c.get('parent') and (not kinds or c['tissue'] in kinds))
+        """The shared controls, all of them or only these kinds: 'muscle', 'fat', 'detail'. The main sliders are 'main_muscle' and 'main_fat'."""
+        return tuple(k for k, c in self.controls.items() if not c.get('parent') and c['tissue'] in (kinds or ('muscle', 'fat', 'detail')))
 
     def resolve(self, values):
-        """Check the controls and return {(base, side): effective value}. Effective = shared value + side offset."""
+        """Check the controls and return {(base, side): effective value}.
+        Effective = main slider + shared value + side offset, held inside the range, then neighbouring fat areas pull each other along."""
         p = {}
         for k, a in (values or {}).items():
             if k not in self.controls:
@@ -126,16 +138,64 @@ class TissueData:
             if not np.isfinite(a) or a < lo-1e-9 or a > hi+1e-9:
                 raise TissueError(f'{k}: outside [{lo:g}, {hi:g}]')
             p[k] = min(hi, max(lo, a))
-        out = {}
-        for b in self.bases():
+        out = {}; main = self._main(p)
+        for b in self.bases('muscle', 'fat', 'detail'):
+            g = main.get(b, 0.)
             for s in 'lr':
                 e = p.get(b, 0.)+p.get(f'{b}_{s}', 0.)
                 lo, hi = self.controls[b]['hard']
                 if e > hi+1e-6 or e < lo-1e-6:
                     raise TissueError(f'{b}: shared value plus {"left" if s == "l" else "right"} offset is {e:.2f}, outside [{lo:g}, {hi:g}]')
+                e = min(hi, max(lo, e+g))
                 if e:
-                    out[b, s] = min(hi, max(lo, e))
+                    out[b, s] = e
+        return self._link(out, 1-p.get('plain', 0.))
+
+    def _main(self, p):
+        """What the main sliders give each area. The pattern P moves tissue: M + |P| (share - 1) (M + 1) / 2, plus one common shift that
+        keeps the total mass of an even body with the same M. Close to the top of the range the shift is limited, so mass drops a little there."""
+        out = {}
+        for kind, c in self.coupling['main'].items():
+            m, q = p.get(c['amount'], 0.), p.get(c['pattern'], 0.); share, kg = c['share_plus' if q > 0 else 'share_minus'], c['kg']; lo, hi = c['range']
+            if not q or not m+1:
+                if m:
+                    out.update(dict.fromkeys(share, m))
+                continue
+            e = {k: m+abs(q)*(x-1)*(m+1)/2 for k, x in share.items()}; mass = lambda k, a: kg[k][0]*min(a, 0.)+kg[k][1]*min(max(a, 0.), 1.)+kg[k][2]*max(a-1, 0.)
+            total = lambda t: sum(mass(k, min(hi, max(lo, x+t))) for k, x in e.items()); want = sum(mass(k, m) for k in e); u, w = -c['shift'], c['shift']
+            for _ in range(40):
+                t = (u+w)/2
+                if total(t) < want:
+                    u = t
+                else:
+                    w = t
+            out.update({k: x+(u+w)/2 for k, x in e.items()})
         return out
+
+    def _link(self, act, on):
+        """Fat does not stop at a border. Beyond a free difference the leaner neighbour is lifted and the fuller one gives a little."""
+        c = self.coupling['link']; new = {}
+        if on <= 0 or not any(k[0].startswith('fat_') for k in act):
+            return act
+        for s in 'lr':
+            up, down = {}, {}
+            for a, b, w in c['pairs']:
+                x, y = act.get((a, s), 0.), act.get((b, s), 0.); hi, lo = (a, b) if x > y else (b, a); d = abs(x-y)-c['free']
+                if d > 0:
+                    d = on*w*d*d/(d+c['soft']); up[lo] = max(up.get(lo, 0.), c['lift']*d); down[hi] = max(down.get(hi, 0.), c['give']*d)
+            for k in {*up, *down}:
+                new[k, s] = act.get((k, s), 0.)+up.get(k, 0.)-down.get(k, 0.)
+        return {k: e for k, e in {**act, **new}.items() if e} if new else act
+
+    def frame(self, v, on=1.):
+        """How large the frame of this body is at each ring, 1 = default body. Kept inside the tested range."""
+        lo, hi = self.coupling['frame']['limits']; out = {}
+        for k, (i, ax, r0) in self.rings.items():
+            p = v[i][:, ax]; out[k] = 1+on*(min(hi, max(lo, float(np.sqrt(((p-p.mean(0))**2).sum(1)).mean())/r0))-1)
+        return out
+
+    def size(self, frame, b, s):
+        k = self.coupling['frame']['of'].get(b); return frame.get(k, frame.get(f'{k}_{s}', 1.)) if frame else 1.
 
     @property
     def detail(self):
@@ -158,8 +218,8 @@ class TissueData:
                 a = d*(r['base']+(1-r['base'])*m**r['power'] if m >= 0 else r['base']*(1+m))*(1-f)**2; num[i] += w*a; den[i] += w
         return num/np.maximum(den, 1e-6)*np.minimum(den, 1.)
 
-    def displacement(self, active, n, only=None):
-        """Sum of the active shapes in the default-body frame, metres."""
+    def displacement(self, active, n, only=None, frame=None):
+        """Sum of the active shapes in the default-body frame, metres. frame: result of frame(), scales the thickness."""
         D = np.zeros((n, 3))
         for (b, s), a in active.items():
             c = self.controls[b]
@@ -167,16 +227,16 @@ class TissueData:
                 continue
             if only and c['tissue'] != only:
                 continue
-            z = self.shapes[f'{b}_{s}']; i = z['i']
+            z = self.shapes[f'{b}_{s}']; i = z['i']; g = self.size(frame, b, s)
             if a < 0:
-                D[i] += -a*z['neg']; continue
+                D[i] += -a*g*z['neg']; continue
             d = z['pos']
             fat = min(active.get((c.get('covered_by'), s), 0.), 1.) if c.get('covered_by') else 0.
             if fat > 0 and 'soft' in z:                # under a fat layer the muscle still adds volume but loses its outline
                 d = d+c['cover_share']*fat*(z['soft']-d)
-            D[i] += min(a, 1.)*d if c.get('beyond') else a*d
+            D[i] += min(a, 1.)*g*d if c.get('beyond') else a*g*d
             if a > 1 and c.get('beyond'):
-                h = self.shapes[f"{c['beyond']}_{s}"]; D[h['i']] += (a-1)*h['pos']
+                h = self.shapes[f"{c['beyond']}_{s}"]; D[h['i']] += (a-1)*g*h['pos']
         return D
 
 
@@ -192,16 +252,31 @@ class TissueModel:
             raise AttributeError(k)
         return getattr(self.body, k)
 
-    def apply(self, v, tissue=None):
-        act = {k: a for k, a in self.data.resolve(self.tissue if tissue is None else tissue).items() if f'{k[0]}_{k[1]}' in self.data.shapes}
+    def apply(self, v, tissue=None, sliders=None):
+        """v: the body made by the engine from these sliders. Without the sliders the waist edges stay uncovered."""
+        t = self.tissue if tissue is None else tissue; act = {k: a for k, a in self.data.resolve(t).items() if f'{k[0]}_{k[1]}' in self.data.shapes}
         if not act:
             return v
-        v = np.asarray(v, float); q = v+self.data.displacement(act, len(v))
+        d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); q = v+d.displacement(act, len(v), frame=d.frame(v, on) if on else None)
+        for k, w in self._correctives(act, sliders, on).items():
+            i, e = d.cover[k]; q[i] += w*e
         self._guard(v, q)
         q[self.body.body_rim] = v[self.body.body_rim]
         if not np.isfinite(q).all():
             raise TissueError('non-finite result')
         return q
+
+    def _correctives(self, act, sliders, on=1.):
+        """Weights of the corrective shapes. Covered edges: body slider x belly fat of both sides, full from 1 on. Bridges: how much fuller one area is."""
+        c = self.data.coupling['covered']; f = min(1., max(0., (act.get((c['by'], 'l'), 0.)+act.get((c['by'], 'r'), 0.))/2)) if sliders and on else 0.
+        out = {k: on*f*float(sliders[k]) for k in c['sliders'] if sliders.get(k)} if f else {}; c = self.data.coupling['bridge']
+        for n, q in c['shapes'].items() if on else ():
+            for s in 'lr':
+                for stage, lo in (('', 0.), ('_heavy', 1.)):
+                    part = lambda k: min(1., max(0., act.get((k, s), 0.)-lo)); d = sum(part(k) for k in q['full'])/len(q['full'])-part(q['lean'])
+                    if d > 0:
+                        out[f'{n}{stage}_{s}'] = on*d*d/(d+c['soft'])
+        return out
 
     def _guard(self, v, q):
         """Thighs press together at the midline instead of passing through each other. Inward travel i is eased into the
@@ -211,7 +286,7 @@ class TissueModel:
 
     def deform(self, sliders=None, tissue=None):
         v, h = self.body.deform(sliders)
-        return self.apply(v, tissue), h
+        return self.apply(v, tissue, sliders), h
 
     def measure(self, sliders=None, paths=False, tissue=None):
         t = self.tissue if tissue is None else tissue
@@ -232,18 +307,36 @@ class TissueModel:
         return type(self.body)._solve_full(self, targets, self.body.sliders(initial))      # same solver, on the body with tissue
 
     def _volume(self, v):
-        a, b, c = v[self._tri[:, 0]], v[self._tri[:, 1]], v[self._tri[:, 2]]
+        """Volume inside the skin. The neck is open; measured from the middle of its rim the missing lid counts zero."""
+        v = v-v[self.body.body_rim].mean(0); a, b, c = v[self._tri[:, 0]], v[self._tri[:, 1]], v[self._tri[:, 2]]
         return float(np.einsum('ij,ij->i', a, np.cross(b, c)).sum()/6)
 
     def composition(self, sliders=None, tissue=None):
-        """Volume and mass added by the tissue controls. Muscle and fat are measured one at a time on the same body."""
+        """Volume and mass added by the tissue controls. Muscle and fat are measured one at a time on the same body.
+        weight_kg is an estimate of the whole figure: skin volume of the body without tissue, plus the head, plus added tissue."""
         t = self.tissue if tissue is None else tissue; v, _ = self.body.deform(sliders); v = np.asarray(v, float); V = self._volume(v); out = {}
         for kind, rho in (('muscle', MUSCLE_DENSITY), ('fat', FAT_DENSITY)):
-            part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] == kind}
-            dv = (self._volume(self.apply(v, part))-V)*1e6 if part else 0.
+            part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] in (kind, f'main_{kind}', 'switch')}
+            dv = (self._volume(self.apply(v, part, sliders))-V)*1e6 if self.data.resolve(part) else 0.
             out[f'{kind}_cm3'], out[f'{kind}_kg'] = dv, dv*rho*1e-3
-        out['added_kg'] = out['muscle_kg']+out['fat_kg']
+        out['added_kg'] = out['muscle_kg']+out['fat_kg']; out['weight_kg'] = (V*1e3+self.data.coupling['mass']['head_litres'])*BODY_DENSITY+out['added_kg']
         return out
+
+    def keep_weight(self, target_kg, sliders=None, tissue=None, by='body_fat'):
+        """The value of the main slider that brings the figure to this weight, for example after a change of muscle.
+        Returns (value, weight). Stops at the end of the range when the weight cannot be reached."""
+        t = dict(self.tissue if tissue is None else tissue); lo, hi = self.data.controls[by]['hard']; f = lambda x: self.composition(sliders, {**t, by: x})['weight_kg']-target_kg
+        a, b = lo, hi; fa, fb = f(a), f(b)
+        if fa >= 0 or fb <= 0:
+            x = a if fa >= 0 else b; return x, target_kg+(fa if fa >= 0 else fb)
+        x, y = t.get(by, 0.), None
+        for _ in range(24):                             # bracketed secant: always converges, usually in five steps
+            y = f(x)
+            if abs(y) < .005:
+                break
+            a, fa, b, fb = (x, y, b, fb) if y < 0 else (a, fa, x, y)
+            x = a-fa*(b-a)/(fb-fa); x = min(b-.02*(b-a), max(a+.02*(b-a), x))
+        return x, target_kg+y
 
 
 def load(core=None, data=None):
