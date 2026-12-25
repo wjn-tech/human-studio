@@ -1,0 +1,257 @@
+{
+ "blender": "4.3.0",
+ "passed": 50,
+ "total": 50,
+ "tests": [
+  {
+   "test": "registers",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "unregisters cleanly",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "registering twice is harmless",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "every slider moves the real mesh",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "single reset returns exactly",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "panel covers all facial sliders",
+   "passed": true,
+   "detail": "(60, [])"
+  },
+  {
+   "test": "preset Face1",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "preset Face2",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "preset Face3",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "preset Face4",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "preset Base",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "equal mix",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Face",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Eyes",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Nose",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Mouth",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Jaw",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Ears",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Look",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "feature switch Hair",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "start state equals the opened file",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "test": "refined sculpt switches on",
+   "passed": true,
+   "detail": "5.22"
+  },
+  {
+   "test": "and back to exact R8",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "symmetric by default",
+   "passed": true,
+   "detail": "0.0019"
+  },
+  {
+   "test": "left side alone moves",
+   "passed": true,
+   "detail": "3.89"
+  },
+  {
+   "test": "symmetry on hides the difference",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "mirror copies the left side over",
+   "passed": true,
+   "detail": "0.6000000238418579"
+  },
+  {
+   "test": "mirror keeps the right side",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "safe range stops the ear on Face 2",
+   "passed": true,
+   "detail": "(0.35, 'Ears, height: at its safe limit for this face')"
+  },
+  {
+   "test": "limits can be switched off",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "switching them on pulls back",
+   "passed": true,
+   "detail": "0.35"
+  },
+  {
+   "test": "group limits hold when everything is pushed up",
+   "passed": true,
+   "detail": "{'Face shape': 0.58, 'Eyes': 0.5, 'Brows': 0.8, 'Nose': 0.62, 'Mouth': 0.7, 'Ears': 0.6}"
+  },
+  {
+   "test": "group resets",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "start over",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "save and load gives the same face (25 characters)",
+   "passed": true,
+   "detail": "0.0"
+  },
+  {
+   "test": "refuses bad.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "refuses bad2.json",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "wild values are kept in range",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "same number, same character",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "variation changes the face",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "previous character",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "keep in file",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "list pick and remove",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "clay hides everything but the head",
+   "passed": true,
+   "detail": "[]"
+  },
+  {
+   "test": "clay off restores the materials",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "camera presets",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "blink test",
+   "passed": true,
+   "detail": ""
+  },
+  {
+   "test": "300 random edits in a row",
+   "passed": true,
+   "detail": "([], 18.2)"
+  },
+  {
+   "test": "drivers still valid",
+   "passed": true,
+   "detail": "147"
+  },
+  {
+   "test": "saved file reopens with the same face",
+   "passed": true,
+   "detail": "0.0"
+  }
+ ]
+}

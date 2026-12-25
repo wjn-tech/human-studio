@@ -1,0 +1,18 @@
+{
+ "Face1": {
+  "mean_difference_of_255": 0.0768,
+  "pixels_differing_by_more_than_3": 0.033
+ },
+ "Face2": {
+  "mean_difference_of_255": 0.0819,
+  "pixels_differing_by_more_than_3": 0.035
+ },
+ "Face3": {
+  "mean_difference_of_255": 0.0622,
+  "pixels_differing_by_more_than_3": 0.009
+ },
+ "Face4": {
+  "mean_difference_of_255": 0.0446,
+  "pixels_differing_by_more_than_3": 0.028
+ }
+}

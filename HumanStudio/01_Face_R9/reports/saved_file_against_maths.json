@@ -1,0 +1,184 @@
+{
+ "file": "HS_Face_Customizer_R9.blend",
+ "blender": "4.3.0",
+ "states": [
+  {
+   "name": "Face1 refine 0",
+   "max_error_mm": 0.00197
+  },
+  {
+   "name": "Face2 refine 0",
+   "max_error_mm": 0.00212
+  },
+  {
+   "name": "Face3 refine 0",
+   "max_error_mm": 0.00295
+  },
+  {
+   "name": "Face4 refine 0",
+   "max_error_mm": 0.00218
+  },
+  {
+   "name": "Base refine 0",
+   "max_error_mm": 0.00099
+  },
+  {
+   "name": "Face1 refine 1",
+   "max_error_mm": 0.00321
+  },
+  {
+   "name": "Face2 refine 1",
+   "max_error_mm": 0.00359
+  },
+  {
+   "name": "Face3 refine 1",
+   "max_error_mm": 0.00325
+  },
+  {
+   "name": "Face4 refine 1",
+   "max_error_mm": 0.00328
+  },
+  {
+   "name": "Base refine 1",
+   "max_error_mm": 0.00099
+  },
+  {
+   "name": "random 0",
+   "max_error_mm": 0.00244
+  },
+  {
+   "name": "random 1",
+   "max_error_mm": 0.00278
+  },
+  {
+   "name": "random 2",
+   "max_error_mm": 0.00282
+  },
+  {
+   "name": "random 3",
+   "max_error_mm": 0.00191
+  },
+  {
+   "name": "random 4",
+   "max_error_mm": 0.00381
+  },
+  {
+   "name": "random 5",
+   "max_error_mm": 0.00222
+  },
+  {
+   "name": "random 6",
+   "max_error_mm": 0.00302
+  },
+  {
+   "name": "random 7",
+   "max_error_mm": 0.00276
+  },
+  {
+   "name": "random 8",
+   "max_error_mm": 0.00231
+  },
+  {
+   "name": "random 9",
+   "max_error_mm": 0.00201
+  },
+  {
+   "name": "random 10",
+   "max_error_mm": 0.00293
+  },
+  {
+   "name": "random 11",
+   "max_error_mm": 0.00249
+  },
+  {
+   "name": "random 12",
+   "max_error_mm": 0.00223
+  },
+  {
+   "name": "random 13",
+   "max_error_mm": 0.00188
+  },
+  {
+   "name": "random 14",
+   "max_error_mm": 0.00253
+  },
+  {
+   "name": "random 15",
+   "max_error_mm": 0.00337
+  },
+  {
+   "name": "random 16",
+   "max_error_mm": 0.00185
+  },
+  {
+   "name": "random 17",
+   "max_error_mm": 0.00211
+  },
+  {
+   "name": "random 18",
+   "max_error_mm": 0.00218
+  },
+  {
+   "name": "random 19",
+   "max_error_mm": 0.00221
+  },
+  {
+   "name": "random 20",
+   "max_error_mm": 0.00243
+  },
+  {
+   "name": "random 21",
+   "max_error_mm": 0.00301
+  },
+  {
+   "name": "random 22",
+   "max_error_mm": 0.00272
+  },
+  {
+   "name": "random 23",
+   "max_error_mm": 0.00279
+  },
+  {
+   "name": "random 24",
+   "max_error_mm": 0.00309
+  },
+  {
+   "name": "random 25",
+   "max_error_mm": 0.00212
+  },
+  {
+   "name": "random 26",
+   "max_error_mm": 0.00147
+  },
+  {
+   "name": "random 27",
+   "max_error_mm": 0.00204
+  },
+  {
+   "name": "random 28",
+   "max_error_mm": 0.00274
+  },
+  {
+   "name": "random 29",
+   "max_error_mm": 0.00286
+  }
+ ],
+ "drivers": {
+  "total": 234,
+  "invalid": 0,
+  "not_simple": 0
+ },
+ "shape_keys": 179,
+ "max_error_mm": 0.00381,
+ "hair_default_shift_mm": {
+  "Face1": 0.0016,
+  "Face1 refined": 1.81,
+  "Face2": 0.001,
+  "Face2 refined": 1.81,
+  "Face3": 0.0012,
+  "Face3 refined": 1.38,
+  "Face4": 0.001,
+  "Face4 refined": 1.39
+ },
+ "ms_per_slider_step_no_window": 66.8
+}

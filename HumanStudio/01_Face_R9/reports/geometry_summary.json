@@ -1,0 +1,263 @@
+{
+ "limits_used_for_flagging": {
+  "folded_faces": 20,
+  "lip_into_teeth": 0,
+  "crease_deg": 40,
+  "blink_area_left": 0.2,
+  "lid_gap_mm": 3.2,
+  "lid_sink_mm": 1.0,
+  "mouth_opening_mm2": 14,
+  "smallest_eye_opening_mm": 3,
+  "contacts": "nose, ear or other skin more than 2 visible pairs, eye more than 6, lips more than 60"
+ },
+ "tests": [
+  {
+   "test": "Identity mixes: 6 pairs x 5 steps, 3-way, 4-way",
+   "version": "R8",
+   "states": 44,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 23.1,
+    "blink_area_left": 0.086,
+    "largest_lid_gap_mm": 2.51,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Identity mixes: 6 pairs x 5 steps, 3-way, 4-way",
+   "version": "R9 refined",
+   "states": 44,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 21.1,
+    "blink_area_left": 0.086,
+    "largest_lid_gap_mm": 2.51,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "One feature from another face (72 swaps)",
+   "version": "R8",
+   "states": 72,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 32.7,
+    "blink_area_left": 0.065,
+    "largest_lid_gap_mm": 2.63,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "One feature from another face (72 swaps)",
+   "version": "R9 refined",
+   "states": 72,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 29.2,
+    "blink_area_left": 0.061,
+    "largest_lid_gap_mm": 2.71,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Every slider at both ends, on 5 faces",
+   "version": "R8",
+   "states": 615,
+   "flagged": 5,
+   "reasons": {
+    "ear contact": 2,
+    "crease": 2,
+    "lip/teeth": 1,
+    "folds": 1,
+    "nose contact": 1
+   },
+   "worst": {
+    "largest_crease_deg": 45.3,
+    "blink_area_left": 0.137,
+    "largest_lid_gap_mm": 2.79,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Every slider at both ends, on 5 faces",
+   "version": "R9 refined",
+   "states": 615,
+   "flagged": 5,
+   "reasons": {
+    "ear contact": 2,
+    "crease": 2,
+    "nose contact": 1,
+    "lip/teeth": 1
+   },
+   "worst": {
+    "largest_crease_deg": 49.5,
+    "blink_area_left": 0.137,
+    "largest_lid_gap_mm": 2.79,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Every slider at both ends, limits on",
+   "version": "R9 refined",
+   "states": 615,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 32.4,
+    "blink_area_left": 0.137,
+    "largest_lid_gap_mm": 2.79,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Slider pairs at both ends (1,964 of them)",
+   "version": "R9 refined",
+   "states": 1964,
+   "flagged": 26,
+   "reasons": {
+    "nose contact": 1,
+    "eye contact": 3,
+    "lip/teeth": 3,
+    "crease": 18,
+    "ear contact": 19,
+    "folds": 1
+   },
+   "worst": {
+    "largest_crease_deg": 51.7,
+    "blink_area_left": 0.12,
+    "largest_lid_gap_mm": 2.77,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Slider pairs, limits on",
+   "version": "R9 refined",
+   "states": 1964,
+   "flagged": 2,
+   "reasons": {
+    "eye contact": 2
+   },
+   "worst": {
+    "largest_crease_deg": 30.8,
+    "blink_area_left": 0.12,
+    "largest_lid_gap_mm": 2.77,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Random button, strength 0.55",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 29.3,
+    "blink_area_left": 0.061,
+    "largest_lid_gap_mm": 2.6,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Random button, strength 1.0",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 32.7,
+    "blink_area_left": 0.074,
+    "largest_lid_gap_mm": 2.66,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Random button, left and right different",
+   "version": "R9 refined",
+   "states": 80,
+   "flagged": 0,
+   "reasons": {},
+   "worst": {
+    "largest_crease_deg": 25.5,
+    "blink_area_left": 0.038,
+    "largest_lid_gap_mm": 2.57,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "All 58 shape sliders at random at once, limits on",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 1,
+   "reasons": {
+    "eye contact": 1
+   },
+   "worst": {
+    "largest_crease_deg": 34.5,
+    "blink_area_left": 0.029,
+    "largest_lid_gap_mm": 2.55,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Same, limits off",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 7,
+   "reasons": {
+    "crease": 1,
+    "ear contact": 4,
+    "nose contact": 1,
+    "eye contact": 2
+   },
+   "worst": {
+    "largest_crease_deg": 40.4,
+    "blink_area_left": 0.029,
+    "largest_lid_gap_mm": 2.55,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "All 58 at an end stop at once, limits on",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 4,
+   "reasons": {
+    "ear contact": 2,
+    "lid sinks": 2
+   },
+   "worst": {
+    "largest_crease_deg": 32.2,
+    "blink_area_left": 0.008,
+    "largest_lid_gap_mm": 2.37,
+    "mouth_opening_mm2": 0.0
+   }
+  },
+  {
+   "test": "Same, limits off",
+   "version": "R9 refined",
+   "states": 150,
+   "flagged": 76,
+   "reasons": {
+    "crease": 39,
+    "ear contact": 19,
+    "folds": 22,
+    "eye contact": 15,
+    "nose contact": 19,
+    "lid sinks": 10,
+    "lips contact": 1,
+    "other contact": 3,
+    "lip/teeth": 5
+   },
+   "worst": {
+    "largest_crease_deg": 73.4,
+    "blink_area_left": 0.025,
+    "largest_lid_gap_mm": 2.3,
+    "mouth_opening_mm2": 0.0
+   }
+  }
+ ]
+}

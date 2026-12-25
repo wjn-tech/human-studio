@@ -1,0 +1,235 @@
+{
+ "schema": "humanstudio.license.registry.r9",
+ "status": "Waiting for owner art review",
+ "required_credit": "Base mesh, UV, morphs, bump and mouth texture: Antonia Polygon by Olaf Delgado-Friedrichs (odf), with phantom3D, MikeJ, DieTrying (morphs), Fenrissa and others. CC BY 3.0, https://creativecommons.org/licenses/by/3.0/. Changes: cropped to head and bust, reshaped to four new faces, new textures, new controls.",
+ "shipped": [
+  {
+   "item": "Head, bust, eyeballs, teeth, tongue; UV map; native morphs and expressions",
+   "source": "Antonia Polygon 1.2.0 through CharMorph-db",
+   "license": "CC BY 3.0",
+   "commercial_use": "allowed with credit",
+   "modified": true,
+   "source_files": {
+    "char.blend": "4bc468c44c8ca7c6971cac3692c5d670b09f6723687e89cd49f258c2a8251c69",
+    "faces.npy": "414997bac5020fafebca95113b324aa5aa6ba30191de7cc22257bb9f43ff82f3",
+    "license.txt": "e9385525cf613450e8673703f7959cd869e2d9c1290d474a99ca4863d734f4ae"
+   }
+  },
+  {
+   "item": "Skin bump map, mouth texture",
+   "source": "Antonia Polygon textures",
+   "license": "CC BY 3.0",
+   "commercial_use": "allowed with credit",
+   "modified": false,
+   "source_files": {
+    "textures/head_bump.png": "c06076e50a97b46d304fb8658abfcc381794e8120a08c854c77fa1ccef50394a",
+    "textures/mouth.png": "f50d43a169a6244e35ee04066a2a7cd10d8f38347cc17047a51b6f8f84e54c54"
+   }
+  },
+  {
+   "item": "Face shapes, HS_, PART_, REF_, SIDE_ and FIX_ keys, eye texture, brows, lashes, eye make-up, metal pieces, hair geometry, materials, node groups",
+   "source": "Made for Human Studio on top of the Antonia mesh",
+   "license": "Owned by the project; keys that move the Antonia mesh stay a derivative of CC BY 3.0",
+   "commercial_use": "allowed with credit for the mesh"
+  },
+  {
+   "item": "Skin maps (R8 and cleaned R9), lip, iris and hair colours, hair layout",
+   "source": "Colours and layout sampled from the four reference pictures and the eight approved views supplied by the owner",
+   "license": "RIGHTS NOT CONFIRMED. Community artwork",
+   "commercial_use": "NOT CLEARED. Get the artists permission or repaint before any public release"
+  },
+  {
+   "item": "hs_face_lab.py (also inside the .blend)",
+   "source": "Made for Human Studio",
+   "license": "GPL-2.0-or-later, as usual for Blender add-ons",
+   "commercial_use": "allowed; the script itself must stay under the GPL when passed on"
+  }
+ ],
+ "used_for_work_only_not_shipped": [
+  {
+   "item": "Blender 4.3 and 5.3",
+   "license": "GPL"
+  },
+  {
+   "item": "dlib face recognition model",
+   "license": "public domain (CC0) model files",
+   "use": "likeness numbers only"
+  },
+  {
+   "item": "NumPy, SciPy, OpenCV, Pillow",
+   "license": "BSD, Apache-2.0, HPND"
+  },
+  {
+   "item": "MediaPipe",
+   "license": "Apache-2.0",
+   "use": "landmarks in R8"
+  }
+ ],
+ "not_used_in_R9": [
+  "MakeHuman assets (CC0) and ICT FaceKit (MIT) from the handoff",
+  "Gold target GLB and game-derived meshes",
+  "V2 head"
+ ],
+ "read_only": [
+  "body_interface files from the handoff: read for the interface document, nothing copied or changed"
+ ],
+ "r8_backup": {
+  "file": "HS_Face_Customizer_R8.blend",
+  "md5": "944cce76d9a376bbc22749a65d548003",
+  "note": "The delivered R8 file in Opus_R8_Customizer is unchanged"
+ },
+ "files": {
+  "Antonia_Polygon_license.txt": {
+   "bytes": 4480,
+   "sha256": "e9385525cf613450e8673703f7959cd869e2d9c1290d474a99ca4863d734f4ae"
+  },
+  "BODY_INTEGRATION_INTERFACE.md": {
+   "bytes": 3752,
+   "sha256": "871406d397ad9338d0fdd4d1b5f4f2c0a66818159675533d6ef77f467cc085ed"
+  },
+  "FACE_LAB_GUIDE.md": {
+   "bytes": 2524,
+   "sha256": "7a2c9b30186c2ec799505aabe5597744c90974220d0be44394ac6d7eeaf4c8ec"
+  },
+  "HS_Face_Customizer_R9.blend": {
+   "bytes": 25803410,
+   "sha256": "9ec2948e2eab25d9ebbad74817b44193196054e4341705a128ab8f1bbfa3f774"
+  },
+  "R9_REPORT.md": {
+   "bytes": 6232,
+   "sha256": "2055cc0884a72b5ca96e58c87b95707f35a53f79affe5e2f0a5330cd2932be0a"
+  },
+  "R9_scripts.tar.gz": {
+   "bytes": 1836312,
+   "sha256": "45bfe4b4bffb067e84fdfff32fd31e108e35751e66c5e28fe2bb9867fa9afb18"
+  },
+  "README.md": {
+   "bytes": 1362,
+   "sha256": "259f15d5b22713b5f091e2aa27672eccc92fe1d9132b624fdefaa6477d15c389"
+  },
+  "hs_face_lab.py": {
+   "bytes": 34890,
+   "sha256": "7ae9bea857517a1a71b243c95a61d9a4ab47177b547bea905999f9805765fabe"
+  },
+  "characters/Aria.json": {
+   "bytes": 2265,
+   "sha256": "e7c57aa85eafee7207b6bcee9c26d54bd200140b8b18aa3b808e59e8d173208e"
+  },
+  "characters/Bryn.json": {
+   "bytes": 2258,
+   "sha256": "af3346446019d72ac7d63ae440e439c33cbdb89de356943e861578888d2f3446"
+  },
+  "characters/Cora.json": {
+   "bytes": 2251,
+   "sha256": "64f76c8d4d17da8ff4fb2a42d01fb047ad53a8d37d8273753fd1da5395211650"
+  },
+  "characters/Dana.json": {
+   "bytes": 2253,
+   "sha256": "e33d2ce529b68f1bb0775dc7763681ef8a562671e363063d424a769cc649e390"
+  },
+  "characters/Esme.json": {
+   "bytes": 2234,
+   "sha256": "fe98d4e4b7a1f8e82a30cc1e1b34de365f11746b2be676b8934c968978e87cf2"
+  },
+  "characters/Faye.json": {
+   "bytes": 2263,
+   "sha256": "e41d3dd4bc34df7f3943aa7549e57af7d63d4f3f85d26011e0ccefca5f2dce81"
+  },
+  "characters/Gwen.json": {
+   "bytes": 2257,
+   "sha256": "a0f7bd37bc8e752afd4375c15ac9a9d88d308288fb7d0470ebf8f09b22324387"
+  },
+  "characters/Hana.json": {
+   "bytes": 2256,
+   "sha256": "eba1bed811225037878de394991991efcd227a2b382df2d3097f7ba83bb4b33d"
+  },
+  "characters/Iris.json": {
+   "bytes": 2271,
+   "sha256": "4d85beece1adf69197338b51336b94d755a06a5a303cf5a48ac3c8aa4b996206"
+  },
+  "characters/Juno.json": {
+   "bytes": 2261,
+   "sha256": "2d2c85c68968d9e08e97d851b544017f2d5a4c195c9a310b3fd6ca1accc7aeef"
+  },
+  "characters/Kira.json": {
+   "bytes": 2261,
+   "sha256": "f646a3d43d2f427d0db1b1aea4865185e830ceaaa95acae1d3bbf858072e0eca"
+  },
+  "characters/Lena.json": {
+   "bytes": 2240,
+   "sha256": "6ae967b124a061a8f572f4cf549b1fb32f170b5694db6a877a77414b9de661a4"
+  },
+  "reports/body_interface_facts.json": {
+   "bytes": 10532,
+   "sha256": "6c6fdefcc595bf9b3e7a1ce8a5b198413250207fe42fee4592b122e1fd41e213"
+  },
+  "reports/components_follow_the_face.json": {
+   "bytes": 2852,
+   "sha256": "ebf3b31fab7850f26c84eb562dac22794d52b00de741a89f9cd5103d3d898b91"
+  },
+  "reports/default_look_against_R8.json": {
+   "bytes": 382,
+   "sha256": "a4a3707fcc664db644151cedd444d05dcddaeb1a87da1ccc07013e44ec5d8591"
+  },
+  "reports/geometry_raw_results.zip": {
+   "bytes": 396696,
+   "sha256": "274af1ace7e0e658a123b7f40579eab090d5be154f4fc6ebccea2eb426392122"
+  },
+  "reports/geometry_summary.json": {
+   "bytes": 5522,
+   "sha256": "00b278e3e22983b370d7a9e4586daa8449753eb2cfdc204f3c80b69d4411ad1e"
+  },
+  "reports/likeness.json": {
+   "bytes": 1244,
+   "sha256": "421711dc8b7e4faedb9e8a45410d7bfaca177938f088ab9dbaea6104ab8467b8"
+  },
+  "reports/panel_scripted_tests.json": {
+   "bytes": 4358,
+   "sha256": "fb519633b754237b7d8110974f12bc4a25a4d168671276aa8531150ff9be0ec6"
+  },
+  "reports/panel_window_tests.json": {
+   "bytes": 1102,
+   "sha256": "5f405fcff827af577812a666c00ea00b221cf2684b4b25068ee15f28763155f0"
+  },
+  "reports/saved_file_against_maths.json": {
+   "bytes": 2875,
+   "sha256": "5360bca78c3370d7ff7d68cb8ee9941743b2d35efe3350c4f89d8fc2acd5175e"
+  },
+  "sheets/R9_01_Four_Faces_vs_Pictures.jpg": {
+   "bytes": 1190944,
+   "sha256": "8596b9dae91a0f77665e7dec135185cd21ac009d45e1a61a14f8d1f5a14de993"
+  },
+  "sheets/R9_02_Four_Faces_Clay.jpg": {
+   "bytes": 282682,
+   "sha256": "b2390d2712dee489e47dc630893fbe6c34e02c0f813abadb663691d74c651d29"
+  },
+  "sheets/R9_03_Mixing_Pairs.jpg": {
+   "bytes": 607421,
+   "sha256": "ba5bc0a383bffc8458fdba760332d9bc3ffa67a3c3793132b61a638ec462efe4"
+  },
+  "sheets/R9_04_Mixing_Three_and_Four.jpg": {
+   "bytes": 157442,
+   "sha256": "99b7e895cf862b205f2da7e6a7c87e6fc14dd5385beadeedf9a3719f22890741"
+  },
+  "sheets/R9_05_Feature_Swaps.jpg": {
+   "bytes": 550123,
+   "sha256": "306957daba36b4c74d41d2b7a62f18607743ca11ecce2f422446e0da441c289f"
+  },
+  "sheets/R9_06_Random_Characters.jpg": {
+   "bytes": 701714,
+   "sha256": "9f639964cb52ed8d71fbb3770dd6c51086810ad2d1eba62eb75afaea2d592df8"
+  },
+  "sheets/R9_07_Starter_Characters.jpg": {
+   "bytes": 581915,
+   "sha256": "251fcc3db6356a14d296ac672b2cc034931594b11d903968bbc7892268674d5e"
+  },
+  "sheets/R9_08_All_Sliders_Clay.jpg": {
+   "bytes": 756796,
+   "sha256": "268e44861190d32cbe304abca7e7041372308b1819f0d2bbe1a2db2053b95d14"
+  },
+  "sheets/R9_09_Face_Lab_Panel.jpg": {
+   "bytes": 287929,
+   "sha256": "4fb94ff8ac4dc4c6d00968133720318e405579dc634cba4efe74912ff116e98f"
+  }
+ }
+}

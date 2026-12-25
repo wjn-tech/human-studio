@@ -1,0 +1,77 @@
+[
+ {
+  "test": "click Refined",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "mesh in the window follows",
+  "passed": true,
+  "detail": "5.18"
+ },
+ {
+  "test": "Ctrl+Z undoes it",
+  "passed": true,
+  "detail": "0.0"
+ },
+ {
+  "test": "mesh is back",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "redo",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "click preset 3",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "drag Face 2 share",
+  "passed": true,
+  "detail": "1.0"
+ },
+ {
+  "test": "eyes of Face 4",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "drag a nose slider",
+  "passed": true,
+  "detail": "1.0"
+ },
+ {
+  "test": "Ctrl+Z on a slider",
+  "passed": true,
+  "detail": "0.0"
+ },
+ {
+  "test": "clay on",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "clay off",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "symmetry off",
+  "passed": true,
+  "detail": ""
+ },
+ {
+  "test": "12 random characters drawn in the window",
+  "passed": true,
+  "detail": "0.65 s each with software graphics"
+ },
+ {
+  "test": "saves from the window",
+  "passed": true,
+  "detail": ""
+ }
+]

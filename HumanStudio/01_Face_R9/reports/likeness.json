@@ -1,0 +1,95 @@
+{
+ "R8, 0 deg": {
+  "to_own_picture": [
+   0.364,
+   0.381,
+   0.456,
+   0.333
+  ],
+  "own_picture_is_nearest": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "mean_between_faces": 0.516
+ },
+ "R9 refined, 0 deg": {
+  "to_own_picture": [
+   0.375,
+   0.316,
+   0.479,
+   0.296
+  ],
+  "own_picture_is_nearest": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "mean_between_faces": 0.47
+ },
+ "R8, 45 deg": {
+  "to_own_picture": [
+   0.429,
+   0.358,
+   0.439,
+   0.321
+  ],
+  "own_picture_is_nearest": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "mean_between_faces": 0.489
+ },
+ "R9 refined, 45 deg": {
+  "to_own_picture": [
+   0.45,
+   0.362,
+   0.485,
+   0.381
+  ],
+  "own_picture_is_nearest": [
+   true,
+   true,
+   true,
+   true
+  ],
+  "mean_between_faces": 0.486
+ },
+ "R8, clay front": {
+  "between_faces": [
+   0.294,
+   0.27,
+   0.309,
+   0.326,
+   0.305,
+   0.336
+  ],
+  "mean": 0.307
+ },
+ "R9 refined, clay front": {
+  "between_faces": [
+   0.246,
+   0.235,
+   0.303,
+   0.242,
+   0.23,
+   0.306
+  ],
+  "mean": 0.26
+ },
+ "36 random characters": {
+  "found": 36,
+  "mean_distance": 0.41,
+  "closest_pair": 0.203,
+  "share_above_0_4": 0.613
+ },
+ "36 random characters, clay": {
+  "found": 36,
+  "mean_distance": 0.239,
+  "closest_pair": 0.127
+ }
+}

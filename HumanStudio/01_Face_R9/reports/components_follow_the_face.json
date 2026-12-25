@@ -1,0 +1,121 @@
+{
+ "HS_Brows_Face1": {
+  "characters": 15,
+  "max_change_mm": 0.66,
+  "p95_change_mm": 0.26,
+  "deepest_below_skin_mm": -0.05,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Lashes_Face1": {
+  "characters": 15,
+  "max_change_mm": 3.4,
+  "p95_change_mm": 1.24,
+  "deepest_below_skin_mm": -1.32,
+  "deepest_below_skin_start_mm": -1.27
+ },
+ "HS_EyeMakeup_Face1": {
+  "characters": 15,
+  "max_change_mm": 2.68,
+  "p95_change_mm": 1.09,
+  "deepest_below_skin_mm": -1.55,
+  "deepest_below_skin_start_mm": -1.68
+ },
+ "HS_Hair_Face1": {
+  "characters": 15,
+  "max_change_mm": 2.82,
+  "p95_change_mm": 1.58,
+  "deepest_below_skin_mm": -0.26,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Brows_Face2": {
+  "characters": 15,
+  "max_change_mm": 0.44,
+  "p95_change_mm": 0.2,
+  "deepest_below_skin_mm": 0.0,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Lashes_Face2": {
+  "characters": 15,
+  "max_change_mm": 3.77,
+  "p95_change_mm": 1.49,
+  "deepest_below_skin_mm": -2.04,
+  "deepest_below_skin_start_mm": -1.31
+ },
+ "HS_EyeMakeup_Face2": {
+  "characters": 15,
+  "max_change_mm": 2.09,
+  "p95_change_mm": 0.94,
+  "deepest_below_skin_mm": -1.69,
+  "deepest_below_skin_start_mm": -1.06
+ },
+ "HS_Face2_Metal": {
+  "characters": 15,
+  "max_change_mm": 0.01,
+  "p95_change_mm": 0.0,
+  "deepest_below_skin_mm": -0.26,
+  "deepest_below_skin_start_mm": -0.26
+ },
+ "HS_Hair_Face2": {
+  "characters": 15,
+  "max_change_mm": 5.45,
+  "p95_change_mm": 3.63,
+  "deepest_below_skin_mm": -2.69,
+  "deepest_below_skin_start_mm": -1.19
+ },
+ "HS_Brows_Face3": {
+  "characters": 15,
+  "max_change_mm": 0.56,
+  "p95_change_mm": 0.17,
+  "deepest_below_skin_mm": -0.04,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Lashes_Face3": {
+  "characters": 15,
+  "max_change_mm": 3.82,
+  "p95_change_mm": 1.23,
+  "deepest_below_skin_mm": -2.19,
+  "deepest_below_skin_start_mm": -0.72
+ },
+ "HS_EyeMakeup_Face3": {
+  "characters": 15,
+  "max_change_mm": 2.75,
+  "p95_change_mm": 0.94,
+  "deepest_below_skin_mm": -1.76,
+  "deepest_below_skin_start_mm": -1.77
+ },
+ "HS_Hair_Face3": {
+  "characters": 15,
+  "max_change_mm": 3.2,
+  "p95_change_mm": 1.31,
+  "deepest_below_skin_mm": 0.0,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Brows_Face4": {
+  "characters": 15,
+  "max_change_mm": 0.44,
+  "p95_change_mm": 0.18,
+  "deepest_below_skin_mm": -0.03,
+  "deepest_below_skin_start_mm": 0.0
+ },
+ "HS_Lashes_Face4": {
+  "characters": 15,
+  "max_change_mm": 5.42,
+  "p95_change_mm": 1.83,
+  "deepest_below_skin_mm": -2.99,
+  "deepest_below_skin_start_mm": -1.19
+ },
+ "HS_EyeMakeup_Face4": {
+  "characters": 15,
+  "max_change_mm": 1.97,
+  "p95_change_mm": 1.1,
+  "deepest_below_skin_mm": -1.78,
+  "deepest_below_skin_start_mm": -0.92
+ },
+ "HS_Hair_Face4": {
+  "characters": 15,
+  "max_change_mm": 6.36,
+  "p95_change_mm": 2.77,
+  "deepest_below_skin_mm": -1.55,
+  "deepest_below_skin_start_mm": -0.9
+ }
+}
