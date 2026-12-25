@@ -1,8 +1,10 @@
 """Build all R4.1 data from the frozen body. About one minute.
 
-    blender -b --python build/build.py            (Blender's Python needs SciPy)   or   python build/build.py   with the bpy wheel
+    python build/build.py OUT_FOLDER                  with the bpy wheel, or with Blender's Python plus SciPy
 
-Writes data/ and nothing else. The core folder is only read."""
+The R4.1 shapes in data/ are approved, so this script refuses to write there. It builds a complete R4.1 data folder somewhere else,
+for comparison or for trying painted fields. Only after a new approval: python build/build.py --replace-approved, then build_r42.py and detail.py.
+The core folder is only read."""
 import hashlib
 import json
 import sys
@@ -27,8 +29,8 @@ sha = lambda b: hashlib.sha256(b).hexdigest()
 
 
 def main(out=None):
-    t0 = time.time(); out = Path(out) if out else HERE.parent/'data'; out.mkdir(parents=True, exist_ok=True)
-    q = Build(); b = q.b; use_edits(q, out/'edits/Tissue_Edits_R4.npz'); S = build_shapes(q); core = np.load(geo.CORE/'canonical/body.npz', allow_pickle=False)
+    t0 = time.time(); data = HERE.parent/'data'; out = Path(out) if out else data; out.mkdir(parents=True, exist_ok=True)
+    q = Build(); b = q.b; use_edits(q, data/'edits/Tissue_Edits_R4.npz'); S = build_shapes(q); core = np.load(geo.CORE/'canonical/body.npz', allow_pickle=False)
     # -- fields
     F = dict(sorted(q.F.items())); F['id__volume_group'] = q.volume_id; F['id__nearest_bone'] = q.bone_id; F['id__muscle'] = q.muscle_id
     F['vector__fibre_direction'] = q.fibre.astype(np.float32); F['vector__soft_normal'] = b.n_soft.astype(np.float32)
@@ -77,7 +79,7 @@ def main(out=None):
                 limits=['Artistic and engineering proxies. Not medically validated and not anatomically exact.', 'Thickness is the distance from this skin to simple bone tubes, not a scan.',
                         'Stiffness, damping and mobility are relative numbers without physical units.', 'The static fat shapes show a standing or T-pose body at rest under gravity. A later solver must start from them as its rest state and must not add gravity a second time.',
                         'Limb edges of this mesh are about 10 mm long, so forms narrower than about 30 mm cannot be shown by the mesh alone.'],
-                files={n: sha((out/n).read_bytes()) for n in ('Tissue_Fields_R4.npz', 'Tissue_Shapes_R4.npz', 'Tissue_Controls_R4.json', 'Tissue_Proxies_R4.json')})
+                shape_files=['Tissue_Shapes_R4.npz'], files={n: sha((out/n).read_bytes()) for n in ('Tissue_Fields_R4.npz', 'Tissue_Shapes_R4.npz', 'Tissue_Controls_R4.json', 'Tissue_Proxies_R4.json')})
     (out/'Tissue_Spec_R4.json').write_text(json.dumps(spec, indent=1)+'\n', encoding='utf8')
     print(f'built {len(q.F)} fields, {len(S)} side shapes in {time.time()-t0:.0f} s')
     for n in sorted(out.iterdir()):
@@ -122,4 +124,10 @@ def capsules(b):
 
 
 if __name__ == '__main__':
-    main()
+    a = sys.argv[1:]
+    if a == ['--replace-approved']:
+        main()
+    elif len(a) == 1 and not a[0].startswith('-') and Path(a[0]).resolve() != (HERE.parent/'data').resolve():
+        main(a[0])
+    else:
+        raise SystemExit(__doc__)

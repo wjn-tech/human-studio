@@ -1,6 +1,6 @@
 {
- "schema": "human-studio-tissue-r4/1",
- "stage": "R4.1 anatomical semantics and tissue data, static only",
+ "schema": "human-studio-tissue-r4/2",
+ "stage": "R4.2 muscle distribution, static only",
  "solver_enabled": false,
  "calibrated_biomechanics": false,
  "body": {
@@ -1966,7 +1966,64 @@
  "files": {
   "Tissue_Fields_R4.npz": "4db9eda1edae3c247b7fa5303c884ea327bca67381b52cbc103a4ad2d3a2209a",
   "Tissue_Shapes_R4.npz": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd",
-  "Tissue_Controls_R4.json": "5f1584280618d0c78c9ddf5c132e3bd91320d9217a65f5d881dd860a6bc094a4",
-  "Tissue_Proxies_R4.json": "90080fbfc61c035e65b28149d70a00e07844d0c81f2b3f46a9bcdcd85d723162"
+  "Tissue_Shapes_R4_2.npz": "7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8",
+  "Tissue_Controls_R4.json": "b8b31676aa30eab96a270bed047af14d7f801c60f097b61e29aa9386a09966da",
+  "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a",
+  "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7"
+ },
+ "shape_files": [
+  "Tissue_Shapes_R4.npz",
+  "Tissue_Shapes_R4_2.npz"
+ ],
+ "approved": {
+  "file": "Tissue_Shapes_R4.npz",
+  "on": "2026-12-25",
+  "by": "project owner",
+  "sha256": "4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd"
+ },
+ "detail": {
+  "stage": "R4.2",
+  "status": "experimental",
+  "kind": "height map on Body_UV_v14, UDIM, 16-bit grey, colour space Non-Color",
+  "unit": "mm",
+  "zero": 32768,
+  "range_mm": 2.0,
+  "tiles": {
+   "1001": 1024,
+   "1002": 1024,
+   "1003": 1024,
+   "1004": 768,
+   "1005": 512,
+   "1006": 512,
+   "1007": 512,
+   "1008": 512,
+   "1009": 64,
+   "1010": 64,
+   "1011": 64
+  },
+  "lines": 125,
+  "depth_mm": [
+   -1.5,
+   0.42
+  ],
+  "weight": {
+   "rule": "w = definition * (base + (1-base)*max(m,0)^power if m>=0 else base*(1+m)) * (1-cover)^2; W = sum(area*w)/max(sum(area),1e-6)*min(sum(area),1)",
+   "base": 0.35,
+   "power": 0.8,
+   "cover": "max(own fat control, 0.8 * mean of the positive fat controls on that side)"
+  }
+ },
+ "detail_files": {
+  "detail/Definition_Height_R4_2.1001.png": "cec7e3e76db5e641f1f47b3f0176c48cac9b347140c6ba33f51622ba6aee2c4b",
+  "detail/Definition_Height_R4_2.1002.png": "39e26055961a1ef293a2e06f6cc5d8837259829796a70661593f8a42eb951b81",
+  "detail/Definition_Height_R4_2.1003.png": "a56d2b9befd29a10af219d4dde7056d164346a2159df39c7feaf365a0c5aecab",
+  "detail/Definition_Height_R4_2.1004.png": "08167d190b644748e07defca797d8b257a7788c0cfbe10de5eba349bed14c3f5",
+  "detail/Definition_Height_R4_2.1005.png": "d9b55f9f7a1fa4ddec237974264eb35d40b3a9c03e8a19777e84b3cf6ba81f93",
+  "detail/Definition_Height_R4_2.1006.png": "5d52ae86b81aa6eb05e6d209ba11dd71fb16d44a6ee7deec0549a9a10a364dab",
+  "detail/Definition_Height_R4_2.1007.png": "f53a36b358c55c10c040840b8179be7c7b02b9b6084205ad13490f5a3fd5cdeb",
+  "detail/Definition_Height_R4_2.1008.png": "896e4260bd217243875536fc3cd8e66adb0b56eb315fda2d7afd09f9dc662768",
+  "detail/Definition_Height_R4_2.1009.png": "8f1eab0499cdccb96c63c5ffd9c7548a7fe9a037629a74615dcb99a9dd07a1bd",
+  "detail/Definition_Height_R4_2.1010.png": "8f1eab0499cdccb96c63c5ffd9c7548a7fe9a037629a74615dcb99a9dd07a1bd",
+  "detail/Definition_Height_R4_2.1011.png": "8f1eab0499cdccb96c63c5ffd9c7548a7fe9a037629a74615dcb99a9dd07a1bd"
  }
 }

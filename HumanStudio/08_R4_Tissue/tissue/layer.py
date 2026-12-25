@@ -1,4 +1,4 @@
-"""R4.1 tissue layer on top of the frozen body engine. NumPy only, no Blender and no SciPy.
+"""R4 tissue layer on top of the frozen body engine. NumPy only, no Blender and no SciPy.
 
     from tissue import load
     model = load()                                  # wraps Human_Studio_Core, which stays untouched
@@ -18,7 +18,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]
 CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
-SCHEMA = 'human-studio-tissue-r4/1'
+SCHEMA = 'human-studio-tissue-r4/2'
 GUARD_MARGIN = .0008                                # metres kept free on each side of the midline between the thighs
 FAT_DENSITY, MUSCLE_DENSITY = .90, 1.06             # g per cm3, common textbook values
 
@@ -61,14 +61,15 @@ class TissueData:
         if points is not None and hashlib.sha256(np.ascontiguousarray(points, '<f4').tobytes()).hexdigest() != body['points_sha256']:
             raise TissueError('the default body differs from the one the tissue data was built on')
         self.controls = json.loads((self.root/'Tissue_Controls_R4.json').read_text(encoding='utf8'))['controls']
-        self._fields = None; self.edited = {}
-        with np.load(self.root/'Tissue_Shapes_R4.npz', allow_pickle=False) as d:
-            self.shapes = {}
-            for k in d.files:
-                name, part = k.rsplit('.', 1)
-                if name == 'guard_inner_thigh':
-                    self.guard = _frozen(d[k].astype(np.int64)); continue
-                self.shapes.setdefault(name, {})[part] = _frozen(d[k].astype(np.int64 if part == 'i' else np.float64))
+        self._fields = None; self.edited = {}; self._detail = None
+        self.shapes = {}
+        for f in self.spec['shape_files']:                       # R4.1 is approved and stays its own file; later stages add files
+            with np.load(self.root/f, allow_pickle=False) as d:
+                for k in d.files:
+                    name, part = k.rsplit('.', 1)
+                    if name == 'guard_inner_thigh':
+                        self.guard = _frozen(d[k].astype(np.int64)); continue
+                    self.shapes.setdefault(name, {})[part] = _frozen(d[k].astype(np.int64 if part == 'i' else np.float64))
 
     @property
     def fields(self):
@@ -106,8 +107,9 @@ class TissueData:
             e[name] = w
         self.edits_file.parent.mkdir(parents=True, exist_ok=True); np.savez_compressed(self.edits_file, topology=self.spec['body']['topology_sha256'], **e); self._fields = None
 
-    def bases(self):
-        return tuple(k for k, c in self.controls.items() if not c.get('parent'))
+    def bases(self, *kinds):
+        """The shared controls, all of them or only these kinds: 'muscle', 'fat', 'detail', 'repair'."""
+        return tuple(k for k, c in self.controls.items() if not c.get('parent') and (not kinds or c['tissue'] in kinds))
 
     def resolve(self, values):
         """Check the controls and return {(base, side): effective value}. Effective = shared value + side offset."""
@@ -116,9 +118,10 @@ class TissueData:
             if k not in self.controls:
                 raise TissueError(f'{k}: unknown tissue control')
             a = float(a)
-            if not np.isfinite(a) or abs(a) > 1+1e-9:
-                raise TissueError(f'{k}: outside [-1, 1]')
-            p[k] = min(1., max(-1., a))
+            lo, hi = self.controls[k]['hard']
+            if not np.isfinite(a) or a < lo-1e-9 or a > hi+1e-9:
+                raise TissueError(f'{k}: outside [{lo:g}, {hi:g}]')
+            p[k] = min(hi, max(lo, a))
         out = {}
         for b in self.bases():
             for s in 'lr':
@@ -129,11 +132,34 @@ class TissueData:
                     out[b, s] = min(1., max(-1., e))
         return out
 
+    @property
+    def detail(self):
+        """Soft area of each control and side for the fine definition map, loaded on first use."""
+        if self._detail is None:
+            with np.load(self.root/'Tissue_Detail_R4_2.npz', allow_pickle=False) as d:
+                self._detail = {k[:-2]: (_frozen(d[k].astype(np.int64)), _frozen(d[k[:-2]+'.w'].astype(np.float64))) for k in d.files if k.endswith('.i')}
+        return self._detail
+
+    def detail_weight(self, values):
+        """How visible the fine definition map is at each vertex, 0..1. More muscle shows more, fat hides it. None = map off."""
+        act = self.resolve(values); d = act.get(('definition', 'l'), 0.)
+        if d <= 0:
+            return None
+        r = self.spec['detail']['weight']; n = self.spec['body']['vertices']; num, den = np.zeros(n), np.zeros(n); fats = self.bases('fat')
+        for s in 'lr':
+            mean = sum(max(act.get((k, s), 0.), 0.) for k in fats)/len(fats)
+            for b in (b for b in self.bases('muscle') if f'{b}_{s}' in self.detail):
+                m = act.get((b, s), 0.); f = max(act.get((self.controls[b].get('covered_by'), s), 0.), .8*mean, 0.); i, w = self.detail[f'{b}_{s}']
+                a = d*(r['base']+(1-r['base'])*m**r['power'] if m >= 0 else r['base']*(1+m))*(1-f)**2; num[i] += w*a; den[i] += w
+        return num/np.maximum(den, 1e-6)*np.minimum(den, 1.)
+
     def displacement(self, active, n, only=None):
         """Sum of the active shapes in the default-body frame, metres."""
         D = np.zeros((n, 3))
         for (b, s), a in active.items():
             c = self.controls[b]
+            if f'{b}_{s}' not in self.shapes:              # 'definition' moves no vertex
+                continue
             if only and c['tissue'] != only:
                 continue
             z = self.shapes[f'{b}_{s}']; i = z['i']
@@ -160,7 +186,7 @@ class TissueModel:
         return getattr(self.body, k)
 
     def apply(self, v, tissue=None):
-        act = self.data.resolve(self.tissue if tissue is None else tissue)
+        act = {k: a for k, a in self.data.resolve(self.tissue if tissue is None else tissue).items() if f'{k[0]}_{k[1]}' in self.data.shapes}
         if not act:
             return v
         v = np.asarray(v, float); q = v+self.data.displacement(act, len(v))

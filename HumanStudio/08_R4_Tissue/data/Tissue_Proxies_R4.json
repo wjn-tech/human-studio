@@ -1,5 +1,5 @@
 {
- "schema": "human-studio-tissue-r4/1",
+ "schema": "human-studio-tissue-r4/2",
  "note": "Engineering proxies on the default body, metres. Not a skeleton rig (R5) and not a solver mesh (R6). Bone names under a muscle path mean the bone proxy nearest to the skin there, not a medical attachment.",
  "bones": [
   {

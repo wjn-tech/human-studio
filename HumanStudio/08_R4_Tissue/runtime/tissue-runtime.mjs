@@ -1,10 +1,13 @@
-/** Human Studio R4.1 tissue layer for the standalone runtime. Same order and same numbers as tissue/layer.py.
+/** Human Studio R4 tissue layer for the standalone runtime. Same order and same numbers as tissue/layer.py.
  *
  *   const body   = await createBodyRuntime(readBody);            // the existing, unchanged R1 runtime
  *   const tissue = await loadTissue(readBundle);                 // readBundle(name) -> ArrayBuffer | Uint8Array
  *   const rt     = createTissueRuntime(body, tissue);
  *   const {v, h} = rt.deform({height: .3}, {muscle_deltoid: .6, fat_abdomen: .4});
  *
+ *   const w      = rt.detailWeight({muscle_abdominal: .8, definition: .6});   // per vertex, null when the fine lines are off
+ *
+ * The fine lines are a height map: normal or bump strength = map height * w. Files and scale: manifest.detail.
  * Static shapes only. No solver, no rig. With all tissue controls at zero the body result is returned unchanged. */
 const FORMAT = 'humanstudio.tissue.r4';
 const u8 = b => b instanceof ArrayBuffer ? new Uint8Array(b) : new Uint8Array(b.buffer, b.byteOffset, b.byteLength);
@@ -28,6 +31,7 @@ export async function loadTissue(read) {
     if (k === 'guard_inner_thigh') continue;
     const [name, part] = k.split('.'); (shapes[name] ??= {})[part] = block('tissue-shapes.bin', r, 3);
   }
+  const detail = Object.fromEntries(Object.entries(m.detail?.areas ?? {}).map(([k, r]) => [k, block('tissue-detail.bin', r)]));
   const g = m.shapes.guard_inner_thigh, guard = new Uint16Array(bin['tissue-shapes.bin'], g.idx, g.n);
   /** One field as a dense Float32Array, for heat maps, masks and later solvers. */
   const field = name => {
@@ -40,15 +44,16 @@ export async function loadTissue(read) {
     const r = m.ids[name]; if (!r) throw Error('Unknown id map: ' + name);
     return {names: r.names, value: new Int16Array(bin['tissue-ids.bin'], r.order * m.vertexCount * 2, m.vertexCount)};
   };
-  return Object.freeze({manifest: m, controls: m.controls, bases: Object.keys(m.controls).filter(k => !m.controls[k].parent), shapes, guard, field, ids, fieldNames: Object.keys(m.fields)});
+  return Object.freeze({manifest: m, controls: m.controls, bases: Object.keys(m.controls).filter(k => !m.controls[k].parent), shapes, detail, guard, field, ids, fieldNames: Object.keys(m.fields)});
 }
 
 export function resolve(tissue, values = {}) {
   const p = {};
   for (const [k, a] of Object.entries(values)) {
-    if (!tissue.controls[k]) throw Error(k + ': unknown tissue control');
-    if (typeof a !== 'number' || !Number.isFinite(a) || Math.abs(a) > 1 + 1e-9) throw Error(k + ': outside [-1, 1]');
-    p[k] = Math.min(1, Math.max(-1, a));
+    if (!Object.hasOwn(tissue.controls, k)) throw Error(k + ': unknown tissue control');
+    const [lo, hi] = tissue.controls[k].hard;
+    if (typeof a !== 'number' || !Number.isFinite(a) || a < lo - 1e-9 || a > hi + 1e-9) throw Error(`${k}: outside [${lo}, ${hi}]`);
+    p[k] = Math.min(hi, Math.max(lo, a));
   }
   const out = [];
   for (const b of tissue.bases) for (const s of 'lr') {
@@ -70,7 +75,7 @@ export function createTissueRuntime(body, tissue) {
   })();
   ready.catch(() => {});
   function apply(v, values) {
-    const act = resolve(tissue, values); if (!act.length) return v;
+    const act = resolve(tissue, values).filter(a => tissue.shapes[a.base + '_' + a.side]); if (!act.length) return v;
     const D = new Float64Array(n * 3), amount = new Map(act.map(a => [a.base + '_' + a.side, a.value]));
     for (const {base: b, side, value: a} of act) {
       const z = tissue.shapes[b + '_' + side], c = tissue.controls[b], {index, value: d} = a < 0 ? z.neg : z.pos;
@@ -88,6 +93,20 @@ export function createTissueRuntime(body, tissue) {
     for (const r of rim) for (let j = 0; j < 3; j++) q[3 * r + j] = v[3 * r + j];
     return q;
   }
+  /** How visible the fine lines are at each vertex, 0..1. More muscle shows more, fat hides it. Same rule as tissue/layer.py. */
+  function detailWeight(values = {}) {
+    const amount = new Map(resolve(tissue, values).map(a => [a.base + '_' + a.side, a.value])), d = amount.get('definition_l') ?? 0; if (!(d > 0)) return null;
+    const r = tissue.manifest.detail.weight, num = new Float64Array(n), den = new Float64Array(n), kind = t => tissue.bases.filter(b => tissue.controls[b].tissue === t), fats = kind('fat');
+    for (const s of 'lr') {
+      let mean = 0; for (const k of fats) mean += Math.max(amount.get(k + '_' + s) ?? 0, 0); mean /= fats.length;
+      for (const b of kind('muscle')) {
+        const z = tissue.detail[b + '_' + s]; if (!z) continue;
+        const m = amount.get(b + '_' + s) ?? 0, f = Math.max(amount.get(tissue.controls[b].covered_by + '_' + s) ?? 0, .8 * mean, 0), a = d * (m >= 0 ? r.base + (1 - r.base) * m ** r.power : r.base * (1 + m)) * (1 - f) ** 2;
+        for (let i = 0; i < z.index.length; i++) { num[z.index[i]] += z.value[i] * a; den[z.index[i]] += z.value[i]; }
+      }
+    }
+    return num.map((x, i) => x / Math.max(den[i], 1e-6) * Math.min(den[i], 1));
+  }
   const volume = v => { let V = 0; for (let t = 0; t < tri.length; t += 3) { const a = tri[t] * 3, b = tri[t + 1] * 3, c = tri[t + 2] * 3; V += v[a] * (v[b + 1] * v[c + 2] - v[b + 2] * v[c + 1]) + v[a + 1] * (v[b + 2] * v[c] - v[b] * v[c + 2]) + v[a + 2] * (v[b] * v[c + 1] - v[b + 1] * v[c]); } return V / 6; };
   function deform(params = {}, values = {}) { const {v, h} = body.deform(params); return {v: apply(v, values), h}; }
   /** Volume (cm3) and mass (kg) added by muscle and by fat, each measured alone on the same body. */
@@ -96,5 +115,5 @@ export function createTissueRuntime(body, tissue) {
     for (const kind of ['muscle', 'fat']) { const part = Object.fromEntries(Object.entries(values).filter(([k]) => tissue.controls[k].tissue === kind)); const d = Object.keys(part).length ? (volume(apply(v, part)) - V) * 1e6 : 0; out[kind + '_cm3'] = d; out[kind + '_kg'] = d * tissue.manifest.density[kind] * 1e-3; }
     out.added_kg = out.muscle_kg + out.fat_kg; return out;
   }
-  return Object.freeze({ready, deform, apply, composition, tissue});
+  return Object.freeze({ready, deform, apply, composition, detailWeight, tissue});
 }
