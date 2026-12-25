@@ -7,8 +7,8 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from stage import Stage, HERE                                                               # noqa: E402
-OUT = HERE/'review/sheets'; OUT.mkdir(exist_ok=True); T = Path(tempfile.mkdtemp()); S = Stage(samples=24); M = S.m; B = M.data.bases()
-MUS = [b for b in B if b.startswith('muscle')]; FAT = [b for b in B if b.startswith('fat')]; mix = lambda m, f: {k: a for k, a in {**{b: m for b in MUS}, **{b: f for b in FAT}}.items() if a}
+OUT = HERE/'review/sheets'; OUT.mkdir(exist_ok=True); T = Path(tempfile.mkdtemp()); S = Stage(samples=24); M = S.m            # these sheets show the approved R4.1 controls only
+MUS = [b for b in M.data.bases('muscle') if M.data.controls[b]['stage'] == 'R4.1']; FAT = list(M.data.bases('fat')); mix = lambda m, f: {k: a for k, a in {**{b: m for b in MUS}, **{b: f for b in FAT}}.items() if a}
 FONT = lambda z, bold=False: ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans%s.ttf' % ('-Bold' if bold else ''), z)
 BG, INK, SOFT = (38, 39, 41), (240, 240, 238), (170, 172, 174)
 size = lambda t, s=None: {k: M.measure(s or {}, tissue=t)[v]*100 for k, v in dict(arm='upper_arm_circ', waist='waist_circ', hips='hip_circ', thigh='thigh_circ').items()}

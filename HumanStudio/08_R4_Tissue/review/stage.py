@@ -103,11 +103,37 @@ class Stage:
     def state(self, sliders=None, tissue=None):
         """Body, nails and head parts exactly as Body Lab places them."""
         v, dz = self.m.deform(sliders or {}, tissue or {}); self.v = v; self.body.data.vertices.foreach_set('co', v.astype(np.float32).ravel()); self.body.data.update(); d = v.astype(np.float32).astype(float)-self.m.base
+        w = self.m.data.detail_weight(tissue or {})                 # fine definition, off unless the slider is up
+        if w is not None and not hasattr(self, '_bump'):
+            self._detail_nodes()
+        if hasattr(self, '_bump'):
+            a = self.body.data.attributes.get('HS_Definition') or self.body.data.attributes.new('HS_Definition', 'FLOAT', 'POINT'); a.data.foreach_set('value', (np.zeros(len(v)) if w is None else w).astype(np.float32))
         for n, (t, b, r) in self.nails.items():
             o = self.s.objects[n]; o.data.vertices.foreach_set('co', (r+np.sum(d[t]*b[..., None], axis=1)).astype(np.float32).ravel()); o.data.update()
         for n in self.names:
             o = self.s.objects[n]; q = self.rest[n].copy(); q[2][3] += dz; o.matrix_world = q
         return self
+
+    def _detail_nodes(self):
+        """The definition map as a bump on both review materials: height(mm) * weight per vertex. No vertex moves."""
+        img = bpy.data.images.load(str(HERE/'data/detail/Definition_Height_R4_2.1001.png')); img.source = 'TILED'; img.colorspace_settings.name = 'Non-Color'
+        for t in range(1002, 1012):
+            img.tiles.new(t)
+        img.filepath = str(HERE/'data/detail/Definition_Height_R4_2.<UDIM>.png'); nt = self.skin.node_tree; ns, ls = nt.nodes, nt.links; R = self.m.data.spec['detail']['range_mm']
+        uv = ns.new('ShaderNodeUVMap'); uv.uv_map = 'Body_UV_v14'; tx = ns.new('ShaderNodeTexImage'); tx.image = img; tx.interpolation = 'Cubic'; ls.new(uv.outputs[0], tx.inputs[0]); at = ns.new('ShaderNodeAttribute'); at.attribute_name = 'HS_Definition'
+        def math(op, a, c):
+            n = ns.new('ShaderNodeMath'); n.operation = op
+            for i, q in enumerate((a, c)):
+                if isinstance(q, (int, float)):
+                    n.inputs[i].default_value = q
+                else:
+                    ls.new(q, n.inputs[i])
+            return n.outputs[0]
+        h = math('MULTIPLY', math('MULTIPLY', math('SUBTRACT', tx.outputs[0], 32768/65535), 2*R*1e-3), at.outputs['Fac']); bp = ns.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 1.; bp.inputs['Distance'].default_value = 1.; ls.new(h, bp.inputs['Height'])
+        for n in ns:
+            if n.type == 'BSDF_PRINCIPLED' and (n.outputs[0] in (self.cloth, self.clay_out)):
+                ls.new(bp.outputs[0], n.inputs['Normal'])
+        self._bump = bp
 
     def field(self, rgb=None):
         """Show per-vertex linear colours on the body, or None for the normal material."""
