@@ -1,6 +1,7 @@
 """Mouse and keyboard test in a real Blender window (Linux with xdotool). Start with:
-    blender --enable-autoexec --window-geometry 0 0 1600 1300 HS_Tissue_Lab_R4_1.blend --python tests/window_test.py
-Painting, saving and reopening use a temporary copy, never the project files. Writes window_test.json and pictures to HS_WINDOW_OUT. Positions fit that window size and the default theme."""
+    blender --enable-autoexec --window-geometry 0 0 1600 1500 HS_Tissue_Lab_R4_2.blend --python tests/window_test.py
+Painting, saving and reopening use a temporary copy, never the project files. Writes window_test.json and pictures to HS_WINDOW_OUT. Positions fit that window size and the default theme.
+The material preview runs with one sample, so that the test also works on a machine without a graphics card."""
 import json
 import os
 import shutil
@@ -67,36 +68,45 @@ def kept():
 
 
 def save():
-    q().fat_abdomen = .5; q().muscle_deltoid = .4; sc().hs_body_lab.height = .3; rest['s'] = co(); bpy.ops.wm.save_as_mainfile(filepath=str(TMP/'saved.blend')); q().folder = ''; bpy.ops.wm.save_mainfile(); bpy.ops.wm.open_mainfile(filepath=str(TMP/'saved.blend'))
+    bpy.ops.hs_tissue_r4.hide(); q().fat_abdomen = .5; q().muscle_deltoid = .4; q().definition = .5; sc().hs_body_lab.height = .3; rest['s'] = co(); bpy.ops.wm.save_as_mainfile(filepath=str(TMP/'saved.blend')); q().folder = ''; bpy.ops.wm.save_mainfile(); bpy.ops.wm.open_mainfile(filepath=str(TMP/'saved.blend'))
 
 
 def reopened():
-    ok('a reopened file keeps the shape and asks to connect again', lab().linked(sc()) is None and np.array_equal(co(), rest['s']) and abs(q().fat_abdomen-.5) < 1e-6)
+    ok('a reopened file keeps the shape and asks to connect again', lab().linked(sc()) is None and np.array_equal(co(), rest['s']) and abs(q().fat_abdomen-.5) < 1e-6 and lines_on())
 
 
 def again():
-    ok('connecting the reopened file changes nothing', lab().linked(sc()) is not None and np.array_equal(co(), rest['s']) and lab().project_folder(sc()) == TMP.resolve())
+    ok('connecting the reopened file changes nothing', lab().linked(sc()) is not None and np.array_equal(co(), rest['s']) and lab().project_folder(sc()) == TMP.resolve() and lines_on() and Path(bpy.data.images[lab().LINES].filepath).parent.is_dir())
 
 
 def zero():
-    bpy.ops.hs_body_lab.reset(); ok('both panels back to zero give the master', np.array_equal(co(), rest['a']))
+    bpy.ops.hs_body_lab.reset(); ok('both panels back to zero give the master', np.array_equal(co(), rest['a']) and not lines_on())
 
 
-undo = lambda: do('mousemove', 700, 700, 'sleep', .15, 'key', 'ctrl+z')
+def lines_on():
+    b = next(o for o in sc().objects if o.name.startswith('Body Canonical')); return all(m.material.name == lab().LINES for m in b.material_slots)          # must not connect by itself
+
+
+undo = lambda: do('mousemove', 700, 1100, 'sleep', .15, 'key', 'ctrl+z')
 STEPS = [
- lambda: click(1174, 128), None, lambda: (ok('Connect button', lab().linked(sc()) is not None), rest.update(a=co())), None, None,
- lambda: drag(1165, 426, 1252), None, lambda: ok('drag the belly slider', q().fat_abdomen > .3 and np.array_equal(co(), want()) and 'Waist' in q().sizes, f'{q().fat_abdomen:.2f}'), lambda: shot('w1_belly'),
+ lambda: setattr(sc().eevee, 'taa_samples', 1), lambda: click(1174, 128), None, lambda: (ok('Connect button', lab().linked(sc()) is not None), rest.update(a=co())), None, None,
+ lambda: drag(1165, 646, 1252), None, lambda: ok('drag the belly slider', q().fat_abdomen > .3 and np.array_equal(co(), want()) and 'Waist' in q().sizes, f'{q().fat_abdomen:.2f}'), lambda: shot('w1_belly'),
  undo, None, lambda: ok('Ctrl+Z restores slider and body', q().fat_abdomen == 0 and np.array_equal(co(), rest['a'])),
- lambda: click(1164, 154), None, lambda: ok('Strong button', q().muscle_deltoid == 1 and np.array_equal(co(), want())), lambda: shot('w2_strong'),
- lambda: click(1212, 154), None, lambda: ok('Soft button', abs(q().fat_thigh-.5) < 1e-6 and q().muscle_deltoid == 0 and np.array_equal(co(), want())),
- lambda: click(1070, 154), None, lambda: ok('Default button gives the master back', np.array_equal(co(), rest['a'])),
- lambda: click(1108, 797), None, lambda: ok('All muscles map', 'muscles' in q().legend), lambda: shot('w3_muscles'),
- lambda: click(1113, 768), None, lambda: ok('Show on body', 'Skeletal' in q().legend), lambda: shot('w4_field'),
- lambda: drag(1165, 214, 1250), None, lambda: ok('slider while a field is shown', q().muscle_deltoid > .3 and np.array_equal(co(), want())), lambda: click(1268, 185), None, lambda: ok('small arrow resets muscle', q().muscle_deltoid == 0 and np.array_equal(co(), rest['a'])),
- lambda: click(1230, 768), None, lambda: ok('Hide', lab().VIEW not in lab().body_of(sc()).data.color_attributes and q().legend == ''),
- lambda: click(1055, 520), None, lambda: ok('left and right switch', q().split), lambda: shot('w5_split'), lambda: setattr(q(), 'split', False), copy_project, choose, None,
- lambda: click(1174, 885), None, None, lambda: ok('paint section opens', q().open_edit), lambda: click(1165, 914), None, None, lambda: ok('Start painting', q().painting == 'fat__abdomen_lower_L' and lab().body_of(sc()).mode == 'WEIGHT_PAINT'), lambda: shot('w6_paint'),
- lambda: drag(672, 470, 684, 505), None, lambda: shot('w7_stroke'), lambda: click(1117, 972), None, None, kept, lambda: shot('w8_kept'),
+ lambda: drag(1165, 530, 1250), None, lambda: ok('drag the new calf slider', q().muscle_calf > .3 and np.array_equal(co(), want())),
+ lambda: click(1244, 154), None, None, lambda: ok('Strong button shows the lines', abs(q().muscle_deltoid-.8) < 1e-6 and q().definition == .5 and lines_on() and np.array_equal(co(), want())), lambda: shot('w2_strong'),
+ lambda: click(1267, 581), None, lambda: ok('the eye hides the lines', not q().lines and not lines_on()), lambda: click(1267, 581), None, lambda: ok('the eye shows them again', q().lines and lines_on()),
+ None, None, lambda: click(1164, 176), None, lambda: ok('Soft button', abs(q().fat_thigh-.5) < 1e-6 and q().muscle_deltoid == 0 and not lines_on() and np.array_equal(co(), want())),
+ lambda: click(1054, 766), None, lambda: ok('Repair switch', q().repair and np.array_equal(co(), want())),
+ lambda: click(1070, 154), None, lambda: ok('Default button gives the master back', not q().repair and np.array_equal(co(), rest['a'])),
+ lambda: drag(1120, 581, 1190), None, lambda: ok('drag Definition', q().definition > .3 and lines_on() and np.array_equal(co(), rest['a']), f'{q().definition:.2f}'), lambda: click(1070, 154), None,
+ lambda: click(1174, 948), None, lambda: ok('data section opens', q().open_data), None,
+ lambda: click(1108, 1077), None, lambda: ok('All muscles map', 'muscles' in q().legend), lambda: shot('w3_muscles'),
+ lambda: click(1113, 1048), None, lambda: ok('Show on body', 'Skeletal' in q().legend), lambda: shot('w4_field'),
+ lambda: drag(1165, 257, 1250), None, lambda: ok('slider while a field is shown', q().muscle_deltoid > .3 and np.array_equal(co(), want())), lambda: click(1268, 208), None, lambda: ok('small arrow resets muscle', q().muscle_deltoid == 0 and np.array_equal(co(), rest['a'])),
+ lambda: click(1230, 1048), None, lambda: ok('Hide', lab().VIEW not in lab().body_of(sc()).data.color_attributes and q().legend == ''),
+ lambda: click(1054, 740), None, lambda: ok('left and right switch', q().split), lambda: shot('w5_split'), lambda: setattr(q(), 'split', False), copy_project, choose, None,
+ lambda: click(1174, 1165), None, None, lambda: ok('paint section opens', q().open_edit), lambda: click(1165, 1194), None, None, lambda: ok('Start painting', q().painting == 'fat__abdomen_lower_L' and lab().body_of(sc()).mode == 'WEIGHT_PAINT'), lambda: shot('w6_paint'),
+ lambda: drag(672, 640, 684, 675), None, lambda: shot('w7_stroke'), lambda: click(1117, 1252), None, None, kept, lambda: shot('w8_kept'),
  save, None, reopened, lambda: click(1174, 128), None, None, again, lambda: click(1070, 154), None, zero, lambda: shot('w9_end'),
 ]
 

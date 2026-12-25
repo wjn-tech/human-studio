@@ -1,5 +1,5 @@
 {
- "note": "Existing systems after the R4.1 work. No file outside 08_R4_Tissue and the root .gitattributes and .gitignore was changed.",
+ "note": "Existing systems after the R4.2 work. Folders 01_Face_R8 and 02 to 06 are the takeover state, file by file. New since then: 01_Face_R9 and 08_R4_Tissue.",
  "existing_files": {
   "compared": 1785,
   "changed": 0,
@@ -29,7 +29,7 @@
   "result": "identical to the value in the R9 registry"
  },
  "face_R9": {
-  "file": "Opus_R9_FaceLab/HS_Face_Customizer_R9.blend, read-only copy",
+  "file": "01_Face_R9/HS_Face_Customizer_R9.blend",
   "blender": [
    "4.3.0",
    "5.2.2"
@@ -45,5 +45,6 @@
   ],
   "passed": 4,
   "total": 4
- }
+ },
+ "date": "2026-12-25"
 }
