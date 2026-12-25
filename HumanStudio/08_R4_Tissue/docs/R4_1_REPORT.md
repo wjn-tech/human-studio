@@ -1,5 +1,7 @@
 # R4.1 report: anatomical regions, tissue data and first static muscle and fat shapes
 
+**Approved by the owner on 25 December 2026.** The statuses below are those of the report date.
+
 24 December 2026. Branch `r4.1-tissue-foundation`, checkpoint tag `r4-takeover-checkpoint`.
 
 ## Result

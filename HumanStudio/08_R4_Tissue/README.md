@@ -1,7 +1,7 @@
 # R4.1 Tissue Lab
 
 Anatomical regions, tissue data and first static muscle and fat shapes for the frozen Human Studio body.
-**Status: experimental. Engineering checks passed. Waiting for the owner's art review.**
+**Status: R4.1 passed its engineering checks and was approved by the owner on 2026-12-25.**
 
 ## Open it
 

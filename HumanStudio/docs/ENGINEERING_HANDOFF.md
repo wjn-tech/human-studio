@@ -1,6 +1,6 @@
 # Engineering handoff and source-of-truth map
 
-The current list of valid files is in [ASSET_INVENTORY.md](ASSET_INVENTORY.md). The newest face is R9, outside this repository.
+The current list of valid files is in [ASSET_INVENTORY.md](ASSET_INVENTORY.md). The valid face is R9 in [01_Face_R9](../01_Face_R9/ADDED_TO_PROJECT.md).
 
 ## Tissue — 08_R4_Tissue
 R4.1 adds a layer on top of the frozen body engine and changes none of its files. It is bound to the body topology and default points by hash. `data/` is made by `build/build.py`; do not edit it by hand, paint in the Tissue Lab instead. `tissue/layer.py` (Python) and `runtime/tissue-runtime.mjs` (JavaScript) give the same result to rounding. Zero tissue returns the engine's own array. Read [README](../08_R4_Tissue/README.md), [report](../08_R4_Tissue/docs/R4_1_REPORT.md) and [decisions](../08_R4_Tissue/docs/DECISIONS.md).

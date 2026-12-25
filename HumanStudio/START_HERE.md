@@ -1,8 +1,9 @@
 # Human Studio — English engineering handoff
 
-Current state (2026-12-24): the owner has declared the face stage R3 complete. The newest face is R9, kept outside this repository. The current task is R4 tissue: R4.1 has passed its engineering checks and waits for the owner's art review. The standard body is frozen; head/body integration must wait for the owner's order.
+Current state (2026-12-24): the owner has declared the face stage R3 complete. The valid face is R9. The current task is R4 tissue: R4.1 was approved by the owner on 2026-12-25, R4.2 (muscle shapes) is in work. The standard body is frozen; head/body integration must wait for the owner's order.
 
 - New work: [R4.1 Tissue Lab](08_R4_Tissue/README.md) and [its report](08_R4_Tissue/docs/R4_1_REPORT.md)
+- [R9 face](01_Face_R9/ADDED_TO_PROJECT.md)
 - [Which asset is the valid one](docs/ASSET_INVENTORY.md)
 
 The notes below describe the earlier R8 handoff and stay for reference. Where they differ from the lines above, the lines above count.

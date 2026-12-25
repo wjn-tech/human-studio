@@ -10,15 +10,17 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - P2.3R: V2 head, neutral eye/oral components and tested OLD V2 neck bridge; engineering reference/archive, superseded as face direction by R8. Body remains frozen.
 - R0/R1: modular Humanoit-derived public MIT code where audited; offline asset schema/editor/JS runtime; static GLB export and test evidence. No private character runtime, no completed rig, production hair, cloth or dynamic physics.
 - R8: Antonia-based 4-identity face candidate. Native shape keys, drivers, per-component selectors, makeup and hair. Good progress but not complete art acceptance. R9 followed; the owner declared the face stage (R3) complete on 2026-12-24.
-- R4.1 tissue foundation: anatomical regions, tissue data, Blender Tissue Lab, static muscle and fat test shapes, matching JavaScript layer. Engineering checks passed, experimental, owner's art review pending. See 08_R4_Tissue.
+- R4.1 tissue foundation: anatomical regions, tissue data, Blender Tissue Lab, static muscle and fat test shapes, matching JavaScript layer. Engineering checks passed, approved by the owner on 2026-12-25. See 08_R4_Tissue.
+- R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
 | Step | State |
 |---|---|
-| R4.1 Anatomical regions and tissue data | Engineering checks passed, art review pending |
-| R4.1 Static muscle and fat experiments (shoulder, upper arm, thigh, belly, buttocks) | Experimental, art review pending |
-| R4.2 Corrections from the review, then the remaining muscles and fat areas | Not started, needs the review |
-| R4.3 Fine muscle definition as normal or displacement maps | Not started. The mesh alone cannot show forms under about 30 mm |
+| R4.1 Anatomical regions, tissue data, first muscle and fat shapes (shoulder, upper arm, thigh, belly, buttocks) | Approved by the owner on 2026-12-25 |
+| R4.2 Muscle distribution and static muscle shapes for the rest of the body, with fine definition as a detail map | In work |
+| R4.3 Fat distribution for the rest of the body, heavier figures | Not started |
+| R4.4 Coupling of muscle, fat and proportions | Not started |
+| R4.5 to R4.8 Combined correctives, male body, male parameters, full validation | Not started |
 | Tissue sliders in the web editor | JavaScript layer ready, not connected |
 | Skeleton (R5), soft-tissue solver (R6) | Not started. Tissue data prepared for both |
 
