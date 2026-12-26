@@ -1,6 +1,7 @@
 """Add the breast shapes and their two controls to data/. Reads the approved files, never rewrites them. About 15 seconds.
+Approved by the owner on 2026-12-26, so this script refuses to write into data/. Copy data/ to OUT_FOLDER first.
 
-    python build/build_r45b.py        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
+    python build/build_r45b.py OUT_FOLDER        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
 import hashlib
 import json
 import sys
@@ -43,4 +44,4 @@ def main(out=None, b=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])

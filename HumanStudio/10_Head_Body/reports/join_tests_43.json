@@ -1,0 +1,177 @@
+{
+ "body mesh, faces and UVs are the frozen ones": {
+  "passed": true,
+  "vertices": 43642
+ },
+ "head vertices of every shape key are the ones of R9": {
+  "passed": true,
+  "keys": 179,
+  "vertices": 15553
+ },
+ "head faces, materials and UVs are the ones of R9": {
+  "passed": true,
+  "faces": 15494
+ },
+ "all R9 drivers are still there": {
+  "passed": true,
+  "drivers": 147
+ },
+ "rig helper keeps the complete R9 mesh": {
+  "passed": true,
+  "vertices": 16402
+ },
+ "new shape keys do not touch the head": {
+  "passed": true
+ },
+ "shown head surface equals R9 (above the ring)": {
+  "passed": true,
+  "micrometres": 0.0,
+  "people": 7
+ },
+ "brows, lashes, make-up and hair sit as in R9": {
+  "passed": true,
+  "micrometres": 0.0
+ },
+ "scripts and characters are in the file": {
+  "passed": true
+ },
+ "nothing is linked to another file": {
+  "passed": true,
+  "images": 31
+ },
+ "seam: 4 faces and base": {
+  "passed": true,
+  "cases": 5,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 3.62,
+  "normals_worst": 6.11,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: 12 starter characters": {
+  "passed": true,
+  "cases": 12,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 3.8,
+  "normals_worst": 6.31,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: 40 random characters": {
+  "passed": true,
+  "cases": 40,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 3.17,
+  "normals_worst": 5.27,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: every face, jaw, chin and neck slider at both ends": {
+  "passed": true,
+  "cases": 38,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 2.95,
+  "normals_worst": 5.04,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: head size, neck length and position, all ends": {
+  "passed": true,
+  "cases": 27,
+  "gap_micrometres": 0.063,
+  "normals_90_percent": 8.77,
+  "normals_worst": 10.53,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: head controls on other people": {
+  "passed": true,
+  "cases": 15,
+  "gap_micrometres": 0.03,
+  "normals_90_percent": 5.95,
+  "normals_worst": 7.71,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: body sliders at .8": {
+  "passed": true,
+  "cases": 12,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 2.74,
+  "normals_worst": 4.43,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: builds": {
+  "passed": true,
+  "cases": 3,
+  "gap_micrometres": 0.023,
+  "normals_90_percent": 2.74,
+  "normals_worst": 4.37,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "head rises with the body": {
+  "passed": true,
+  "millimetres": 57.6,
+  "head_offset": 57.6
+ },
+ "back to the start: body is the frozen one": {
+  "passed": true
+ },
+ "neck and body have the same skin tone at the seam": {
+  "passed": true,
+  "difference": 0.0,
+  "tones": {
+   "Aria": [
+    0.699,
+    0.445,
+    0.399
+   ],
+   "Bryn": [
+    0.799,
+    0.531,
+    0.504
+   ],
+   "Cora": [
+    0.79,
+    0.516,
+    0.474
+   ],
+   "Dana": [
+    0.731,
+    0.471,
+    0.427
+   ],
+   "Esme": [
+    0.899,
+    0.651,
+    0.603
+   ],
+   "Faye": [
+    0.724,
+    0.628,
+    0.535
+   ],
+   "face 1": [
+    0.82,
+    0.542,
+    0.505
+   ],
+   "face 3": [
+    0.592,
+    0.488,
+    0.517
+   ]
+  }
+ },
+ "both source files are untouched": {
+  "passed": true
+ },
+ "summary": {
+  "passed": 22,
+  "failed": [],
+  "seconds": 255.2,
+  "blender": "4.3.0"
+ }
+}

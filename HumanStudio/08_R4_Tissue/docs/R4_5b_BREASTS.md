@@ -1,5 +1,7 @@
 # Breast shapes: report
 
+**Approved by the owner on 26 December 2026.** The text below is the report as it was handed in.
+
 26 December 2026. Branch `r4.5b-breast`, based on the approved R4.5 (tag `r4.5-approved`).
 
 ## Why
@@ -14,7 +16,7 @@ The owner asked why the chest hardly changes. The measurement showed a real faul
 | New slider *Breast size*, independent of body fat, left and right separately if wanted | Completed, passed engineering validation |
 | Same behaviour in Python, JavaScript and the Tissue Lab | Completed, passed engineering validation |
 | R4.1 to R4.5 | Approved by the owner, files unchanged byte for byte. *Breasts follow body fat* off and size 0 gives R4.5 exactly |
-| Manual artistic approval of the breast shapes | **Open. This is what the review sheets are for** |
+| Manual artistic approval of the breast shapes | **Approved on 26 December 2026** |
 
 ## Numbers
 

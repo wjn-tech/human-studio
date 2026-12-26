@@ -9,7 +9,7 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | R4.3: fat for the whole body, heavier figures | Approved by the owner on 2026-12-25. Locked |
 | R4.4: muscle, fat and proportions act on each other | Approved by the owner on 2026-12-25 |
 | R4.5: corrective shapes for difficult combinations | Approved by the owner on 2026-12-26 |
-| R4.5b: breasts follow body fat, own size slider | Passed its engineering checks. **Waiting for the owner's art review** |
+| R4.5b: breasts follow body fat, own size slider | Approved by the owner on 2026-12-26 |
 | R4.8: validation of the whole female range | Passed |
 
 ## Open it
@@ -73,7 +73,7 @@ Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, time
 | `python build/build_r43.py OUT_FOLDER` | The R4.3 shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
 | `python build/build_r44.py OUT_FOLDER` | The R4.4 coupling elsewhere, copy `data/` there first. Refuses to write into `data/` |
 | `python build/build_r45.py OUT_FOLDER` | The R4.5 corrective shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
-| `python build/build_r45b.py` | The breast shapes, controls and specification in `data/` |
+| `python build/build_r45b.py OUT_FOLDER` | The breast shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
 | `python -m tissue.export_runtime` | `runtime/bundle/` |
 | `python build/make_zip.py` | The add-on zip |
 | `blender MASTER.blend --python build/make_blend.py` | The lab file |

@@ -10,4 +10,4 @@ All other files in this folder are exact copies of the R9 delivery. The hashes i
 - `sheets/R9_01_Four_Faces_vs_Pictures.jpg` shows the pictures themselves. For internal use only.
 - The base mesh needs its credit line (CC BY 3.0, text in the registry).
 
-The face is not connected to the body yet. `BODY_INTEGRATION_INTERFACE.md` describes how that could work and which three decisions it needs.
+Since 2026-12-26 a copy of the face is connected to the body in `../10_Head_Body`. This folder was not changed for it.

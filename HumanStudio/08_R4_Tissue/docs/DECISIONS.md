@@ -52,3 +52,4 @@
 | 48 | Breast tissue counts as fat in the weight. | It keeps muscle mass clean. | Yes |
 | 49 | Tests now compare the chest with the girth under the bust and measure the projection. | The chest girth alone hid the fault. | No |
 | 50 | Two knots of needle triangles beside the spine stay stiff under the R4.4 shapes too. | One of 3,264 test bodies showed a reversed triangle of 0.05 square millimetres. | Off together with the breast switch |
+| 51 | The approval of the breast shapes is recorded in the documents only. Data files keep the word `experimental` until they are written again. | Changing one word would change the hashes of approved files. | No |
