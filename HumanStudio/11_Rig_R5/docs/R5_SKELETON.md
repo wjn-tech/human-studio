@@ -16,7 +16,7 @@
 | Handles for hands and feet, turning single bones by hand | Completed, passed engineering validation |
 | Eyeballs turn | Completed. The lids do not follow |
 | First export (GLB) with skeleton, corrective shapes and walk | Experimental. Loads and plays in Godot 4.4.1. Plain colours, no nails, brows, lashes or hair |
-| Jaw, eyelids, facial expressions | Not completed. The R9 head has no opening mouth |
+| Jaw, eyelids, facial expressions | Not completed. The R9 head has what is needed: teeth, a mouth cavity and first shapes for lids, smile and lips (`EXPR_` keys). They are not connected to the skeleton, and there is no jaw bone. How far the mouth can open was not tested |
 | Moving breasts and other soft tissue | Not completed. The bones are there, the physics is stage R6 |
 | Animations from other sources | Not completed. Name tables for Unreal and Mixamo are stored, nothing was tried |
 | Manual artistic approval | **Open** |

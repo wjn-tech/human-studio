@@ -41,7 +41,7 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | R9 face colours | To be repainted later (owner, 2026-12-25). Not a current task |
 | Tissue sliders in the web editor | JavaScript layer ready, including the fine lines, not connected |
 | Skeleton (R5), body: joints, weights, corrective shapes, poses, walk, handles | Built and tested on 2026-12-26, waiting for the owner's art review |
-| Skeleton (R5), face: jaw, eyelids, expressions | Not started. The R9 head has no opening mouth |
+| Skeleton (R5), face: jaw, eyelids, expressions | Not started. The R9 head has teeth, a mouth cavity and first shapes for lids, smile and lips. A jaw bone and the connection are missing |
 | Skeleton (R5), animations from other sources | Not started. Name tables are ready |
 | Export to a game engine (part of R10) | Experiment: GLB with skeleton, corrective shapes and walk plays in Godot 4.4.1 |
 | Soft-tissue solver (R6) | Not started. Tissue data prepared |
