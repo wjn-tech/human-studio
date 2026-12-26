@@ -1,8 +1,8 @@
 {
  "blender": "5.2.2 LTS",
- "passed": 58,
- "total": 58,
- "ms_per_slider_change": 10.8,
+ "passed": 60,
+ "total": 60,
+ "ms_per_slider_change": 7.7,
  "tests": {
   "panel and state registered": true,
   "slider before connecting gives a hint, not an error": true,
@@ -38,6 +38,8 @@
   "the switch alone changes nothing": true,
   "Smooth: off leaves the bare body alone, everywhere fairs it, and fat fairs it by itself": true,
   "the default body stays the master with every setting of Smooth": true,
+  "breasts follow body fat, stay as in R4.5 when switched off, and have their own size": true,
+  "the reset under Build also resets the breast size": true,
   "Keep the weight: fat gives way to muscle": true,
   "a build keeps the weight too": true,
   "the end of the range is reported": true,

@@ -1,6 +1,8 @@
 """Add the R4.5 corrective shapes for combinations to data/. Reads the approved files, never rewrites them. About 15 seconds.
+Approved by the owner on 2026-12-26, so this script refuses to write into data/. Copy data/ to OUT_FOLDER first. The corrective files come
+out byte-identical, the controls and the specification in the state of R4.5.
 
-    python build/build_r45.py        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
+    python build/build_r45.py OUT_FOLDER        needs NumPy, SciPy and Blender's mathutils (bpy wheel, or Blender with SciPy)"""
 import hashlib
 import json
 import sys
@@ -51,4 +53,4 @@ def main(out=None, b=None):
 
 
 if __name__ == '__main__':
-    main(sys.argv[1] if len(sys.argv) > 1 else None)
+    geo.elsewhere(__doc__); main(sys.argv[1])

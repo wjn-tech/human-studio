@@ -22,6 +22,9 @@ Correctives for combinations (R4.5), again only small added shapes:
   hip_line   the corner above very full hips, weight = hip fat from .8 to 2
 The control 'edges': -1 = off (R4.4 bit for bit), 0 = where muscle or fat is used, 1 = on the bare body too.
 
+Breasts (R4.5b): the size follows the fat of the chest. 'breast_size' then moves it from there, -1 = smallest, 1 = largest, on every body.
+'breast_fixed' = 1 stops the following, which gives R4.5 bit for bit.
+
 Turning the offsets with the skin normal of the changed body was tested and rejected: on a compressed waist the normals
 converge and fold the mesh, while the existing parameters hardly rotate the skin in the tissue areas."""
 from pathlib import Path
@@ -32,7 +35,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]
 CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
-SCHEMA = 'human-studio-tissue-r4/4'
+SCHEMA = 'human-studio-tissue-r4/5'
 BODY_DENSITY = 1.                                   # kg per litre of the whole body with air in the lungs, rounded
 GUARD_MARGIN = .0008                                # metres kept free on each side of the midline between the thighs
 FAT_DENSITY, MUSCLE_DENSITY = .90, 1.06             # g per cm3, common textbook values
@@ -83,6 +86,9 @@ class TissueData:
         self.correct = json.loads((self.root/'Tissue_Correctives_R4_5.json').read_text(encoding='utf8')); self._edges = [(k, *k.partition('.')[::2]) for k in self.correct['edges']]
         with np.load(self.root/'Tissue_Correctives_R4_5.npz', allow_pickle=False) as d:
             self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in [*self.correct['edges'], 'hip_line_l', 'hip_line_r']})
+        self.breast = json.loads((self.root/'Tissue_Breast_R4.json').read_text(encoding='utf8'))
+        with np.load(self.root/'Tissue_Breast_R4.npz', allow_pickle=False) as d:
+            self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.breast['shapes']})
         self.shapes = {}; known = {f'{k}_{s}' for k, c in self.controls.items() if not c.get('parent') for s in 'lr'} | {f"{c['beyond']}_{s}" for c in self.controls.values() if c.get('beyond') for s in 'lr'}
         for f in self.spec['shape_files']:                       # R4.1 is approved and stays its own file; later stages add files
             with np.load(self.root/f, allow_pickle=False) as d:
@@ -147,7 +153,7 @@ class TissueData:
                 raise TissueError(f'{k}: outside [{lo:g}, {hi:g}]')
             p[k] = min(hi, max(lo, a))
         out = {}; main = self._main(p)
-        for b in self.bases('muscle', 'fat', 'detail'):
+        for b in self.bases('muscle', 'fat', 'detail', 'breast'):
             g = main.get(b, 0.)
             for s in 'lr':
                 e = p.get(b, 0.)+p.get(f'{b}_{s}', 0.)
@@ -267,11 +273,11 @@ class TissueModel:
     def apply(self, v, tissue=None, sliders=None, tissue_only=False):
         """v: the body made by the engine from these sliders. Without the sliders their edges stay as they are.
         tissue_only: leave out the shapes that only fair the body itself, used for the mass of muscle and fat."""
-        t = self.tissue if tissue is None else tissue; act = {k: a for k, a in self.data.resolve(t).items() if f'{k[0]}_{k[1]}' in self.data.shapes}
+        t = self.tissue if tissue is None else tissue; act = {k: a for k, a in self.data.resolve(t).items() if f'{k[0]}_{k[1]}' in self.data.shapes or k[0] == 'breast_size'}
         if not act and self.idle(t, sliders):
             return v
-        d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); q = v+d.displacement(act, len(v), frame=d.frame(v, on) if on else None)
-        for k, w in self._correctives(act, sliders, on, 0. if tissue_only else float(t.get('edges', 0.)), tissue_only).items():
+        d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); frame = d.frame(v, on) if on else None; q = v+d.displacement(act, len(v), frame=frame)
+        for k, w in {**self._correctives(act, sliders, on, 0. if tissue_only else float(t.get('edges', 0.)), tissue_only), **self._breasts(act, on*(1-float(t.get('breast_fixed', 0.))), frame)}.items():
             i, e = d.cover[k]; q[i] += w*e
         self._guard(v, q)
         q[self.body.body_rim] = v[self.body.body_rim]
@@ -301,6 +307,15 @@ class TissueModel:
             w = max(there[area], edges)-(f if area == 'waist' and slider in self.data.coupling['covered']['sliders'] else 0.)
             if w > 0 and sliders.get(slider):
                 out[k] = on*w*float(sliders[slider])
+        return out
+
+    def _breasts(self, act, follow, frame):
+        """Weights of the breast shapes: size from the fat of the chest, moved towards the smallest or largest size by the control."""
+        c = self.data.breast; g = c['follow']; lo, hi = c['limits']; out = {}
+        for s in 'lr':
+            f = act.get((c['by'], s), 0.); e = act.get(('breast_size', s), 0.); a = follow*(g['lean']*min(f, 0.)+g['soft']*min(max(f, 0.), 1.)+g['heavy']*max(f-1, 0.)); a += e*((hi+c['room']*max(f, 0.)-a) if e > 0 else (a-lo))
+            if a:
+                k = self.data.size(frame, c['by'], s); out.update({f'breast_{n}_{s}': k*w for n, w in (('small', -min(a, 0.)), ('full', min(max(a, 0.), 1.)), ('heavy', max(a-1, 0.))) if w > 0})
         return out
 
     def _guard(self, v, q):
@@ -346,7 +361,7 @@ class TissueModel:
         return out
 
     def _added(self, kind, v, V, t, sliders):
-        part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] in (kind, f'main_{kind}', 'switch')}
+        part = {k: a for k, a in t.items() if self.data.controls[k]['tissue'] in (kind, f'main_{kind}', 'switch', *(('breast',) if kind == 'fat' else ()))}
         dv = (self._volume(self.apply(v, part, sliders, True))-V)*1e6 if self.data.resolve(part) else 0.; return dv, dv*(MUSCLE_DENSITY if kind == 'muscle' else FAT_DENSITY)*1e-3
 
     def keep_weight(self, target_kg, sliders=None, tissue=None, by='body_fat'):

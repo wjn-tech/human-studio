@@ -1,5 +1,5 @@
 """R4.8, female half: validation of the whole female body range, body sliders times muscle and fat. Writes only the report.
-    python tests/validate_female.py report.json        about ten minutes on two cores (--short skips the sweeps), needs NumPy, SciPy and the bpy wheel
+    python tests/validate_female.py report.json        about twelve minutes on two cores (--short skips the sweeps), needs NumPy, SciPy and the bpy wheel
 A fault is a reversed triangle, new contact between body parts or skin stretched beyond the limit that the body sliders alone do not have.
 Engineering checks only. They say nothing about beauty."""
 import hashlib
@@ -12,7 +12,7 @@ from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 import numpy as np
 ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT)); sys.dont_write_bytecode = True
-STATES = dict(lean=dict(body_fat=-1., body_muscle=-.5), athletic=dict(body_muscle=1., body_fat=-.4, definition=.5), full=dict(body_fat=1.), hips=dict(body_fat=1.8, body_fat_place=-1.), belly=dict(body_fat=1.8, body_fat_place=1.), powerful=dict(body_muscle=1., body_fat=1.4, body_muscle_place=.6))
+STATES = dict(lean=dict(body_fat=-1., body_muscle=-.5), athletic=dict(body_muscle=1., body_fat=-.4, definition=.5), full=dict(body_fat=1.), hips=dict(body_fat=1.8, body_fat_place=-1.), belly=dict(body_fat=1.8, body_fat_place=1.), powerful=dict(body_muscle=1., body_fat=1.4, body_muscle_place=.6, breast_size=-.5), large=dict(body_fat=1.2, breast_size=1.), small=dict(body_fat=.6, breast_size=-1.))
 LIMIT, CORE = 2., ROOT.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
 
 
@@ -61,7 +61,7 @@ def work(job):
             t = dict(body_fat=u(-1, 2), body_fat_place=u(-1, 1), body_muscle=u(-1, 1), body_muscle_place=u(-1, 1)) if kind == 'random' else dict(body_fat=float(r.choice((-1., 2.))), body_fat_place=float(r.choice((-1., 0., 1.))), body_muscle=float(r.choice((-1., 1.))), body_muscle_place=float(r.choice((-1., 0., 1.))))
             if i % 3 == 0:
                 t |= {str(b): u(-1, top[b]) for b in r.choice(B, 8, replace=False)}
-            judge(f'{kind} {part}.{i}', s, {**t, 'edges': float(i % 2)})
+            judge(f'{kind} {part}.{i}', s, {**t, 'edges': float(i % 2), 'breast_size': u(-1, 1) if kind == 'random' else float(r.choice((-1., 0., 1.)))})
     return kind, n, bad, already, worst
 
 
@@ -82,7 +82,7 @@ def main(report=None):
     jobs = [] if '--short' in sys.argv else jobs
     with ProcessPoolExecutor(min(16, os.cpu_count() or 1)) as ex:
         got = list(ex.map(work, jobs))
-    for kind, text in () if not jobs else (('sliders', 'every body slider at both ends with six kinds of muscle and fat'), ('presets', 'every stored body preset with six kinds of muscle and fat'), ('random', 'random people from all sliders'), ('edge', 'sliders at the very end of their range, muscle and fat too')):
+    for kind, text in () if not jobs else (('sliders', 'every body slider at both ends with eight kinds of muscle and fat'), ('presets', 'every stored body preset with eight kinds of muscle and fat'), ('random', 'random people from all sliders'), ('edge', 'sliders at the very end of their range, muscle and fat too')):
         q = [g for g in got if g[0] == kind]; bad = [b for g in q for b in g[2]]; print(bad[:5]) if bad else None
         ok(text, not bad, **{kind: dict(bodies=sum(g[1] for g in q), new_faults=len(bad), faults_of_the_body_sliders_alone=sum(g[3] for g in q), stretch_p99=round(max(g[4] for g in q), 2), list=bad[:12])})
     import bpy                                                                              # noqa: F401
@@ -121,7 +121,7 @@ def main(report=None):
             w = [m.deform({j: (1-x)*p[0][j]+x*p[1][j] for j in p[0]}, {j: (1-x)*q[0][j]+x*q[1][j] for j in q[0]})[0] for x in np.linspace(0, 1, k+1)]; g.append(max(float(norm(b-a_).max()) for a_, b in zip(w, w[1:])))
         steps.append(g[1]/g[0])
     ok('the way from any person to any other has no jump', max(steps) < .62, half_step_ratio=round(max(steps), 2))
-    rep = dict(passed=sum(R.values()), total=len(R), seconds=round(time.time()-t0), date='2026-12-25', scope='female body, static, T-pose. The male half of R4.8 is on hold', note='Engineering checks only. Artistic approval is separate.', tests=R, numbers=NUM)
+    rep = dict(passed=sum(R.values()), total=len(R), seconds=round(time.time()-t0), date='2026-12-26', scope='female body, static, T-pose. The male half of R4.8 is on hold', note='Engineering checks only. Artistic approval is separate.', tests=R, numbers=NUM)
     if report:
         Path(report).write_text(json.dumps(rep, indent=1)+'\n')
     print(rep['passed'], 'of', rep['total'], 'in', rep['seconds'], 's', flush=True); os._exit(0 if all(R.values()) else 1)
