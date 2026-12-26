@@ -1,12 +1,12 @@
 {
- "note": "Positions of the approved R4.5 layer (tag r4.5-approved). The control breast_fixed = 1 must give them bit for bit.",
+ "note": "Positions of the approved R4.5 layer (tag r4.5-approved). The control breast_fixed = 1 must give them bit for bit. Renewed on 2026-12-26 for the default body without the dents in the neck: against the approved build only those 443 points differ (all others by less than 0.001 mm).",
  "states": [
   {
    "sliders": {},
    "tissue": {
     "fat_abdomen": 2.0
    },
-   "sha256": "d3c165ca6782d4b2ff0c4af7ae50a241911ed62ab4cb7292c1c015519f46cad7"
+   "sha256": "69027662a5a5f9770332b2e3673e23f7c664db76cf153eeb3c0cf9b8930eb49e"
   },
   {
    "sliders": {},
@@ -14,7 +14,7 @@
     "fat_chest": 2.0,
     "fat_abdomen": -1.0
    },
-   "sha256": "ff0f2936f936da2f86907dcbd8cf570a8d203c082a74c711aa4ac23b59836cda"
+   "sha256": "3a801e63595c51cc262aaf0a9302b320d9eb4d09f1979c225124dd589b0d45fb"
   },
   {
    "sliders": {},
@@ -44,7 +44,7 @@
     "fat_forearm": 1.0,
     "fat_lower_leg": 1.0
    },
-   "sha256": "761ba7acdcc024a9329cd73ef6821d2637ba21fd0307442fc516e689d676bac3"
+   "sha256": "9a42ecf93790097113d285b357d369427101ee03d876d654a7bd3b597affe6ab"
   },
   {
    "sliders": {},
@@ -58,7 +58,7 @@
     "fat_forearm": 1.6,
     "fat_lower_leg": 1.6
    },
-   "sha256": "2bda9b0d3e2afd772c6aa43ea9a8def4a6de8ed5542cf4df2575272da7f7b460"
+   "sha256": "8bad4c53da92c078a3aad978a625480b9e4447e29cda093c1aefc2b4dc53e16a"
   },
   {
    "sliders": {
@@ -75,7 +75,7 @@
     "fat_forearm": 1.6,
     "fat_lower_leg": 1.6
    },
-   "sha256": "3607dc0bcfd32d5f46930ca2b05d946be6eda330a9a9cb8bf519cf8aaa5c65c0"
+   "sha256": "b3e4df5e863032692bbd0c7a53b1148fda75bf952401493c3fa174fdfbce314d"
   },
   {
    "sliders": {
@@ -87,7 +87,7 @@
     "fat_thigh_l": 0.5,
     "muscle_calf": 0.8
    },
-   "sha256": "99f0613eb2f080ce0c67e3bbb54b941cf0b5711c250519d748712a336d5be48a"
+   "sha256": "75622c97c6e9fdb3eb62077133c0fb520ed5221d9b25648fa83b96720a4bcdab"
   },
   {
    "sliders": {
@@ -98,7 +98,7 @@
     "body_fat": 1.5,
     "body_fat_place": -0.8
    },
-   "sha256": "e0d8448311b8f6cbef9cebc4f3aff2bf703195876469f6b27012e1795378a64a"
+   "sha256": "d5cd95e64ec8e1b2674c0b44aa312d18282cde3b8c28b045af2b9600ca901a37"
   },
   {
    "sliders": {
@@ -110,7 +110,7 @@
     "body_fat": 0.4,
     "body_muscle_place": -0.5
    },
-   "sha256": "95bbd466d17afc33965a13a3824b4fdf6d44872d94308a0e070b5fe92a3714c7"
+   "sha256": "d155afbc78fc42b5e9056788cfbf9fad05b202ebe1ac72efa81a3eab2bd303cf"
   },
   {
    "sliders": {},
@@ -118,7 +118,7 @@
     "body_fat": 1.8,
     "body_fat_place": -1.0
    },
-   "sha256": "2cf3e8434443baba3af59e5be383e8b0ffd7cc5082a0d2d0369265a9c19cc350"
+   "sha256": "607c0fa08e757a4a4849306827491f7d3d65d7cef966d790cb422a12a3c44f3d"
   },
   {
    "sliders": {
@@ -129,7 +129,7 @@
     "fat_gluteal": 1.0,
     "fat_abdomen": -0.5
    },
-   "sha256": "d5ca56337240ac91c5c60d3990f8bc35a93306bcc0f85fdcf1483c0943a0c201"
+   "sha256": "d74f2a50e37513c74c620e3a74fde5fbda2ac40e4fe262717717c2c1882a8ea1"
   },
   {
    "sliders": {
@@ -162,7 +162,7 @@
     "fat_forearm": 1.101,
     "fat_lower_leg": 0.26
    },
-   "sha256": "89d31b923dcb455ee9a07afff507c15658f3aef92d559eda4f1394e599173dea"
+   "sha256": "682fc90065f756f80fe9a738ec3c135a4dd820e6d23da2f0ac1efe0d3ea453bc"
   },
   {
    "sliders": {
@@ -195,7 +195,7 @@
     "fat_forearm": -0.043,
     "fat_lower_leg": 0.309
    },
-   "sha256": "733be41b565728a65bb6326c9513588724f381688343e1008e5d052fb800e972"
+   "sha256": "63fca9a82a8cf366807435de44ac91460f19b9a0afe77509ed7b9424af750bc7"
   },
   {
    "sliders": {
@@ -228,7 +228,7 @@
     "fat_forearm": -0.263,
     "fat_lower_leg": 1.367
    },
-   "sha256": "85daf6ff7bd391be00f8f5c8b340a8273a47c414a866d5c5f4ad37d95cc2c6a7"
+   "sha256": "2db42abd69493dd1c94a6910d75e64c60c2c7127a7229dee20060712ce337ef7"
   },
   {
    "sliders": {
@@ -261,7 +261,7 @@
     "fat_forearm": 1.765,
     "fat_lower_leg": 0.765
    },
-   "sha256": "9882fc5e6bde8553c028870bad86a56b8e5eb69560edc13f19a04fc669debc8e"
+   "sha256": "044eec1d1a8f014dc55a9897123bd14740f6083871c78ec74914632805debc77"
   },
   {
    "sliders": {
@@ -294,7 +294,7 @@
     "fat_forearm": 0.278,
     "fat_lower_leg": -0.049
    },
-   "sha256": "8239c3fc9d372d67e21487c6cef11ed9988e7ad09a9c5ec91f823fd9b0758baa"
+   "sha256": "fe2e915201feaef0bbe95120c57340869d9dd3655061409c8bf23e55b2206b52"
   },
   {
    "sliders": {
@@ -327,7 +327,7 @@
     "fat_forearm": 1.6,
     "fat_lower_leg": 1.648
    },
-   "sha256": "24a300d5fbe7372ac15bc3fb74bf31654b859bdebd7788799482a069478bd48c"
+   "sha256": "b057152ed52f741ac05b90c9b08e8586838de14c77fae732a61419eba1a0d346"
   }
  ]
 }

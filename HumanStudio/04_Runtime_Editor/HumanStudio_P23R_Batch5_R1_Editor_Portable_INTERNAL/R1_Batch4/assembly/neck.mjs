@@ -5,7 +5,7 @@
 const TAU=2*Math.PI, EXPECTED_COORD={up:'Z',forward:'-Y',handedness:'right'};
 const EXPECTED_BODY='4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a';
 const EXPECTED_HEAD='a72874d42279a14406eeb39f4dc893227436410054674788300fd745b436edc8';
-const EXPECTED_BODY_REST='7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261';
+const EXPECTED_BODY_REST='2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc';
 const EXPECTED_HEAD_REST='cdd942c051a5cc33e0a625fbe4c091a7acba7d37a0f6658f7044ce8e6dabfa20';
 const RIGID_TOL=2e-8;
 const point=(a,i)=>[a[i*3],a[i*3+1],a[i*3+2]];

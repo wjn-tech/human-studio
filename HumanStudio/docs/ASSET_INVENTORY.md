@@ -4,8 +4,8 @@ Checked on 2026-12-25 by content and hash, not by file name. Paths start at `Hum
 
 | Part | Valid version | Where | SHA-256 (start) |
 |---|---|---|---|
-| Body, default shape (since 2026-12-25 without the chest spike, see `docs/default_body_2026-12-25/`) | Object `Body Canonical \| P2.1 v14 Long Arc Toe Ends`, 43,642 vertices, 54,627 polygons, UV `Body_UV_v14` | `03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend` | file d11d5619 |
-| Body, same shape as data | `canonical/body.npz` | `.../Human_Studio_Core/` | file 80091782, points 7cbd2f0e, topology 4ed7f336 |
+| Body, default shape (since 2026-12-25 without the chest spike, since 2026-12-26 without the dents in the neck, see `docs/default_body_2026-12-26/`) | Object `Body Canonical \| P2.1 v14 Long Arc Toe Ends`, 43,642 vertices, 54,627 polygons, UV `Body_UV_v14` | `03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend` | file 9eb3245e |
+| Body, same shape as data | `canonical/body.npz` | `.../Human_Studio_Core/` | file 9328fc58, points 2d6a0616, topology 4ed7f336 |
 | Body engine | 92 parameters, Batch 5 | `.../Human_Studio_Core/deformation/engine.py` | 10c834eb |
 | High-poly body reference | `Female_Integrated_Axilla_Final.blend` | `05_Art_Master_Backups/`, also hidden in the body master | 5e854211 |
 | Face | **R9**, `HS_Face_Customizer_R9.blend`, md5 b6f98171 | `01_Face_R9/`, added on 2026-12-25 | 9ec2948e |
@@ -17,7 +17,9 @@ Checked on 2026-12-25 by content and hash, not by file name. Paths start at `Hum
 | Tissue shapes, approved | **R4.3**, `data/Tissue_Shapes_R4_3.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | af8cd079 |
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
 | Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
-| Whole figure, in review | **H2**, `HS_Figure_H2.blend`, R9 face on the R4.5b body, face and neck follow body fat, made by `build/build_join.py`. The approved H1 is the same file with the slider *Face follows body fat* at 0, and is in Git under the tag `h1-approved` | `10_Head_Body/` | 77424bbf |
+| Whole figure | `HS_Figure.blend`, R9 face on the body, face and neck follow body fat (H2, approved on 2026-12-26), slider *Model figure* (M1, in review), made by `build/build_join.py`. Earlier states: Git tags `h1-approved`, `h2-approved` | `10_Head_Body/` | 9bddbbbc |
+| Neck shapes, approved | **H2**, `data/Tissue_Neck_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | f7eda39b, 6f956cab |
+| Model figure, in review | **M1**, `data/Tissue_Model_R4.json` and `.npz` | `08_R4_Tissue/` | 389137c0, d270c972 |
 | Breast shapes, approved | **R4.5b**, `data/Tissue_Breast_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | b44522f1, 4891dca8 |
 | Example skeleton, reference for R5 | `Example_Skeleton_AccuRIG.npz`, `HumanStudio_Body_Posable_Example.blend`, cleared by the owner on 2026-12-25 | `09_R5_Rig_Example/` | a689acec, 457ec38a |
 | Body copy for rigging | `HumanStudio_Body_For_Rigging.blend` and `.fbx` | `09_R5_Rig_Example/` | b99216f5, aca7b918 |

@@ -35,7 +35,7 @@ def export(data, out=None):
     for k, (i, w) in data.detail.items():
         add(k, i, w.astype(np.float32))
     late = {*data.correct['edges'], 'hip_line_l', 'hip_line_r'}; blocks = {}
-    for f, some in (('coupling', set(data.cover)-late-set(data.breast['shapes'])-set(data.neck['shapes'])), ('correctives', late), ('breast', set(data.breast['shapes'])), ('neck', set(data.neck['shapes']))):
+    for f, some in (('coupling', set(data.cover)-late-set(data.breast['shapes'])-set(data.neck['shapes'])-set(data.model['shapes'])), ('correctives', late), ('breast', set(data.breast['shapes'])), ('neck', set(data.neck['shapes'])), ('model', set(data.model['shapes']))):
         cb, ct, add = pack()
         for k, (i, d) in data.cover.items():
             if k in some:
@@ -49,10 +49,10 @@ def export(data, out=None):
         (out/f).write_bytes(b); maps[f.split('.')[-2]] = dict(file=f, bytes=len(b), sha256=h)
     (out/'tissue-fields.bin').write_bytes(fb); (out/'tissue-shapes.bin').write_bytes(sb); (out/'tissue-detail.bin').write_bytes(db)
     idb = np.concatenate([np.asarray(v, '<i2') for v in ids.values()]).tobytes(); (out/'tissue-ids.bin').write_bytes(idb)
-    m = dict(format='humanstudio.tissue.r4', schema=SCHEMA, status='R4.1 to R4.5b approved, neck shapes experimental', vertexCount=N, topologySha256=data.spec['body']['topology_sha256'], pointsSha256=data.spec['body']['points_sha256'],
+    m = dict(format='humanstudio.tissue.r4', schema=SCHEMA, status='R4.1 to R4.5b and neck approved, model figure experimental', vertexCount=N, topologySha256=data.spec['body']['topology_sha256'], pointsSha256=data.spec['body']['points_sha256'],
              coordinateSystem=dict(up='Z', forward='-Y', handedness='right', unit='m'), guard=dict(kind='midline', margin=GUARD_MARGIN, formula='i/(1+(i/r)^4)^(1/4)'),
-             density=dict(fat=FAT_DENSITY, muscle=MUSCLE_DENSITY, body=BODY_DENSITY), coupling=dict(data.coupling, correctives=blocks['coupling']), correct=dict(data.correct, shapes=blocks['correctives']), breast=dict(data.breast, shapes=blocks['breast']), neck=dict(data.neck, shapes=blocks['neck']), controls=data.controls, ids={k: dict(order=j, names=data.spec['ids'][{'volume_group': 'volume_group', 'nearest_bone': 'bone', 'muscle': 'muscle'}[k]]) for j, k in enumerate(ids)},
-             fields=ft, shapes=st, detail=dict(data.spec['detail'], areas=dt, maps=maps), limits=data.spec['limits'], files={n: dict(bytes=(out/n).stat().st_size, sha256=sha((out/n).read_bytes())) for n in ('tissue-fields.bin', 'tissue-shapes.bin', 'tissue-ids.bin', 'tissue-detail.bin', 'tissue-coupling.bin', 'tissue-correctives.bin', 'tissue-breast.bin', 'tissue-neck.bin')})
+             density=dict(fat=FAT_DENSITY, muscle=MUSCLE_DENSITY, body=BODY_DENSITY), coupling=dict(data.coupling, correctives=blocks['coupling']), correct=dict(data.correct, shapes=blocks['correctives']), breast=dict(data.breast, shapes=blocks['breast']), neck=dict(data.neck, shapes=blocks['neck']), model=dict(data.model, shapes=blocks['model']), controls=data.controls, ids={k: dict(order=j, names=data.spec['ids'][{'volume_group': 'volume_group', 'nearest_bone': 'bone', 'muscle': 'muscle'}[k]]) for j, k in enumerate(ids)},
+             fields=ft, shapes=st, detail=dict(data.spec['detail'], areas=dt, maps=maps), limits=data.spec['limits'], files={n: dict(bytes=(out/n).stat().st_size, sha256=sha((out/n).read_bytes())) for n in ('tissue-fields.bin', 'tissue-shapes.bin', 'tissue-ids.bin', 'tissue-detail.bin', 'tissue-coupling.bin', 'tissue-correctives.bin', 'tissue-breast.bin', 'tissue-neck.bin', 'tissue-model.bin')})
     (out/'tissue-bundle.json').write_text(json.dumps(m, separators=(',', ':'))+'\n', encoding='utf8')
     return m
 

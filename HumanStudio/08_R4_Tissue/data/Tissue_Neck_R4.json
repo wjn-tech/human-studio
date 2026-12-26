@@ -1,11 +1,10 @@
 {
  "schema": "human-studio-tissue-neck/1",
- "status": "experimental, H2",
+ "status": "approved by the owner on 2026-12-26",
  "origin": "computed from the project body and the joined head",
  "shapes": [
   "neck_soft",
-  "neck_heavy",
-  "neck_repair"
+  "neck_heavy"
  ],
  "by": [
   "fat_chest",

@@ -12,7 +12,7 @@
     {
       "path": "assets/body/cornerNormals.f32",
       "bytes": 2354904,
-      "sha256": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db"
+      "sha256": "b172f4836713319848add569d0a725a1472c15bbc8c2d9643a76845698a6cace"
     },
     {
       "path": "assets/body/faceCounts.u32",
@@ -27,17 +27,17 @@
     {
       "path": "assets/body/mesh.json",
       "bytes": 2446,
-      "sha256": "8929a3bb2b74108ab44f2814bc13d9de2567e3791a0088772a82c9cf863b0690"
+      "sha256": "6640ac1b400f6f8b1a3ccb1d8d4626ca3fc195a3004706e3d4c6d16664a2bd6d"
     },
     {
       "path": "assets/body/normals.f32",
       "bytes": 523704,
-      "sha256": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff"
+      "sha256": "900716134dfbdb4bb7c159e85fe31929adc572509565b2104f2c139eec1e9c8b"
     },
     {
       "path": "assets/body/positions.f32",
       "bytes": 523704,
-      "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+      "sha256": "2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc"
     },
     {
       "path": "assets/body/triangleCorners.u32",
@@ -97,12 +97,12 @@
     {
       "path": "runtime/base/data/fields.bin",
       "bytes": 18156248,
-      "sha256": "976bb1d9e0af9b0df286ce0eab94b74f1b4f3e56b429be78e34206139bd6742b"
+      "sha256": "d4de4d087496667e9f7d63e557c642be8e642f711130305addde0113f68adeb1"
     },
     {
       "path": "runtime/base/data/fields.json",
       "bytes": 12697,
-      "sha256": "1a4a0ef91a68461a48079600dcd10e519aa5a2839ec7a5829a4f084fbcda7026"
+      "sha256": "c1af76d266551a2ad92124b3f264aadc4f9ccf777cbacdcf03444d344c8e9e99"
     },
     {
       "path": "runtime/base/export_invariant_fields.py",
@@ -807,7 +807,7 @@
     {
       "path": "runtime/extremities/data/manifest.json",
       "bytes": 35883,
-      "sha256": "8faaded19c274e8a8b9ac0302e6ddff99d74260f2db20e668fe1cab8e4957e02"
+      "sha256": "db88d1f13944511898ffbdf61d06d66a74cbde4ddc39b86b9f82153ba2286345"
     },
     {
       "path": "runtime/extremities/export_fields.py",
@@ -877,7 +877,7 @@
     {
       "path": "runtime/normals/data/fans.json",
       "bytes": 1651,
-      "sha256": "c9778125612242f4f6aad6b8db59af436009590678cf865574a6addb6806a11e"
+      "sha256": "3e2ae4045ca101a767f468d72aa60a626d224669f1a5506b19f1b0c0288828e6"
     },
     {
       "path": "runtime/normals/data/sharpEdge.u8",
@@ -912,7 +912,7 @@
     {
       "path": "runtime/parameters/data.mjs",
       "bytes": 185453,
-      "sha256": "5a4fd24ee3a5bc1ae2c052b88c86202096e6290bde5ebf9afed1928b71c85f8b"
+      "sha256": "da272d18dc6ecb560073e512db8a5beb0331b740028b8eef9ec295fc96768c3e"
     },
     {
       "path": "runtime/parameters/generate_data.py",

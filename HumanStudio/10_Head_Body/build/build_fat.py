@@ -1,7 +1,8 @@
-"""Fullness of face and neck with body fat (H2), and the optional repair of the neck.
+"""Fullness of face and neck with body fat (H2).
     python build/build_fat.py        needs the bpy wheel, about 20 seconds
-Writes data/Face_Fat_H2.npz (head and neck piece) and, for the body, 08_R4_Tissue/data/Tissue_Neck_R4.npz and .json with two controls.
-Reads the approved files and never rewrites their shapes."""
+Writes data/Face_Fat_H2.npz (head and neck piece) and, for the body, 08_R4_Tissue/data/Tissue_Neck_R4.npz and .json with one control.
+Reads the approved files and never rewrites their shapes. The approved H2 numbers were made on the body before the dents in the neck were
+removed (docs/default_body_2026-12-26). A new run gives almost the same numbers, not identical ones."""
 import hashlib
 import json
 import sys
@@ -13,13 +14,12 @@ import numpy as np
 HERE = Path(__file__).resolve().parents[1]; T4 = HERE.parent/'08_R4_Tissue'; CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
 sys.path[:0] = [str(HERE), str(HERE/'build'), str(CORE)]; sys.dont_write_bytecode = True
 import build_join                                                                          # noqa: E402
-from headbody import dents, fat                                                            # noqa: E402
+from headbody import fat                                                            # noqa: E402
 from headbody.join import co, driven, rows_of                                              # noqa: E402
 
 BY = ('fat_chest', 'fat_back', 'fat_upper_arm')
 NEW = dict(tissue='switch', stage='H2', status='experimental', hard=[0., 1.], soft=[0., 1.], default=0.)
-CONTROLS = dict(head_follow=dict(NEW, label='Face and neck follow body fat', role='how much the neck and its rim get fuller with body fat', range_note='only for the joined figure, the old head cannot follow'),
-                neck_repair=dict(NEW, label='Repair the neck', role='takes away small dents and scratches in the upper neck of the default body', range_note='0 = default body'))
+CONTROLS = dict(head_follow=dict(NEW, label='Face and neck follow body fat', role='how much the neck and its rim get fuller with body fat', range_note='only for the joined figure, the old head cannot follow'))
 BREAST = ('Tissue_Breast_R4.json', 'Tissue_Breast_R4.npz')
 sha = lambda p: hashlib.sha256(Path(p).read_bytes()).hexdigest()
 write = lambda p, d: Path(p).write_text(json.dumps(d, indent=1)+'\n', encoding='utf8')
@@ -59,14 +59,14 @@ def main():
     S = {}
     for name, d in (('neck_soft', B4[:, :3]), ('neck_heavy', B4[:, 3:])):
         i = np.flatnonzero(np.abs(d).max(1) > 1e-6); S[name] = (i, d[i])
-    S['neck_repair'] = dents.repair(base, tri, rim); out = T4/'data'; np.savez_compressed(out/'Tissue_Neck_R4.npz', **{f'{k}.{q}': (x.astype(np.uint16) if q == 'i' else x.astype(np.float32)) for k, y in S.items() for q, x in zip('id', y)})
+    out = T4/'data'; np.savez_compressed(out/'Tissue_Neck_R4.npz', **{f'{k}.{q}': (x.astype(np.uint16) if q == 'i' else x.astype(np.float32)) for k, y in S.items() for q, x in zip('id', y)})
     write(out/'Tissue_Neck_R4.json', dict(schema='human-studio-tissue-neck/1', status='experimental, H2', origin='computed from the project body and the joined head', shapes=list(S), by=list(BY), lean=fat.LEAN, handles=len(X), rule='f = mean of the fat areas; soft = lean*min(f,0) + clip(f,0,1); heavy = max(f-1,0); both times head_follow'))
     p = out/'Tissue_Controls_R4.json'; q = json.loads(p.read_text(encoding='utf8'))
     for x in q['controls'].values():
         if x['stage'] == 'R4.5b':
             x['status'] = 'approved by the owner on 2026-12-26'
-    q['controls'].update(CONTROLS); q['schema'] = 'human-studio-tissue-r4/6'; write(p, q); p = out/'Tissue_Spec_R4.json'; q = json.loads(p.read_text(encoding='utf8')); have = {x['file'] for x in q['approved']}
-    q['approved'] += [dict(stage='R4.5b', file=x, on='2026-12-26', by='project owner', sha256=q['files'][x]) for x in BREAST if x not in have]; q.update(schema='human-studio-tissue-r4/6', stage='H2 neck, static only')
+    q['controls'].update(CONTROLS); q['schema'] = 'human-studio-tissue-r4/7'; write(p, q); p = out/'Tissue_Spec_R4.json'; q = json.loads(p.read_text(encoding='utf8')); have = {x['file'] for x in q['approved']}
+    q['approved'] += [dict(stage='R4.5b', file=x, on='2026-12-26', by='project owner', sha256=q['files'][x]) for x in BREAST if x not in have]; q.update(schema='human-studio-tissue-r4/7', stage='H2 neck, static only')
     q['files'] = {x: sha(out/x) for x in dict.fromkeys([*q['files'], 'Tissue_Neck_R4.npz', 'Tissue_Neck_R4.json'])}; bad = [x['file'] for x in q['approved'] if q['files'].get(x['file'], x['sha256']) != x['sha256']]
     if bad:
         raise SystemExit(f'Approved files changed: {bad}')

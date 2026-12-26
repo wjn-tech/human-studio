@@ -10,7 +10,7 @@
   "flatFaces": 0,
   "fanCount": 43772,
   "topologySignature": "4ed7f336dfc2ead62942bc4b8409ace649f1ccfd2c03d9d71219080ce53c685a",
-  "sourceBlendSHA256": "881b83e4b56ac8bcff2985325e829953397435cfa0406318cd50ab8248570726",
+  "sourceBlendSHA256": "841e292d7db4282ae771f3ecdd9731c1e24b0b76ef3fc918c08fb443549b395c",
   "files": {
     "fanCorners": {
       "path": "fanCorners.u32",

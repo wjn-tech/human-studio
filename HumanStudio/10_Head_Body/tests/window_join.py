@@ -1,5 +1,5 @@
 """Mouse test of the joined file in a real Blender window (Linux with xdotool), like 08_R4_Tissue/tests/window_test.py:
-    blender --enable-autoexec --window-geometry 0 0 1600 1500 HS_Figure_H2.blend --python tests/window_join.py
+    blender --enable-autoexec --window-geometry 0 0 1600 1500 HS_Figure.blend --python tests/window_join.py
 Writes window_join.json and pictures to HS_WINDOW_OUT. Nothing is saved to the project."""
 import json
 import os
@@ -62,8 +62,8 @@ def s12():
     ok('a face button of Face Lab', bpy.data.objects['FACE_PANEL']['Preset_Face2'] > .5); ok('no gap with that face', gap() < 1, round(gap(), 3)); S().hs_tissue_r4.body_fat = 1.2; S().hs_body_lab.height = .6 if hasattr(S().hs_body_lab, 'height') else 0; bpy.context.view_layer.update()
 def s13(): ok('no gap after body fat and height', gap() < 1, round(gap(), 3)); ok('face got fuller', C()['Fat_Soft'] == 1. and abs(C()['Fat_Heavy']-.2) < 1e-6, C()['Fat_Heavy']); shot('w5'); tab('Figure')
 def s14(): enter(1150, 217, '0')
-def s15(): ok('slider Face follows body fat', S().hs_tissue_r4.head_follow == 0. and C()['Fat_Soft'] == 0.); ok('no gap without following', gap() < 1, round(gap(), 3)); click(1055, 238)
-def s16(): ok('Repair button', S().hs_tissue_r4.neck_repair); ok('no gap with the repair', gap() < 1, round(gap(), 3)); shot('w6')
+def s15(): ok('slider Face follows body fat', S().hs_tissue_r4.head_follow == 0. and C()['Fat_Soft'] == 0.); ok('no gap without following', gap() < 1, round(gap(), 3)); enter(1150, 238, '1')
+def s16(): ok('slider Model figure', S().hs_tissue_r4.model_figure == 1.); ok('no gap with the model figure', gap() < 1, round(gap(), 3)); shot('w6')
 
 
 def view():

@@ -1,0 +1,11 @@
+{
+ "schema": "human-studio-tissue-model/1",
+ "status": "experimental, M1",
+ "origin": "computed from the project body and the curves in build/model_figure.py",
+ "shapes": [
+  "model_figure"
+ ],
+ "largest_move_mm": 36.9,
+ "sharp_folds_default": 779,
+ "sharp_folds_model": 16
+}

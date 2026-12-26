@@ -98,7 +98,7 @@ class HSF_PT_main(bpy.types.Panel):
             q.prop(c, f'["{k}"]', text=t, slider=True)
         t = getattr(ctx.scene, 'hs_tissue_r4', None)
         if t is not None and hasattr(t, 'head_follow'):
-            q = l.column(align=True); q.prop(t, 'head_follow', text='Face follows body fat', slider=True); q.prop(t, 'neck_repair')
+            q = l.column(align=True); q.prop(t, 'head_follow', text='Face follows body fat', slider=True); q.prop(t, 'model_figure', slider=True)
         r = l.row(align=True); h = bpy.data.collections.get('HAIR'); r.operator('hsf.hair', icon='STRANDS', depress=bool(h and not h.hide_render)); r.operator('hsf.reset', text='Reset', icon='LOOP_BACK')
         g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
         for k, v in VIEWS.items():

@@ -1,8 +1,8 @@
 {
   "format": "humanstudio.extremity.fields/1",
   "count": 43642,
-  "sourceCanonicalSHA256": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e",
-  "sourcePositionsF64SHA256": "63ac58bcdd9da554d6aaff8af37138450c99a9e2af1db03845968f770bbd3dd9",
+  "sourceCanonicalSHA256": "9328fc58bc90d022e7cf63cfcd44a4cdb07b1c4dc673daa0afef7018e8b16748",
+  "sourcePositionsF64SHA256": "028920482c730f970984184b9f612b313392ace4f94c5c2e2407eff9bd392f3c",
   "sourceNailsSHA256": "07e89a0013b2821d4ad867bd7afe3718c9db71232199b5bd0bb7c3119c45b976",
   "sourceModules": {
     "deformation.batch3_arm": "fc21a548f62c5bc6fa70c6c3ed139139be3efe52887850629d45d92c55904581",

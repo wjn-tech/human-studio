@@ -29,7 +29,7 @@ try{
  await verify('/R1_Batch5/editor/notfound.js',404);
  await verify('/R1_input/HumanStudio_R1/assets/bundle/manifest.json',200);
  const bytes=await verify('/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32',200);
- assert.equal(sha(bytes.body),'7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261');
+ assert.equal(sha(bytes.body),'2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc');
  const head=await verify('/R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32',200,{method:'HEAD'});assert.equal(head.body.length,0);assert.equal(Number(head.headers['content-length']),523704);
  const m=await verify('/R1_Batch3/runtime/body-runtime.mjs',200);assert.match(m.headers['content-type'],/javascript/);
  await verify('/R1_Batch4/node_modules/three/build/three.module.js',200);

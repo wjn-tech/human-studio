@@ -11,7 +11,7 @@
  * edges: transitions of the body sliders (R4.5). -1 = as they are, 0 = smooth where muscle or fat is used, 1 = smooth everywhere.
  * breast_size: -1 smallest, 0 follows the fat of the chest, 1 largest. breast_fixed: 1 stops the following.
  * head_follow: 0..1, the neck and its rim get fuller with body fat. Only for a head that takes the same movement, see neckWeights.
- * neck_repair: 0..1, takes away two small dents and fine scratches in the upper neck.
+ * model_figure: 0..1, leads the default body to the proportions of a fashion model. Everything else works on top.
  *
  * The fine lines are a height map: normal or bump strength = map height * w. Files and scale: manifest.detail.
  * Static shapes only. No solver, no rig. With all tissue controls at zero the body result is returned unchanged. */
@@ -38,7 +38,7 @@ export async function loadTissue(read) {
     const [name, part] = k.split('.'); (shapes[name] ??= {})[part] = block('tissue-shapes.bin', r, 3);
   }
   const detail = Object.fromEntries(Object.entries(m.detail?.areas ?? {}).map(([k, r]) => [k, block('tissue-detail.bin', r)]));
-  const cover = Object.fromEntries([['coupling', m.coupling.correctives], ['correctives', m.correct.shapes], ['breast', m.breast.shapes], ['neck', m.neck.shapes]].flatMap(([f, t]) => Object.entries(t).map(([k, r]) => [k, block(`tissue-${f}.bin`, r, 3)])));
+  const cover = Object.fromEntries([['coupling', m.coupling.correctives], ['correctives', m.correct.shapes], ['breast', m.breast.shapes], ['neck', m.neck.shapes], ['model', m.model.shapes]].flatMap(([f, t]) => Object.entries(t).map(([k, r]) => [k, block(`tissue-${f}.bin`, r, 3)])));
   const rings = Object.entries(m.coupling.frame.rings).map(([name, r]) => ({name, axes: [0, 1, 2].filter(a => a !== r.axis), index: Uint32Array.from(r.vertices), radius: r.radius}));
   const g = m.shapes.guard_inner_thigh, guard = new Uint16Array(bin['tissue-shapes.bin'], g.idx, g.n);
   /** One field as a dense Float32Array, for heat maps, masks and later solvers. */
@@ -149,7 +149,7 @@ export function createTissueRuntime(body, tissue) {
     }
     return out;
   }
-  const idle = (values, params) => !resolve(tissue, values).length && !(values.edges > 0 && Object.values(params).some(x => x)) && !values.neck_repair;
+  const idle = (values, params) => !resolve(tissue, values).length && !(values.edges > 0 && Object.values(params).some(x => x)) && !values.model_figure;
   /** Weights of the breast shapes: size from the fat of the chest, moved towards the smallest or largest size by the control. */
   function breasts(amount, follow, size) {
     const c = tissue.manifest.breast, g = c.follow, [lo, hi] = c.limits, out = {};
@@ -185,7 +185,7 @@ export function createTissueRuntime(body, tissue) {
     }
     for (const r of rim) for (let j = 0; j < 3; j++) q[3 * r + j] = v[3 * r + j];
     const [soft, heavy] = neckWeights(tissue, values, every);
-    for (const [k, w] of [['neck_soft', soft], ['neck_heavy', heavy], ['neck_repair', tissueOnly ? 0 : values.neck_repair ?? 0]]) if (w) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) q[o + j] += w * value[3 * i + j]; } }
+    for (const [k, w] of [['neck_soft', soft], ['neck_heavy', heavy], ['model_figure', tissueOnly ? 0 : values.model_figure ?? 0]]) if (w) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) q[o + j] += w * value[3 * i + j]; } }
     return q;
   }
   /** How visible the fine lines are at each vertex, 0..1. More muscle shows more, fat hides it. Same rule as tissue/layer.py. */

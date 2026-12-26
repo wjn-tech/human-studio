@@ -253,7 +253,7 @@
         43642,
         3
       ],
-      "sha256": "63ac58bcdd9da554d6aaff8af37138450c99a9e2af1db03845968f770bbd3dd9"
+      "sha256": "028920482c730f970984184b9f612b313392ace4f94c5c2e2407eff9bd392f3c"
     },
     "bodyRim": {
       "offset": 1047408,
@@ -275,7 +275,7 @@
         43642,
         3
       ],
-      "sha256": "3210329694c4a46cb600c64564cdfc3ac134f313ef957531b87f26793499ceda"
+      "sha256": "1f3a8e84fbcd371d6bc32c460d3b5516e591d64058a8db20a050de4df4c2687c"
     },
     "bustMinus": {
       "offset": 13617480,
@@ -357,7 +357,7 @@
       "shape": [
         43642
       ],
-      "sha256": "1ba0ad7a06f92da6ef67149feef8686d5222f7e751fde1e0e585dd0ed48f3c19"
+      "sha256": "c3877e1c8cdf699c6320ac04e7e65111393be3c78e3cbaa90f0388f3f1a8ea7b"
     },
     "tanh075": {
       "offset": 17807112,
@@ -367,16 +367,16 @@
       "shape": [
         43642
       ],
-      "sha256": "f3a4b514b5fe4841ea43c9fe9b3a586d2fa28a6b0cde41b719ab3a13cafbbfaf"
+      "sha256": "8f59429281253ddbf5fa20ce971e12c23bee8dbe1decac54d82dc60abe109cb8"
     }
   },
   "binary": {
     "path": "fields.bin",
     "bytes": 18156248,
-    "sha256": "976bb1d9e0af9b0df286ce0eab94b74f1b4f3e56b429be78e34206139bd6742b"
+    "sha256": "d4de4d087496667e9f7d63e557c642be8e642f711130305addde0113f68adeb1"
   },
   "sourceFiles": {
-    "canonical/body.npz": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e",
+    "canonical/body.npz": "9328fc58bc90d022e7cf63cfcd44a4cdb07b1c4dc673daa0afef7018e8b16748",
     "deformation/engine_p22.py": "0e756bbaafc147350a1f1ac5b25339df163cde985d291df08341eccd67e7a5fe",
     "deformation/bust_sculpt.py": "3b38a6e4ef31017848eaa8bae332f2e407af14ec2ebb397c0e7fbbe1caf3f84c",
     "anatomy/fields.py": "9f3cf7f3a507ef571c1ef157ff1120173a8b73cdc31beefbb948e1f743fc44cc",

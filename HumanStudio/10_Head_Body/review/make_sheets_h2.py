@@ -1,4 +1,4 @@
-"""Review sheets for H2: face and neck follow body fat, repair of the neck. Renders of the real models: python review/make_sheets_h2.py [names]"""
+"""Review sheets for H2: face and neck follow body fat. Renders of the real models: python review/make_sheets_h2.py [names]"""
 import sys
 from pathlib import Path
 HERE = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(HERE/'review')); sys.dont_write_bytecode = True
@@ -9,7 +9,7 @@ FAT = (('leanest', -1.), ('default', 0.), ('soft, 0.5', .5), ('full, 1.0', 1.), 
 
 if __name__ == '__main__':
     want = sys.argv[1:]; do = lambda k: not want or k in want
-    if any(map(do, ('before', 'steps', 'builds', 'dents', 'amount'))):
+    if any(map(do, ('before', 'steps', 'builds', 'amount'))):
         S = Figure(clay=True, samples=28)
     if do('before'):
         R, L = [], []
@@ -31,11 +31,6 @@ if __name__ == '__main__':
         for a in (0., .5, 1.):
             S.state({}, dict(body_muscle=.3, body_fat=1.6), a); r += [shot(S, v, (0, 0, 1.52), .46, (430, 480)) for v in ('front', 'front_right')]
         S.state(); sheet('H2_5_Slider', 'The slider Face follows body fat', ['Heavy build with the slider at 0, 0.5 and 1.'], [r], [['0', '', '0.5', '', '1 (start value)', '']])
-    if do('dents'):
-        R, L = [], []
-        for on, t in ((0., 'now, default body'), (1., 'with the repair switched on')):
-            S.state({}, dict(neck_repair=1.) if on else {}, 0.); R.append([shot(S, v, (-.015, 0, 1.475), h, (520, 480), 'relief') for v, h in (('front', .10), ('front_left', .10), ('front_right', .10), ('back', .10))]); L.append([t, '', '', ''])
-        S.state(); sheet('H2_6_Neck_Dents', 'Small faults in the neck of the default body', ['Hard side light. Top: the default body. Bottom: the points of the upper neck moved by up to 1 mm. The repair is off until the owner decides.'], R, L)
     if do('faces'):
         S = Figure(clay=False, samples=40); S.s.view_settings.exposure = -.75; r1, r2 = [], []
         for f in (1, 2, 3, 4):

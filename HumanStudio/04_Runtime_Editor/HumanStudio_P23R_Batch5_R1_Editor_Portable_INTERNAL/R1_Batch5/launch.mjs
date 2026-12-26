@@ -21,10 +21,10 @@ const B4='R1_Batch4';
 const B5='R1_Batch5';
 const V2='V2_assets/v2_bundle';
 const FROZEN_MANIFESTS=Object.freeze({
- 'V2_assets/v2_bundle/manifest.json':'0c27a200f42a6f747f89a2efce784203c62ef312cb35caa37eefea21dcc58e79',
- 'R1_input/HumanStudio_R1/assets/bundle/manifest.json':'2e56f1d7ac85596636862e895f9577a1205d96a16eb5f460d161cffd4fe05af0',
- 'R1_Batch3/Runtime_Asset_Manifest.json':'9003c959bcab1b6068d8fc6a6b778a02c4fc6929f7cf2e0fff8a15cce08b3dd0',
- 'R1_Batch4/Batch4_Package_Manifest.json':'b83e90233eb066a36ae5780da186bd27b221191d590e46a588bcd3751161f9aa',
+ 'V2_assets/v2_bundle/manifest.json':'6b6cc4929e7ee271266c6f83dc1bb22d7c4842fdb91922d91e636a1c60785d42',
+ 'R1_input/HumanStudio_R1/assets/bundle/manifest.json':'d4fd6be5aa4a43c4d4db1b48871a1da17c4a2cc49bfb1b022b8c69ee4da80e11',
+ 'R1_Batch3/Runtime_Asset_Manifest.json':'ff52d5215df4d158c534a8b63aaada3ea7cc002c5e5ac6dcb776c5833ebc9548',
+ 'R1_Batch4/Batch4_Package_Manifest.json':'b64c66e84cdad093d9be2f40da86462b37f5c14e40f5c69135d59ea54d1910bc',
  'R1_Batch4/package-lock.json':'895cc82aa54a3d44a3d467debccdc553e4fc883427fc3de709a34ab387a9fa77',
 });
 const B1_HASH='19530a0d344c54e5a2d3249359cc61af81d281cdf47e0877697cef84d3375bb5'; // archive hash provenance

@@ -3,7 +3,7 @@
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 6, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 7, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -35,7 +35,7 @@ TOP['breast_size'] = 1.; BASES = [k for k, _ in MUSCLES+FATS]+['breast_size']
 MAIN = [('body_muscle', 'Muscle', 'All muscles together'), ('body_muscle_place', 'Legs  /  upper body', 'Where the muscle sits. Left: legs and glutes. Right: shoulders, arms, chest and back. The total stays about the same'),
         ('body_fat', 'Body fat', 'All fat areas together. Above 1 the figure gets heavy'), ('body_fat_place', 'Hips  /  belly', 'Where the fat sits. Left: hips and legs. Right: belly, back and chest. The total stays about the same')]
 _mix = lambda m, f, d=0., mp=0., fp=0.: dict(body_muscle=m, body_fat=f, definition=d, body_muscle_place=mp, body_fat_place=fp)
-PRESETS = [('DEFAULT', 'Default', {}), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
+PRESETS = [('DEFAULT', 'Default', {}), ('MODEL', 'Model', dict(_mix(0., 0., .15), model_figure=1.)), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
            ('POWER', 'Powerful', _mix(.9, 1.2)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.)), ('HEAVY', 'Heavy', _mix(.3, 1.6)),
            ('PEAR', 'Pear', _mix(.15, 1.1, 0., 0., -.9)), ('APPLE', 'Apple', _mix(.15, 1.2, 0., 0., .9)), ('SWIMMER', 'Swimmer', _mix(.6, -.1, .3, .7))]
 GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
@@ -120,8 +120,8 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
-    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow), head_follow=q.head_follow if figure() else 0., neck_repair=float(q.neck_repair)); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed', 'head_follow', 'neck_repair'))
-    return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0) or k == 'neck_repair')}
+    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow), head_follow=q.head_follow if figure() else 0., model_figure=q.model_figure); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed', 'head_follow', 'model_figure'))
+    return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0) or k == 'model_figure')}
 
 
 def figure():
@@ -228,7 +228,7 @@ def set_values(scene, p):
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
                 setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
-        q.definition = float(p.get('definition', 0.))
+        q.definition = float(p.get('definition', 0.)); q.model_figure = float(p.get('model_figure', 0.))
     finally:
         _busy.discard(ptr)
     note = settle(scene); apply(scene); q.status = note; return note
@@ -520,7 +520,7 @@ class HSTissueState(bpy.types.PropertyGroup):
         ('USED', 'Where muscle or fat is', 'Smooth as soon as an area has more or less muscle or fat than the default body'), ('ALL', 'Everywhere', 'Smooth on the bare body too. The default body itself does not change'), ('OFF', 'Off', 'The edges stay, as in R4.4')])
     follow: BoolProperty(name='Breasts follow body fat', default=True, update=_changed, description='Breasts get fuller with body fat and smaller on lean figures. Off = as in R4.5')
     head_follow: FloatProperty(name='Face and neck follow body fat', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How much the face and the neck get fuller with body fat and slimmer on lean figures. Needs the joined figure')
-    neck_repair: BoolProperty(name='Repair the neck', default=False, update=_changed, description='Take away two small dents and fine scratches in the upper neck. Off = the approved default body')
+    model_figure: FloatProperty(name='Model figure', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='Leads the default body to the proportions of a fashion model. All other sliders work on top')
     keep: BoolProperty(name='Keep the weight', default=False, update=_keep_changed, description='Body fat follows by itself, so that the estimated weight stays the same while muscle and proportions change')
     target: FloatProperty()
     open_muscle: BoolProperty(name='Single muscles', default=False)
@@ -571,7 +571,7 @@ def _preset(self, ctx):
 
 
 def _reset(self, ctx):
-    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_'))}; w = ('body_', 'definition', 'breast_') if self.which == 'MAIN' else (self.which.lower()+'_',)
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_', 'model_'))}; w = ('body_', 'definition', 'breast_', 'model_') if self.which == 'MAIN' else (self.which.lower()+'_',)
     v = {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)}; return set_values(ctx.scene, v if any(v.values()) else {})
 
 
@@ -617,6 +617,7 @@ class HSTL_PT_main(bpy.types.Panel):
         for i, n, _ in PRESETS:
             r.operator('hs_tissue_r4.preset', text=n).which = i
         b = L.box(); h = b.row(); h.label(text='Build'); h.operator('hs_tissue_r4.reset', text='', icon='LOOP_BACK', emboss=False).which = 'MAIN'; c = b.column(align=True)
+        c.prop(q, 'model_figure', slider=True); c.separator(factor=.6)
         for k, _, _ in MAIN:
             s = c.row(align=True); s.enabled = not (q.keep and k == 'body_fat'); s.prop(q, k, slider=True)
             if k in ('body_muscle_place', 'body_fat_place'):

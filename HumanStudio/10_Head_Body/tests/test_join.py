@@ -1,4 +1,4 @@
-"""Tests of the joined file HS_Figure_H2.blend against the R9 face file and the R4.5 body file.
+"""Tests of the joined file HS_Figure.blend against the R9 face file and the R4.5 body file.
     python tests/test_join.py [FIGURE.blend]        writes reports/join_tests_<Blender version>.json, exit code 1 if anything fails"""
 import hashlib
 import importlib.util
@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parents[1]; sys.dont_write_bytecode = True
 FACE, LAB = HERE.parent/'01_Face_R9/HS_Face_Customizer_R9.blend', HERE.parent/'08_R4_Tissue/HS_Tissue_Lab_R4_5b.blend'
-FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/'HS_Figure_H2.blend'
+FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/'HS_Figure.blend'
 FOLLOW = ['HS_Brows_Face1', 'HS_Lashes_Face1', 'HS_EyeMakeup_Face1', 'HS_Hair_Face1']
 sys.path[:0] = [str(HERE), str(HERE.parent/'08_R4_Tissue/blender')]
 q = importlib.util.spec_from_file_location('hs_face_lab', HERE.parent/'01_Face_R9/hs_face_lab.py'); lab = importlib.util.module_from_spec(q); q.loader.exec_module(lab)
@@ -161,7 +161,7 @@ far_ = max(float(np.linalg.norm(np.array([rk_.shape_keys.key_blocks[f'HS_FatFace
 check('eyeballs, teeth and the hollow of the mouth do not move at all', far_ < 1e-5, points=len(in_), largest_move_mm=round(far_*1e3, 4))
 person(people['face 1']); rigm = helper.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; hv = get(rigm.vertices, 'co', 3)[keep]; f.modifiers[0].show_viewport = False; bpy.context.view_layer.update(); o_ = f.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); fv = get(o_.vertices, 'co', 3)[:len(keep)].copy(); f.modifiers[0].show_viewport = True; check('brows, lashes and hair get the same fullness as the face', np.abs(hv-fv).max() < 2e-6, micrometres=round(float(np.abs(hv-fv).max()*1e6), 2))
 # ---- the lab panel itself ----
-q_ = s.hs_tissue_r4; start_follow = q_.head_follow; T.set_values(s, {'body_fat': 1.5}); w1 = (c['Fat_Soft'], c['Fat_Heavy']); g1 = look()[0]; q_.head_follow = 0.; w0 = (c['Fat_Soft'], c['Fat_Heavy']); g0 = look()[0]; q_.head_follow = 1.; q_.neck_repair = True; g2 = look()[0]; T.set_values(s, {}); q_.neck_repair = False; bpy.context.view_layer.update()
+q_ = s.hs_tissue_r4; start_follow = q_.head_follow; T.set_values(s, {'body_fat': 1.5}); w1 = (c['Fat_Soft'], c['Fat_Heavy']); g1 = look()[0]; q_.head_follow = 0.; w0 = (c['Fat_Soft'], c['Fat_Heavy']); g0 = look()[0]; q_.head_follow = 1.; q_.model_figure = 1.; g2 = look()[0]; T.set_values(s, {}); q_.model_figure = 0.; bpy.context.view_layer.update()
 check('the lab hands body fat to the head, and the switch turns it off', start_follow == 1. and np.allclose(w1, (1., .5)) and w0 == (0., 0.) and max(g0, g1, g2) < 1. and mesh(b.data) == B0, weights=[round(x, 3) for x in w1])
 z0 = body({})() and place()[0][:, 2].max(); body({'height': .8})(); z1 = place()[0][:, 2].max(); _, dz = model.deform({'height': .8}); check('head rises with the body', abs(z1-z0-dz) < 1e-6, millimetres=round(float(z1-z0)*1e3, 3), head_offset=round(float(dz)*1e3, 3)); body({})(); check('back to the start: body is the frozen one', mesh(b.data) == B0)
 # ---- colour ----

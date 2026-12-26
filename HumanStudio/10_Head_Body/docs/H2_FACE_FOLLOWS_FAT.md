@@ -1,5 +1,7 @@
 # Face and neck follow body fat: report
 
+**Approved by the owner on 26 December 2026. The neck repair became part of the default body the same day, the switch is gone.**
+
 26 December 2026. Branch `face-fat-link`, based on the approved H1 (tag `h1-approved`).
 
 ## Result
@@ -61,4 +63,4 @@ After the last test the Blender 4.3.0 Python module crashes while it closes. All
 
 ## Files
 
-New: `headbody/fat.py`, `headbody/dents.py`, `build/build_fat.py`, `data/Face_Fat_H2.npz`, `review/make_sheets_h2.py`, `HS_Figure_H2.blend` in place of H1. In `08_R4_Tissue`: `data/Tissue_Neck_R4.json` and `.npz`, two switches in the controls, `tissue/layer.py`, `runtime/`, the add-on 4.6.0, `tests/golden_r45b.json`. All approved shape files are unchanged byte for byte. No new third-party material.
+New: `headbody/fat.py`, `headbody/dents.py`, `build/build_fat.py`, `data/Face_Fat_H2.npz`, `review/make_sheets_h2.py`, `HS_Figure.blend` in place of H1. In `08_R4_Tissue`: `data/Tissue_Neck_R4.json` and `.npz`, two switches in the controls, `tissue/layer.py`, `runtime/`, the add-on 4.6.0, `tests/golden_r45b.json`. All approved shape files are unchanged byte for byte. No new third-party material.

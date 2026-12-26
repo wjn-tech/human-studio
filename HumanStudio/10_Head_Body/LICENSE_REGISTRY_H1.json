@@ -3,7 +3,7 @@
  "status": "Internal development. No change to the clearance state of any existing asset. No new third-party content.",
  "shipped": [
   {
-   "item": "HS_Figure_H2.blend",
+   "item": "HS_Figure.blend",
    "source": "HS_Tissue_Lab_R4_5b.blend and HS_Face_Customizer_R9.blend, joined",
    "license": "As in 08_R4_Tissue/LICENSE_REGISTRY_R4.json and 01_Face_R9/LICENSE_REGISTRY_R9.json. Credit for the Antonia mesh (CC BY 3.0) is required and is inside the file",
    "not_cleared": "Skin, make-up and hair colours of the R9 face"

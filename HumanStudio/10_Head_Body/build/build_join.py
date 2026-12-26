@@ -1,4 +1,4 @@
-"""Make HS_Figure_H2.blend: the approved body with its Tissue Lab and the R9 head, joined by the neck piece.
+"""Make HS_Figure.blend: the approved body with its Tissue Lab and the R9 head, joined by the neck piece.
     blender --python build/build_join.py -- [OUT.blend]        (with a window, so that the file opens on its panel; also works with -b)
 Opens HS_Tissue_Lab_R4_5b.blend and appends from HS_Face_Customizer_R9.blend. Neither file is saved."""
 import sys
@@ -15,11 +15,11 @@ from headbody import neck, skin                                                 
 
 BASE = HERE.parent/'08_R4_Tissue/HS_Tissue_Lab_R4_5b.blend'
 OLD = 'OLD HEAD V2 (hidden, moved by Body Lab)'
-README = """HUMAN STUDIO  H2  FIGURE        the R9 face on the R4.5 body, face and neck follow body fat
+README = """HUMAN STUDIO  FIGURE        the R9 face on the body, face and neck follow body fat, model figure
 
 1. Put the mouse over the 3D view and press N.
-2. Tab Figure: head size, neck length, head forward, body skin like the face, how much the face follows body fat, repair of the neck, hair, views.
-3. Tab Human Studio: the builds and the body sliders. If it says so, press Connect first.
+2. Tab Figure: head size, neck length, head forward, body skin like the face, how much the face follows body fat, model figure, hair, views.
+3. Tab Human Studio: the builds (Model is the fashion model) and the body sliders. If it says so, press Connect first.
 4. Tab Face Lab: the four faces, all face sliders, the 12 starter characters.
 If Blender blocked the scripts, press Allow Execution when the file opens. The Figure sliders are on the object HS_FIGURE and also work without scripts.
 
@@ -27,7 +27,7 @@ The neck between head and body follows every face slider and every body slider b
 The head vertices above the neck ring are the ones of the R9 file. The body mesh is the frozen one. Neither was changed.
 The old V2 head is still in the file, hidden, because Body Lab moves it. The new head hangs on it.
 The hair of the R9 file was made for portraits and has no crown. It is hidden at the start.
-Full notes: docs/HEAD_BODY_JOIN.md and docs/H2_FACE_FOLLOWS_FAT.md
+Full notes: docs/HEAD_BODY_JOIN.md and docs/H2_FACE_FOLLOWS_FAT.md. Model figure: ../08_R4_Tissue/docs/M1_MODEL_FIGURE.md
 
 CREDIT, required when the face is shipped. Base mesh, UV, morphs, bump and mouth texture: Antonia Polygon by Olaf Delgado-Friedrichs (odf),
 with phantom3D, MikeJ, DieTrying (morphs), Fenrissa and others. CC BY 3.0. Changes: cropped to the head, reshaped, new neck, textures and controls.
@@ -42,10 +42,20 @@ def lamps(scene):
     w = bpy.data.worlds.new('HS_Figure_World'); w.use_nodes = True; b = w.node_tree.nodes['Background']; b.inputs[0].default_value = (.30, .30, .30, 1); b.inputs[1].default_value = .36; w.use_fake_user = True
 
 
+def clean_corners(me, limit=1.5):
+    """A few needle triangles at spine and armpit carry stored normals that point far away from the skin and show as specks. In this file they
+    follow the skin again. Points, faces and UVs stay, and the Blender masters keep theirs."""
+    if not me.has_custom_normals:
+        return 0
+    n = len(me.loops); c, v, i, z = np.empty(n*3, np.float32), np.empty(len(me.vertices)*3, np.float32), np.empty(n, np.int32), np.empty(len(me.vertices)*3, np.float32); me.corner_normals.foreach_get('vector', c); me.vertex_normals.foreach_get('vector', v); me.loops.foreach_get('vertex_index', i); me.vertices.foreach_get('co', z)
+    c = c.reshape(-1, 3); far = np.degrees(np.arccos(np.clip((c*v.reshape(-1, 3)[i]).sum(1), -1, 1))) > limit; bad = np.unique(i[far & (z.reshape(-1, 3)[i, 2] > .1)])
+    c[np.isin(i, bad)] = 0.; me.normals_split_custom_set(c.tolist()); me.update(); return len(bad)          # zero = the normal of the skin
+
+
 def prepare(scene, base, tri, rim_ids, body, head_names, scale=J.HEAD_SIZE, refine=True, fat=True, **k):
     """Everything that does not depend on the panels. Used by this script, by the review stage and by the tests."""
     O, anchor, stand, col = J.append_face(scene); face = O['HS_Face']; O['FACE_PANEL']['Refine'] = float(refine); O['FACE_PANEL'].update_tag()
-    n = np.empty(len(body.data.vertices)*3, np.float32); body.data.vertices.foreach_get('normal', n); A = J.attach(face, base, tri, rim_ids, n.reshape(-1, 3).astype(float), scale, **k)
+    clean_corners(body.data); n = np.empty(len(body.data.vertices)*3, np.float32); body.data.vertices.foreach_get('normal', n); A = J.attach(face, base, tri, rim_ids, n.reshape(-1, 3).astype(float), scale, **k)
     old = [scene.objects[x] for x in head_names]; follow = next(o for o in old if o.type == 'MESH' and len(o.data.vertices) > 15000); rig = O['HS_FaceRig (helper, keep)']
     if fat:
         with np.load(HERE/'data/Face_Fat_H2.npz', allow_pickle=False) as d:
@@ -76,7 +86,7 @@ def build():
             o.hide_render = o.hide_viewport = True
     prepare(s, np.asarray(m.base, float), m.tri, np.asarray(m.body_rim), body, man['head_objects']); lamps(s)
     old = bpy.data.texts.get('HS_TISSUE_LAB_START.py'); src = old.as_string().replace('folder = here/"blender"', 'folder = here.parent/"08_R4_Tissue/blender"'); old.clear(); old.write(src); old.use_module = True
-    for name, text, reg in (('HS_FIGURE_PANEL.py', (HERE/'figure_panel.py').read_text(), True), ('START HERE | Figure H2', README, False)):
+    for name, text, reg in (('HS_FIGURE_PANEL.py', (HERE/'figure_panel.py').read_text(), True), ('START HERE | Figure', README, False)):
         t = bpy.data.texts.new(name); t.write(text); t.use_module = reg
     for t in list(bpy.data.texts):
         if t.name.startswith('START HERE | Tissue'):
@@ -103,7 +113,7 @@ def finish(out):
 
 
 if __name__ == '__main__':
-    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Figure_H2.blend'; build()
+    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Figure.blend'; build()
     if bpy.app.background:
         finish(target)
     else:

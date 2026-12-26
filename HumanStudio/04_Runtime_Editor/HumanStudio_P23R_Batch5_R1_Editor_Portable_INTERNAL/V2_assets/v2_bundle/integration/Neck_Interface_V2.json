@@ -966,7 +966,7 @@
     "connector_outward_normal_fraction": 1.0,
     "head_ring_lift_m": 0.006,
     "source_head_positions_sha256": "cdd942c051a5cc33e0a625fbe4c091a7acba7d37a0f6658f7044ce8e6dabfa20",
-    "source_body_positions_sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261",
+    "source_body_positions_sha256": "2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc",
     "assembly_method": "Separate indexed connector; exact attach to both loops; mismatched edge densities zipped; no welding or UV edits. Rigid head_dz after static fit.",
     "anterior_z_fade_span_m": 0.028,
     "additional_posterior_z_fade_span_m": 0.016

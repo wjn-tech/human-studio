@@ -3173,7 +3173,7 @@
         },
         {
           "path": "semantics/Head_Neck_Mapping_V2.json",
-          "sha256": "b439c5c58a9dfa2e00bb93cbe39ab2f4e8c78babaedc32db375436483a9d6a45",
+          "sha256": "14a0281098b036e34157ccb691845c8aff0bbb3276abe3f4e30f64b170546d1b",
           "bytes": 119299,
           "role": "semantic.metadata"
         },
@@ -3224,7 +3224,7 @@
       "files": [
         {
           "path": "integration/Neck_Interface_V2.json",
-          "sha256": "9a899c965ec0423dbe2c69160b3e6d9809ea00b448ef45597c71bf0b7b56c524",
+          "sha256": "9964ccfada5861a895a4e77b4dd9823c67a0dfe145cd10b939891674149e188e",
           "bytes": 14724,
           "role": "metadata"
         },

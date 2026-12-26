@@ -55,4 +55,7 @@
 | 51 | The approval of the breast shapes is recorded in the documents only. Data files keep the word `experimental` until they are written again. | Changing one word would change the hashes of approved files. | No |
 | 52 | The neck gets fuller with the fat of chest, back and upper arms (H2). The rim of the neck moves with it, which nothing did before. Off unless a file has the joined figure. | A heavy body with a slim neck looked wrong, and the new head can follow the rim exactly. The old V2 head cannot. | `head_follow` = 0 |
 | 53 | Neck, neck piece and face use one displacement field in space, not three shapes. | Both sides of the seam get the same movement by construction. | |
-| 54 | Small faults in the upper neck of the default body are repaired by a switch, not in the default body. | The default body is approved. Changing it is the owner's decision. | `neck_repair` = 0 |
+| 54 | Small faults in the upper neck of the default body are repaired by a switch, not in the default body. | The default body is approved. Changing it is the owner's decision. | Ended on 2026-12-26: the owner ordered the repair as default, the switch is gone |
+| 55 | A model figure is one new shape (M1), not a slider recipe. | A search over 21 sliders reached the measures of a model, but not the shape. | `model_figure` = 0 |
+| 56 | The shape is designed as curves of width and depth over the height, and compared with real measures and a CC0 reference body. | Curves can be read, changed and built again. A hand-sculpted mesh cannot. | |
+| 57 | The model figure may move points along the skin at folded triangles. | The faults of the default body would stay visible otherwise. | Together with the slider |

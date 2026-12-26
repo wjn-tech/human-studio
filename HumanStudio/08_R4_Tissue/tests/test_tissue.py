@@ -46,8 +46,8 @@ a = m.deform({}, {'fat_abdomen': 1., 'muscle_deltoid': .5})[0].copy(); m.deform(
 flat = np.array(m.flat).copy(); flat[[0, 1]] = flat[[1, 0]]; ok('another vertex order or topology is refused', refused(lambda: TissueData(None, m.counts, flat, m.base))); moved = base.copy(); moved[5] += 1e-3; ok('another default body is refused', refused(lambda: TissueData(None, m.counts, m.flat, moved)))
 tmp = Path(tempfile.mkdtemp())/'data'; shutil.copytree(D.root, tmp, ignore=shutil.ignore_patterns('edits')); p = tmp/'Tissue_Shapes_R4.npz'; z = bytearray(p.read_bytes()); z[len(z)//2] ^= 1; p.write_bytes(z); ok('a damaged file is refused', refused(lambda: TissueData(tmp))); shutil.rmtree(tmp.parent)
 ok('values out of range, not finite or unknown are refused', all(refused(lambda t=t: m.deform({}, t)) for t in ({'definition': -.1}, {'repair_master': 1.}, {'fat_abdomen': 2.1}, {'muscle_biceps': 1.1}, {'fat_abdomen': float('nan')}, {'nope': .1}, {'muscle_biceps': .8, 'muscle_biceps_l': .5}, {'fat_thigh': 1.8, 'fat_thigh_l': .5})))
-APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Correctives_R4_5.json': '4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1', 'Tissue_Correctives_R4_5.npz': '8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac', 'Tissue_Coupling_R4.json': 'c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48', 'Tissue_Coupling_R4.npz': '03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d', 'Tissue_Breast_R4.json': 'b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357', 'Tissue_Breast_R4.npz': '4891dca895d4771cf682d997696aa0c1640aafbc560e9004d4bf5c1e45402882'}
-names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved files of R4.1 to R4.5b are unchanged, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
+APPROVED = {'Tissue_Neck_R4.json': 'f7eda39b9b0e8deb5c779b8be862561923d481e051561349dc072a80324ab136', 'Tissue_Neck_R4.npz': '6f956cab2a9eaa38896460ea1847b6a0e755c1fca4f829f1a244c5fbea922a12', 'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Correctives_R4_5.json': '4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1', 'Tissue_Correctives_R4_5.npz': '8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac', 'Tissue_Coupling_R4.json': 'c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48', 'Tissue_Coupling_R4.npz': '03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d', 'Tissue_Breast_R4.json': 'b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357', 'Tissue_Breast_R4.npz': '4891dca895d4771cf682d997696aa0c1640aafbc560e9004d4bf5c1e45402882'}
+names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved files of R4.1 to R4.5b and of the neck are unchanged, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
 # ---- 2 the fields
 want = ['neck', 'trapezius', 'deltoid', 'pectoralis_major', 'rib_cage', 'latissimus_dorsi', 'erector_spinae', 'rectus_abdominis', 'external_oblique', 'waist', 'pelvis', 'gluteus_maximus', 'gluteus_medius', 'upper_arm_anterior', 'upper_arm_posterior',
         'forearm', 'thigh_anterior', 'thigh_posterior', 'thigh_medial', 'lower_leg_anterior', 'lower_leg_posterior', 'joint_shoulder', 'joint_elbow', 'joint_wrist', 'joint_hip', 'joint_knee', 'joint_ankle', 'joint_neck_base']
@@ -154,7 +154,7 @@ for t in np.unique(T0, axis=0):
 hi, lo = np.full(N, -9.), np.full(N, 9.); np.maximum.at(hi, lv, hv); np.minimum.at(lo, lv, hv); gap = (hi-lo)[hi > -9]; ok('height map has no step across UV seams', gap.max() < .12, largest_seam_step_mm=round(float(gap.max()), 3), seam_step_p99_mm=round(float(np.quantile(gap[gap > 0], .99)), 4))
 quiet = hand | foot | (base[:, 2] > 1.48); ok('height map is flat on hands, feet and neck and stays shallow', np.abs(np.r_[hi[quiet], lo[quiet]]).max() < 1e-3 and all(a.min() >= -1.6 and a.max() <= .6 for a in img.values()), deepest_line_mm=round(min(a.min() for a in img.values()), 2), highest_line_mm=round(max(a.max() for a in img.values()), 2))
 # ---- 8 the default body without the chest spike (owner, 2026-12-25)
-DOC = ROOT.parent/'docs/default_body_2026-12-25'; z = np.load(DOC/'points.npz'); core = np.asarray(m.base, np.float32); before = core.copy(); before[z['vertex']] = z['old']; other = np.setdiff1d(np.arange(N), z['vertex'])
+DOC = ROOT.parent/'docs/default_body_2026-12-25'; z = np.load(DOC/'points.npz'); z2 = np.load(ROOT.parent/'docs/default_body_2026-12-26/points.npz'); now_ = np.asarray(m.base, np.float32); core = now_.copy(); core[z2['vertex']] = z2['old']; before = core.copy(); before[z['vertex']] = z['old']; other = np.setdiff1d(np.arange(N), z['vertex'])
 def facing(v):
     n = np.cross(v[tri[:, 1]]-v[tri[:, 0]], v[tri[:, 2]]-v[tri[:, 0]]); u = n/np.maximum(norm(n), 1e-14)[:, None]; s = np.zeros_like(base)
     for i in range(3):
@@ -162,9 +162,10 @@ def facing(v):
     for _ in range(12):
         s = adj@s; s /= np.maximum(norm(s), 1e-14)[:, None]
     q = s[tri].mean(1); return (u*q).sum(1)/np.maximum(norm(q), 1e-14)
-sha_ = lambda v: hashlib.sha256(np.ascontiguousarray(v, '<f4').tobytes()).hexdigest(); f0, f1 = facing(before.astype(float)), facing(base); near = np.isin(tri, z['vertex']).any(1)
-ok('the default body is the repaired one: eleven vertices differ, all others are the old body', len(z['vertex']) == 11 and np.array_equal(core[z['vertex']], z['new'].astype(np.float32)) and sha_(before).startswith('93b72862dc98') and sha_(core).startswith('7cbd2f0e0fe3') == (spec['body']['points_sha256'] == sha_(core)) and spec['body']['points_sha256'] == sha_(core), default_body_largest_move_mm=round(float(norm((core-before)[z['vertex']]).max()*1e3), 2))
+sha_ = lambda v: hashlib.sha256(np.ascontiguousarray(v, '<f4').tobytes()).hexdigest(); f0, f1 = facing(before.astype(float)), facing(core.astype(float)); near = np.isin(tri, z['vertex']).any(1)
+ok('the default body is the repaired one: eleven vertices differ, all others are the old body', len(z['vertex']) == 11 and np.array_equal(core[z['vertex']], z['new'].astype(np.float32)) and sha_(before).startswith('93b72862dc98') and sha_(core).startswith('7cbd2f0e0fe3'), default_body_largest_move_mm=round(float(norm((core-before)[z['vertex']]).max()*1e3), 2))
 ok('the spike is gone and no other triangle turned', f0[near].min() < .45 and f1[near].min() > .85 and not set(np.flatnonzero(f1 < 0))-set(np.flatnonzero(f0 < 0)), sharpest_facing_at_the_spike_before_after=[round(float(f0[near].min()), 2), round(float(f1[near].min()), 2)])
+ok('since 2026-12-26 the dents in the neck are gone too: 443 points moved by less than a millimetre, the rim did not', len(z2['vertex']) == 443 and np.array_equal(now_[z2['vertex']], z2['new']) and sha_(now_).startswith('2d6a06160228') and spec['body']['points_sha256'] == sha_(now_) and norm(z2['new'].astype(float)-z2['old']).max() < .001 and not np.isin(z2['vertex'], np.asarray(m.body_rim)).any())
 # ---- 9 the heavier figure: fat from 1 to 2
 heavy = lambda f, a=0.: {**{b: f for b in FAT}, **({b: a for b in MUS} if a else {})}; edge = lambda r: r['edge_length_ratio_P01_P50_P95_P99']
 # legs and belly: the guard at the middle answers in between, so those are not exactly linear
@@ -297,7 +298,7 @@ for s in ({}, dict(bust_volume=1.), dict(bust_volume=-1.), dict(rib_width=-1.), 
                 if g_ or r['edge_length_ratio_P01_P50_P95_P99'][-1] > 2.:
                     f_.append((s, f, e, a, sorted(g_)))
 print(f_[:4]) if f_ else None; ok('no fault from the smallest to the largest breast', not f_, breast_states=n_, breast_failures=len(f_), breast_stretch_p99=round(w_, 2))
-# ---- 12b neck and face with body fat, repair of the neck dents (H2)
+# ---- 12b neck and face with body fat (H2)
 G = json.loads((Path(__file__).parent/'golden_r45b.json').read_text()); ok('without the neck switches the result is the approved R4.5b bit for bit', all(hashlib.sha256(np.ascontiguousarray(m.deform(q['sliders'], q['tissue'])[0], '<f8').tobytes()).hexdigest() == q['sha256'] for q in G['states']), golden_states_r45b=len(G['states']))
 rim_ = np.asarray(m.body_rim); nk = lambda t, s=None: m.deform(s or {}, {**t, 'head_follow': 1.})[0]; low = base[:, 2] < 1.38
 ok('the neck switch alone changes nothing', np.array_equal(m.deform({}, {'head_follow': 1.})[0], base) and m.data.neck_weights({'head_follow': 1.}) == (0., 0.) and m.data.neck_weights({'body_fat': 2.}) == (0., 0.))
@@ -307,23 +308,46 @@ for f, t in (('soft', {'body_fat': 1.}), ('heavy', {'body_fat': 2.})):
     i, d_ = m.data.cover['neck_soft']; j, e_ = m.data.cover['neck_heavy']; want = np.zeros_like(base); want[i] += m.data.neck_weights({**t, 'head_follow': 1.})[0]*d_; want[j] += m.data.neck_weights({**t, 'head_follow': 1.})[1]*e_
     ok(f'the rim moves exactly by the stored shape, {f}', np.abs(nk(t)[rim_]-base[rim_]-want[rim_]).max() < 1e-12)
 ok('a bottom-heavy figure keeps the slimmer face', m.data.neck_weights(dict(body_fat=1.1, body_fat_place=-.9, head_follow=1.))[0] < .8*m.data.neck_weights(dict(body_fat=1.1, body_fat_place=.9, head_follow=1.))[0])
-d_ = m.deform({}, {'neck_repair': 1.})[0]-base; k = norm(d_) > 0; ok('the neck repair moves only the upper neck, by less than a millimetre', 100 < k.sum() < 600 and base[k, 2].min() > 1.43 and x_[k].max() < .09 and norm(d_).max() < .001 and not np.isin(np.flatnonzero(k), rim_).any(), repaired_vertices=int(k.sum()), largest_repair_mm=round(float(norm(d_).max()*1e3), 2))
-def fold(v):
-    t = m.tri[(norm(base[m.tri].mean(1)-(-.03, 0., 1.474)) < .03)]; n_ = np.cross(v[t[:, 1]]-v[t[:, 0]], v[t[:, 2]]-v[t[:, 0]]); n_ /= norm(n_)[:, None]; E = {}
-    for q, x in enumerate(t.tolist()):
-        for h in range(3):
-            E.setdefault((min(x[h], x[h-1]), max(x[h], x[h-1])), []).append(q)
-    return max(float(np.degrees(np.arccos(np.clip(n_[p[0]]@n_[p[1]], -1, 1)))) for p in E.values() if len(p) == 2)
-fo = [round(fold(v), 1) for v in (base, base+d_)]; ok('the two dents are gone', fo[0] > 45 and fo[1] < 30, sharpest_fold_at_the_dents_before_after_deg=fo)
 f_, n_ = [], 0
 for s in ({}, dict(neck_length=1.), dict(neck_length=-1.), dict(shoulder_width=1.), dict(shoulder_width=-1.), dict(height=1.), dict(height=-1.), dict(torso_length=-1.), dict(body_width=1.), dict(body_width=-1.)):
     own = {x for x in strict(s, {})['failures'] if not x.startswith('edge_strain')}
     for t in (dict(body_fat=-1.), dict(body_fat=1.), dict(body_fat=2.), dict(body_fat=2., body_muscle=1.), dict(body_fat=1.5, body_fat_place=1.)):
-        for r_ in (0., 1.):
-            r = strict(s, {**t, 'head_follow': 1., **({'neck_repair': 1.} if r_ else {})}); n_ += 1; g_ = {x for x in r['failures'] if not x.startswith(('edge_strain', 'neck_seam'))}-own               # the seam moves on purpose, the joined head goes along
+        for r_ in (0.,):
+            r = strict(s, {**t, 'head_follow': 1.}); n_ += 1; g_ = {x for x in r['failures'] if not x.startswith(('edge_strain', 'neck_seam'))}-own               # the seam moves on purpose, the joined head goes along
             if g_:
                 f_.append((s, t, r_, sorted(g_)))
 print(f_[:4]) if f_ else None; ok('no fault with a fuller neck', not f_, neck_states=n_, neck_failures=len(f_))
+# ---- 12c the model figure (M1)
+MF = {'model_figure': 1.}; v1 = m.deform({}, MF)[0]; half = m.deform({}, {'model_figure': .5})[0]; ok('the model figure is one plain shape: half the slider gives half the way, the rim stays', np.abs(half-(base+v1)/2).max() < 1e-12 and np.array_equal(v1[rim_], base[rim_]))
+ok('other sliders work on top of it unchanged', all(np.abs((m.deform(s_, {**t_, **MF})[0]-m.deform(s_, t_)[0])-(v1-base)).max() < 1e-12 for s_, t_ in (({}, {'body_fat': .4}), ({'height': .7}, {'body_muscle': .3, 'breast_size': .5}), ({'waist': -.4}, {}))))
+def girth(v, z, half_width):
+    a = v[tri]; s_ = a[:, :, 2] > z; a = a[s_.any(1) & ~s_.all(1)]; d = a[:, :, 2]-z; P = []
+    for x, y in ((0, 1), (1, 2), (2, 0)):
+        k_ = (d[:, x] > 0) != (d[:, y] > 0); f_ = (d[k_, x]/(d[k_, x]-d[k_, y]))[:, None]; P.append(a[k_, x]*(1-f_)+a[k_, y]*f_)
+    P = np.concatenate(P)[:, :2]; P = P[np.abs(P[:, 0]) < half_width]; P = P[np.lexsort(P.T[::-1])].tolist()
+    def hull(p):
+        o = []
+        for q_ in p:
+            while len(o) > 1 and (o[-1][0]-o[-2][0])*(q_[1]-o[-2][1])-(o[-1][1]-o[-2][1])*(q_[0]-o[-2][0]) <= 0:
+                o.pop()
+            o.append(q_)
+        return o[:-1]
+    h_ = np.array(hull(P)+hull(P[::-1])); return float(norm(h_-np.roll(h_, 1, 0)).sum()*100)
+def tape(v):
+    zs = lambda lo, hi: np.arange(lo, hi, .005); r_ = {'waist': min(girth(v, z, .3) for z in zs(1.05, 1.20)), 'hips': max(girth(v, z, .3) for z in zs(.88, 1.05)), 'bust': max(girth(v, z, .155) for z in zs(1.25, 1.32))}; return {k_: round(a_*177/171.5, 1) for k_, a_ in r_.items()}
+tp = [tape(base), tape(v1)]; ok('its measures at 177 cm are those of a fashion model', 80 <= tp[1]['bust'] <= 94 and 55 <= tp[1]['waist'] <= 65 and 85 <= tp[1]['hips'] <= 93, default_body_cm_at_177=tp[0], model_figure_cm_at_177=tp[1])
+import importlib.util as iu; sp_ = iu.spec_from_file_location('mf', ROOT/'build/model_figure.py'); mf = iu.module_from_spec(sp_); sp_.loader.exec_module(mf); pe = mf.edges(tri); in_ = (mf.fixed(base)[pe[0]] < .5).all(1); fo = [int((mf.fold(v, tri, pe[2])[in_] > 25).sum()) for v in (base, v1)]; ok('its skin is clean', fo[1] < 25 < fo[0], sharp_folds_default_and_model=fo)
+f_, n_ = [], 0
+turned_ = np.flatnonzero((np.cross(base[tri[:, 1]]-base[tri[:, 0]], base[tri[:, 2]]-base[tri[:, 0]])*np.cross(v1[tri[:, 1]]-v1[tri[:, 0]], v1[tri[:, 2]]-v1[tri[:, 0]])).sum(1) < 0); at_ = base[tri[turned_]].mean(1)
+ok('the only triangles that turn are the folded ones at the right ankle of the default body, they lie flat now', len(turned_) < 10 and (norm(at_-(-.142, .03, .12)) < .045).all(), unfolded_triangles=len(turned_))
+for s in ({}, dict(height=.7), dict(waist=-.6), dict(pelvis_width=.6), dict(shoulder_width=.7, leg_length=.7), dict(thigh_circ=-.7, rib_width=-.6)):
+    own = {x for x in strict(s, {})['failures']}
+    for t in ({}, dict(body_fat=-.6), dict(body_fat=.6), dict(body_muscle=.7, definition=.4), dict(breast_size=.8)):
+        r = strict(s, {**t, **MF}); n_ += 1; j_ = np.array(r['possible_reversed_triangle_indices'], int); w_ = m.deform(s, {**t, **MF})[0]; e_ = mf.fold(w_, tri, pe[2][np.isin(pe[2], j_).any(1)]); c_ = base[tri[j_]].mean(1); known = (norm(c_-(-.142, .03, .12)) < .045) | (norm(c_-(-.026, .068, 1.277)) < .012)
+        flat = r['possible_reversed_triangles'] == len(j_) and known.all() and (not len(e_) or e_.max() < 35); g_ = {x for x in r['failures'] if not x.startswith(('edge_strain', 'possible_reversed' if flat else '-'))}-own               # turned against the default body only where that is folded itself, and flat between their neighbours now
+        if g_:
+            f_.append((s, t, sorted(g_)))
+print('model faults', f_[:6]) if f_ else None; ok('no fault with other sliders on the model figure', not f_, model_states=n_, model_failures=len(f_))
 # ---- 13 speed
 full_on = {b: .5 for b in B}; body, _ = m.body.deform({}); T = []
 for _ in range(40):

@@ -7,15 +7,15 @@
   "v2Files": 366,
   "allowedRoutes": 1328,
   "sourceManifests": {
-    "R1_input/HumanStudio_R1/assets/bundle/manifest.json": "2e56f1d7ac85596636862e895f9577a1205d96a16eb5f460d161cffd4fe05af0",
-    "V2_assets/v2_bundle/manifest.json": "0c27a200f42a6f747f89a2efce784203c62ef312cb35caa37eefea21dcc58e79",
-    "R1_Batch3/Runtime_Asset_Manifest.json": "9003c959bcab1b6068d8fc6a6b778a02c4fc6929f7cf2e0fff8a15cce08b3dd0",
-    "R1_Batch4/Batch4_Package_Manifest.json": "b83e90233eb066a36ae5780da186bd27b221191d590e46a588bcd3751161f9aa",
+    "R1_input/HumanStudio_R1/assets/bundle/manifest.json": "d4fd6be5aa4a43c4d4db1b48871a1da17c4a2cc49bfb1b022b8c69ee4da80e11",
+    "V2_assets/v2_bundle/manifest.json": "6b6cc4929e7ee271266c6f83dc1bb22d7c4842fdb91922d91e636a1c60785d42",
+    "R1_Batch3/Runtime_Asset_Manifest.json": "ff52d5215df4d158c534a8b63aaada3ea7cc002c5e5ac6dcb776c5833ebc9548",
+    "R1_Batch4/Batch4_Package_Manifest.json": "b64c66e84cdad093d9be2f40da86462b37f5c14e40f5c69135d59ea54d1910bc",
     "R1_Batch4/package-lock.json": "895cc82aa54a3d44a3d467debccdc553e4fc883427fc3de709a34ab387a9fa77",
     "R1_Batch4/node_modules/three/package.json": "4333673f9eedf7a62072f781a8eae5ac673a160fbe253ca1a3d08238469f7145"
   },
   "totalFiles": 1389,
-  "totalBytes": 239321035,
+  "totalBytes": 239321050,
   "previousPortableManifestSHA256": "875dbd746437b08079ce9ecd351111047943532449fc4f6768fc07398f5605e5",
   "files": [
     {
@@ -36,7 +36,7 @@
     {
       "path": "R1_Batch3/assets/body/cornerNormals.f32",
       "bytes": 2354904,
-      "sha256": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db"
+      "sha256": "b172f4836713319848add569d0a725a1472c15bbc8c2d9643a76845698a6cace"
     },
     {
       "path": "R1_Batch3/assets/body/faceCounts.u32",
@@ -51,17 +51,17 @@
     {
       "path": "R1_Batch3/assets/body/mesh.json",
       "bytes": 2446,
-      "sha256": "8929a3bb2b74108ab44f2814bc13d9de2567e3791a0088772a82c9cf863b0690"
+      "sha256": "6640ac1b400f6f8b1a3ccb1d8d4626ca3fc195a3004706e3d4c6d16664a2bd6d"
     },
     {
       "path": "R1_Batch3/assets/body/normals.f32",
       "bytes": 523704,
-      "sha256": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff"
+      "sha256": "900716134dfbdb4bb7c159e85fe31929adc572509565b2104f2c139eec1e9c8b"
     },
     {
       "path": "R1_Batch3/assets/body/positions.f32",
       "bytes": 523704,
-      "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+      "sha256": "2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc"
     },
     {
       "path": "R1_Batch3/assets/body/triangleCorners.u32",
@@ -96,17 +96,17 @@
     {
       "path": "R1_Batch3/Runtime_Asset_Manifest.json",
       "bytes": 33993,
-      "sha256": "9003c959bcab1b6068d8fc6a6b778a02c4fc6929f7cf2e0fff8a15cce08b3dd0"
+      "sha256": "ff52d5215df4d158c534a8b63aaada3ea7cc002c5e5ac6dcb776c5833ebc9548"
     },
     {
       "path": "R1_Batch3/runtime/base/data/fields.bin",
       "bytes": 18156248,
-      "sha256": "976bb1d9e0af9b0df286ce0eab94b74f1b4f3e56b429be78e34206139bd6742b"
+      "sha256": "d4de4d087496667e9f7d63e557c642be8e642f711130305addde0113f68adeb1"
     },
     {
       "path": "R1_Batch3/runtime/base/data/fields.json",
       "bytes": 12697,
-      "sha256": "1a4a0ef91a68461a48079600dcd10e519aa5a2839ec7a5829a4f084fbcda7026"
+      "sha256": "c1af76d266551a2ad92124b3f264aadc4f9ccf777cbacdcf03444d344c8e9e99"
     },
     {
       "path": "R1_Batch3/runtime/base/p22.mjs",
@@ -646,7 +646,7 @@
     {
       "path": "R1_Batch3/runtime/extremities/data/manifest.json",
       "bytes": 35883,
-      "sha256": "8faaded19c274e8a8b9ac0302e6ddff99d74260f2db20e668fe1cab8e4957e02"
+      "sha256": "db88d1f13944511898ffbdf61d06d66a74cbde4ddc39b86b9f82153ba2286345"
     },
     {
       "path": "R1_Batch3/runtime/extremities/data/NailPlate_L_01_bary.f64",
@@ -846,7 +846,7 @@
     {
       "path": "R1_Batch3/runtime/normals/data/fans.json",
       "bytes": 1651,
-      "sha256": "c9778125612242f4f6aad6b8db59af436009590678cf865574a6addb6806a11e"
+      "sha256": "3e2ae4045ca101a767f468d72aa60a626d224669f1a5506b19f1b0c0288828e6"
     },
     {
       "path": "R1_Batch3/runtime/normals/data/sharpEdge.u8",
@@ -861,7 +861,7 @@
     {
       "path": "R1_Batch3/runtime/parameters/data.mjs",
       "bytes": 185453,
-      "sha256": "5a4fd24ee3a5bc1ae2c052b88c86202096e6290bde5ebf9afed1928b71c85f8b"
+      "sha256": "da272d18dc6ecb560073e512db8a5beb0331b740028b8eef9ec295fc96768c3e"
     },
     {
       "path": "R1_Batch3/runtime/parameters/index.mjs",
@@ -976,7 +976,7 @@
     {
       "path": "R1_Batch4/assembly/neck.mjs",
       "bytes": 14985,
-      "sha256": "759cb4cd1ad4a313fd60180c24dc5cdb0f8969e30e82d0688bec13576563f7ee"
+      "sha256": "f6ee28e15ba1492b0ff1232cef9fead5c4db936d73ed387eb6fe87cc032f0f8e"
     },
     {
       "path": "R1_Batch4/assembly/r1-loader/asset-loader.mjs",
@@ -986,7 +986,7 @@
     {
       "path": "R1_Batch4/Batch4_Package_Manifest.json",
       "bytes": 19193,
-      "sha256": "b83e90233eb066a36ae5780da186bd27b221191d590e46a588bcd3751161f9aa"
+      "sha256": "b64c66e84cdad093d9be2f40da86462b37f5c14e40f5c69135d59ea54d1910bc"
     },
     {
       "path": "R1_Batch4/LICENSE_REGISTRY.json",
@@ -1136,7 +1136,7 @@
     {
       "path": "R1_Batch5/launch.mjs",
       "bytes": 14411,
-      "sha256": "2c66ba0dcca0fd4d056d99bbe258ce8b7be07b8cf8bbb4ce562370e315a1922c"
+      "sha256": "346f31869a16d35b52b0db3e87a398ba19be2b78432e94e3320aded8ab95e586"
     },
     {
       "path": "R1_Batch5/LICENSE_REGISTRY.json",
@@ -1171,7 +1171,7 @@
     {
       "path": "R1_Batch5/tests/launch.test.mjs",
       "bytes": 4172,
-      "sha256": "3d03083a09fa8d6ce8c5a41a64267a8e2c199403a08376497ff1ebf21622a40e"
+      "sha256": "09d9cf6a0bc61c151093703fe3bf0b6feb9967375b307ccf4994d82a34911ce1"
     },
     {
       "path": "R1_Batch5/tests/Launcher_Security_Report.json",
@@ -1286,7 +1286,7 @@
     {
       "path": "R1_Batch6/third_party/LICENSE_REGISTRY.json",
       "bytes": 130512,
-      "sha256": "db10f405db09b50ad8c3b381c6af6686bb45d1046eb715384545ff606686b083"
+      "sha256": "7850e89b4af0f771c3053111c93d2a3c76a84dda8a6306eb4504b848c75a4480"
     },
     {
       "path": "R1_Batch6/third_party/package_frozen.py",
@@ -1505,8 +1505,8 @@
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/body.npz",
-      "bytes": 2340380,
-      "sha256": "80091782d96543139670598131c48bdfca97230376b990d197beec8f3117c41e"
+      "bytes": 2340386,
+      "sha256": "9328fc58bc90d022e7cf63cfcd44a4cdb07b1c4dc673daa0afef7018e8b16748"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/Immutable_Art_Master.json",
@@ -1516,7 +1516,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/manifest.json",
       "bytes": 18187,
-      "sha256": "6229d48da1bf3ffa98bdf471bba627305cbfe3bdb40da2e3877512a9a21dafb3"
+      "sha256": "a1e14b1087aeadfb7617fa19dbc697d5579f42ae3e21eae878dfb86d699f6132"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/core/Human_Studio_Core/canonical/nails.npz",
@@ -1950,8 +1950,8 @@
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/material/Body_Skin_And_Nails.blend",
-      "bytes": 3681351,
-      "sha256": "881b83e4b56ac8bcff2985325e829953397435cfa0406318cd50ab8248570726"
+      "bytes": 3681360,
+      "sha256": "841e292d7db4282ae771f3ecdd9731c1e24b0b76ef3fc918c08fb443549b395c"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/material/LICENSE_REGISTRY.json",
@@ -1986,7 +1986,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/Body_GeometryOnly.glb",
       "bytes": 3082780,
-      "sha256": "625274565275109305672ab0d68b8d8b60941e2c951d2776284cffaadc2c4ce5"
+      "sha256": "1ad1bd80bbed7ce429c36dd28a76f880f65184488958f93f3b79cbe10d2cd2da"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/cornerIndices.u32",
@@ -1996,7 +1996,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/cornerNormals.f32",
       "bytes": 2354904,
-      "sha256": "4d5d8e6e167df1afd5060cc1327e349b32a6d72af68b74c1d2919ccaa0e526db"
+      "sha256": "b172f4836713319848add569d0a725a1472c15bbc8c2d9643a76845698a6cace"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/faceCounts.u32",
@@ -2026,7 +2026,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/HS_Skin_Rest.f32",
       "bytes": 523704,
-      "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+      "sha256": "2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/mesh_spec.json",
@@ -2036,17 +2036,17 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/normals.f32",
       "bytes": 523704,
-      "sha256": "6fe4ad7ac9229cc00cfce01ddcee83d294813282417b4a3ed88c6e7be2b0d4ff"
+      "sha256": "900716134dfbdb4bb7c159e85fe31929adc572509565b2104f2c139eec1e9c8b"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/positions.f32",
       "bytes": 523704,
-      "sha256": "7cbd2f0e0fe3f946e34bc345f518c6577d216818eaeaf6dc49d4d10a67540261"
+      "sha256": "2d6a0616022899e5dc9d9586ecfc0d076a82d7ac0de3ff307c932db5850e68fc"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/tangents.f32",
       "bytes": 3139872,
-      "sha256": "55c5a2657e89254d1353029de257f45f99742ad0548b822e10c2c2df7ca3d0a4"
+      "sha256": "6825da2e01622a01126544bb30400f72f92eb7b87bfb8b3e1692f8197d57e62e"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/mesh/triangleCorners.u32",
@@ -3301,7 +3301,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/soft_tissue/Soft_Tissue_Spec.json",
       "bytes": 3748,
-      "sha256": "257b6dc1e19c7aac50568c50331541692b14928672720802b742a0f9c10c5c06"
+      "sha256": "54da08fff76705374bc15a085ce43a5bec0c8fe51439f8d24854f2e1d4e51259"
     },
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/body/soft_tissue/stage_contracts.py",
@@ -5056,7 +5056,7 @@
     {
       "path": "R1_input/HumanStudio_R1/assets/bundle/manifest.json",
       "bytes": 232048,
-      "sha256": "2e56f1d7ac85596636862e895f9577a1205d96a16eb5f460d161cffd4fe05af0"
+      "sha256": "d4fd6be5aa4a43c4d4db1b48871a1da17c4a2cc49bfb1b022b8c69ee4da80e11"
     },
     {
       "path": "R1_input/HumanStudio_R1/backups/Source_Backup_Manifest_R1.json",
@@ -5146,7 +5146,7 @@
     {
       "path": "V2_assets/v2_bundle/integration/Neck_Interface_V2.json",
       "bytes": 14724,
-      "sha256": "9a899c965ec0423dbe2c69160b3e6d9809ea00b448ef45597c71bf0b7b56c524"
+      "sha256": "9964ccfada5861a895a4e77b4dd9823c67a0dfe145cd10b939891674149e188e"
     },
     {
       "path": "V2_assets/v2_bundle/integration/neck_normal_sync.py",
@@ -5161,7 +5161,7 @@
     {
       "path": "V2_assets/v2_bundle/manifest.json",
       "bytes": 122098,
-      "sha256": "0c27a200f42a6f747f89a2efce784203c62ef312cb35caa37eefea21dcc58e79"
+      "sha256": "6b6cc4929e7ee271266c6f83dc1bb22d7c4842fdb91922d91e636a1c60785d42"
     },
     {
       "path": "V2_assets/v2_bundle/materials/blue_gray_metadata.json",
@@ -6926,7 +6926,7 @@
     {
       "path": "V2_assets/v2_bundle/semantics/Head_Neck_Mapping_V2.json",
       "bytes": 119299,
-      "sha256": "b439c5c58a9dfa2e00bb93cbe39ab2f4e8c78babaedc32db375436483a9d6a45"
+      "sha256": "14a0281098b036e34157ccb691845c8aff0bbb3276abe3f4e30f64b170546d1b"
     },
     {
       "path": "V2_assets/v2_bundle/semantics/Head_Region_Weights_Spec_V2.json",
