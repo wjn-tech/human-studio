@@ -1,5 +1,5 @@
 {
- "body mesh, faces and UVs are the frozen ones": {
+ "faces and UVs are the frozen ones, the figure is the one of the Tissue Lab file": {
   "passed": true,
   "vertices": 43642
  },
@@ -227,7 +227,7 @@
  "summary": {
   "passed": 31,
   "failed": [],
-  "seconds": 688.5,
+  "seconds": 992.3,
   "blender": "4.3.0"
  }
 }

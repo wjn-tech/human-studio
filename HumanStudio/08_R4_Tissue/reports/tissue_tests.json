@@ -1,7 +1,7 @@
 {
- "passed": 83,
- "total": 83,
- "seconds": 469,
+ "passed": 88,
+ "total": 88,
+ "seconds": 509,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -11,7 +11,7 @@
   "another default body is refused": true,
   "a damaged file is refused": true,
   "values out of range, not finite or unknown are refused": true,
-  "the approved files of R4.1 to R4.5b are unchanged, byte for byte": true,
+  "the approved files of R4.1 to R4.5b and of the neck are unchanged, byte for byte": true,
   "every requested region exists for left and right": true,
   "every requested tissue property exists": true,
   "every field has a value per vertex, a unit and a written meaning": true,
@@ -40,6 +40,7 @@
   "height map is flat on hands, feet and neck and stays shallow": true,
   "the default body is the repaired one: eleven vertices differ, all others are the old body": true,
   "the spike is gone and no other triangle turned": true,
+  "since 2026-12-26 the dents in the neck are gone too: 443 points moved by less than a millimetre, the rim did not": true,
   "the step from 1 to the heavier figure has no jump": true,
   "every fat control goes on growing outward above 1": true,
   "the thighs never cross the middle, also at 2": true,
@@ -83,9 +84,13 @@
   "the rim moves exactly by the stored shape, soft": true,
   "the rim moves exactly by the stored shape, heavy": true,
   "a bottom-heavy figure keeps the slimmer face": true,
-  "the neck repair moves only the upper neck, by less than a millimetre": true,
-  "the two dents are gone": true,
   "no fault with a fuller neck": true,
+  "the model figure is one plain shape: half the slider gives half the way, the rim stays": true,
+  "other sliders work on top of it unchanged": true,
+  "its measures at 177 cm are those of a fashion model": true,
+  "its skin is clean": true,
+  "the only triangles that turn are the folded ones at the right ankle of the default body, they lie flat now": true,
+  "no fault with other sliders on the model figure": true,
   "all sliders together stay interactive": true
  },
  "numbers": {
@@ -528,15 +533,15 @@
     78.92
    ],
    "muscle_trapezius": [
-    28.17,
-    28.23,
-    28.29,
-    28.35,
-    28.41,
-    28.66,
-    28.93,
-    29.22,
-    29.55
+    27.96,
+    28.01,
+    28.07,
+    28.13,
+    28.18,
+    28.42,
+    28.68,
+    28.96,
+    29.27
    ],
    "muscle_upper_back": [
     78.04,
@@ -1026,15 +1031,26 @@
    "1.5": 97.5,
    "2.0": 105.8
   },
-  "repaired_vertices": 443,
-  "largest_repair_mm": 0.96,
-  "sharpest_fold_at_the_dents_before_after_deg": [
-   59.8,
-   19.0
-  ],
-  "neck_states": 100,
+  "neck_states": 50,
   "neck_failures": 0,
-  "tissue_ms": 1.81,
-  "engine_ms": 1.27
+  "default_body_cm_at_177": {
+   "waist": 49.7,
+   "hips": 94.6,
+   "bust": 83.6
+  },
+  "model_figure_cm_at_177": {
+   "waist": 58.3,
+   "hips": 89.1,
+   "bust": 86.3
+  },
+  "sharp_folds_default_and_model": [
+   779,
+   16
+  ],
+  "unfolded_triangles": 7,
+  "model_states": 30,
+  "model_failures": 0,
+  "tissue_ms": 1.96,
+  "engine_ms": 1.8
  }
 }

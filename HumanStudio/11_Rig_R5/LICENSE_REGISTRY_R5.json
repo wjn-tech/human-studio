@@ -1,0 +1,34 @@
+{
+ "schema": "humanstudio.license.registry.r5",
+ "status": "Internal development. No change to the clearance state of any existing asset. AccuRIG cleared by the owner on 2026-12-25.",
+ "shipped": [
+  {
+   "item": "data/Rig_R5.npz and .json",
+   "source": "Skin weights start from the owner's example skeleton, made with Reallusion AccuRIG (09_R5_Rig_Example). Made symmetric and smooth, new at neck, shin, foot and breast. Bones and joint rules were made for this project",
+   "license": "Cleared for commercial use by the owner"
+  },
+  {
+   "item": "data/Pose_Shapes_R5.npz, Pose_Rules_R5.json, poses and walk",
+   "source": "Computed or written for this project. No recorded or bought animation",
+   "license": "Project data. The shapes follow the body master, whose open clearance points stay open"
+  },
+  {
+   "item": "HS_Character.blend, export/HS_Start_Figure_Walk.glb",
+   "source": "Made from 10_Head_Body/HS_Figure.blend",
+   "license": "As in 10_Head_Body/LICENSE_REGISTRY_H1.json. Credit for the Antonia mesh (CC BY 3.0) is required",
+   "not_cleared": "HS_Character.blend holds the skin, make-up and hair colours of the R9 face. The GLB has plain colours and no textures"
+  },
+  {
+   "item": "rig/, build/, tests/, review/ code",
+   "source": "Written for this project",
+   "license": "Project code. rig_panel.py is GPL-2.0-or-later, as Blender requires for add-ons",
+   "third_party_content": "none"
+  }
+ ],
+ "tools": [
+  {"name": "Blender 4.3 and 5.2", "license": "GPL-2.0-or-later", "use": "authoring and tests, not shipped"},
+  {"name": "NumPy, SciPy", "license": "BSD-3-Clause", "use": "computation"},
+  {"name": "Godot 4.4.1", "license": "MIT", "use": "test of the export, not included"}
+ ],
+ "names": "The bone names follow Godot's SkeletonProfileHumanoid. The name tables for Unreal and Mixamo hold names only, no asset of either"
+}

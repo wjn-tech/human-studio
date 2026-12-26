@@ -3,7 +3,7 @@
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 7, 0), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 8, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -35,7 +35,7 @@ TOP['breast_size'] = 1.; BASES = [k for k, _ in MUSCLES+FATS]+['breast_size']
 MAIN = [('body_muscle', 'Muscle', 'All muscles together'), ('body_muscle_place', 'Legs  /  upper body', 'Where the muscle sits. Left: legs and glutes. Right: shoulders, arms, chest and back. The total stays about the same'),
         ('body_fat', 'Body fat', 'All fat areas together. Above 1 the figure gets heavy'), ('body_fat_place', 'Hips  /  belly', 'Where the fat sits. Left: hips and legs. Right: belly, back and chest. The total stays about the same')]
 _mix = lambda m, f, d=0., mp=0., fp=0.: dict(body_muscle=m, body_fat=f, definition=d, body_muscle_place=mp, body_fat_place=fp)
-PRESETS = [('DEFAULT', 'Default', {}), ('MODEL', 'Model', dict(_mix(0., 0., .15), model_figure=1.)), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
+PRESETS = [('MODEL', 'Model (start)', {}), ('FIRST', 'First body', dict(model_figure=0.)), ('SLIM', 'Slim', _mix(-.3, -.7)), ('ATHLETIC', 'Athletic', _mix(.45, -.3, .25)), ('STRONG', 'Strong', _mix(.8, -.2, .5)), ('MUSCULAR', 'Muscular', _mix(1., -.6, .9)),
            ('POWER', 'Powerful', _mix(.9, 1.2)), ('SOFT', 'Soft', _mix(0., .5)), ('FULL', 'Full', _mix(.3, 1.)), ('HEAVY', 'Heavy', _mix(.3, 1.6)),
            ('PEAR', 'Pear', _mix(.15, 1.1, 0., 0., -.9)), ('APPLE', 'Apple', _mix(.15, 1.2, 0., 0., .9)), ('SWIMMER', 'Swimmer', _mix(.6, -.1, .3, .7))]
 GROUPS = [('tissue', 'Tissue properties', 'Bone, muscle and fat influence, attachment, mobility, thickness, stiffness, damping'), ('region', 'Body regions', 'The anatomical regions and joints'), ('muscle', 'Single muscles', 'Every muscle outline'),
@@ -91,7 +91,14 @@ def connect(scene):
     b = scene.objects.get(run[1]['body_name'])
     if b is None:
         raise ValueError('This file has no Human Studio body.')
-    lab._check_body(b, run[2], model.base, run[4]); _data[scene.name_full] = (lab, model, b.data.session_uid); return lab, model
+    lab._check_body(b, run[2], model.base, run[4]); _data[scene.name_full] = (lab, model, b.data.session_uid); q = scene.hs_tissue_r4
+    if not q.is_property_set('model_figure'):                     # the master, or a file from before the model figure was the start: say what the file shows, change no shape
+        v = np.empty(len(b.data.vertices)*3, np.float32); b.data.vertices.foreach_get('co', v); t = values(scene); far = [float(np.abs(lab._world_to_local(model.deform(lab.slider_values(scene), {**t, 'model_figure': a})[0], b).ravel()-v).max()) for a in (0., 1.)]; _busy.add(scene.name_full)
+        try:
+            q.model_figure = float(far[1] < far[0])
+        finally:
+            _busy.discard(scene.name_full)
+    model.tissue = values(scene); return lab, model
 
 
 def linked(scene):
@@ -149,13 +156,30 @@ def settle(scene):
     return '' if abs(kg-q.target) < .05 else f'End of the fat range: {kg:.1f} instead of {q.target:.1f} kg'
 
 
+FIGURE = 'hs_model_figure_written'     # on the body object, so that undo takes it back together with the mesh
+
+
+def nails(scene, lab, model, v):
+    """Carry the nails along, by the rule of Body Lab."""
+    d = np.asarray(v, np.float64)-model.base
+    for name, (tri, mix, rest) in lab._runtime(scene)[3].items():
+        o = scene.objects.get(name)
+        if o is not None:
+            if o.data.users > 1:
+                o.data = o.data.copy()
+            o.data.vertices.foreach_set('co', lab._world_to_local(rest+(d[tri]*mix[..., None]).sum(1), o).ravel()); o.data.update()
+
+
 def apply(scene, full=False):
-    """Write the body. Tissue never touches head, neck seam, hands or feet, so a tissue slider only rewrites the body mesh."""
-    lab, model = need(scene); model.tissue = values(scene); body = body_of(scene)
+    """Write the body. Muscle and fat never touch head, neck seam, hands or feet, so those sliders only rewrite the body mesh. The model figure moves the feet, so a change of it also moves the nails."""
+    lab, model = need(scene); model.tissue = values(scene); body = body_of(scene); fig = float(scene.hs_tissue_r4.model_figure)
     if full or body.get(lab._BOUND_CANONICAL) is None:
         lab._apply_geometry(scene, lab.slider_values(scene))
     else:
         v, _ = model.deform(lab.slider_values(scene)); body.data.vertices.foreach_set('co', lab._world_to_local(v, body).ravel()); body.data.update()
+        if body.get(FIGURE) != fig:
+            nails(scene, lab, model, v)
+    body[FIGURE] = fig
     tell_head(model); scene.hs_tissue_r4.status = ''; lines(scene); later(scene)
 
 
@@ -221,14 +245,14 @@ def _keep_changed(self, ctx):
 def set_values(scene, p):
     ptr = scene.name_full; q = scene.hs_tissue_r4; _busy.add(ptr)
     try:
-        q.keep = q.keep and bool(p)                     # Default and Reset all give the approved body back exactly
+        q.keep = q.keep and any(v for k, v in p.items() if k != 'model_figure')      # Model, First body and Reset all give a bare figure back
         for k, _, _ in MAIN:
             setattr(q, k, float(p.get(k, 0.)))
         for k in BASES:
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
                 setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
-        q.definition = float(p.get('definition', 0.)); q.model_figure = float(p.get('model_figure', 0.))
+        q.definition = float(p.get('definition', 0.)); q.model_figure = float(p.get('model_figure', 1.))
     finally:
         _busy.discard(ptr)
     note = settle(scene); apply(scene); q.status = note; return note
@@ -520,7 +544,7 @@ class HSTissueState(bpy.types.PropertyGroup):
         ('USED', 'Where muscle or fat is', 'Smooth as soon as an area has more or less muscle or fat than the default body'), ('ALL', 'Everywhere', 'Smooth on the bare body too. The default body itself does not change'), ('OFF', 'Off', 'The edges stay, as in R4.4')])
     follow: BoolProperty(name='Breasts follow body fat', default=True, update=_changed, description='Breasts get fuller with body fat and smaller on lean figures. Off = as in R4.5')
     head_follow: FloatProperty(name='Face and neck follow body fat', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How much the face and the neck get fuller with body fat and slimmer on lean figures. Needs the joined figure')
-    model_figure: FloatProperty(name='Model figure', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='Leads the default body to the proportions of a fashion model. All other sliders work on top')
+    model_figure: FloatProperty(name='Model figure', min=0., max=1., default=1., step=5, precision=2, update=_changed, description='1 = the proportions of a fashion model, where every new character starts. 0 = the first default body. All other sliders work on top')
     keep: BoolProperty(name='Keep the weight', default=False, update=_keep_changed, description='Body fat follows by itself, so that the estimated weight stays the same while muscle and proportions change')
     target: FloatProperty()
     open_muscle: BoolProperty(name='Single muscles', default=False)
@@ -571,8 +595,8 @@ def _preset(self, ctx):
 
 
 def _reset(self, ctx):
-    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_', 'model_'))}; w = ('body_', 'definition', 'breast_', 'model_') if self.which == 'MAIN' else (self.which.lower()+'_',)
-    v = {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)}; return set_values(ctx.scene, v if any(v.values()) else {})
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_', 'model_'))}; w = ('body_', 'definition', 'breast_') if self.which == 'MAIN' else (self.which.lower()+'_',)
+    v = {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)}; return set_values(ctx.scene, v)
 
 
 def _show(self, ctx):
@@ -612,7 +636,7 @@ class HSTL_PT_main(bpy.types.Panel):
             if q.status:
                 L.label(text=q.status, icon='INFO')
             return
-        L.label(text=q.status or ('Changed. Default = approved body' if set(values(sc))-{'edges'} else 'Approved body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
+        L.label(text=q.status or (('Model figure, unchanged' if q.model_figure == 1. else 'Changed. Model (start) = back') if set(values(sc)) == {'model_figure'} else 'Changed. Model (start) = back' if set(values(sc))-{'edges'} else 'First body, unchanged'), icon='INFO')          # always one line, so sliders never move under the mouse
         r = L.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
         for i, n, _ in PRESETS:
             r.operator('hs_tissue_r4.preset', text=n).which = i
@@ -666,13 +690,30 @@ class HSTL_PT_main(bpy.types.Panel):
 CLASSES = [HSTissueState, *OPS, HSTL_PT_main]
 
 
+@bpy.app.handlers.persistent
+def _undone(*_):
+    """Undo and redo bring back the sliders and the body. The engine has to know these sliders too, or the next Body Lab slider would use the old ones."""
+    for sc in bpy.data.scenes:
+        q = linked(sc) if hasattr(sc, 'hs_tissue_r4') else None
+        if q:
+            q[1].tissue = values(sc)
+
+
+UNDO = (bpy.app.handlers.undo_post, bpy.app.handlers.redo_post)
+
+
 def register():
     for c in CLASSES:
         bpy.utils.register_class(c)
     bpy.types.Scene.hs_tissue_r4 = PointerProperty(type=HSTissueState)
+    for h in UNDO:
+        h.append(_undone)
 
 
 def unregister():
+    for h in UNDO:
+        if _undone in h:
+            h.remove(_undone)
     if bpy.app.timers.is_registered(follow):
         bpy.app.timers.unregister(follow)
     for sc in bpy.data.scenes:

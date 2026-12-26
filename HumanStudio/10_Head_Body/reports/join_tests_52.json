@@ -1,5 +1,5 @@
 {
- "body mesh, faces and UVs are the frozen ones": {
+ "faces and UVs are the frozen ones, the figure is the one of the Tissue Lab file": {
   "passed": true,
   "vertices": 43642
  },
@@ -43,8 +43,8 @@
   "passed": true,
   "cases": 5,
   "gap_micrometres": 0.023,
-  "normals_90_percent": 3.62,
-  "normals_worst": 6.11,
+  "normals_90_percent": 3.21,
+  "normals_worst": 5.22,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -52,8 +52,8 @@
   "passed": true,
   "cases": 12,
   "gap_micrometres": 0.023,
-  "normals_90_percent": 3.8,
-  "normals_worst": 6.31,
+  "normals_90_percent": 3.44,
+  "normals_worst": 5.48,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -61,8 +61,8 @@
   "passed": true,
   "cases": 40,
   "gap_micrometres": 0.023,
-  "normals_90_percent": 3.17,
-  "normals_worst": 5.27,
+  "normals_90_percent": 2.83,
+  "normals_worst": 4.29,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -70,8 +70,8 @@
   "passed": true,
   "cases": 38,
   "gap_micrometres": 0.023,
-  "normals_90_percent": 2.95,
-  "normals_worst": 5.04,
+  "normals_90_percent": 2.31,
+  "normals_worst": 4.32,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -79,8 +79,8 @@
   "passed": true,
   "cases": 27,
   "gap_micrometres": 0.063,
-  "normals_90_percent": 8.77,
-  "normals_worst": 10.53,
+  "normals_90_percent": 8.25,
+  "normals_worst": 9.83,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -89,7 +89,7 @@
   "cases": 15,
   "gap_micrometres": 0.03,
   "normals_90_percent": 5.95,
-  "normals_worst": 7.71,
+  "normals_worst": 7.09,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -97,8 +97,8 @@
   "passed": true,
   "cases": 12,
   "gap_micrometres": 0.023,
-  "normals_90_percent": 2.74,
-  "normals_worst": 4.43,
+  "normals_90_percent": 1.81,
+  "normals_worst": 3.44,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -106,8 +106,8 @@
   "passed": true,
   "cases": 3,
   "gap_micrometres": 0.087,
-  "normals_90_percent": 2.92,
-  "normals_worst": 4.46,
+  "normals_90_percent": 2.27,
+  "normals_worst": 3.92,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -115,8 +115,8 @@
   "passed": true,
   "cases": 24,
   "gap_micrometres": 0.087,
-  "normals_90_percent": 4.73,
-  "normals_worst": 7.91,
+  "normals_90_percent": 4.16,
+  "normals_worst": 7.72,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -124,8 +124,8 @@
   "passed": true,
   "cases": 32,
   "gap_micrometres": 0.087,
-  "normals_90_percent": 4.72,
-  "normals_worst": 7.89,
+  "normals_90_percent": 4.32,
+  "normals_worst": 7.56,
   "turned_triangles": 0,
   "contacts": 0
  },
@@ -133,14 +133,14 @@
   "passed": true,
   "cases": 11,
   "gap_micrometres": 0.118,
-  "normals_90_percent": 11.64,
-  "normals_worst": 16.61,
+  "normals_90_percent": 10.93,
+  "normals_worst": 16.07,
   "turned_triangles": 0,
   "contacts": 0
  },
  "smallest head, shortest neck and fullest body: the chin only touches the neck": {
   "passed": true,
-  "overlap_mm": 0.57
+  "overlap_mm": 0.56
  },
  "no turned triangle over 0.05 square millimetres on the face at the fullest body": {
   "passed": true,
@@ -227,7 +227,7 @@
  "summary": {
   "passed": 31,
   "failed": [],
-  "seconds": 300.4,
+  "seconds": 437.9,
   "blender": "5.2.2 LTS"
  }
 }

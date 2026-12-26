@@ -1,0 +1,65 @@
+"""Make HS_Character.blend: the joined figure with skeleton, live corrective shapes, poses and walk.
+    blender HS_Figure.blend --python build/build_character.py -- [OUT.blend]        (with a window, so that the file opens on its panel; also works with -b)
+Opens 10_Head_Body/HS_Figure.blend. That file is not saved."""
+import sys
+from pathlib import Path
+
+import bpy
+
+HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; FIGURE = ROOT/'10_Head_Body/HS_Figure.blend'
+sys.path[:0] = [str(HERE), str(ROOT/'08_R4_Tissue'), str(ROOT/'08_R4_Tissue/blender')]; sys.dont_write_bytecode = True
+README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, poses and walk in one file
+
+1. Press Allow Execution when the file opens. Put the mouse over the 3D view and press N.
+2. Tab Figure, panel Pose: poses, Walk, eyes, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
+3. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
+4. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
+
+Every new character starts as the model figure. Build First body gives the first default body.
+Bones have the names of the humanoid profile of Godot and Unity. The names for Unreal and Mixamo are in data/Rig_R5.json.
+Full notes: docs/R5_SKELETON.md. Credits and open clearances: text START HERE | Figure.
+"""
+
+
+def build():
+    import hs_tissue_lab as T
+    from tissue.layer import CORE  # noqa: F401
+    s = bpy.context.scene
+    if not hasattr(bpy.types.Scene, 'hs_tissue_r4'):
+        T.register()
+    s.hs_body_lab.core_path = str(ROOT/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'); lab, model = T.need(s); T.set_values(s, {}); body = T.body_of(s)
+    from rig import blend as B
+    fr = model.deform(lab.slider_values(s), {'model_figure': s.hs_tissue_r4.model_figure})[0]; model.tissue = T.values(s); face = bpy.data.objects['HS_Face']; on_head = [o for c in ('HEAD', 'HAIR') for o in bpy.data.collections[c].objects if o.type in ('MESH', 'CURVES') and o.name != 'HS_Face' and not o.name.startswith('HS_FaceRig')]
+    import numpy as np
+    with np.load(CORE/'canonical/nails.npz', allow_pickle=False) as d:
+        nails = {str(n): tuple(d[f'{n}_{t}'] for t in ('tri', 'bary', 'rest')) for n in d['names']}
+    a = B.build(s, body, face, on_head, nails, fr); B.rig().body = model.deform(lab.slider_values(s), T.values(s))[0]
+    for name, text, reg in (('HS_POSE_PANEL.py', (HERE/'rig_panel.py').read_text(), True), ('START HERE | Character', README, False)):
+        t = bpy.data.texts.new(name); t.write(text); t.use_module = reg
+    import importlib.util
+    q = importlib.util.spec_from_file_location('hs_pose_panel', HERE/'rig_panel.py'); P = importlib.util.module_from_spec(q); q.loader.exec_module(P); P.pack = lambda: (B, __import__('rig.motion', fromlist=['motion'])); P.register(); P.play(s, 'Walk'); P.play(s, 'Standing'); s.name = 'Character'; s.frame_set(1)
+    a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
+
+
+def finish(out):
+    for w in bpy.context.window_manager.windows:
+        for r in max(w.screen.areas, key=lambda a: a.width*a.height).regions:
+            if r.type == 'UI':
+                try:
+                    r.active_panel_category = 'Figure'
+                except (AttributeError, TypeError):
+                    pass
+    bpy.context.preferences.filepaths.save_version = 0; bpy.ops.file.pack_all(); bpy.ops.wm.save_as_mainfile(filepath=str(out), compress=True, relative_remap=True); print('SAVED', out, Path(out).stat().st_size)
+
+
+if __name__ == '__main__':
+    a = sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []; target = Path(a[0]) if a else HERE/'HS_Character.blend'
+    if not bpy.data.filepath.endswith('HS_Figure.blend'):
+        bpy.ops.wm.open_mainfile(filepath=str(FIGURE), use_scripts=True)
+    build()
+    if bpy.app.background:
+        finish(target)
+    else:
+        def later():
+            finish(target); bpy.ops.wm.quit_blender()
+        bpy.app.timers.register(later, first_interval=3.)

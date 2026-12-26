@@ -77,7 +77,7 @@ _tries = [0]
 
 def _connect():
     _tries[0] += 1
-    if any(control() is not None and lab_ready(s) for s in bpy.data.scenes if s.name.startswith('Figure')) or _tries[0] > 8:
+    if any(control() is not None and lab_ready(s) for s in bpy.data.scenes if s.name.startswith(('Figure', 'Character'))) or _tries[0] > 8:
         for w in bpy.context.window_manager.windows:
             for a in w.screen.areas:
                 a.tag_redraw()

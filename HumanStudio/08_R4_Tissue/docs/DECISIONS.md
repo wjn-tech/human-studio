@@ -59,3 +59,10 @@
 | 55 | A model figure is one new shape (M1), not a slider recipe. | A search over 21 sliders reached the measures of a model, but not the shape. | `model_figure` = 0 |
 | 56 | The shape is designed as curves of width and depth over the height, and compared with real measures and a CC0 reference body. | Curves can be read, changed and built again. A hand-sculpted mesh cannot. | |
 | 57 | The model figure may move points along the skin at folded triangles. | The faults of the default body would stay visible otherwise. | Together with the slider |
+| 58 | Every new character starts as the model figure. The first body stays as a build of its own. | Ordered by the owner on 2026-12-26. | Build *First body* |
+| 59 | A file without a stored value for the model figure keeps the figure that it shows. | Files from before the change would jump otherwise. | |
+| 60 | The skeleton uses Godot's humanoid bone names, with name tables for Unreal and Mixamo. | One schema, and Godot is the first engine of the plan. | Renaming by table |
+| 61 | Joints are rules on skin points, not stored places. | They follow every slider without a script for each. | |
+| 62 | Weights start from the owner's AccuRIG example instead of an automatic method. | It was good at trunk and limbs. Neck, shin, foot and breast are new. | |
+| 63 | Corrective shapes come from a volume simulation of the flesh, not from sculpting by hand. | Same quality on both sides, repeatable after a change of the rig. | `Pose shapes` modifier off |
+| 64 | Poses and walk are written as rules. No recorded motion. | No licence question, and the feet stay on the floor for every body. | |

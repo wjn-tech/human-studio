@@ -1,0 +1,110 @@
+{
+ "passed": 25,
+ "total": 25,
+ "seconds": 32,
+ "blender": "4.3.0",
+ "tests": {
+  "weights: at most four bones per point, sum one": true,
+  "the T-pose is the body of the sliders": true,
+  "neck closed in the T-pose": true,
+  "left and right joints mirror each other": true,
+  "names for other systems exist and are unique": true,
+  "T-pose: closed at the neck, same as the reference": true,
+  "A-pose: closed at the neck, same as the reference": true,
+  "Standing: closed at the neck, on the floor, same as the reference": true,
+  "Model: closed at the neck, on the floor, same as the reference": true,
+  "Contrapposto: closed at the neck, on the floor, same as the reference": true,
+  "Hands on hips: closed at the neck, on the floor, same as the reference": true,
+  "Hands up: closed at the neck, on the floor, same as the reference": true,
+  "Sitting: closed at the neck, on the floor, same as the reference": true,
+  "Crouching: closed at the neck, on the floor, same as the reference": true,
+  "Walk 0: closed at the neck, on the floor, same as the reference": true,
+  "Walk .35: closed at the neck, on the floor, same as the reference": true,
+  "the standing foot moves evenly with the floor": true,
+  "the walk is a closed loop": true,
+  "the head stays calm": true,
+  "joints stay in the middle of the limbs on 14 random bodies": true,
+  "random bodies in random poses: closed at the neck, feet on the floor": true,
+  "corrective shapes win back lost volume at elbow, knee and hip, and change it by less than 5 percent at the shoulder": true,
+  "each key pose calls its own shape fully and no neighbour": true,
+  "nothing jumps when a handle takes over": true,
+  "looking aside turns only the eyeballs": true
+ },
+ "numbers": {
+  "tpose_micrometres": 0.24,
+  "mirror_mm": 0.84,
+  "gap_um Standing": 0.12,
+  "floor_mm Standing": 0.5,
+  "gap_um Model": 0.19,
+  "floor_mm Model": 0.3,
+  "gap_um Contrapposto": 0.17,
+  "floor_mm Contrapposto": 0.1,
+  "gap_um Hands on hips": 0.12,
+  "floor_mm Hands on hips": 3.0,
+  "gap_um Hands up": 0.28,
+  "floor_mm Hands up": 0.5,
+  "gap_um Sitting": 0.16,
+  "floor_mm Sitting": -0.0,
+  "gap_um Crouching": 0.21,
+  "floor_mm Crouching": 0.1,
+  "gap_um Walk 0": 0.17,
+  "floor_mm Walk 0": -3.2,
+  "gap_um Walk .35": 0.17,
+  "floor_mm Walk .35": -0.1,
+  "blender_against_reference_mm": {
+   "T-pose": 0.0,
+   "A-pose": 0.01,
+   "Standing": 0.24,
+   "Model": 1.04,
+   "Contrapposto": 0.77,
+   "Hands on hips": 1.22,
+   "Hands up": 0.24,
+   "Sitting": 0.88,
+   "Crouching": 1.43,
+   "Walk 0": 0.54,
+   "Walk .35": 0.52
+  },
+  "foot_speed_spread": 0.012,
+  "stride_m": 1.207,
+  "head_up_down_mm": 33.9,
+  "head_side_mm": 66.7,
+  "random_gap_um": 0.29,
+  "random_floor_mm": 3.5,
+  "volume_lost_per_joint_cm3_without_and_with": {
+   "elbows 135": [
+    -52.0,
+    -38.0
+   ],
+   "knees 130": [
+    -145.0,
+    -121.0
+   ],
+   "hips 95": [
+    -598.0,
+    -406.0
+   ],
+   "arms down": [
+    -97.0,
+    -99.0
+   ]
+  },
+  "at_key_poses": {
+   "hip_45 Left": 0.0,
+   "hip_95 Left": 1.0,
+   "hip_side Left": 0.046,
+   "hip_45 Right": 0.0,
+   "hip_95 Right": 1.0,
+   "hip_side Right": 0.043,
+   "knee_65 Left": 0.001,
+   "knee_130 Left": 0.999,
+   "knee_65 Right": 0.001,
+   "knee_130 Right": 0.999
+  },
+  "handle_jump_mm": {
+   "Left Arm": 0.01,
+   "Right Arm": 0.01,
+   "Left Leg": 0.02,
+   "Right Leg": 0.01
+  }
+ }
+}

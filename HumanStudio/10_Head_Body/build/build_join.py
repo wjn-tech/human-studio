@@ -19,7 +19,7 @@ README = """HUMAN STUDIO  FIGURE        the R9 face on the body, face and neck f
 
 1. Put the mouse over the 3D view and press N.
 2. Tab Figure: head size, neck length, head forward, body skin like the face, how much the face follows body fat, model figure, hair, views.
-3. Tab Human Studio: the builds (Model is the fashion model) and the body sliders. If it says so, press Connect first.
+3. Tab Human Studio: the builds (the file starts as the model figure) and the body sliders. If it says so, press Connect first.
 4. Tab Face Lab: the four faces, all face sliders, the 12 starter characters.
 If Blender blocked the scripts, press Allow Execution when the file opens. The Figure sliders are on the object HS_FIGURE and also work without scripts.
 

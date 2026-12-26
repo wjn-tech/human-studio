@@ -11,7 +11,7 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | R4.5: corrective shapes for difficult combinations | Approved by the owner on 2026-12-26 |
 | R4.5b: breasts follow body fat, own size slider | Approved by the owner on 2026-12-26 |
 | H2: neck follows body fat. Off here, used by the figure in `../10_Head_Body` | Approved by the owner on 2026-12-26 |
-| M1: model figure, one slider and the build *Model*, see `docs/M1_MODEL_FIGURE.md` | Passed its engineering checks. **Waiting for the owner's art review** |
+| M1: model figure, one slider and the build *Model*, see `docs/M1_MODEL_FIGURE.md` | Approved by the owner on 2026-12-26. New characters start with it |
 | R4.8: validation of the whole female range | Passed |
 
 ## Open it
@@ -19,7 +19,7 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 1. Open `HS_Tissue_Lab_R4_5b.blend` in Blender 4.3 or newer (tested in 4.3 and 5.2.2). Keep the file inside this folder.
 2. Blender asks about scripts in the file: choose **Allow Execution**. If you prefer not to, install `blender/hs_tissue_lab_r4_5b.zip` once in Edit > Preferences > Add-ons > Install from Disk. An older version of the add-on is replaced.
 3. Press **N** in the 3D view, open the tab **Human Studio**, press **Connect**.
-4. Press one of the twelve builds or move the four main sliders: body fat, where the fat sits, muscle, where the muscle sits. **Default** gives the approved body back exactly. Muscle goes from -1 to 1, fat from -1 to 2. Above 1 the figure gets heavy.
+4. The file opens as the model figure. Press one of the thirteen builds or move the four main sliders: body fat, where the fat sits, muscle, where the muscle sits. **Model (start)** gives the model figure back, **First body** the approved body of the master, exactly. Muscle goes from -1 to 1, fat from -1 to 2. Above 1 the figure gets heavy.
 5. Open *Single muscles* or *Single fat areas* for the details. They add to the main sliders.
 6. **Keep the weight** moves the body fat by itself so that the estimated weight stays the same. **Areas act on each other** switches the coupling of R4.4 off and on. Off is exactly the approved R4.3. **Smooth** hides the edges that some Body Lab sliders leave: where muscle or fat is, everywhere, or off (exactly R4.4). **Breast size** sets the size at the same body fat; at zero it follows the fat. The switch *Breasts follow body fat* is under *Single fat areas*.
 7. **Definition** shows the fine lines between the muscles. The view then changes to a neutral material with side light. The eye beside the slider switches it off.

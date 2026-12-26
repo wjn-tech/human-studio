@@ -6,7 +6,9 @@ The R9 face on the R4.5b body, as one figure with one set of controls. Nothing w
 |---|---|
 | H1: head and body joined, sliders for head size, neck length and head position, head size 0.95 | Approved by the owner on 2026-12-26 |
 | H2: face and neck follow body fat | Approved by the owner on 2026-12-26 |
-| M1: slider *Model figure* | Passed its engineering checks. **Waiting for the owner's art review** |
+| M1: slider *Model figure*, the start of every new character | Approved by the owner on 2026-12-26 |
+
+The same figure with a skeleton, poses and a walk is in `../11_Rig_R5`.
 
 ## Open it
 

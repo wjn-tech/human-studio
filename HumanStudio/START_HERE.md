@@ -1,11 +1,12 @@
 # Human Studio — English engineering handoff
 
-Current state (2026-12-26): the owner has declared the face stage R3 complete. The valid face is R9. The current task is R4 tissue: R4.1 to R4.4 were approved by the owner on 2026-12-25 and R4.5 (corrective shapes for difficult combinations) on 2026-12-26. The breast shapes that follow body fat were approved the same day. The R9 face joined with the body (10_Head_Body, H1) and the head size 0.95 were approved the same day. Face and neck following body fat (H2) was approved the same day, and the neck repair became part of the default body. The model figure (M1) waits for the art review. The female body range is validated. The male body is on hold. The default body has the chest repair since 2026-12-25. The standard body is frozen.
+Current state (2026-12-26): the owner has declared the face stage R3 complete. The valid face is R9. The female half of R4 tissue is done, the current task is R5, the skeleton: R4.1 to R4.4 were approved by the owner on 2026-12-25 and R4.5 (corrective shapes for difficult combinations) on 2026-12-26. The breast shapes that follow body fat were approved the same day. The R9 face joined with the body (10_Head_Body, H1) and the head size 0.95 were approved the same day. Face and neck following body fat (H2) was approved the same day, and the neck repair became part of the default body. The model figure (M1) was approved the same day, and every new character starts as the model figure. The skeleton with poses and a walk (R5, first part, 11_Rig_R5) waits for the art review. The female body range is validated. The male body is on hold. The default body has the chest repair since 2026-12-25. The standard body is frozen.
 
 - New work: [Tissue Lab](08_R4_Tissue/README.md), [breast shapes](08_R4_Tissue/docs/R4_5b_BREASTS.md), [R4 report](08_R4_Tissue/docs/R4_REPORT.md), [R4.4 report](08_R4_Tissue/docs/R4_4_REPORT.md), [R4.3 report](08_R4_Tissue/docs/R4_3_REPORT.md), [R4.2 report](08_R4_Tissue/docs/R4_2_REPORT.md), [R4.1 report](08_R4_Tissue/docs/R4_1_REPORT.md)
 - [Model figure](08_R4_Tissue/docs/M1_MODEL_FIGURE.md)
 - New default body: [chest](docs/default_body_2026-12-25/README.md), [neck](docs/default_body_2026-12-26/README.md)
 - [Whole figure: R9 face on the body](10_Head_Body/README.md)
+- [Character with skeleton, poses and walk](11_Rig_R5/README.md)
 - [Example skeleton](09_R5_Rig_Example/EXAMPLE_SKELETON_CHECK.md)
 - [R9 face](01_Face_R9/ADDED_TO_PROJECT.md)
 - [Which asset is the valid one](docs/ASSET_INVENTORY.md)

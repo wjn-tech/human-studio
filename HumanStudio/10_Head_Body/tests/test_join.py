@@ -75,10 +75,11 @@ for n in some:
     person(people[n]); W0[n] = (shown(f, 2)[keep], shown(f, 1)[keep], {k: shown(bpy.data.objects[k]) for k in FOLLOW})
 # ---- the body file ----
 bpy.ops.wm.open_mainfile(filepath=str(LAB), use_scripts=False); b = next(o for o in bpy.context.scene.objects if o.type == 'MESH' and len(o.data.vertices) == 43642); name = b.name
-mesh = lambda m: (get(m.vertices, 'co', 3).tobytes(), get(m.loops, 'vertex_index', 1, np.int32).tobytes(), get(m.polygons, 'loop_total', 1, np.int32).tobytes(), get(m.uv_layers['Body_UV_v14'].data, 'uv', 2).tobytes()); B0 = mesh(b.data)
+mesh = lambda m: (get(m.vertices, 'co', 3).tobytes(), get(m.loops, 'vertex_index', 1, np.int32).tobytes(), get(m.polygons, 'loop_total', 1, np.int32).tobytes(), get(m.uv_layers['Body_UV_v14'].data, 'uv', 2).tobytes()); LAB0 = mesh(b.data)
+bpy.ops.wm.open_mainfile(filepath=str(HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Female_Integrated_Master_V2.blend'), use_scripts=False); B0 = mesh(bpy.context.scene.objects[name].data)      # the frozen body itself
 # ---- the joined file ----
 bpy.ops.wm.open_mainfile(filepath=str(FILE), use_scripts=False); s = bpy.context.scene; f = bpy.data.objects['HS_Face']; me = f.data; b = s.objects[name]; c = bpy.data.objects['HS_FIGURE']; bpy.data.collections['HAIR'].hide_viewport = False; K = me.shape_keys.key_blocks
-check('body mesh, faces and UVs are the frozen ones', mesh(b.data) == B0, vertices=len(b.data.vertices))
+check('faces and UVs are the frozen ones, the figure is the one of the Tissue Lab file', mesh(b.data) == LAB0 and LAB0[1:] == B0[1:] and LAB0[0] != B0[0], vertices=len(b.data.vertices))
 check('head vertices of every shape key are the ones of R9', all(np.array_equal(get(K[k].data, 'co', 3)[:len(keep)], x) for k, x in K0.items()), keys=len(K0), vertices=len(keep))
 a = np.arange(len(me.vertices)); a[len(keep):] = -1; F1 = faces_uv(me, a); check('head faces, materials and UVs are the ones of R9', F1 == F0, faces=len(F0))
 own = ('HS_HeadSize', 'HS_NeckLength', 'HS_HeadForward'); D1 = sorted((d.data_path, d.driver.expression) for d in me.shape_keys.animation_data.drivers if not any(k in d.data_path for k in own+('HS_Fat',))); check('all R9 drivers are still there', D0 == D1, drivers=len(D1))

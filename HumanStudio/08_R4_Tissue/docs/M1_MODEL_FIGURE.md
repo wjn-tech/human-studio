@@ -10,7 +10,7 @@ Can the project make a flawless figure like a supermodel? Most users will want t
 
 With the old sliders: no. A search over 21 sliders reached the measures, but not the shape. The hips stayed widest at the thighs, the waist kept a kink, the calves stayed heavy above thin ankles. The default body also had 779 sharp folds in its skin.
 
-With the new slider *Model figure*: yes, as a static figure in the T-pose. Artistic approval is open.
+With the new slider *Model figure*: yes, as a static figure in the T-pose. The owner approved it on 2026-12-26 and ordered that every new character starts with it.
 
 | Part | Status |
 |---|---|
@@ -18,7 +18,7 @@ With the new slider *Model figure*: yes, as a static figure in the T-pose. Artis
 | Other sliders on top of it (height, fat, muscle, breast size, waist, hips) | Completed, passed engineering validation in 30 combinations |
 | Same shape in the JavaScript runtime | Completed. The web editor does not use the tissue sliders yet |
 | Dents in the upper neck removed from the default body | Completed, ordered by the owner, see `docs/default_body_2026-12-26` |
-| Manual artistic approval | **Open** |
+| Manual artistic approval | **Passed on 2026-12-26** |
 
 ## Measures
 
@@ -48,7 +48,19 @@ In the figure file a few stored normals at spine and armpit follow the skin agai
 | Sharp folds in the skin, default body and model figure | 779 and 16 |
 | Web editor after the change of the default body | file check and launch test passed |
 
-Not run in this step: the figure tests and the Tissue Lab panel test in Blender 5.2.2. They follow at the end of the next big stage.
+## Faults found after the approval
+
+Found and repaired on 26 December 2026 during the skeleton stage. The approved shape itself was not touched.
+
+| Fault | Effect | Repair |
+|---|---|---|
+| Moving the slider *Model figure* left the nails behind | Toenails 29 mm and fingernails 18 mm beside their place, until a proportion slider moved. The file as opened and all review pictures were right | The slider moves the nails too |
+| In `HS_Figure.blend` a proportion slider moved first after opening dropped the model figure and all other tissue settings, while the panel still showed them | Up to 36 mm difference | The engine gets the settings when it connects |
+| The same after undo | Body Lab used the settings from before undo | The engine gets the settings after undo and redo |
+
+The tests of M1 did not look at the nails and always moved a tissue slider first. Both are tested now.
+
+Not run in M1: the figure tests and the Tissue Lab panel test in Blender 5.2.2. They follow at the end of the next big stage.
 
 ## Known limits
 

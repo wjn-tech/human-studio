@@ -10,6 +10,11 @@ The joined figure is built from the R4.5b lab file and the R9 face file; neither
 Since H2 the tissue layer also moves the rim of the neck when `head_follow` is on. The lab panel then writes the two weights to the object HS_FIGURE and the shape keys of the head read them. Any other program that uses `head_follow` has to give `neck_weights` to its head in the same way. See [H2](../10_Head_Body/docs/H2_FACE_FOLLOWS_FAT.md).
 Since M1 the tissue layer has the switch `model_figure` (0 to 1), one shape added after everything else. It moves the joints too: a skeleton made for the default body has to follow it. `build_join.clean_corners` lets a few stored normals at spine and armpit follow the skin again, in the figure file only.
 
+The nails lie on hands and feet, which the model figure moves. `apply` in the lab add-on therefore also moves the nails when that slider changes. The engine keeps the current tissue values in `model.tissue`. They have to be set whenever sliders change without the panel: after connecting and after undo the add-on does it.
+
+## Skeleton — 11_Rig_R5
+Joints are not stored as places but as rules: fixed mixes of skin points, evaluated on the body from the proportion sliders and the model figure, without muscle and fat. Weights belong to vertex numbers. The corrective shapes were computed with exactly these joints and weights: after a change in `build_rig.py` run `build_psd.py`, then `build_character.py`. The T-pose is the body of the sliders to a micrometre, so nothing of the approved shapes changes. The rim of the neck belongs to the bone Neck alone on both sides of the seam. Read [README](../11_Rig_R5/README.md) and [report](../11_Rig_R5/docs/R5_SKELETON.md).
+
 ## Default body
 Since 2026-12-25 the default body has no chest spike. Eleven vertices moved, topology, UVs and vertex order did not. What was renewed and how: [default_body_2026-12-25](default_body_2026-12-25/README.md).
 

@@ -1,0 +1,27 @@
+extends Node3D
+func _ready():
+	var doc = GLTFDocument.new(); var st = GLTFState.new()
+	print("CHK load ", doc.append_from_file(OS.get_environment("HS_GLB"), st))
+	var root = doc.generate_scene(st); add_child(root)
+	var sk = root.find_children("*", "Skeleton3D", true, false)[0]
+	var pr = SkeletonProfileHumanoid.new(); var miss = []; var have = 0
+	for i in pr.bone_size:
+		var n = pr.get_bone_name(i)
+		if sk.find_bone(n) >= 0: have += 1
+		else: miss.append(n)
+	print("CHK bones ", sk.get_bone_count(), " humanoid ", have, "/", pr.bone_size, " missing ", miss)
+	var body = root.find_children("Body*", "MeshInstance3D", true, false)[0]
+	print("CHK shapes ", body.mesh.get_blend_shape_count(), " aabb ", body.mesh.get_aabb())
+	var ap = root.find_children("*", "AnimationPlayer", true, false)[0]
+	print("CHK animations ", ap.get_animation_list(), " length ", ap.get_animation(ap.get_animation_list()[0]).length)
+	var cam = Camera3D.new(); cam.position = Vector3(0, .92, 3.3); cam.fov = 36; add_child(cam); cam.current = true
+	var l = DirectionalLight3D.new(); l.rotation_degrees = Vector3(-35, -35, 0); l.shadow_enabled = true; add_child(l)
+	var we = WorldEnvironment.new(); var e = Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color(.33, .33, .33); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.6, .6, .65); e.ambient_light_energy = .7; we.environment = e; add_child(we)
+	var a = ap.get_animation_list()[0]; ap.play(a)
+	var k = 0
+	for t in [0.0, .27, .53, .8]:
+		ap.seek(t, true); root.rotation_degrees.y = 60.0 if k % 2 == 0 else 20.0
+		await get_tree().process_frame; await get_tree().process_frame; await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("HS_OUT") + "/g%d.png" % k); k += 1
+		print("CHK pose ", t, " knee ", sk.get_bone_pose_rotation(sk.find_bone("LeftLowerLeg")).get_angle(), " shape0 ", body.get_blend_shape_value(0))
+	get_tree().quit()

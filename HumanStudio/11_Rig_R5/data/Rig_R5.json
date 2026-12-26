@@ -1,0 +1,887 @@
+{
+ "schema": "human-studio-rig/1",
+ "status": "experimental, R5",
+ "up": "Z",
+ "forward": "-Y",
+ "unit": "m",
+ "bones": [
+  {
+   "name": "Hips",
+   "parent": null
+  },
+  {
+   "name": "Spine",
+   "parent": "Hips"
+  },
+  {
+   "name": "Chest",
+   "parent": "Spine"
+  },
+  {
+   "name": "UpperChest",
+   "parent": "Chest"
+  },
+  {
+   "name": "Neck",
+   "parent": "UpperChest"
+  },
+  {
+   "name": "Head",
+   "parent": "Neck"
+  },
+  {
+   "name": "LeftShoulder",
+   "parent": "UpperChest"
+  },
+  {
+   "name": "LeftUpperArm",
+   "parent": "LeftShoulder"
+  },
+  {
+   "name": "LeftLowerArm",
+   "parent": "LeftUpperArm"
+  },
+  {
+   "name": "LeftHand",
+   "parent": "LeftLowerArm"
+  },
+  {
+   "name": "LeftUpperLeg",
+   "parent": "Hips"
+  },
+  {
+   "name": "LeftLowerLeg",
+   "parent": "LeftUpperLeg"
+  },
+  {
+   "name": "LeftFoot",
+   "parent": "LeftLowerLeg"
+  },
+  {
+   "name": "LeftToes",
+   "parent": "LeftFoot"
+  },
+  {
+   "name": "LeftUpperArmTwist",
+   "parent": "LeftUpperArm"
+  },
+  {
+   "name": "LeftLowerArmTwist",
+   "parent": "LeftLowerArm"
+  },
+  {
+   "name": "LeftUpperLegTwist",
+   "parent": "LeftUpperLeg"
+  },
+  {
+   "name": "LeftLowerLegTwist",
+   "parent": "LeftLowerLeg"
+  },
+  {
+   "name": "LeftBreast",
+   "parent": "UpperChest"
+  },
+  {
+   "name": "LeftEye",
+   "parent": "Head"
+  },
+  {
+   "name": "LeftThumbMetacarpal",
+   "parent": "LeftHand"
+  },
+  {
+   "name": "LeftThumbProximal",
+   "parent": "LeftThumbMetacarpal"
+  },
+  {
+   "name": "LeftThumbDistal",
+   "parent": "LeftThumbProximal"
+  },
+  {
+   "name": "LeftIndexProximal",
+   "parent": "LeftHand"
+  },
+  {
+   "name": "LeftIndexIntermediate",
+   "parent": "LeftIndexProximal"
+  },
+  {
+   "name": "LeftIndexDistal",
+   "parent": "LeftIndexIntermediate"
+  },
+  {
+   "name": "LeftMiddleProximal",
+   "parent": "LeftHand"
+  },
+  {
+   "name": "LeftMiddleIntermediate",
+   "parent": "LeftMiddleProximal"
+  },
+  {
+   "name": "LeftMiddleDistal",
+   "parent": "LeftMiddleIntermediate"
+  },
+  {
+   "name": "LeftRingProximal",
+   "parent": "LeftHand"
+  },
+  {
+   "name": "LeftRingIntermediate",
+   "parent": "LeftRingProximal"
+  },
+  {
+   "name": "LeftRingDistal",
+   "parent": "LeftRingIntermediate"
+  },
+  {
+   "name": "LeftLittleProximal",
+   "parent": "LeftHand"
+  },
+  {
+   "name": "LeftLittleIntermediate",
+   "parent": "LeftLittleProximal"
+  },
+  {
+   "name": "LeftLittleDistal",
+   "parent": "LeftLittleIntermediate"
+  },
+  {
+   "name": "RightShoulder",
+   "parent": "UpperChest"
+  },
+  {
+   "name": "RightUpperArm",
+   "parent": "RightShoulder"
+  },
+  {
+   "name": "RightLowerArm",
+   "parent": "RightUpperArm"
+  },
+  {
+   "name": "RightHand",
+   "parent": "RightLowerArm"
+  },
+  {
+   "name": "RightUpperLeg",
+   "parent": "Hips"
+  },
+  {
+   "name": "RightLowerLeg",
+   "parent": "RightUpperLeg"
+  },
+  {
+   "name": "RightFoot",
+   "parent": "RightLowerLeg"
+  },
+  {
+   "name": "RightToes",
+   "parent": "RightFoot"
+  },
+  {
+   "name": "RightUpperArmTwist",
+   "parent": "RightUpperArm"
+  },
+  {
+   "name": "RightLowerArmTwist",
+   "parent": "RightLowerArm"
+  },
+  {
+   "name": "RightUpperLegTwist",
+   "parent": "RightUpperLeg"
+  },
+  {
+   "name": "RightLowerLegTwist",
+   "parent": "RightLowerLeg"
+  },
+  {
+   "name": "RightBreast",
+   "parent": "UpperChest"
+  },
+  {
+   "name": "RightEye",
+   "parent": "Head"
+  },
+  {
+   "name": "RightThumbMetacarpal",
+   "parent": "RightHand"
+  },
+  {
+   "name": "RightThumbProximal",
+   "parent": "RightThumbMetacarpal"
+  },
+  {
+   "name": "RightThumbDistal",
+   "parent": "RightThumbProximal"
+  },
+  {
+   "name": "RightIndexProximal",
+   "parent": "RightHand"
+  },
+  {
+   "name": "RightIndexIntermediate",
+   "parent": "RightIndexProximal"
+  },
+  {
+   "name": "RightIndexDistal",
+   "parent": "RightIndexIntermediate"
+  },
+  {
+   "name": "RightMiddleProximal",
+   "parent": "RightHand"
+  },
+  {
+   "name": "RightMiddleIntermediate",
+   "parent": "RightMiddleProximal"
+  },
+  {
+   "name": "RightMiddleDistal",
+   "parent": "RightMiddleIntermediate"
+  },
+  {
+   "name": "RightRingProximal",
+   "parent": "RightHand"
+  },
+  {
+   "name": "RightRingIntermediate",
+   "parent": "RightRingProximal"
+  },
+  {
+   "name": "RightRingDistal",
+   "parent": "RightRingIntermediate"
+  },
+  {
+   "name": "RightLittleProximal",
+   "parent": "RightHand"
+  },
+  {
+   "name": "RightLittleIntermediate",
+   "parent": "RightLittleProximal"
+  },
+  {
+   "name": "RightLittleDistal",
+   "parent": "RightLittleIntermediate"
+  }
+ ],
+ "rules": [
+  [
+   "Hips",
+   "joint"
+  ],
+  [
+   "Hips",
+   "end"
+  ],
+  [
+   "Spine",
+   "joint"
+  ],
+  [
+   "Spine",
+   "end"
+  ],
+  [
+   "Chest",
+   "joint"
+  ],
+  [
+   "Chest",
+   "end"
+  ],
+  [
+   "UpperChest",
+   "joint"
+  ],
+  [
+   "UpperChest",
+   "end"
+  ],
+  [
+   "Neck",
+   "joint"
+  ],
+  [
+   "Neck",
+   "end"
+  ],
+  [
+   "Head",
+   "joint"
+  ],
+  [
+   "Head",
+   "end"
+  ],
+  [
+   "LeftShoulder",
+   "joint"
+  ],
+  [
+   "LeftShoulder",
+   "end"
+  ],
+  [
+   "LeftUpperArm",
+   "joint"
+  ],
+  [
+   "LeftUpperArm",
+   "end"
+  ],
+  [
+   "LeftLowerArm",
+   "joint"
+  ],
+  [
+   "LeftLowerArm",
+   "end"
+  ],
+  [
+   "LeftHand",
+   "joint"
+  ],
+  [
+   "LeftHand",
+   "end"
+  ],
+  [
+   "LeftUpperLeg",
+   "joint"
+  ],
+  [
+   "LeftUpperLeg",
+   "end"
+  ],
+  [
+   "LeftLowerLeg",
+   "joint"
+  ],
+  [
+   "LeftLowerLeg",
+   "end"
+  ],
+  [
+   "LeftFoot",
+   "joint"
+  ],
+  [
+   "LeftFoot",
+   "end"
+  ],
+  [
+   "LeftToes",
+   "joint"
+  ],
+  [
+   "LeftToes",
+   "end"
+  ],
+  [
+   "LeftUpperArmTwist",
+   "joint"
+  ],
+  [
+   "LeftUpperArmTwist",
+   "end"
+  ],
+  [
+   "LeftLowerArmTwist",
+   "joint"
+  ],
+  [
+   "LeftLowerArmTwist",
+   "end"
+  ],
+  [
+   "LeftUpperLegTwist",
+   "joint"
+  ],
+  [
+   "LeftUpperLegTwist",
+   "end"
+  ],
+  [
+   "LeftLowerLegTwist",
+   "joint"
+  ],
+  [
+   "LeftLowerLegTwist",
+   "end"
+  ],
+  [
+   "LeftBreast",
+   "joint"
+  ],
+  [
+   "LeftBreast",
+   "end"
+  ],
+  [
+   "LeftThumbMetacarpal",
+   "joint"
+  ],
+  [
+   "LeftThumbMetacarpal",
+   "end"
+  ],
+  [
+   "LeftThumbProximal",
+   "joint"
+  ],
+  [
+   "LeftThumbProximal",
+   "end"
+  ],
+  [
+   "LeftThumbDistal",
+   "joint"
+  ],
+  [
+   "LeftThumbDistal",
+   "end"
+  ],
+  [
+   "LeftIndexProximal",
+   "joint"
+  ],
+  [
+   "LeftIndexProximal",
+   "end"
+  ],
+  [
+   "LeftIndexIntermediate",
+   "joint"
+  ],
+  [
+   "LeftIndexIntermediate",
+   "end"
+  ],
+  [
+   "LeftIndexDistal",
+   "joint"
+  ],
+  [
+   "LeftIndexDistal",
+   "end"
+  ],
+  [
+   "LeftMiddleProximal",
+   "joint"
+  ],
+  [
+   "LeftMiddleProximal",
+   "end"
+  ],
+  [
+   "LeftMiddleIntermediate",
+   "joint"
+  ],
+  [
+   "LeftMiddleIntermediate",
+   "end"
+  ],
+  [
+   "LeftMiddleDistal",
+   "joint"
+  ],
+  [
+   "LeftMiddleDistal",
+   "end"
+  ],
+  [
+   "LeftRingProximal",
+   "joint"
+  ],
+  [
+   "LeftRingProximal",
+   "end"
+  ],
+  [
+   "LeftRingIntermediate",
+   "joint"
+  ],
+  [
+   "LeftRingIntermediate",
+   "end"
+  ],
+  [
+   "LeftRingDistal",
+   "joint"
+  ],
+  [
+   "LeftRingDistal",
+   "end"
+  ],
+  [
+   "LeftLittleProximal",
+   "joint"
+  ],
+  [
+   "LeftLittleProximal",
+   "end"
+  ],
+  [
+   "LeftLittleIntermediate",
+   "joint"
+  ],
+  [
+   "LeftLittleIntermediate",
+   "end"
+  ],
+  [
+   "LeftLittleDistal",
+   "joint"
+  ],
+  [
+   "LeftLittleDistal",
+   "end"
+  ],
+  [
+   "RightShoulder",
+   "joint"
+  ],
+  [
+   "RightShoulder",
+   "end"
+  ],
+  [
+   "RightUpperArm",
+   "joint"
+  ],
+  [
+   "RightUpperArm",
+   "end"
+  ],
+  [
+   "RightLowerArm",
+   "joint"
+  ],
+  [
+   "RightLowerArm",
+   "end"
+  ],
+  [
+   "RightHand",
+   "joint"
+  ],
+  [
+   "RightHand",
+   "end"
+  ],
+  [
+   "RightUpperLeg",
+   "joint"
+  ],
+  [
+   "RightUpperLeg",
+   "end"
+  ],
+  [
+   "RightLowerLeg",
+   "joint"
+  ],
+  [
+   "RightLowerLeg",
+   "end"
+  ],
+  [
+   "RightFoot",
+   "joint"
+  ],
+  [
+   "RightFoot",
+   "end"
+  ],
+  [
+   "RightToes",
+   "joint"
+  ],
+  [
+   "RightToes",
+   "end"
+  ],
+  [
+   "RightUpperArmTwist",
+   "joint"
+  ],
+  [
+   "RightUpperArmTwist",
+   "end"
+  ],
+  [
+   "RightLowerArmTwist",
+   "joint"
+  ],
+  [
+   "RightLowerArmTwist",
+   "end"
+  ],
+  [
+   "RightUpperLegTwist",
+   "joint"
+  ],
+  [
+   "RightUpperLegTwist",
+   "end"
+  ],
+  [
+   "RightLowerLegTwist",
+   "joint"
+  ],
+  [
+   "RightLowerLegTwist",
+   "end"
+  ],
+  [
+   "RightBreast",
+   "joint"
+  ],
+  [
+   "RightBreast",
+   "end"
+  ],
+  [
+   "RightThumbMetacarpal",
+   "joint"
+  ],
+  [
+   "RightThumbMetacarpal",
+   "end"
+  ],
+  [
+   "RightThumbProximal",
+   "joint"
+  ],
+  [
+   "RightThumbProximal",
+   "end"
+  ],
+  [
+   "RightThumbDistal",
+   "joint"
+  ],
+  [
+   "RightThumbDistal",
+   "end"
+  ],
+  [
+   "RightIndexProximal",
+   "joint"
+  ],
+  [
+   "RightIndexProximal",
+   "end"
+  ],
+  [
+   "RightIndexIntermediate",
+   "joint"
+  ],
+  [
+   "RightIndexIntermediate",
+   "end"
+  ],
+  [
+   "RightIndexDistal",
+   "joint"
+  ],
+  [
+   "RightIndexDistal",
+   "end"
+  ],
+  [
+   "RightMiddleProximal",
+   "joint"
+  ],
+  [
+   "RightMiddleProximal",
+   "end"
+  ],
+  [
+   "RightMiddleIntermediate",
+   "joint"
+  ],
+  [
+   "RightMiddleIntermediate",
+   "end"
+  ],
+  [
+   "RightMiddleDistal",
+   "joint"
+  ],
+  [
+   "RightMiddleDistal",
+   "end"
+  ],
+  [
+   "RightRingProximal",
+   "joint"
+  ],
+  [
+   "RightRingProximal",
+   "end"
+  ],
+  [
+   "RightRingIntermediate",
+   "joint"
+  ],
+  [
+   "RightRingIntermediate",
+   "end"
+  ],
+  [
+   "RightRingDistal",
+   "joint"
+  ],
+  [
+   "RightRingDistal",
+   "end"
+  ],
+  [
+   "RightLittleProximal",
+   "joint"
+  ],
+  [
+   "RightLittleProximal",
+   "end"
+  ],
+  [
+   "RightLittleIntermediate",
+   "joint"
+  ],
+  [
+   "RightLittleIntermediate",
+   "end"
+  ],
+  [
+   "RightLittleDistal",
+   "joint"
+  ],
+  [
+   "RightLittleDistal",
+   "end"
+  ]
+ ],
+ "twist": {
+  "UpperArmTwist": "cancel",
+  "UpperLegTwist": "cancel",
+  "LowerArmTwist": "Hand"
+ },
+ "names": {
+  "unreal": {
+   "Hips": "pelvis",
+   "Spine": "spine_01",
+   "Chest": "spine_02",
+   "UpperChest": "spine_03",
+   "Neck": "neck_01",
+   "Head": "head",
+   "LeftShoulder": "clavicle_l",
+   "LeftUpperArm": "upperarm_l",
+   "LeftLowerArm": "lowerarm_l",
+   "LeftHand": "hand_l",
+   "LeftUpperLeg": "thigh_l",
+   "LeftLowerLeg": "calf_l",
+   "LeftFoot": "foot_l",
+   "LeftToes": "ball_l",
+   "LeftUpperArmTwist": "upperarm_twist_01_l",
+   "LeftLowerArmTwist": "lowerarm_twist_01_l",
+   "LeftUpperLegTwist": "thigh_twist_01_l",
+   "LeftLowerLegTwist": "calf_twist_01_l",
+   "LeftThumbMetacarpal": "thumb_01_l",
+   "LeftThumbProximal": "thumb_02_l",
+   "LeftThumbDistal": "thumb_03_l",
+   "LeftIndexProximal": "index_01_l",
+   "LeftIndexIntermediate": "index_02_l",
+   "LeftIndexDistal": "index_03_l",
+   "LeftMiddleProximal": "middle_01_l",
+   "LeftMiddleIntermediate": "middle_02_l",
+   "LeftMiddleDistal": "middle_03_l",
+   "LeftRingProximal": "ring_01_l",
+   "LeftRingIntermediate": "ring_02_l",
+   "LeftRingDistal": "ring_03_l",
+   "LeftLittleProximal": "pinky_01_l",
+   "LeftLittleIntermediate": "pinky_02_l",
+   "LeftLittleDistal": "pinky_03_l",
+   "RightShoulder": "clavicle_r",
+   "RightUpperArm": "upperarm_r",
+   "RightLowerArm": "lowerarm_r",
+   "RightHand": "hand_r",
+   "RightUpperLeg": "thigh_r",
+   "RightLowerLeg": "calf_r",
+   "RightFoot": "foot_r",
+   "RightToes": "ball_r",
+   "RightUpperArmTwist": "upperarm_twist_01_r",
+   "RightLowerArmTwist": "lowerarm_twist_01_r",
+   "RightUpperLegTwist": "thigh_twist_01_r",
+   "RightLowerLegTwist": "calf_twist_01_r",
+   "RightThumbMetacarpal": "thumb_01_r",
+   "RightThumbProximal": "thumb_02_r",
+   "RightThumbDistal": "thumb_03_r",
+   "RightIndexProximal": "index_01_r",
+   "RightIndexIntermediate": "index_02_r",
+   "RightIndexDistal": "index_03_r",
+   "RightMiddleProximal": "middle_01_r",
+   "RightMiddleIntermediate": "middle_02_r",
+   "RightMiddleDistal": "middle_03_r",
+   "RightRingProximal": "ring_01_r",
+   "RightRingIntermediate": "ring_02_r",
+   "RightRingDistal": "ring_03_r",
+   "RightLittleProximal": "pinky_01_r",
+   "RightLittleIntermediate": "pinky_02_r",
+   "RightLittleDistal": "pinky_03_r"
+  },
+  "mixamo": {
+   "Hips": "mixamorig:Hips",
+   "Spine": "mixamorig:Spine",
+   "Chest": "mixamorig:Spine1",
+   "UpperChest": "mixamorig:Spine2",
+   "Neck": "mixamorig:Neck",
+   "Head": "mixamorig:Head",
+   "LeftShoulder": "mixamorig:LeftShoulder",
+   "LeftUpperArm": "mixamorig:LeftArm",
+   "LeftLowerArm": "mixamorig:LeftForeArm",
+   "LeftHand": "mixamorig:LeftHand",
+   "LeftUpperLeg": "mixamorig:LeftUpLeg",
+   "LeftLowerLeg": "mixamorig:LeftLeg",
+   "LeftFoot": "mixamorig:LeftFoot",
+   "LeftToes": "mixamorig:LeftToeBase",
+   "LeftThumbMetacarpal": "mixamorig:LeftHandThumb1",
+   "LeftThumbProximal": "mixamorig:LeftHandThumb2",
+   "LeftThumbDistal": "mixamorig:LeftHandThumb3",
+   "LeftIndexProximal": "mixamorig:LeftHandIndex1",
+   "LeftIndexIntermediate": "mixamorig:LeftHandIndex2",
+   "LeftIndexDistal": "mixamorig:LeftHandIndex3",
+   "LeftMiddleProximal": "mixamorig:LeftHandMiddle1",
+   "LeftMiddleIntermediate": "mixamorig:LeftHandMiddle2",
+   "LeftMiddleDistal": "mixamorig:LeftHandMiddle3",
+   "LeftRingProximal": "mixamorig:LeftHandRing1",
+   "LeftRingIntermediate": "mixamorig:LeftHandRing2",
+   "LeftRingDistal": "mixamorig:LeftHandRing3",
+   "LeftLittleProximal": "mixamorig:LeftHandPinky1",
+   "LeftLittleIntermediate": "mixamorig:LeftHandPinky2",
+   "LeftLittleDistal": "mixamorig:LeftHandPinky3",
+   "RightShoulder": "mixamorig:RightShoulder",
+   "RightUpperArm": "mixamorig:RightArm",
+   "RightLowerArm": "mixamorig:RightForeArm",
+   "RightHand": "mixamorig:RightHand",
+   "RightUpperLeg": "mixamorig:RightUpLeg",
+   "RightLowerLeg": "mixamorig:RightLeg",
+   "RightFoot": "mixamorig:RightFoot",
+   "RightToes": "mixamorig:RightToeBase",
+   "RightThumbMetacarpal": "mixamorig:RightHandThumb1",
+   "RightThumbProximal": "mixamorig:RightHandThumb2",
+   "RightThumbDistal": "mixamorig:RightHandThumb3",
+   "RightIndexProximal": "mixamorig:RightHandIndex1",
+   "RightIndexIntermediate": "mixamorig:RightHandIndex2",
+   "RightIndexDistal": "mixamorig:RightHandIndex3",
+   "RightMiddleProximal": "mixamorig:RightHandMiddle1",
+   "RightMiddleIntermediate": "mixamorig:RightHandMiddle2",
+   "RightMiddleDistal": "mixamorig:RightHandMiddle3",
+   "RightRingProximal": "mixamorig:RightHandRing1",
+   "RightRingIntermediate": "mixamorig:RightHandRing2",
+   "RightRingDistal": "mixamorig:RightHandRing3",
+   "RightLittleProximal": "mixamorig:RightHandPinky1",
+   "RightLittleIntermediate": "mixamorig:RightHandPinky2",
+   "RightLittleDistal": "mixamorig:RightHandPinky3"
+  }
+ },
+ "note": "joint = sum(rule_weight * vertex) on the body made from the proportion sliders and the model figure, without muscle and fat"
+}

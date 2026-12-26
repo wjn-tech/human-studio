@@ -1,0 +1,339 @@
+{
+ "schema": "human-studio-pose-rules/1",
+ "space": "model space of the T-pose, Z up, -Y forward",
+ "rule": "d = bone turn * bone_axis; u = angle(d, bone_axis) * unit(d - (d.bone_axis) bone_axis); t = u . direction; weight k rises from knot k to 1 at knot k+1 and falls to 0 at knot k+2, the last one stays (at most 1.15)",
+ "rules": [
+  {
+   "bone": "LeftUpperLeg",
+   "bone_axis": [
+    0.026181,
+    0.024072,
+    -0.999367
+   ],
+   "direction": [
+    0.01084,
+    -0.999658,
+    -0.023795
+   ],
+   "knots_radians": [
+    0.0,
+    0.785114,
+    1.657315
+   ],
+   "shapes": [
+    "hip_45_Left",
+    "hip_95_Left"
+   ]
+  },
+  {
+   "bone": "LeftUpperLeg",
+   "bone_axis": [
+    0.026181,
+    0.024072,
+    -0.999367
+   ],
+   "direction": [
+    0.005802,
+    0.99969,
+    0.024232
+   ],
+   "knots_radians": [
+    0.0,
+    0.43618
+   ],
+   "shapes": [
+    "hip_back_Left"
+   ]
+  },
+  {
+   "bone": "LeftUpperLeg",
+   "bone_axis": [
+    0.026181,
+    0.024072,
+    -0.999367
+   ],
+   "direction": [
+    0.999613,
+    0.008759,
+    0.026398
+   ],
+   "knots_radians": [
+    0.0,
+    0.697921
+   ],
+   "shapes": [
+    "hip_side_Left"
+   ]
+  },
+  {
+   "bone": "RightUpperLeg",
+   "bone_axis": [
+    -0.025643,
+    0.025291,
+    -0.999351
+   ],
+   "direction": [
+    -0.010617,
+    -0.99963,
+    -0.025026
+   ],
+   "knots_radians": [
+    0.0,
+    0.785126,
+    1.657345
+   ],
+   "shapes": [
+    "hip_45_Right",
+    "hip_95_Right"
+   ]
+  },
+  {
+   "bone": "RightUpperLeg",
+   "bone_axis": [
+    -0.025643,
+    0.025291,
+    -0.999351
+   ],
+   "direction": [
+    -0.005683,
+    0.99966,
+    0.025445
+   ],
+   "knots_radians": [
+    0.0,
+    0.436187
+   ],
+   "shapes": [
+    "hip_back_Right"
+   ]
+  },
+  {
+   "bone": "RightUpperLeg",
+   "bone_axis": [
+    -0.025643,
+    0.025291,
+    -0.999351
+   ],
+   "direction": [
+    -0.999623,
+    0.009202,
+    0.025883
+   ],
+   "knots_radians": [
+    0.0,
+    0.697899
+   ],
+   "shapes": [
+    "hip_side_Right"
+   ]
+  },
+  {
+   "bone": "LeftLowerLeg",
+   "bone_axis": [
+    0.01846,
+    0.019603,
+    -0.999637
+   ],
+   "direction": [
+    0.011758,
+    0.999734,
+    0.019822
+   ],
+   "knots_radians": [
+    0.0,
+    1.134247,
+    2.268197
+   ],
+   "shapes": [
+    "knee_65_Left",
+    "knee_130_Left"
+   ]
+  },
+  {
+   "bone": "RightLowerLeg",
+   "bone_axis": [
+    -0.017955,
+    0.01782,
+    -0.99968
+   ],
+   "direction": [
+    -0.011436,
+    0.999772,
+    0.018027
+   ],
+   "knots_radians": [
+    0.0,
+    1.134259,
+    2.268237
+   ],
+   "shapes": [
+    "knee_65_Right",
+    "knee_130_Right"
+   ]
+  },
+  {
+   "bone": "LeftLowerArm",
+   "bone_axis": [
+    0.997943,
+    -0.050121,
+    0.039977
+   ],
+   "direction": [
+    -0.051258,
+    -0.998294,
+    0.027959
+   ],
+   "knots_radians": [
+    0.0,
+    1.220611,
+    2.352344
+   ],
+   "shapes": [
+    "elbow_70_Left",
+    "elbow_135_Left"
+   ]
+  },
+  {
+   "bone": "RightLowerArm",
+   "bone_axis": [
+    -0.998106,
+    -0.047421,
+    0.039176
+   ],
+   "direction": [
+    0.048513,
+    -0.998447,
+    0.0274
+   ],
+   "knots_radians": [
+    0.0,
+    1.220656,
+    2.352496
+   ],
+   "shapes": [
+    "elbow_70_Right",
+    "elbow_135_Right"
+   ]
+  },
+  {
+   "bone": "LeftUpperArm",
+   "bone_axis": [
+    0.998911,
+    -0.004402,
+    -0.046442
+   ],
+   "direction": [
+    -0.046456,
+    -0.003198,
+    -0.998915
+   ],
+   "knots_radians": [
+    0.0,
+    1.256623
+   ],
+   "shapes": [
+    "arm_down_Left"
+   ]
+  },
+  {
+   "bone": "LeftUpperArm",
+   "bone_axis": [
+    0.998911,
+    -0.004402,
+    -0.046442
+   ],
+   "direction": [
+    0.046431,
+    -0.002541,
+    0.998918
+   ],
+   "knots_radians": [
+    0.0,
+    1.047186
+   ],
+   "shapes": [
+    "arm_up_Left"
+   ]
+  },
+  {
+   "bone": "LeftUpperArm",
+   "bone_axis": [
+    0.998911,
+    -0.004402,
+    -0.046442
+   ],
+   "direction": [
+    -0.006212,
+    -0.999224,
+    -0.038898
+   ],
+   "knots_radians": [
+    0.0,
+    1.394453
+   ],
+   "shapes": [
+    "arm_front_Left"
+   ]
+  },
+  {
+   "bone": "RightUpperArm",
+   "bone_axis": [
+    -0.998857,
+    -0.009129,
+    -0.046927
+   ],
+   "direction": [
+    0.046989,
+    -0.006632,
+    -0.998873
+   ],
+   "knots_radians": [
+    0.0,
+    1.256577
+   ],
+   "shapes": [
+    "arm_down_Right"
+   ]
+  },
+  {
+   "bone": "RightUpperArm",
+   "bone_axis": [
+    -0.998857,
+    -0.009129,
+    -0.046927
+   ],
+   "direction": [
+    -0.04688,
+    -0.005271,
+    0.998887
+   ],
+   "knots_radians": [
+    0.0,
+    1.047149
+   ],
+   "shapes": [
+    "arm_up_Right"
+   ]
+  },
+  {
+   "bone": "RightUpperArm",
+   "bone_axis": [
+    -0.998857,
+    -0.009129,
+    -0.046927
+   ],
+   "direction": [
+    0.010979,
+    -0.999167,
+    -0.039303
+   ],
+   "knots_radians": [
+    0.0,
+    1.394415
+   ],
+   "shapes": [
+    "arm_front_Right"
+   ]
+  }
+ ]
+}

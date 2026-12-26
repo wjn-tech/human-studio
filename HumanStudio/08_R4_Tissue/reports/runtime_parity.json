@@ -8,6 +8,6 @@
  "neutral_identical": true,
  "bad_input_refused": "15 of 15",
  "damaged_file_refused": true,
- "mean_ms_per_state_body_plus_tissue": 7.22,
+ "mean_ms_per_state_body_plus_tissue": 6.92,
  "pass": true
 }

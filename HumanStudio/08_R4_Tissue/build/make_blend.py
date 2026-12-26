@@ -30,11 +30,11 @@ def unregister():
 if __name__ == "__main__":
     register()
 '''
-README = """HUMAN STUDIO  R4.5b  TISSUE LAB        R4.1 to R4.5b approved, the model figure waits for the owner's art review
+README = """HUMAN STUDIO  R4.5b  TISSUE LAB        R4.1 to R4.5b and the model figure approved
 
 1. Put the mouse over the 3D view and press N. Open the tab Human Studio, then Tissue Lab R4.
 2. Press Connect. If Blender blocked the start script, open the tab Scripting, choose the text HS_TISSUE_LAB_START.py and press Run.
-3. Press one of the builds (Model is the fashion model) or move the four sliders under Build. They set muscle, body fat and where both sit.
+3. Press one of the builds (the file starts as the model figure, First body is the body of the master) or move the four sliders under Build. They set muscle, body fat and where both sit.
    Breast size: at zero it follows the body fat. Left is the smallest, right the largest for this body.
    Fat goes from -1 to 2. From 1 to 2 the figure gets heavy. Definition shows the fine lines between the muscles.
 4. Keep the weight: body fat follows by itself while you change muscle or the build. Compare people of the same weight.
@@ -62,7 +62,7 @@ def prepare():
     import hs_tissue_lab as T
     if not hasattr(bpy.types.Scene, 'hs_tissue_r4'):
         T.register()
-    s = bpy.context.scene; T.connect(s); T.apply(s, True); T.readout(s); s.hs_body_lab.core_path = CORE; s.hs_tissue_r4.status = ''
+    s = bpy.context.scene; T.connect(s); T.set_values(s, {}); T.apply(s, True); T.readout(s); s.hs_body_lab.core_path = CORE; s.hs_tissue_r4.status = ''
     b = T.body_of(s); s.name = 'Tissue Lab R4.5b'
     for o in s.objects:
         o.select_set(False)
