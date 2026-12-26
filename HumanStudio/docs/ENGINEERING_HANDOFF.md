@@ -15,6 +15,9 @@ The nails lie on hands and feet, which the model figure moves. `apply` in the la
 ## Skeleton — 11_Rig_R5
 Joints are not stored as places but as rules: fixed mixes of skin points, evaluated on the body from the proportion sliders and the model figure, without muscle and fat. Weights belong to vertex numbers. The corrective shapes were computed with exactly these joints and weights: after a change in `build_rig.py` run `build_psd.py`, then `build_character.py`. The T-pose is the body of the sliders to a micrometre, so nothing of the approved shapes changes. The rim of the neck belongs to the bone Neck alone on both sides of the seam. Read [README](../11_Rig_R5/README.md) and [report](../11_Rig_R5/docs/R5_SKELETON.md).
 
+## Moving face — 11_Rig_R5
+`rig/face.py` is the reference, `rig/face_blend.py` builds the same as shape keys and geometry nodes, `tests/test_face.py` compares both. One object, `HS_FACE`, holds all values, everything else reads them by drivers. The head and the helper `HS_FaceRig (helper, keep)`, which carries brows, lashes and make-up, get the same shapes and the same node group **Lids**. It must stay the first modifier. A blink is not a shape: the nodes close the distance between partner points of both lid edges (attributes `HS_Lid_...`) and then put the lids on the turned eyeball. The shape `HS_bite` is always on. It holds the teeth apart behind closed lips. `rig/blend.py` switches **Lids** off while it reads the resting eyes for the eye bones. The gaze is a value of `HS_FACE`, the eye bones stay free for posing by hand and for export. All movements are zero at the lower edge of the neck piece. Changes of the R9 head need `build/face/make.py`. Read [report](../11_Rig_R5/docs/R5_FACE.md).
+
 ## Default body
 Since 2026-12-25 the default body has no chest spike. Eleven vertices moved, topology, UVs and vertex order did not. What was renewed and how: [default_body_2026-12-25](default_body_2026-12-25/README.md).
 

@@ -18,10 +18,12 @@ Checked on 2026-12-26 by content and hash, not by file name. Paths start at `Hum
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
 | Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
 | Whole figure | `HS_Figure.blend`, R9 face on the body, face and neck follow body fat (H2), starts as the model figure (M1), made by `build/build_join.py`. Earlier states: Git tags `h1-approved`, `h2-approved`, `m1-approved` | `10_Head_Body/` | 048dd8d5 |
-| Whole character with skeleton, in review | **R5, first part**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure | `11_Rig_R5/` | 097071f1 |
-| Skeleton and weights, in review | `data/Rig_R5.npz` and `.json` | `11_Rig_R5/` | 2a2e1165, 2fa81819 |
-| Corrective shapes for bent joints, in review | `data/Pose_Shapes_R5.npz`, `data/Pose_Rules_R5.json` | `11_Rig_R5/` | f04c35fe, 5ac54e57 |
-| Export for game engines, experiment | `export/HS_Start_Figure_Walk.glb` | `11_Rig_R5/` | ea95a55b |
+| Whole character with skeleton and moving face | **R5**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure. Skeleton approved by the owner on 2026-12-26 (Git tag `r5-body-approved`), moving face in review | `11_Rig_R5/` | 52b22078 |
+| Skeleton and weights, approved | `data/Rig_R5.npz` and `.json` | `11_Rig_R5/` | 2a2e1165, 2fa81819 |
+| Corrective shapes for bent joints, approved | `data/Pose_Shapes_R5.npz`, `data/Pose_Rules_R5.json` | `11_Rig_R5/` | f04c35fe, 5ac54e57 |
+| Export for game engines, experiment | `export/HS_Start_Figure_Walk.glb` | `11_Rig_R5/` | 83d6558d |
+| Movements of the face, in review | `data/Face_Shapes_R5.npz`, `data/Face_Lids_R5.npz`, `data/Face_Lines_R5.png` | `11_Rig_R5/` | 26d439dc, f37140fc, 6707f030 |
+| Sounds of English words, spoken sample | `data/Words_CMUdict.txt.gz`, `data/voice/Sample_sentence.wav` | `11_Rig_R5/` | 499be871, ed70944b |
 | Tissue Lab file | `HS_Tissue_Lab_R4_5b.blend`, starts as the model figure | `08_R4_Tissue/` | 1163110e |
 | Neck shapes, approved | **H2**, `data/Tissue_Neck_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | f7eda39b, 6f956cab |
 | Model figure, approved | **M1**, `data/Tissue_Model_R4.json` and `.npz`, approved by the owner on 2026-12-26, start of every new character | `08_R4_Tissue/` | 389137c0, d270c972 |

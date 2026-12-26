@@ -1,0 +1,47 @@
+{
+ "passed": 16,
+ "total": 16,
+ "seconds": 296,
+ "blender": "4.3.0",
+ "tests": {
+  "all 52 movements of the ARKit list are there (three of them per side)": true,
+  "a resting face is the approved face, on all 17 faces": true,
+  "Blender and the reference code give the same face": true,
+  "the helper that carries brows, lashes and make-up moves with the face": true,
+  "every control moves something and none moves the neck": true,
+  "closed lids hide the eyeball on all 17 faces, also looking down and aside": true,
+  "closed lips show no teeth on all 17 faces, resting, smiling, kissing, angry": true,
+  "no expression turns skin over, on six faces": true,
+  "lips meet on M, B and P and open on vowels": true,
+  "words outside the dictionary are spoken too": true,
+  "speech never leaves the range of the controls": true,
+  "ten seconds alive: blinks close fully and the end meets the beginning": true,
+  "a talk lives in keyframes and leaves nothing behind": true,
+  "laughing with a turned neck works": true,
+  "expression lines: none at rest, forehead lines with raised brows": true,
+  "the calm paint of the lids shows only while they close": true
+ },
+ "numbers": {
+  "controls": 47,
+  "rest_change_mm": 4e-06,
+  "reference_mm": 0.0001,
+  "smallest": [
+   "eyeWideLeft",
+   2.9
+  ],
+  "largest": [
+   "jawOpen",
+   39.7
+  ],
+  "eyeball_seen_percent": 0.16,
+  "mouth_seen_percent": 0.11,
+  "mouth_seen_strong_percent": 0.0,
+  "turned_triangles": [
+   "Face 1 Laugh",
+   3
+  ],
+  "lips_on_mbp": 0.0,
+  "open_on_vowels": 16.93,
+  "lines_surprise": 0.8
+ }
+}

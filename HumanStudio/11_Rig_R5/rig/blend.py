@@ -54,7 +54,7 @@ def eyes(face, scene):
     arm = bpy.data.objects.get(ARM); was = arm.data.pose_position if arm else None
     if arm:
         arm.data.pose_position = 'REST'
-    sub = [m for m in face.modifiers if m.type == 'SUBSURF']; on = [m.show_viewport for m in sub]
+    sub = [m for m in face.modifiers if m.type == 'SUBSURF' or m.name == 'Lids']; on = [m.show_viewport for m in sub]            # without the lids the eyes look straight ahead
     for m in sub:
         m.show_viewport = False
     bpy.context.view_layer.update(); ev = face.evaluated_get(bpy.context.evaluated_depsgraph_get()); me = ev.to_mesh(); W = np.array(ev.matrix_world); v = get(me.vertices, 'co', 3).astype(float)@W[:3, :3].T+W[:3, 3]; ev.to_mesh_clear(); out = [(v[i].min(0)+v[i].max(0))/2 for i in _balls(face)]
@@ -190,13 +190,9 @@ def build(scene, body, face, attached, nails, points, collection=None):
         s = next((q for q, _ in SIDES if n.startswith(q)), ''); kind = R.spec['twist'].get(n[len(s):])
         if kind:
             b = arm.pose.bones[n]; b.rotation_mode = 'YXZ'; w = b.driver_add('rotation_euler', 1).driver; _var(w, 'r', arm, bone=R.names[R.parent[i]] if kind == 'cancel' else s+kind, channel='ROT_Y', how='SWING_TWIST_Y'); w.expression = '-r' if kind == 'cancel' else '.75*r'
-    # eyes: two numbers turn both
-    for p, lim, text in (('Look sideways', 28., 'Degrees, + to her left'), ('Look up', 16., 'Degrees')):
-        hold[p] = 0.; hold.id_properties_ui(p).update(min=-lim, max=lim, soft_min=-lim, soft_max=lim, description=text)
+    # the gaze is part of the lids, see face_blend. The eye bones stay for posing by hand and for engines
     for s, _ in SIDES:
-        b = arm.pose.bones[s+'Eye']; b.rotation_mode = 'XYZ'
-        for ax, p, g in ((2, 'Look sideways', 'radians(v)'), (0, 'Look up', 'radians(v)')):
-            w = b.driver_add('rotation_euler', ax).driver; _var(w, 'v', hold, f'["{p}"]'); w.expression = g
+        arm.pose.bones[s+'Eye'].rotation_mode = 'XYZ'
     # head: the neck piece leads from the neck to the head
     t = get(face.data.attributes['HS_Neck'].data, 'value', 1); f = t*t*(3-2*t); n = len(t); b = np.zeros((n, 2), int); b[:, 0], b[:, 1] = R.row['Neck'], R.row['Head']; w = np.c_[f, 1-f]
     for s, i in zip(('Left', 'Right'), _eye_parts(face)):

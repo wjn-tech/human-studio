@@ -1,4 +1,4 @@
-"""Pose panel in the tab Figure: poses, walk, handles for hands and feet, eyes. The skeleton follows the sliders of Body Lab and Tissue Lab by itself.
+"""Pose panel in the tab Figure: poses, walk, handles for hands and feet. The skeleton follows the sliders of Body Lab and Tissue Lab by itself.
 Lives as a text in HS_Character.blend and loads the package `rig` from the folder of the project."""
 import sys
 from pathlib import Path
@@ -55,6 +55,9 @@ def play(scene, name):
     B, P = pack(); a = arm()
     if not hasattr(B.rig(), 'now'):
         follow_first(scene)
+    if 'head_base' in a:                                           # a talk still holds the head
+        from rig import face_blend
+        face_blend.quiet(a)
     if name == 'Walk':
         B.key_walk(a); scene.frame_start, scene.frame_end = 1, 32; scene.render.fps = 30; scene.frame_set(1)
     else:
@@ -161,7 +164,7 @@ class HSR_PT_pose(bpy.types.Panel):
                     c.operator('hsr.pose', text='Walk', icon='PLAY', depress=a.get('pose') == 'Walk').name = 'Walk'
         if ctx.screen.is_animation_playing:
             l.operator('hsr.stop', icon='PAUSE')
-        c = l.column(align=True); c.prop(h, '["Look sideways"]', slider=True); c.prop(h, '["Look up"]', slider=True); l.label(text='Pull at a handle'); g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
+        l.label(text='Pull at a handle'); g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
         for s, k in HANDLES:
             o = g.operator('hsr.handle', text=f"{s} {'hand' if k == 'Arm' else 'foot'}", depress=h[f'{s} {k.lower()} by handle'] > .5); o.side, o.kind = s, k
         l.operator('hsr.bones', text='Bones: show and turn', icon='ARMATURE_DATA', depress=ctx.mode == 'POSE')

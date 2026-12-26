@@ -66,3 +66,9 @@
 | 62 | Weights start from the owner's AccuRIG example instead of an automatic method. | It was good at trunk and limbs. Neck, shin, foot and breast are new. | |
 | 63 | Corrective shapes come from a volume simulation of the flesh, not from sculpting by hand. | Same quality on both sides, repeatable after a change of the rig. | `Pose shapes` modifier off |
 | 64 | Poses and walk are written as rules. No recorded motion. | No licence question, and the feet stay on the floor for every body. | |
+| 65 | Face movement comes from ICT FaceKit (MIT) by deformation transfer, not from sculpting by hand. | Measured movement of real faces, licence for commercial use, the only such source found. Only the movement is kept, on the project's own vertices. | |
+| 66 | A blink closes the gap that is there. It is not a stored shape. | One mechanism closes the eyes of all faces and of every mix. | |
+| 67 | Names of Apple's ARKit list for the movements. | Capture tools, speech plug-ins and engines know them. | |
+| 68 | No jaw bone. The jaw is a movement of the face, teeth turn as one solid piece inside it. | Skin, lips and teeth stay together. Engines get it as one shape. | |
+| 69 | Fine expression lines are a height picture in the skin material. | The mesh of the head is too coarse for them and is frozen. | |
+| 70 | MetaHuman and Humanoit were only looked at. | Nothing of them may enter the project. | |

@@ -74,12 +74,12 @@ def s10():
     ok('closed with another head size', gap() < 1, round(gap(), 3)); bpy.ops.hsr.pose(name='Standing'); b = points(body()).copy(); bpy.ops.hsr.handle(side='Left', kind='Leg'); c = points(body()); d = np.linalg.norm(b-c, axis=1).max()*1e3; ok('nothing jumps when the handle takes over', d < 2., round(float(d), 2)); P = arm().pose.bones['LeftFootControl']; m = P.matrix.copy(); m.translation.z += .16; m.translation.y -= .16; P.matrix = m; bpy.context.view_layer.update(); f = np.array(arm().pose.bones['LeftFoot'].head); ok('the foot follows its handle', np.linalg.norm(f-np.array(m.translation)) < .002, f.round(3)); k = points(body()).copy(); bpy.ops.hsr.handle(side='Left', kind='Leg'); d = np.linalg.norm(points(body())-k, axis=1).max()*1e3; ok('the pose stays when the handle is let go', d < 2., round(float(d), 2))
 def s11(): shot('r4'); bpy.ops.hsr.pose(name='Walk')
 def s12(): ok('the walk plays', bpy.context.screen.is_animation_playing or S().frame_current != 1, S().frame_current); shot('r5'); bpy.ops.hsr.stop(); ok('closed in the walk', gap() < 1, round(gap(), 3))
-def s13(): bpy.ops.hsr.pose(name='Sitting'); bpy.data.objects['HS_POSE']['Look sideways'] = 20.; bpy.data.objects['HS_POSE'].update_tag(); ok('sitting, closed, on the floor, nails in place', gap() < 1 and abs(foot()) < .006 and nails() < .5, round(gap(), 3), round(nails(), 3)); bpy.ops.hsr.bones()
+def s13(): bpy.ops.hsr.pose(name='Sitting'); bpy.data.objects['HS_FACE']['Look sideways'] = 20.; bpy.data.objects['HS_FACE'].update_tag(); ok('sitting, closed, on the floor, nails in place', gap() < 1 and abs(foot()) < .006 and nails() < .5, round(gap(), 3), round(nails(), 3)); bpy.ops.hsr.bones()
 def s14(): shot('r6'); ok('bones are shown for turning', bpy.context.mode == 'POSE' and not arm().hide_get()); bpy.ops.hsr.bones(); ok('and hidden again', bpy.context.mode == 'OBJECT' and arm().hide_get()); ok('no message in the panel after all this', note() == '', note())
 
 def s15(): click(1223, 497)                                       # the button "Hands on hips"
 def s16(): ok('mouse: the button Hands on hips works', arm()['pose'] == 'Hands on hips' and gap() < 1 and nails() < .5, arm()['pose']); shot('r7'); click(1223, 539)
-def s17(): ok('mouse: the button Walk starts the walk', arm()['pose'] == 'Walk' and bpy.context.screen.is_animation_playing, arm()['pose']); bpy.ops.hsr.stop(); click(1105, 639)
+def s17(): ok('mouse: the button Walk starts the walk', arm()['pose'] == 'Walk' and bpy.context.screen.is_animation_playing, arm()['pose']); bpy.ops.hsr.stop(); click(1105, 592)
 def s18(): ok('mouse: the button Left hand takes the handle', bpy.data.objects['HS_POSE']['Left arm by handle'] == 1. and nails() < .5)
 def undo(redo=False):
     with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):

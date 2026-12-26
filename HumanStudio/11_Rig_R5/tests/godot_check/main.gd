@@ -24,4 +24,18 @@ func _ready():
 		await get_tree().process_frame; await get_tree().process_frame; await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(OS.get_environment("HS_OUT") + "/g%d.png" % k); k += 1
 		print("CHK pose ", t, " knee ", sk.get_bone_pose_rotation(sk.find_bone("LeftLowerLeg")).get_angle(), " shape0 ", body.get_blend_shape_value(0))
+	# the face: every movement of the ARKit list is a blend shape of the head, eyeballs turn with their bones
+	ap.stop(); root.rotation_degrees.y = 12.0; var head = root.find_children("Head*", "MeshInstance3D", true, false)[0]; var n = head.mesh.get_blend_shape_count(); var names = []
+	for i in n: names.append(String(head.mesh.get_blend_shape_name(i)))
+	var want = ["jawOpen", "eyeBlinkLeft", "mouthSmileRight", "browInnerUpLeft", "eyeLookOutLeft", "tongueOut", "mouthFunnel"]; print("CHK head shapes ", n, " wanted found ", want.all(func(x): return x in names))
+	for i in sk.get_bone_count(): sk.reset_bone_pose(i)
+	cam.position = Vector3(0.02, 1.57, 0.62); cam.fov = 26
+	var sets = [{}, {"mouthSmile": .85, "jawOpen": .35, "mouthUpperUp": .4, "mouthLowerDown": .3, "cheekSquint": .75}, {"browInnerUp": .85, "browOuterUp": .8, "eyeWide": .75, "jawOpen": .35, "mouthFunnel": .25}, {"eyeBlink": 1.0, "mouthSmile": .3}]
+	for j in sets.size():
+		for i in n: head.set_blend_shape_value(i, 0.0)
+		for key in sets[j]:
+			for s in ["", "Left", "Right"]:
+				if key + s in names: head.set_blend_shape_value(names.find(key + s), sets[j][key])
+		await get_tree().process_frame; await get_tree().process_frame; await RenderingServer.frame_post_draw
+		get_viewport().get_texture().get_image().save_png(OS.get_environment("HS_OUT") + "/f%d.png" % j)
 	get_tree().quit()

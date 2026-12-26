@@ -1,6 +1,6 @@
 {
  "schema": "humanstudio.license.registry.r5",
- "status": "Internal development. No change to the clearance state of any existing asset. AccuRIG cleared by the owner on 2026-12-25.",
+ "status": "Internal development. No change to the clearance state of any existing asset. AccuRIG cleared by the owner on 2026-12-25. Added on 2026-12-26: movement data from ICT FaceKit (MIT), CMU dictionary and Flite voice sample (both BSD type). All three allow commercial use and ask for their notice to be kept",
  "shipped": [
   {
    "item": "data/Rig_R5.npz and .json",
@@ -19,16 +19,49 @@
    "not_cleared": "HS_Character.blend holds the skin, make-up and hair colours of the R9 face. The GLB has plain colours and no textures"
   },
   {
-   "item": "rig/, build/, tests/, review/ code",
+   "item": "data/Face_Shapes_R5.npz, also inside HS_Character.blend and export/HS_Start_Figure_Walk.glb",
+   "source": "Movements computed for the project's own head from the expression shapes of ICT FaceKit, github.com/ICT-VGL/ICT-FaceKit. No scan, no identity shape and no mesh of ICT FaceKit is included",
+   "license": "MIT, Copyright (c) 2020 USC Institute for Creative Technologies. Commercial use allowed. The notice in licenses/ICT_FaceKit_MIT.txt must be kept with every distribution"
+  },
+  {
+   "item": "data/Face_Lids_R5.npz, data/Face_Lines_R5.png, ready expressions, speech rules",
+   "source": "Computed or written for this project",
+   "license": "Project data"
+  },
+  {
+   "item": "data/Words_CMUdict.txt.gz",
+   "source": "CMU Pronouncing Dictionary, Carnegie Mellon University",
+   "license": "BSD type, commercial use allowed. The notice is at the top of the file and in licenses/CMUdict.txt"
+  },
+  {
+   "item": "data/voice/Sample_sentence.wav and .json",
+   "source": "Spoken by Flite 2.2, voice slt, Carnegie Mellon University. Text written for this project",
+   "license": "BSD type, commercial use of the output allowed. Notice in licenses/Flite.txt. Flite itself is not included"
+  },
+  {
+   "item": "rig/, build/, tests/, review/ code, rig_panel.py, face_panel.py",
    "source": "Written for this project",
-   "license": "Project code. rig_panel.py is GPL-2.0-or-later, as Blender requires for add-ons",
+   "license": "Project code. rig_panel.py and face_panel.py are GPL-2.0-or-later, as Blender requires for add-ons",
    "third_party_content": "none"
   }
  ],
  "tools": [
-  {"name": "Blender 4.3 and 5.2", "license": "GPL-2.0-or-later", "use": "authoring and tests, not shipped"},
-  {"name": "NumPy, SciPy", "license": "BSD-3-Clause", "use": "computation"},
-  {"name": "Godot 4.4.1", "license": "MIT", "use": "test of the export, not included"}
+  {
+   "name": "Blender 4.3 and 5.2",
+   "license": "GPL-2.0-or-later",
+   "use": "authoring and tests, not shipped"
+  },
+  {
+   "name": "NumPy, SciPy",
+   "license": "BSD-3-Clause",
+   "use": "computation"
+  },
+  {
+   "name": "Godot 4.4.1",
+   "license": "MIT",
+   "use": "test of the export, not included"
+  }
  ],
- "names": "The bone names follow Godot's SkeletonProfileHumanoid. The name tables for Unreal and Mixamo hold names only, no asset of either"
+ "names": "The bone names follow Godot's SkeletonProfileHumanoid. The name tables for Unreal and Mixamo hold names only, no asset of either",
+ "references_only": "MetaHuman and Humanoit were looked at as finished products to set the goal. Nothing of them is included. Names of the movements follow Apple's ARKit list, names only"
 }

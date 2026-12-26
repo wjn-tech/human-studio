@@ -1,0 +1,29 @@
+{
+ "passed": 22,
+ "total": 22,
+ "blender": "4.3.2",
+ "tests": {
+  "the panel Expression is there": true,
+  "picture e1 shows something": true,
+  "mouse: the button Laugh laughs": true,
+  "the neck stays closed": true,
+  "picture e2 shows something": true,
+  "mouse: Look at the face brings the view to the head": true,
+  "mouse: the button Wink closes one eye": true,
+  "picture e3 shows something": true,
+  "undo goes back to the laugh": true,
+  "mouse: Alive moves the eyes and blinks by itself": true,
+  "Look at me follows the viewer to her left": true,
+  "picture e4 shows something": true,
+  "mouse: Say it plays the sentence": true,
+  "picture e5 shows something": true,
+  "Stop gives the timeline and the face back": true,
+  "the sample plays with its voice": true,
+  "the walk takes over from the talk": true,
+  "sitting and smiling, neck closed": true,
+  "another face and a fuller body keep the smile and the closed neck": true,
+  "picture e6 shows something": true,
+  "picture e7 shows something": true,
+  "no message in the panel after all this": true
+ }
+}

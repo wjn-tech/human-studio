@@ -8,12 +8,13 @@ import bpy
 
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; FIGURE = ROOT/'10_Head_Body/HS_Figure.blend'
 sys.path[:0] = [str(HERE), str(ROOT/'08_R4_Tissue'), str(ROOT/'08_R4_Tissue/blender')]; sys.dont_write_bytecode = True
-README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, poses and walk in one file
+README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, poses, walk, expressions and speech in one file
 
 1. Press Allow Execution when the file opens. Put the mouse over the 3D view and press N.
-2. Tab Figure, panel Pose: poses, Walk, eyes, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
-3. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
-4. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
+2. Tab Expression: ready expressions, eyes that live or look at you, a sentence to speak, every single movement of the face.
+3. Tab Figure, panel Pose: poses, Walk, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
+4. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
+5. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
 
 Every new character starts as the model figure. Build First body gives the first default body.
 Bones have the names of the humanoid profile of Godot and Unity. The names for Unreal and Mixamo are in data/Rig_R5.json.
@@ -34,10 +35,13 @@ def build():
     with np.load(CORE/'canonical/nails.npz', allow_pickle=False) as d:
         nails = {str(n): tuple(d[f'{n}_{t}'] for t in ('tri', 'bary', 'rest')) for n in d['names']}
     a = B.build(s, body, face, on_head, nails, fr); B.rig().body = model.deform(lab.slider_values(s), T.values(s))[0]
-    for name, text, reg in (('HS_POSE_PANEL.py', (HERE/'rig_panel.py').read_text(), True), ('START HERE | Character', README, False)):
+    from rig import face_blend as FB
+    FB.build(s, face, bpy.data.objects['HS_FaceRig (helper, keep)'], FB._basis(face)[:15553].copy(), body.users_collection[0]); from build import lid_paint; from rig import face as FR; FB.calm(face.data.materials[0], bpy.data.objects['HS_FACE'], lid_paint.pictures(face, FR))
+    for name, text, reg in (('HS_POSE_PANEL.py', (HERE/'rig_panel.py').read_text(), True), ('HS_FACE_PANEL.py', (HERE/'face_panel.py').read_text(), True), ('START HERE | Character', README, False)):
         t = bpy.data.texts.new(name); t.write(text); t.use_module = reg
     import importlib.util
     q = importlib.util.spec_from_file_location('hs_pose_panel', HERE/'rig_panel.py'); P = importlib.util.module_from_spec(q); q.loader.exec_module(P); P.pack = lambda: (B, __import__('rig.motion', fromlist=['motion'])); P.register(); P.play(s, 'Walk'); P.play(s, 'Standing'); s.name = 'Character'; s.frame_set(1)
+    q = importlib.util.spec_from_file_location('hs_face_panel', HERE/'face_panel.py'); E = importlib.util.module_from_spec(q); q.loader.exec_module(E); E.pack = lambda: tuple(__import__('rig.'+n, fromlist=[n]) for n in ('face', 'face_blend', 'face_motion')); E.register(); FB.apply({}); bpy.data.objects['HS_FACE'].hide_set(True)
     a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
 
 

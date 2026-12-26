@@ -14,12 +14,12 @@
 | Head, neck piece, brows, lashes, hair and nails move along, neck closed in every pose | Completed, passed engineering validation |
 | 9 poses and a walk by one button, feet planted | Completed, passed engineering validation |
 | Handles for hands and feet, turning single bones by hand | Completed, passed engineering validation |
-| Eyeballs turn | Completed. The lids do not follow |
+| Eyeballs turn | Completed. Since the second part the lids follow, see R5_FACE.md |
 | First export (GLB) with skeleton, corrective shapes and walk | Experimental. Loads and plays in Godot 4.4.1. Plain colours, no nails, brows, lashes or hair |
-| Jaw, eyelids, facial expressions | Not completed. The R9 head has what is needed: teeth, a mouth cavity and first shapes for lids, smile and lips (`EXPR_` keys). They are not connected to the skeleton, and there is no jaw bone. How far the mouth can open was not tested |
+| Jaw, eyelids, facial expressions | Done in the second part, see R5_FACE.md. There is no jaw bone, the jaw is a movement of the face |
 | Moving breasts and other soft tissue | Not completed. The bones are there, the physics is stage R6 |
 | Animations from other sources | Not completed. Name tables for Unreal and Mixamo are stored, nothing was tried |
-| Manual artistic approval | **Open** |
+| Manual artistic approval | **Approved by the owner on 26 December 2026** |
 
 ## How it works
 
