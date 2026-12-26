@@ -1,6 +1,6 @@
 {
- "schema": "human-studio-tissue-r4/5",
- "stage": "R4.5b breasts, static only",
+ "schema": "human-studio-tissue-r4/6",
+ "stage": "H2 neck, static only",
  "solver_enabled": false,
  "calibrated_biomechanics": false,
  "body": {
@@ -1972,12 +1972,14 @@
   "Tissue_Detail_R4_2.npz": "91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7",
   "Tissue_Coupling_R4.npz": "03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45",
   "Tissue_Coupling_R4.json": "c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48",
-  "Tissue_Controls_R4.json": "571b8443a56f246362c6d49a048020e5342ee54363fc3aa9ab650fc992adb9dc",
+  "Tissue_Controls_R4.json": "2d06f82244dc7353459e794256081482dbead5798350077a08294a88f08890db",
   "Tissue_Proxies_R4.json": "f82f2c434f314e0f3770dd66a5496fc692b49d329b818bb0c8039e42dff18b3a",
   "Tissue_Correctives_R4_5.npz": "8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac",
   "Tissue_Correctives_R4_5.json": "4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1",
   "Tissue_Breast_R4.npz": "4891dca895d4771cf682d997696aa0c1640aafbc560e9004d4bf5c1e45402882",
-  "Tissue_Breast_R4.json": "b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357"
+  "Tissue_Breast_R4.json": "b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357",
+  "Tissue_Neck_R4.npz": "739d13d11e236fdf17611912c831c9b0d2a96dc94644a77a4f80684a15eb4d1f",
+  "Tissue_Neck_R4.json": "02359b1997b088e6be967468ca91afb6deb196a65b6bd10bd051fabec9f4d16b"
  },
  "shape_files": [
   "Tissue_Shapes_R4.npz",
@@ -2040,6 +2042,20 @@
    "on": "2026-12-26",
    "by": "project owner",
    "sha256": "8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac"
+  },
+  {
+   "stage": "R4.5b",
+   "file": "Tissue_Breast_R4.json",
+   "on": "2026-12-26",
+   "by": "project owner",
+   "sha256": "b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357"
+  },
+  {
+   "stage": "R4.5b",
+   "file": "Tissue_Breast_R4.npz",
+   "on": "2026-12-26",
+   "by": "project owner",
+   "sha256": "4891dca895d4771cf682d997696aa0c1640aafbc560e9004d4bf5c1e45402882"
   }
  ],
  "detail": {

@@ -46,8 +46,8 @@ a = m.deform({}, {'fat_abdomen': 1., 'muscle_deltoid': .5})[0].copy(); m.deform(
 flat = np.array(m.flat).copy(); flat[[0, 1]] = flat[[1, 0]]; ok('another vertex order or topology is refused', refused(lambda: TissueData(None, m.counts, flat, m.base))); moved = base.copy(); moved[5] += 1e-3; ok('another default body is refused', refused(lambda: TissueData(None, m.counts, m.flat, moved)))
 tmp = Path(tempfile.mkdtemp())/'data'; shutil.copytree(D.root, tmp, ignore=shutil.ignore_patterns('edits')); p = tmp/'Tissue_Shapes_R4.npz'; z = bytearray(p.read_bytes()); z[len(z)//2] ^= 1; p.write_bytes(z); ok('a damaged file is refused', refused(lambda: TissueData(tmp))); shutil.rmtree(tmp.parent)
 ok('values out of range, not finite or unknown are refused', all(refused(lambda t=t: m.deform({}, t)) for t in ({'definition': -.1}, {'repair_master': 1.}, {'fat_abdomen': 2.1}, {'muscle_biceps': 1.1}, {'fat_abdomen': float('nan')}, {'nope': .1}, {'muscle_biceps': .8, 'muscle_biceps_l': .5}, {'fat_thigh': 1.8, 'fat_thigh_l': .5})))
-APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Correctives_R4_5.json': '4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1', 'Tissue_Correctives_R4_5.npz': '8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac', 'Tissue_Coupling_R4.json': 'c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48', 'Tissue_Coupling_R4.npz': '03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d'}
-names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved files of R4.1 to R4.5 are unchanged, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
+APPROVED = {'Tissue_Shapes_R4.npz': '4d7f7cd624807014bbe8bd4403da371739cc421750dd4ab3dce52b4d8c0aeccd', 'Tissue_Shapes_R4_2.npz': '7a0d5c7660a51c7885a39f09a7aa3ad0565c591fb9cf78cbcd616503476399b8', 'Tissue_Detail_R4_2.npz': '91604e2f6be6ed76547e71f3d90c09ce4d7a09fc2078c632df0028a4cfe533f7', 'Tissue_Correctives_R4_5.json': '4f078191f46610c7fc36a204bf48c09c3e37893084c60d531b7bd704747b1bf1', 'Tissue_Correctives_R4_5.npz': '8f32add45ff7ec923d75ded63e99f0cfa3922ddf7781dfae2a03045ef3c6c9ac', 'Tissue_Coupling_R4.json': 'c3cb9c92ce1d0e2d7276cb47a0a23de02f8dcbf0910a91d5c84d78faeec80f48', 'Tissue_Coupling_R4.npz': '03a769481d3a5db24e446aa948c2dbb75bce6c70bcc24da86be6eb2a1eef0b45', 'Tissue_Shapes_R4_3.npz': 'af8cd0791271da8e6ca08a2ec0f1179303c573e4582eb55732422f3d3461e21d', 'Tissue_Breast_R4.json': 'b44522f1fd6859b85a8a0a2338b344410502b746684f051d27675f393db1b357', 'Tissue_Breast_R4.npz': '4891dca895d4771cf682d997696aa0c1640aafbc560e9004d4bf5c1e45402882'}
+names = [set(np.load(D.root/f).files) for f in spec['shape_files']]; ok('the approved files of R4.1 to R4.5b are unchanged, byte for byte', all(hashlib.sha256((D.root/f).read_bytes()).hexdigest() == h for f, h in APPROVED.items()) and {a['file']: a['sha256'] for a in spec['approved']} == APPROVED and sum(map(len, names)) == len(set().union(*names)))
 # ---- 2 the fields
 want = ['neck', 'trapezius', 'deltoid', 'pectoralis_major', 'rib_cage', 'latissimus_dorsi', 'erector_spinae', 'rectus_abdominis', 'external_oblique', 'waist', 'pelvis', 'gluteus_maximus', 'gluteus_medius', 'upper_arm_anterior', 'upper_arm_posterior',
         'forearm', 'thigh_anterior', 'thigh_posterior', 'thigh_medial', 'lower_leg_anterior', 'lower_leg_posterior', 'joint_shoulder', 'joint_elbow', 'joint_wrist', 'joint_hip', 'joint_knee', 'joint_ankle', 'joint_neck_base']
@@ -297,6 +297,33 @@ for s in ({}, dict(bust_volume=1.), dict(bust_volume=-1.), dict(rib_width=-1.), 
                 if g_ or r['edge_length_ratio_P01_P50_P95_P99'][-1] > 2.:
                     f_.append((s, f, e, a, sorted(g_)))
 print(f_[:4]) if f_ else None; ok('no fault from the smallest to the largest breast', not f_, breast_states=n_, breast_failures=len(f_), breast_stretch_p99=round(w_, 2))
+# ---- 12b neck and face with body fat, repair of the neck dents (H2)
+G = json.loads((Path(__file__).parent/'golden_r45b.json').read_text()); ok('without the neck switches the result is the approved R4.5b bit for bit', all(hashlib.sha256(np.ascontiguousarray(m.deform(q['sliders'], q['tissue'])[0], '<f8').tobytes()).hexdigest() == q['sha256'] for q in G['states']), golden_states_r45b=len(G['states']))
+rim_ = np.asarray(m.body_rim); nk = lambda t, s=None: m.deform(s or {}, {**t, 'head_follow': 1.})[0]; low = base[:, 2] < 1.38
+ok('the neck switch alone changes nothing', np.array_equal(m.deform({}, {'head_follow': 1.})[0], base) and m.data.neck_weights({'head_follow': 1.}) == (0., 0.) and m.data.neck_weights({'body_fat': 2.}) == (0., 0.))
+wide = lambda v: float(np.ptp(v[rim_][:, 0]))*1e3; ws = {str(f): round(wide(nk({'body_fat': f}) if f else base), 1) for f in (-1., -.5, 0., .5, 1., 1.5, 2.)}; x_w = list(ws.values()); ok('the neck gets fuller step by step with body fat', all(b > a+.5 for a, b in zip(x_w, x_w[1:])), neck_width_at_rim_mm_by_body_fat=ws)
+a, b_ = nk({'body_fat': 2.}), m.deform({}, {'body_fat': 2.})[0]; ok('only the neck moves', np.array_equal(a[low], b_[low]) and np.abs(a-b_)[base[:, 2] > 1.48].max() > .008)
+for f, t in (('soft', {'body_fat': 1.}), ('heavy', {'body_fat': 2.})):
+    i, d_ = m.data.cover['neck_soft']; j, e_ = m.data.cover['neck_heavy']; want = np.zeros_like(base); want[i] += m.data.neck_weights({**t, 'head_follow': 1.})[0]*d_; want[j] += m.data.neck_weights({**t, 'head_follow': 1.})[1]*e_
+    ok(f'the rim moves exactly by the stored shape, {f}', np.abs(nk(t)[rim_]-base[rim_]-want[rim_]).max() < 1e-12)
+ok('a bottom-heavy figure keeps the slimmer face', m.data.neck_weights(dict(body_fat=1.1, body_fat_place=-.9, head_follow=1.))[0] < .8*m.data.neck_weights(dict(body_fat=1.1, body_fat_place=.9, head_follow=1.))[0])
+d_ = m.deform({}, {'neck_repair': 1.})[0]-base; k = norm(d_) > 0; ok('the neck repair moves only the upper neck, by less than a millimetre', 100 < k.sum() < 600 and base[k, 2].min() > 1.43 and x_[k].max() < .09 and norm(d_).max() < .001 and not np.isin(np.flatnonzero(k), rim_).any(), repaired_vertices=int(k.sum()), largest_repair_mm=round(float(norm(d_).max()*1e3), 2))
+def fold(v):
+    t = m.tri[(norm(base[m.tri].mean(1)-(-.03, 0., 1.474)) < .03)]; n_ = np.cross(v[t[:, 1]]-v[t[:, 0]], v[t[:, 2]]-v[t[:, 0]]); n_ /= norm(n_)[:, None]; E = {}
+    for q, x in enumerate(t.tolist()):
+        for h in range(3):
+            E.setdefault((min(x[h], x[h-1]), max(x[h], x[h-1])), []).append(q)
+    return max(float(np.degrees(np.arccos(np.clip(n_[p[0]]@n_[p[1]], -1, 1)))) for p in E.values() if len(p) == 2)
+fo = [round(fold(v), 1) for v in (base, base+d_)]; ok('the two dents are gone', fo[0] > 45 and fo[1] < 30, sharpest_fold_at_the_dents_before_after_deg=fo)
+f_, n_ = [], 0
+for s in ({}, dict(neck_length=1.), dict(neck_length=-1.), dict(shoulder_width=1.), dict(shoulder_width=-1.), dict(height=1.), dict(height=-1.), dict(torso_length=-1.), dict(body_width=1.), dict(body_width=-1.)):
+    own = {x for x in strict(s, {})['failures'] if not x.startswith('edge_strain')}
+    for t in (dict(body_fat=-1.), dict(body_fat=1.), dict(body_fat=2.), dict(body_fat=2., body_muscle=1.), dict(body_fat=1.5, body_fat_place=1.)):
+        for r_ in (0., 1.):
+            r = strict(s, {**t, 'head_follow': 1., **({'neck_repair': 1.} if r_ else {})}); n_ += 1; g_ = {x for x in r['failures'] if not x.startswith(('edge_strain', 'neck_seam'))}-own               # the seam moves on purpose, the joined head goes along
+            if g_:
+                f_.append((s, t, r_, sorted(g_)))
+print(f_[:4]) if f_ else None; ok('no fault with a fuller neck', not f_, neck_states=n_, neck_failures=len(f_))
 # ---- 13 speed
 full_on = {b: .5 for b in B}; body, _ = m.body.deform({}); T = []
 for _ in range(40):

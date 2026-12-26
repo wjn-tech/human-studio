@@ -1,6 +1,6 @@
 {
  "three panels are there": true,
- "Connect works": true,
+ "the lab connects by itself": true,
  "no gap at the start": true,
  "Head size slider": true,
  "no gap after head size": true,
@@ -13,5 +13,10 @@
  "Neck view": true,
  "a face button of Face Lab": true,
  "no gap with that face": true,
- "no gap after body fat and height": true
+ "no gap after body fat and height": true,
+ "face got fuller": true,
+ "slider Face follows body fat": true,
+ "no gap without following": true,
+ "Repair button": true,
+ "no gap with the repair": true
 }

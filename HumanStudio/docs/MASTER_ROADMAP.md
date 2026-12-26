@@ -16,7 +16,8 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - R4.4 coupling: four main sliders for muscle and fat, neighbouring areas and the body frame act on each other, weight estimate. Engineering checks passed, approved by the owner on 2026-12-25.
 - R4.5 correctives: smooth transitions of the body sliders under muscle and fat, new line above full hips. The whole female range is validated. Approved by the owner on 2026-12-26.
 - R4.5b breasts: size follows body fat, plus a slider of its own. Engineering checks passed, approved by the owner on 2026-12-26.
-- H1 head and body joined: the R9 head sits on the frozen body with a neck piece that follows every slider. Engineering checks passed, art review open. See 10_Head_Body.
+- H1 head and body joined: the R9 head sits on the frozen body with a neck piece that follows every slider. Engineering checks passed, approved by the owner on 2026-12-26 with head size 0.95. See 10_Head_Body.
+- H2 face and neck follow body fat, small faults in the neck repairable by a switch. Engineering checks passed, art review open.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -30,7 +31,8 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | R4.5b Breasts follow body fat, own size slider | Approved by the owner on 2026-12-26 |
 | R4.6, R4.7 Male body and male parameters | On hold by the owner's order of 2026-12-25, no reference yet |
 | R4.8 Full validation | Female half passed on 2026-12-25. Male half waits for the male body |
-| R9 face joined with the body | Built and tested on 2026-12-26 as H1, waiting for the owner's art review and the choice of the head size. Nothing was replaced |
+| R9 face joined with the body | Approved by the owner on 2026-12-26 as H1, head size 0.95. Nothing was replaced |
+| Face and neck follow body fat | Built and tested on 2026-12-26 as H2, waiting for the owner's art review |
 | Chest repair as default body | Done on 2026-12-25 in all systems |
 | R9 face colours | To be repainted later (owner, 2026-12-25). Not a current task |
 | Tissue sliders in the web editor | JavaScript layer ready, including the fine lines, not connected |

@@ -7,6 +7,7 @@ R4.1 adds a layer on top of the frozen body engine and changes none of its files
 
 ## Head and body — 10_Head_Body
 The joined figure is built from the R4.5b lab file and the R9 face file; neither is changed. The neck piece is a fixed linear function of three rows of head vertices, so it is stored as shape keys with the face's own drivers and needs no script. Head size, neck length and head position are exact shape keys too. Read [README](../10_Head_Body/README.md) and [report](../10_Head_Body/docs/HEAD_BODY_JOIN.md).
+Since H2 the tissue layer also moves the rim of the neck when `head_follow` is on. The lab panel then writes the two weights to the object HS_FIGURE and the shape keys of the head read them. Any other program that uses `head_follow` has to give `neck_weights` to its head in the same way. See [H2](../10_Head_Body/docs/H2_FACE_FOLLOWS_FAT.md).
 
 ## Default body
 Since 2026-12-25 the default body has no chest spike. Eleven vertices moved, topology, UVs and vertex order did not. What was renewed and how: [default_body_2026-12-25](default_body_2026-12-25/README.md).

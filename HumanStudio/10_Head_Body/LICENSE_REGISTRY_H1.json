@@ -2,16 +2,61 @@
  "schema": "humanstudio.license.registry.h1",
  "status": "Internal development. No change to the clearance state of any existing asset. No new third-party content.",
  "shipped": [
-  {"item": "HS_Figure_H1.blend", "source": "HS_Tissue_Lab_R4_5b.blend and HS_Face_Customizer_R9.blend, joined", "license": "As in 08_R4_Tissue/LICENSE_REGISTRY_R4.json and 01_Face_R9/LICENSE_REGISTRY_R9.json. Credit for the Antonia mesh (CC BY 3.0) is required and is inside the file", "not_cleared": "Skin, make-up and hair colours of the R9 face"},
-  {"item": "Neck piece: mesh and shape keys", "source": "Computed for this project from the head ring and the body rim", "license": "Its upper edge follows the Antonia head, so the same credit applies"},
-  {"item": "headbody/, build/, tests/, review/ code", "source": "Written for this project", "license": "Project code", "third_party_content": "none"},
-  {"item": "figure_panel.py", "source": "Written for this project", "license": "GPL-2.0-or-later, as Blender requires for add-ons"}
+  {
+   "item": "HS_Figure_H2.blend",
+   "source": "HS_Tissue_Lab_R4_5b.blend and HS_Face_Customizer_R9.blend, joined",
+   "license": "As in 08_R4_Tissue/LICENSE_REGISTRY_R4.json and 01_Face_R9/LICENSE_REGISTRY_R9.json. Credit for the Antonia mesh (CC BY 3.0) is required and is inside the file",
+   "not_cleared": "Skin, make-up and hair colours of the R9 face"
+  },
+  {
+   "item": "Neck piece: mesh and shape keys",
+   "source": "Computed for this project from the head ring and the body rim",
+   "license": "Its upper edge follows the Antonia head, so the same credit applies"
+  },
+  {
+   "item": "Face and neck fullness: data/Face_Fat_H2.npz and 08_R4_Tissue/data/Tissue_Neck_R4.npz",
+   "source": "Computed for this project from handles placed on the project's own head and body",
+   "license": "Project data. The face part belongs to the Antonia head, so the same credit applies"
+  },
+  {
+   "item": "headbody/, build/, tests/, review/ code",
+   "source": "Written for this project",
+   "license": "Project code",
+   "third_party_content": "none"
+  },
+  {
+   "item": "figure_panel.py",
+   "source": "Written for this project",
+   "license": "GPL-2.0-or-later, as Blender requires for add-ons"
+  }
  ],
  "tools": [
-  {"name": "Blender 4.3 and 5.2", "license": "GPL-2.0-or-later", "use": "authoring and tests, not shipped"},
-  {"name": "NumPy", "license": "BSD-3-Clause", "use": "build"},
-  {"name": "SciPy", "license": "BSD-3-Clause", "use": "tests only"},
-  {"name": "OpenCV", "license": "Apache-2.0", "use": "labels on review sheets, not shipped"}
+  {
+   "name": "Blender 4.3 and 5.2",
+   "license": "GPL-2.0-or-later",
+   "use": "authoring and tests, not shipped"
+  },
+  {
+   "name": "NumPy",
+   "license": "BSD-3-Clause",
+   "use": "build"
+  },
+  {
+   "name": "SciPy",
+   "license": "BSD-3-Clause",
+   "use": "tests only"
+  },
+  {
+   "name": "OpenCV",
+   "license": "Apache-2.0",
+   "use": "labels on review sheets, not shipped"
+  }
  ],
- "not_used": ["private CharacterRuntime", "Epic or MetaHuman assets", "Student models", "SAFE-Hair weights", "AI-generated images"]
+ "not_used": [
+  "private CharacterRuntime",
+  "Epic or MetaHuman assets",
+  "Student models",
+  "SAFE-Hair weights",
+  "AI-generated images"
+ ]
 }

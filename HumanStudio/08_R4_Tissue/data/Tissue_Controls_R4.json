@@ -1,5 +1,5 @@
 {
- "schema": "human-studio-tissue-r4/5",
+ "schema": "human-studio-tissue-r4/6",
  "rule": "effective left value = main slider with its pattern + shared value + left offset, same for right, held inside the range of the control; then neighbouring fat areas pull each other along",
  "controls": {
   "muscle_deltoid": {
@@ -1577,7 +1577,7 @@
   "breast_size": {
    "tissue": "breast",
    "stage": "R4.5b",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-26",
    "label": "Breast size",
    "role": "size at the same body fat",
    "hard": [
@@ -1594,7 +1594,7 @@
   "breast_size_l": {
    "tissue": "breast",
    "stage": "R4.5b",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-26",
    "label": "Breast size, left offset",
    "parent": "breast_size",
    "side": "L",
@@ -1611,7 +1611,7 @@
   "breast_size_r": {
    "tissue": "breast",
    "stage": "R4.5b",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-26",
    "label": "Breast size, right offset",
    "parent": "breast_size",
    "side": "R",
@@ -1628,7 +1628,7 @@
   "breast_fixed": {
    "tissue": "switch",
    "stage": "R4.5b",
-   "status": "experimental",
+   "status": "approved by the owner on 2026-12-26",
    "label": "Breasts do not follow body fat",
    "role": "switch, moves no vertex itself",
    "hard": [
@@ -1641,6 +1641,40 @@
    ],
    "default": 0.0,
    "range_note": "1 gives R4.5"
+  },
+  "head_follow": {
+   "tissue": "switch",
+   "stage": "H2",
+   "status": "experimental",
+   "hard": [
+    0.0,
+    1.0
+   ],
+   "soft": [
+    0.0,
+    1.0
+   ],
+   "default": 0.0,
+   "label": "Face and neck follow body fat",
+   "role": "how much the neck and its rim get fuller with body fat",
+   "range_note": "only for the joined figure, the old head cannot follow"
+  },
+  "neck_repair": {
+   "tissue": "switch",
+   "stage": "H2",
+   "status": "experimental",
+   "hard": [
+    0.0,
+    1.0
+   ],
+   "soft": [
+    0.0,
+    1.0
+   ],
+   "default": 0.0,
+   "label": "Repair the neck",
+   "role": "takes away small dents and scratches in the upper neck of the default body",
+   "range_note": "0 = default body"
   }
  }
 }

@@ -10,6 +10,7 @@ Muscle and fat for the frozen Human Studio body: anatomical regions, tissue data
 | R4.4: muscle, fat and proportions act on each other | Approved by the owner on 2026-12-25 |
 | R4.5: corrective shapes for difficult combinations | Approved by the owner on 2026-12-26 |
 | R4.5b: breasts follow body fat, own size slider | Approved by the owner on 2026-12-26 |
+| H2: neck follows body fat, repair of small faults in the neck. Both off here, used by the figure in `../10_Head_Body` | Passed its engineering checks. **Waiting for the owner's art review** |
 | R4.8: validation of the whole female range | Passed |
 
 ## Open it
@@ -35,7 +36,7 @@ The slider shapes do not follow, because the approved shapes are locked. To try 
 
 | Folder | Content |
 |---|---|
-| `data/` | 196 fields, 24 single and 4 main controls, shapes, coupling, correctives, breasts, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
+| `data/` | 196 fields, 24 single and 4 main controls, shapes, coupling, correctives, breasts, neck, bone and collision proxies, specification with hashes. `data/detail/` holds the height map of the fine lines |
 | `tissue/` | Python layer on top of the body engine, NumPy only |
 | `runtime/` | The same layer in JavaScript, plus exported files for a standalone runtime |
 | `blender/` | The Tissue Lab add-on, as source and as zip |
@@ -74,6 +75,7 @@ Fine lines in any material: height in mm = (map value - 32768) / 32767 * 2, time
 | `python build/build_r44.py OUT_FOLDER` | The R4.4 coupling elsewhere, copy `data/` there first. Refuses to write into `data/` |
 | `python build/build_r45.py OUT_FOLDER` | The R4.5 corrective shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
 | `python build/build_r45b.py OUT_FOLDER` | The breast shapes elsewhere, copy `data/` there first. Refuses to write into `data/` |
+| `python ../10_Head_Body/build/build_fat.py` | The neck shapes in `data/`, together with the face shapes of the figure |
 | `python -m tissue.export_runtime` | `runtime/bundle/` |
 | `python build/make_zip.py` | The add-on zip |
 | `blender MASTER.blend --python build/make_blend.py` | The lab file |

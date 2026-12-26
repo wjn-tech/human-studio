@@ -1,5 +1,7 @@
 # Joining the R9 face and the body: report
 
+**Approved by the owner on 26 December 2026, with head size 0.95 (B).** The text below is the report as it was handed in. What came after is in `H2_FACE_FOLLOWS_FAT.md`.
+
 26 December 2026. Branch `head-body-join`, based on the approved R4.5b (tag `r4.5b-approved`). The owner ordered this step on 25 December.
 
 ## Result

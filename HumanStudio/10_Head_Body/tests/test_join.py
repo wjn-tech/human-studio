@@ -1,4 +1,4 @@
-"""Tests of the joined file HS_Figure_H1.blend against the R9 face file and the R4.5 body file.
+"""Tests of the joined file HS_Figure_H2.blend against the R9 face file and the R4.5 body file.
     python tests/test_join.py [FIGURE.blend]        writes reports/join_tests_<Blender version>.json, exit code 1 if anything fails"""
 import hashlib
 import importlib.util
@@ -15,7 +15,7 @@ from scipy.spatial import cKDTree
 
 HERE = Path(__file__).resolve().parents[1]; sys.dont_write_bytecode = True
 FACE, LAB = HERE.parent/'01_Face_R9/HS_Face_Customizer_R9.blend', HERE.parent/'08_R4_Tissue/HS_Tissue_Lab_R4_5b.blend'
-FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/'HS_Figure_H1.blend'
+FILE = Path(sys.argv[1]) if len(sys.argv) > 1 else HERE/'HS_Figure_H2.blend'
 FOLLOW = ['HS_Brows_Face1', 'HS_Lashes_Face1', 'HS_EyeMakeup_Face1', 'HS_Hair_Face1']
 sys.path[:0] = [str(HERE), str(HERE.parent/'08_R4_Tissue/blender')]
 q = importlib.util.spec_from_file_location('hs_face_lab', HERE.parent/'01_Face_R9/hs_face_lab.py'); lab = importlib.util.module_from_spec(q); q.loader.exec_module(lab)
@@ -81,7 +81,7 @@ bpy.ops.wm.open_mainfile(filepath=str(FILE), use_scripts=False); s = bpy.context
 check('body mesh, faces and UVs are the frozen ones', mesh(b.data) == B0, vertices=len(b.data.vertices))
 check('head vertices of every shape key are the ones of R9', all(np.array_equal(get(K[k].data, 'co', 3)[:len(keep)], x) for k, x in K0.items()), keys=len(K0), vertices=len(keep))
 a = np.arange(len(me.vertices)); a[len(keep):] = -1; F1 = faces_uv(me, a); check('head faces, materials and UVs are the ones of R9', F1 == F0, faces=len(F0))
-own = ('HS_HeadSize', 'HS_NeckLength', 'HS_HeadForward'); D1 = sorted((d.data_path, d.driver.expression) for d in me.shape_keys.animation_data.drivers if not any(k in d.data_path for k in own)); check('all R9 drivers are still there', D0 == D1, drivers=len(D1))
+own = ('HS_HeadSize', 'HS_NeckLength', 'HS_HeadForward'); D1 = sorted((d.data_path, d.driver.expression) for d in me.shape_keys.animation_data.drivers if not any(k in d.data_path for k in own+('HS_Fat',))); check('all R9 drivers are still there', D0 == D1, drivers=len(D1))
 helper = bpy.data.objects['HS_FaceRig (helper, keep)']; check('rig helper keeps the complete R9 mesh', len(helper.data.vertices) == len(ix) and helper.data != me, vertices=len(helper.data.vertices))
 check('new shape keys do not touch the head', all(np.array_equal(get(K[k].data, 'co', 3)[:len(keep)], K0['Basis']) for k in own))
 inside = np.setdiff1d(np.arange(len(keep)), rk); near, d2, d1, dp = 0., 0., 0., 0.
@@ -129,7 +129,7 @@ def H1(v, **k):
     return lambda: (person(v), head(**k), look())[2]
 def body(sl, ti=None):
     def go():
-        lb = s.hs_body_lab; vals = {k: 0. for k in bl.slider_values(s)}; vals.update(sl); model.tissue = ti or {}; bl._apply_geometry(s, vals); bpy.context.view_layer.update(); return look()
+        lb = s.hs_body_lab; vals = {k: 0. for k in bl.slider_values(s)}; vals.update(sl); model.tissue = {**ti, 'head_follow': 1.} if ti else {}; bl._apply_geometry(s, vals); T.tell_head(model); bpy.context.view_layer.update(); return look()
     return go
 
 
@@ -139,6 +139,30 @@ group('seam: head controls on other people', {f'{p} {z} {n}': H1(people[p], Head
 rng = {k: p for k, p in model.params.items() if not p.get('parent')}; model.tissue = {}
 group('seam: body sliders at .8', {f'{k} {x:+.1f}': body({k: x}) for k in ('height', 'torso_length', 'neck_length', 'shoulder_width', 'thigh_length', 'calf_length', 'chest_width') if k in rng for x in (-.8, .8)})
 group('seam: builds', {n: body({}, t) for n, t in (('heavy', dict(body_muscle=.3, body_fat=1.6)), ('muscular', dict(body_muscle=1., body_fat=-.6, definition=.9)), ('slim', dict(body_muscle=-.3, body_fat=-.7)))})
+def fat(p, t, sl=None, **k):
+    return lambda: (person(people[p]), head(**k), body(sl or {}, t)())[2]
+full = dict(body_fat=2.); group('seam: body fat from the leanest to the fullest, 4 faces', {f'{p} {f}': fat(p, dict(body_fat=f)) for p in ('face 1', 'face 2', 'face 3', 'face 4') for f in (-1., -.5, .5, 1., 1.5, 2.)}, (1., 7., 13.)); head(); person(people['face 1'])
+group('seam: fullest body with 12 characters and 20 random people', {p: fat(p, full) for p in [*chars, *(f'random {i}' for i in range(20))]}, (1., 10., 18.))
+group('seam: fullest body with head size, neck length and body sliders', {**{f'{z} {n}': fat('face 1', full, Head_Size=z, Neck_Length=n) for z in (.85, 1.1) for n in (-6., 20.) if (z, n) != (.85, -6.)}, **{f'{k_} {x}': fat('face 1', full, {k_: x}) for k_ in ('height', 'neck_length', 'shoulder_width') for x in (-.8, .8)}, 'pear': fat('face 1', dict(body_fat=1.1, body_fat_place=-.9)), 'one side': fat('face 1', dict(fat_back=.8, fat_back_l=.7))}, (1., 25., 30.))
+fat('face 1', full, Head_Size=.85, Neck_Length=-6.)(); v_, _ = place(); nb_ = BVHTree.FromPolygons(v_.tolist(), NT.tolist()); hit = nb_.overlap(BVHTree.FromPolygons(v_.tolist(), FAR.tolist())); deep = 0.
+for i_ in np.unique(FAR[[x[1] for x in hit]]) if hit else ():
+    co_, no_, _, _ = nb_.find_nearest(v_[i_].tolist()); deep = max(deep, -float(np.dot(v_[i_]-np.array(co_), np.array(no_))))
+check('smallest head, shortest neck and fullest body: the chin only touches the neck', deep < .001, overlap_mm=round(deep*1e3, 2))
+# ---- the face itself under body fat ----
+def head_surface():
+    v, _ = place(); return v
+HT = tri[~(nk[tri] > 0).any(1)]; turned_, eye_, slack = {}, 0., []; eyes_ = None
+for p in [*(f'face {i}' for i in range(5)), *chars, *(f'random {i}' for i in range(40))]:
+    head(); person(people[p]); body({})(); a = head_surface(); body({}, full)(); q = head_surface(); na, nb_ = (np.cross(v[HT[:, 1]]-v[HT[:, 0]], v[HT[:, 2]]-v[HT[:, 0]]) for v in (a, q)); la, lb = np.linalg.norm(na, axis=1), np.linalg.norm(nb_, axis=1)
+    n_ = int((((na*nb_).sum(1) < 0) & (la > 1e-7) & (lb > 1e-7)).sum()); turned_.update({p: n_} if n_ else {}); w_ = np.array(bpy.data.objects['HS_Head_Anchor'].matrix_world)[:3, 3]; near_ = (np.abs(np.abs(a[:, 0])-.030) < .016) & (np.abs(a[:, 2]-w_[2]) < .008) & (a[:, 1] < w_[1]-.004); eye_ = max(eye_, np.linalg.norm(q-a, axis=1)[near_].max()); slack.append(np.linalg.norm(q-a, axis=1).max())
+check('no turned triangle over 0.05 square millimetres on the face at the fullest body', not turned_, people=len(slack), largest_move_mm=round(float(max(slack))*1e3, 1), **({'failed': turned_} if turned_ else {})); check('eyes and lids stay where they are', eye_ < .0008, largest_move_mm=round(float(eye_)*1e3, 2))
+rk_ = bpy.data.objects['HS_FaceRig (helper, keep)'].data; in_ = np.unique([x for q in rk_.polygons if rk_.materials[q.material_index].name.split('.')[0] in ('HS_Mouth', 'HS_Sclera', 'HS_Iris', 'HS_Cornea') for x in q.vertices]); ref_ = rk_.shape_keys.reference_key
+far_ = max(float(np.linalg.norm(np.array([rk_.shape_keys.key_blocks[f'HS_FatFace{s_}'].data[int(x)].co-ref_.data[int(x)].co for x in in_]), axis=1).max()) for s_ in ('Soft', 'Heavy'))
+check('eyeballs, teeth and the hollow of the mouth do not move at all', far_ < 1e-5, points=len(in_), largest_move_mm=round(far_*1e3, 4))
+person(people['face 1']); rigm = helper.evaluated_get(bpy.context.evaluated_depsgraph_get()).data; hv = get(rigm.vertices, 'co', 3)[keep]; f.modifiers[0].show_viewport = False; bpy.context.view_layer.update(); o_ = f.evaluated_get(bpy.context.evaluated_depsgraph_get()).to_mesh(); fv = get(o_.vertices, 'co', 3)[:len(keep)].copy(); f.modifiers[0].show_viewport = True; check('brows, lashes and hair get the same fullness as the face', np.abs(hv-fv).max() < 2e-6, micrometres=round(float(np.abs(hv-fv).max()*1e6), 2))
+# ---- the lab panel itself ----
+q_ = s.hs_tissue_r4; start_follow = q_.head_follow; T.set_values(s, {'body_fat': 1.5}); w1 = (c['Fat_Soft'], c['Fat_Heavy']); g1 = look()[0]; q_.head_follow = 0.; w0 = (c['Fat_Soft'], c['Fat_Heavy']); g0 = look()[0]; q_.head_follow = 1.; q_.neck_repair = True; g2 = look()[0]; T.set_values(s, {}); q_.neck_repair = False; bpy.context.view_layer.update()
+check('the lab hands body fat to the head, and the switch turns it off', start_follow == 1. and np.allclose(w1, (1., .5)) and w0 == (0., 0.) and max(g0, g1, g2) < 1. and mesh(b.data) == B0, weights=[round(x, 3) for x in w1])
 z0 = body({})() and place()[0][:, 2].max(); body({'height': .8})(); z1 = place()[0][:, 2].max(); _, dz = model.deform({'height': .8}); check('head rises with the body', abs(z1-z0-dz) < 1e-6, millimetres=round(float(z1-z0)*1e3, 3), head_offset=round(float(dz)*1e3, 3)); body({})(); check('back to the start: body is the frozen one', mesh(b.data) == B0)
 # ---- colour ----
 def tone(mat, node):

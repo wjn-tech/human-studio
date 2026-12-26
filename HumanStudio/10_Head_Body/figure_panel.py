@@ -2,6 +2,7 @@
 """Human Studio Figure: head size, neck length and views of the joined figure. The sliders are properties of the object HS_FIGURE and work
 without this panel too. The body is on the tab Human Studio, the face on the tab Face Lab."""
 import math
+import sys
 
 import bpy
 
@@ -62,6 +63,28 @@ class HSF_OT_reset(bpy.types.Operator):
         c.update_tag(); return {'FINISHED'}
 
 
+def lab_ready(scene):
+    """Tissue Lab, connected to this file. Tried once when the file opens, so that nobody has to press Connect. Quiet when it cannot work."""
+    T = next((m for n, m in sys.modules.items() if n.rsplit('.', 1)[-1] == 'hs_tissue_lab' and hasattr(m, 'need')), None)
+    try:
+        return bool(T and hasattr(scene, 'hs_tissue_r4') and (T.linked(scene) or T.connect(scene)))
+    except (ValueError, KeyError, OSError, ImportError, RuntimeError, AttributeError):
+        return False
+
+
+_tries = [0]
+
+
+def _connect():
+    _tries[0] += 1
+    if any(control() is not None and lab_ready(s) for s in bpy.data.scenes if s.name.startswith('Figure')) or _tries[0] > 8:
+        for w in bpy.context.window_manager.windows:
+            for a in w.screen.areas:
+                a.tag_redraw()
+        return None
+    return .5
+
+
 class HSF_PT_main(bpy.types.Panel):
     bl_label = 'Figure'; bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = 'Figure'
 
@@ -73,6 +96,9 @@ class HSF_PT_main(bpy.types.Panel):
         l = self.layout; c = control(); q = l.column(align=True)
         for k, t in (('Head_Size', 'Head size'), ('Neck_Length', 'Neck length (mm)'), ('Head_Forward', 'Head forward (mm)'), ('Skin_Match', 'Body skin like the face')):
             q.prop(c, f'["{k}"]', text=t, slider=True)
+        t = getattr(ctx.scene, 'hs_tissue_r4', None)
+        if t is not None and hasattr(t, 'head_follow'):
+            q = l.column(align=True); q.prop(t, 'head_follow', text='Face follows body fat', slider=True); q.prop(t, 'neck_repair')
         r = l.row(align=True); h = bpy.data.collections.get('HAIR'); r.operator('hsf.hair', icon='STRANDS', depress=bool(h and not h.hide_render)); r.operator('hsf.reset', text='Reset', icon='LOOP_BACK')
         g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
         for k, v in VIEWS.items():
@@ -92,6 +118,8 @@ def register():
         if old is not None:
             bpy.utils.unregister_class(old)
         bpy.utils.register_class(k)
+    if not bpy.app.background and not bpy.app.timers.is_registered(_connect):
+        _tries[0] = 0; bpy.app.timers.register(_connect, first_interval=.6)
 
 
 def unregister():

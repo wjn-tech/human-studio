@@ -31,6 +31,10 @@ class Figure(Stage):
             for i in range(len(self.face.data.materials)):
                 self.face.data.materials[i] = self.clay
 
+    def state(self, sliders=None, tissue=None, follow=1.):
+        """Body sliders and tissue controls; the face and the neck follow body fat like in the .blend."""
+        t = dict(tissue or {}); t = {**t, 'head_follow': follow} if follow and t else t; super().state(sliders, t); self.c['Fat_Soft'], self.c['Fat_Heavy'] = map(float, self.m.data.neck_weights(t)); self.c.update_tag(); bpy.context.view_layer.update(); return self
+
     def head(self, **k):
         """Head_Size, Neck_Length, Head_Forward, Skin_Match"""
         for n in ('Head_Size', 'Neck_Length', 'Head_Forward', 'Skin_Match'):

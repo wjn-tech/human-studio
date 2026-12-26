@@ -1,0 +1,18 @@
+{
+ "schema": "human-studio-tissue-neck/1",
+ "status": "experimental, H2",
+ "origin": "computed from the project body and the joined head",
+ "shapes": [
+  "neck_soft",
+  "neck_heavy",
+  "neck_repair"
+ ],
+ "by": [
+  "fat_chest",
+  "fat_back",
+  "fat_upper_arm"
+ ],
+ "lean": 0.5,
+ "handles": 188,
+ "rule": "f = mean of the fat areas; soft = lean*min(f,0) + clip(f,0,1); heavy = max(f-1,0); both times head_follow"
+}

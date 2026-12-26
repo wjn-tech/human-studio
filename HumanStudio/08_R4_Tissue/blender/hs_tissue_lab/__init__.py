@@ -3,7 +3,7 @@
 
 Works together with Body Lab: the body sliders and the tissue sliders act on the same mesh. Only vertex positions are written.
 Vertex order, faces, UVs and materials stay as they are, and all sliders at zero give the approved master back exactly."""
-bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 5, 1), "blender": (4, 3, 0),
+bl_info = {"name": "Human Studio Tissue Lab R4", "author": "Human Studio", "version": (4, 6, 0), "blender": (4, 3, 0),
            "location": "3D View > Sidebar (N) > Human Studio > Tissue Lab R4", "description": "Muscle, fat and tissue data of the Human Studio body", "category": "3D View"}
 import importlib.util
 import sys
@@ -120,8 +120,20 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
-    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow)); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed'))
-    return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0))}
+    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow), head_follow=q.head_follow if figure() else 0., neck_repair=float(q.neck_repair)); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed', 'head_follow', 'neck_repair'))
+    return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0) or k == 'neck_repair')}
+
+
+def figure():
+    """The control object of the joined figure (10_Head_Body), whose head can follow the neck. None in a file with the old head."""
+    c = bpy.data.objects.get('HS_FIGURE'); return c if c is not None and 'Fat_Soft' in c else None
+
+
+def tell_head(model):
+    """Hand the fullness of the neck to the joined head. Its shape keys read these two numbers."""
+    c = figure()
+    if c is not None:
+        c['Fat_Soft'], c['Fat_Heavy'] = map(float, model.data.neck_weights(model.tissue)); c.update_tag()
 
 
 def settle(scene):
@@ -144,7 +156,7 @@ def apply(scene, full=False):
         lab._apply_geometry(scene, lab.slider_values(scene))
     else:
         v, _ = model.deform(lab.slider_values(scene)); body.data.vertices.foreach_set('co', lab._world_to_local(v, body).ravel()); body.data.update()
-    scene.hs_tissue_r4.status = ''; lines(scene); later(scene)
+    tell_head(model); scene.hs_tissue_r4.status = ''; lines(scene); later(scene)
 
 
 def later(scene):
@@ -507,6 +519,8 @@ class HSTissueState(bpy.types.PropertyGroup):
     edges: EnumProperty(name='Smooth transitions', default='USED', update=_changed, description='Some Body Lab sliders end in a visible edge, for example rib depth at the shoulder blades. This smooths it', items=[
         ('USED', 'Where muscle or fat is', 'Smooth as soon as an area has more or less muscle or fat than the default body'), ('ALL', 'Everywhere', 'Smooth on the bare body too. The default body itself does not change'), ('OFF', 'Off', 'The edges stay, as in R4.4')])
     follow: BoolProperty(name='Breasts follow body fat', default=True, update=_changed, description='Breasts get fuller with body fat and smaller on lean figures. Off = as in R4.5')
+    head_follow: FloatProperty(name='Face and neck follow body fat', min=0., max=1., default=0., step=5, precision=2, update=_changed, description='How much the face and the neck get fuller with body fat and slimmer on lean figures. Needs the joined figure')
+    neck_repair: BoolProperty(name='Repair the neck', default=False, update=_changed, description='Take away two small dents and fine scratches in the upper neck. Off = the approved default body')
     keep: BoolProperty(name='Keep the weight', default=False, update=_keep_changed, description='Body fat follows by itself, so that the estimated weight stays the same while muscle and proportions change')
     target: FloatProperty()
     open_muscle: BoolProperty(name='Single muscles', default=False)

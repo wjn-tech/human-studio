@@ -10,6 +10,8 @@
  * Main sliders: body_fat, body_fat_place, body_muscle, body_muscle_place. Areas act on each other (R4.4); plain: 1 switches that off.
  * edges: transitions of the body sliders (R4.5). -1 = as they are, 0 = smooth where muscle or fat is used, 1 = smooth everywhere.
  * breast_size: -1 smallest, 0 follows the fat of the chest, 1 largest. breast_fixed: 1 stops the following.
+ * head_follow: 0..1, the neck and its rim get fuller with body fat. Only for a head that takes the same movement, see neckWeights.
+ * neck_repair: 0..1, takes away two small dents and fine scratches in the upper neck.
  *
  * The fine lines are a height map: normal or bump strength = map height * w. Files and scale: manifest.detail.
  * Static shapes only. No solver, no rig. With all tissue controls at zero the body result is returned unchanged. */
@@ -36,7 +38,7 @@ export async function loadTissue(read) {
     const [name, part] = k.split('.'); (shapes[name] ??= {})[part] = block('tissue-shapes.bin', r, 3);
   }
   const detail = Object.fromEntries(Object.entries(m.detail?.areas ?? {}).map(([k, r]) => [k, block('tissue-detail.bin', r)]));
-  const cover = Object.fromEntries([['coupling', m.coupling.correctives], ['correctives', m.correct.shapes], ['breast', m.breast.shapes]].flatMap(([f, t]) => Object.entries(t).map(([k, r]) => [k, block(`tissue-${f}.bin`, r, 3)])));
+  const cover = Object.fromEntries([['coupling', m.coupling.correctives], ['correctives', m.correct.shapes], ['breast', m.breast.shapes], ['neck', m.neck.shapes]].flatMap(([f, t]) => Object.entries(t).map(([k, r]) => [k, block(`tissue-${f}.bin`, r, 3)])));
   const rings = Object.entries(m.coupling.frame.rings).map(([name, r]) => ({name, axes: [0, 1, 2].filter(a => a !== r.axis), index: Uint32Array.from(r.vertices), radius: r.radius}));
   const g = m.shapes.guard_inner_thigh, guard = new Uint16Array(bin['tissue-shapes.bin'], g.idx, g.n);
   /** One field as a dense Float32Array, for heat maps, masks and later solvers. */
@@ -100,6 +102,14 @@ export function resolve(tissue, values = {}) {
   return [...link(tissue.coupling.link, act, 1 - (p.plain ?? 0))].filter(([, x]) => x).map(([k, value]) => ({base: k.slice(0, -2), side: k.slice(-1), value}));
 }
 
+/** Weights of the soft and the heavy stage of neck and face. Same rule as TissueData.neck_weights in tissue/layer.py. */
+export function neckWeights(tissue, values = {}, act = null) {
+  const a = values.head_follow ?? 0, c = tissue.manifest.neck; if (!a) return [0, 0];
+  const at = new Map((act ?? resolve(tissue, values)).map(x => [x.base + '_' + x.side, x.value])); let f = 0;
+  for (const k of c.by) for (const s of 'lr') f += at.get(k + '_' + s) ?? 0; f /= 2 * c.by.length;
+  return [a * (c.lean * Math.min(f, 0) + Math.min(Math.max(f, 0), 1)), a * Math.max(f - 1, 0)];
+}
+
 export function createTissueRuntime(body, tissue) {
   const canon = body.canonical(), base = canon.v, tri = canon.triangles, rim = canon.bodyRim, n = tissue.manifest.vertexCount;
   if (base.length !== n * 3) throw Error('Tissue data belongs to another mesh');
@@ -139,7 +149,7 @@ export function createTissueRuntime(body, tissue) {
     }
     return out;
   }
-  const idle = (values, params) => !resolve(tissue, values).length && !(values.edges > 0 && Object.values(params).some(x => x));
+  const idle = (values, params) => !resolve(tissue, values).length && !(values.edges > 0 && Object.values(params).some(x => x)) && !values.neck_repair;
   /** Weights of the breast shapes: size from the fat of the chest, moved towards the smallest or largest size by the control. */
   function breasts(amount, follow, size) {
     const c = tissue.manifest.breast, g = c.follow, [lo, hi] = c.limits, out = {};
@@ -152,7 +162,7 @@ export function createTissueRuntime(body, tissue) {
   }
   /** tissueOnly leaves out the shapes that only fair the body itself, used for the mass of muscle and fat. */
   function apply(v, values, params = {}, tissueOnly = false) {
-    const act = resolve(tissue, values).filter(a => tissue.shapes[a.base + '_' + a.side] || a.base === 'breast_size'); if (!act.length && idle(values, params)) return v;
+    const every = resolve(tissue, values), act = every.filter(a => tissue.shapes[a.base + '_' + a.side] || a.base === 'breast_size'); if (!act.length && idle(values, params)) return v;
     const D = new Float64Array(n * 3), amount = new Map(act.map(a => [a.base + '_' + a.side, a.value])), on = 1 - (values.plain ?? 0), size = on ? frame(v, on) : () => 1;
     for (const {base: b, side, value: a} of act) {
       if (b === 'breast_size') continue;
@@ -174,6 +184,8 @@ export function createTissueRuntime(body, tissue) {
       if (i > 0) { const r = Math.max(a - margin, 1e-5); q[3 * g] = s * (a - i / (1 + (i / r) ** 4) ** .25); }
     }
     for (const r of rim) for (let j = 0; j < 3; j++) q[3 * r + j] = v[3 * r + j];
+    const [soft, heavy] = neckWeights(tissue, values, every);
+    for (const [k, w] of [['neck_soft', soft], ['neck_heavy', heavy], ['neck_repair', tissueOnly ? 0 : values.neck_repair ?? 0]]) if (w) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) q[o + j] += w * value[3 * i + j]; } }
     return q;
   }
   /** How visible the fine lines are at each vertex, 0..1. More muscle shows more, fat hides it. Same rule as tissue/layer.py. */
@@ -203,5 +215,5 @@ export function createTissueRuntime(body, tissue) {
     for (const kind of ['muscle', 'fat']) { const part = Object.fromEntries(Object.entries(values).filter(([k]) => [kind, 'main_' + kind, 'switch', kind === 'fat' ? 'breast' : ''].includes(tissue.controls[k].tissue))); const d = resolve(tissue, part).length ? (volume(apply(v, part, params, true)) - V) * 1e6 : 0; out[kind + '_cm3'] = d; out[kind + '_kg'] = d * tissue.manifest.density[kind] * 1e-3; }
     out.added_kg = out.muscle_kg + out.fat_kg; out.weight_kg = (V * 1e3 + tissue.coupling.mass.head_litres) * tissue.manifest.density.body + out.added_kg; return out;
   }
-  return Object.freeze({ready, deform, apply, composition, detailWeight, tissue});
+  return Object.freeze({ready, deform, apply, composition, detailWeight, neckWeights: values => neckWeights(tissue, values), tissue});
 }

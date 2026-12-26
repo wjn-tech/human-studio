@@ -53,3 +53,6 @@
 | 49 | Tests now compare the chest with the girth under the bust and measure the projection. | The chest girth alone hid the fault. | No |
 | 50 | Two knots of needle triangles beside the spine stay stiff under the R4.4 shapes too. | One of 3,264 test bodies showed a reversed triangle of 0.05 square millimetres. | Off together with the breast switch |
 | 51 | The approval of the breast shapes is recorded in the documents only. Data files keep the word `experimental` until they are written again. | Changing one word would change the hashes of approved files. | No |
+| 52 | The neck gets fuller with the fat of chest, back and upper arms (H2). The rim of the neck moves with it, which nothing did before. Off unless a file has the joined figure. | A heavy body with a slim neck looked wrong, and the new head can follow the rim exactly. The old V2 head cannot. | `head_follow` = 0 |
+| 53 | Neck, neck piece and face use one displacement field in space, not three shapes. | Both sides of the seam get the same movement by construction. | |
+| 54 | Small faults in the upper neck of the default body are repaired by a switch, not in the default body. | The default body is approved. Changing it is the owner's decision. | `neck_repair` = 0 |

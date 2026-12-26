@@ -17,7 +17,7 @@ Checked on 2026-12-25 by content and hash, not by file name. Paths start at `Hum
 | Tissue shapes, approved | **R4.3**, `data/Tissue_Shapes_R4_3.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | af8cd079 |
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
 | Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
-| Whole figure, in review | **H1**, `HS_Figure_H1.blend`, R9 face on the R4.5b body, made by `build/build_join.py` | `10_Head_Body/` | 30c2c8d4 |
+| Whole figure, in review | **H2**, `HS_Figure_H2.blend`, R9 face on the R4.5b body, face and neck follow body fat, made by `build/build_join.py`. The approved H1 is the same file with the slider *Face follows body fat* at 0, and is in Git under the tag `h1-approved` | `10_Head_Body/` | 77424bbf |
 | Breast shapes, approved | **R4.5b**, `data/Tissue_Breast_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | b44522f1, 4891dca8 |
 | Example skeleton, reference for R5 | `Example_Skeleton_AccuRIG.npz`, `HumanStudio_Body_Posable_Example.blend`, cleared by the owner on 2026-12-25 | `09_R5_Rig_Example/` | a689acec, 457ec38a |
 | Body copy for rigging | `HumanStudio_Body_For_Rigging.blend` and `.fbx` | `09_R5_Rig_Example/` | b99216f5, aca7b918 |
@@ -28,5 +28,5 @@ Not valid for new work: the old default body (points 93b72862) in the archives, 
 
 - The hair of the R9 file has no crown, it was made for portraits. New hair is a stage of its own (R8 of the plan).
 - The skin maps and colours of the R8 and R9 faces were sampled from four reference pictures without cleared rights. The owner has decided to repaint them later. Until then the R9 face stays internal.
-- The approved body has small mesh faults at the left armpit, the back beside the spine and the right ankle. See `08_R4_Tissue/review/sheets/R4_1_11_faults_in_master.jpg`. They are documented and not changed. The spike at the right side of the chest is repaired in the default body. The ankle needs sculpting by hand. Two small dents on the right side of the neck show in hard side light, see `10_Head_Body/review/sheets/H1_2_Neck.jpg`.
+- The approved body has small mesh faults at the left armpit, the back beside the spine and the right ankle. See `08_R4_Tissue/review/sheets/R4_1_11_faults_in_master.jpg`. They are documented and not changed. The spike at the right side of the chest is repaired in the default body. The ankle needs sculpting by hand. Two small dents and some scratches in the upper neck show in hard side light, see `10_Head_Body/review/sheets/H2_6_Neck_Dents.jpg`. A switch repairs them, the default body is unchanged.
 - AccuRIG: cleared for commercial use by the owner on 2026-12-25.

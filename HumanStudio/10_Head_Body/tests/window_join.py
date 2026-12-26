@@ -1,5 +1,5 @@
 """Mouse test of the joined file in a real Blender window (Linux with xdotool), like 08_R4_Tissue/tests/window_test.py:
-    blender --enable-autoexec --window-geometry 0 0 1600 1500 HS_Figure_H1.blend --python tests/window_join.py
+    blender --enable-autoexec --window-geometry 0 0 1600 1500 HS_Figure_H2.blend --python tests/window_join.py
 Writes window_join.json and pictures to HS_WINDOW_OUT. Nothing is saved to the project."""
 import json
 import os
@@ -43,24 +43,27 @@ def fit():
 
 A = {}                                                             # places of the controls in this window: Figure tab, body tab, face tab
 def s0():
-    ok('three panels are there', all(hasattr(bpy.types, k) for k in ('HSF_PT_main', 'HSL_PT_main', 'HSTL_PT_main'))); tab('Human Studio')
-def s1(): click(1174, 128)
+    ok('three panels are there', all(hasattr(bpy.types, k) for k in ('HSF_PT_main', 'HSL_PT_main', 'HSTL_PT_main')))
+def s1(): pass
 def s2():
     import hs_tissue_lab as T
-    ok('Connect works', T.linked(S())); ok('no gap at the start', gap() < 1, round(gap(), 3)); tab('Figure')
+    ok('the lab connects by itself', T.linked(S())); ok('no gap at the start', gap() < 1, round(gap(), 3)); tab('Figure')
 def s3(): shot('w1'); drag(1134, 128, 1160)
 def s4(): pass
 def s5(): ok('Head size slider', C()['Head_Size'] > .97, C()['Head_Size']); ok('no gap after head size', gap() < 1, round(gap(), 3)); enter(1140, 148, '12')
-def s6(): ok('Neck length slider', C()['Neck_Length'] == 12, C()['Neck_Length']); ok('no gap after neck length', gap() < 1, round(gap(), 3)); shot('w2'); click(1234, 217)
-def s7(): ok('Reset', abs(C()['Head_Size']-.95) < 1e-6 and C()['Neck_Length'] == 0); click(1114, 217)
-def s8(): ok('Hair shown', not bpy.data.collections['HAIR'].hide_viewport); shot('w3'); click(1114, 217)
-def s9(): ok('Hair hidden', bpy.data.collections['HAIR'].hide_viewport); click(1104, 243)
-def s10(): ok('Whole figure view', view().view_distance > 2); click(1224, 265)
+def s6(): ok('Neck length slider', C()['Neck_Length'] == 12, C()['Neck_Length']); ok('no gap after neck length', gap() < 1, round(gap(), 3)); shot('w2'); click(1234, 264)
+def s7(): ok('Reset', abs(C()['Head_Size']-.95) < 1e-6 and C()['Neck_Length'] == 0); click(1114, 264)
+def s8(): ok('Hair shown', not bpy.data.collections['HAIR'].hide_viewport); shot('w3'); click(1114, 264)
+def s9(): ok('Hair hidden', bpy.data.collections['HAIR'].hide_viewport); click(1104, 290)
+def s10(): ok('Whole figure view', view().view_distance > 2); click(1224, 312)
 def s10b(): ok('Neck view', abs(view().view_distance-.38) < 1e-3, view().view_distance); shot('w3b'); bpy.ops.hsf.view(kind='WHOLE'); tab('Face Lab')
 def s11(): shot('w4'); click(1014+100, 323)
 def s12():
     ok('a face button of Face Lab', bpy.data.objects['FACE_PANEL']['Preset_Face2'] > .5); ok('no gap with that face', gap() < 1, round(gap(), 3)); S().hs_tissue_r4.body_fat = 1.2; S().hs_body_lab.height = .6 if hasattr(S().hs_body_lab, 'height') else 0; bpy.context.view_layer.update()
-def s13(): ok('no gap after body fat and height', gap() < 1, round(gap(), 3)); shot('w5')
+def s13(): ok('no gap after body fat and height', gap() < 1, round(gap(), 3)); ok('face got fuller', C()['Fat_Soft'] == 1. and abs(C()['Fat_Heavy']-.2) < 1e-6, C()['Fat_Heavy']); shot('w5'); tab('Figure')
+def s14(): enter(1150, 217, '0')
+def s15(): ok('slider Face follows body fat', S().hs_tissue_r4.head_follow == 0. and C()['Fat_Soft'] == 0.); ok('no gap without following', gap() < 1, round(gap(), 3)); click(1055, 238)
+def s16(): ok('Repair button', S().hs_tissue_r4.neck_repair); ok('no gap with the repair', gap() < 1, round(gap(), 3)); shot('w6')
 
 
 def view():
@@ -71,7 +74,7 @@ def tab(n):
     fit().active_panel_category = n; fit().tag_redraw()
 
 
-STEPS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s10b, s11, s12, s13]
+STEPS = [s0, s1, s2, s3, s4, s5, s6, s7, s8, s9, s10, s10b, s11, s12, s13, s14, s15, s16]
 
 
 def tick():

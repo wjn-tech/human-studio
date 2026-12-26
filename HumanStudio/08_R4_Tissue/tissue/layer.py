@@ -25,6 +25,11 @@ The control 'edges': -1 = off (R4.4 bit for bit), 0 = where muscle or fat is use
 Breasts (R4.5b): the size follows the fat of the chest. 'breast_size' then moves it from there, -1 = smallest, 1 = largest, on every body.
 'breast_fixed' = 1 stops the following, which gives R4.5 bit for bit.
 
+Neck (H2), for the figure with the R9 head only, both off unless asked for:
+  head_follow 0..1   the neck gets fuller with the fat of chest, back and upper arms. This moves the rim of the neck too, so the head has to
+                     take the same movement: `neck_weights` gives the two weights for its shapes. The old V2 head cannot do that.
+  neck_repair 0..1   takes away two small dents and fine scratches in the upper neck
+
 Turning the offsets with the skin normal of the changed body was tested and rejected: on a compressed waist the normals
 converge and fold the mesh, while the existing parameters hardly rotate the skin in the tissue areas."""
 from pathlib import Path
@@ -35,7 +40,7 @@ import numpy as np
 
 HERE = Path(__file__).resolve().parents[1]
 CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
-SCHEMA = 'human-studio-tissue-r4/5'
+SCHEMA = 'human-studio-tissue-r4/6'
 BODY_DENSITY = 1.                                   # kg per litre of the whole body with air in the lungs, rounded
 GUARD_MARGIN = .0008                                # metres kept free on each side of the midline between the thighs
 FAT_DENSITY, MUSCLE_DENSITY = .90, 1.06             # g per cm3, common textbook values
@@ -89,6 +94,9 @@ class TissueData:
         self.breast = json.loads((self.root/'Tissue_Breast_R4.json').read_text(encoding='utf8'))
         with np.load(self.root/'Tissue_Breast_R4.npz', allow_pickle=False) as d:
             self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.breast['shapes']})
+        self.neck = json.loads((self.root/'Tissue_Neck_R4.json').read_text(encoding='utf8'))
+        with np.load(self.root/'Tissue_Neck_R4.npz', allow_pickle=False) as d:
+            self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.neck['shapes']})
         self.shapes = {}; known = {f'{k}_{s}' for k, c in self.controls.items() if not c.get('parent') for s in 'lr'} | {f"{c['beyond']}_{s}" for c in self.controls.values() if c.get('beyond') for s in 'lr'}
         for f in self.spec['shape_files']:                       # R4.1 is approved and stays its own file; later stages add files
             with np.load(self.root/f, allow_pickle=False) as d:
@@ -186,6 +194,11 @@ class TissueData:
             out.update({k: x+(u+w)/2 for k, x in e.items()})
         return out
 
+    def neck_weights(self, values, act=None):
+        """How full neck and face are with these controls: weights of the soft and of the heavy stage. Lean bodies give a small negative soft."""
+        a = float((values or {}).get('head_follow', 0.)); c = self.neck; act = (self.resolve(values) if act is None else act) if a else {}
+        f = sum(act.get((k, s), 0.) for k in c['by'] for s in 'lr')/(2*len(c['by'])); return a*(c['lean']*min(f, 0.)+min(max(f, 0.), 1.)), a*max(f-1, 0.)
+
     def _link(self, act, on):
         """Fat does not stop at a border. Beyond a free difference the leaner neighbour is lifted and the fuller one gives a little."""
         c = self.coupling['link']; new = {}
@@ -268,12 +281,12 @@ class TissueModel:
 
     def idle(self, tissue, sliders=None):
         """True when these controls leave the engine's own result as it is."""
-        return not self.data.resolve(tissue) and not (tissue.get('edges', 0.) > 0 and any((sliders or {}).values()))
+        return not self.data.resolve(tissue) and not (tissue.get('edges', 0.) > 0 and any((sliders or {}).values())) and not tissue.get('neck_repair', 0.)
 
     def apply(self, v, tissue=None, sliders=None, tissue_only=False):
         """v: the body made by the engine from these sliders. Without the sliders their edges stay as they are.
         tissue_only: leave out the shapes that only fair the body itself, used for the mass of muscle and fat."""
-        t = self.tissue if tissue is None else tissue; act = {k: a for k, a in self.data.resolve(t).items() if f'{k[0]}_{k[1]}' in self.data.shapes or k[0] == 'breast_size'}
+        t = self.tissue if tissue is None else tissue; every = self.data.resolve(t); act = {k: a for k, a in every.items() if f'{k[0]}_{k[1]}' in self.data.shapes or k[0] == 'breast_size'}
         if not act and self.idle(t, sliders):
             return v
         d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); frame = d.frame(v, on) if on else None; q = v+d.displacement(act, len(v), frame=frame)
@@ -284,6 +297,9 @@ class TissueModel:
             i, e = d.cover[k]; q[i] += w*e
         self._guard(v, q)
         q[self.body.body_rim] = v[self.body.body_rim]
+        for k, w in zip(('neck_soft', 'neck_heavy', 'neck_repair'), (*d.neck_weights(t, every), 0. if tissue_only else float(t.get('neck_repair', 0.)))):
+            if w:
+                i, e = d.cover[k]; q[i] += w*e
         if not np.isfinite(q).all():
             raise TissueError('non-finite result')
         return q
@@ -345,7 +361,7 @@ class TissueModel:
         return (m, g) if paths else m
 
     def solve(self, targets, initial=None):
-        if not self.data.resolve(self.tissue) and not self.tissue.get('edges', 0.) > 0:
+        if not self.data.resolve(self.tissue) and not self.tissue.get('edges', 0.) > 0 and not self.tissue.get('neck_repair', 0.):
             return self.body.solve(targets, initial)
         return type(self.body)._solve_full(self, targets, self.body.sliders(initial))      # same solver, on the body with tissue
 

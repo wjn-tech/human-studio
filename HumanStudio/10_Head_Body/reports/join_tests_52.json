@@ -105,11 +105,67 @@
  "seam: builds": {
   "passed": true,
   "cases": 3,
-  "gap_micrometres": 0.023,
-  "normals_90_percent": 2.74,
-  "normals_worst": 4.37,
+  "gap_micrometres": 0.087,
+  "normals_90_percent": 2.92,
+  "normals_worst": 4.46,
   "turned_triangles": 0,
   "contacts": 0
+ },
+ "seam: body fat from the leanest to the fullest, 4 faces": {
+  "passed": true,
+  "cases": 24,
+  "gap_micrometres": 0.087,
+  "normals_90_percent": 4.73,
+  "normals_worst": 7.91,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: fullest body with 12 characters and 20 random people": {
+  "passed": true,
+  "cases": 32,
+  "gap_micrometres": 0.087,
+  "normals_90_percent": 4.72,
+  "normals_worst": 7.89,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "seam: fullest body with head size, neck length and body sliders": {
+  "passed": true,
+  "cases": 11,
+  "gap_micrometres": 0.118,
+  "normals_90_percent": 11.64,
+  "normals_worst": 16.61,
+  "turned_triangles": 0,
+  "contacts": 0
+ },
+ "smallest head, shortest neck and fullest body: the chin only touches the neck": {
+  "passed": true,
+  "overlap_mm": 0.57
+ },
+ "no turned triangle over 0.05 square millimetres on the face at the fullest body": {
+  "passed": true,
+  "people": 57,
+  "largest_move_mm": 21.9
+ },
+ "eyes and lids stay where they are": {
+  "passed": true,
+  "largest_move_mm": 0.24
+ },
+ "eyeballs, teeth and the hollow of the mouth do not move at all": {
+  "passed": true,
+  "points": 10241,
+  "largest_move_mm": 0.0
+ },
+ "brows, lashes and hair get the same fullness as the face": {
+  "passed": true,
+  "micrometres": 0.0
+ },
+ "the lab hands body fat to the head, and the switch turns it off": {
+  "passed": true,
+  "weights": [
+   1.0,
+   0.5
+  ]
  },
  "head rises with the body": {
   "passed": true,
@@ -169,9 +225,9 @@
   "passed": true
  },
  "summary": {
-  "passed": 22,
+  "passed": 31,
   "failed": [],
-  "seconds": 131.3,
+  "seconds": 300.4,
   "blender": "5.2.2 LTS"
  }
 }

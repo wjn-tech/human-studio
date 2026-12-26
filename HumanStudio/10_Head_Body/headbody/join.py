@@ -165,15 +165,15 @@ def _mean_u(us):
     a = us[0]; return (a+np.mean([(x-a+.5) % 1.-.5 for x in us])) % 1.
 
 
-def controls(scene, face, anchor, stand, follow, attached, collection):
+def controls(scene, face, rig, anchor, stand, follow, attached, collection):
     """The object HS_FIGURE holds the sliders of the joint. Everything else is drivers, so the file works without any script."""
     A = attached; c = bpy.data.objects.new(CONTROL, None); c.empty_display_size = .02; collection.objects.link(c); c.hide_render = True
     for k, d, lo, hi, text in (('Head_Size', A.scale, .85, 1.1, 'Size of the head. 1 = size in the face file'), ('Neck_Length', 0., -6., 20., 'Millimetres more or less between head and body'), ('Head_Forward', 0., -8., 8., 'Millimetres forward or back'),
-                               ('Skin_Match', 1., 0., 1., 'Body skin takes the tone of the face')):
+                               ('Skin_Match', 1., 0., 1., 'Body skin takes the tone of the face'), ('Fat_Soft', 0., -1., 1., 'Written by Tissue Lab: fullness of face and neck, first stage'), ('Fat_Heavy', 0., 0., 1., 'Written by Tissue Lab: fullness of face and neck, second stage')):
         c[k] = float(d); c.id_properties_ui(k).update(min=lo, max=hi, soft_min=lo, soft_max=hi, default=float(d), description=text)
     def drive(owner, path, expr, index=-1):
         f = owner.driver_add(path, index) if index >= 0 else owner.driver_add(path)
-        for n, k in (('s', 'Head_Size'), ('n', 'Neck_Length'), ('w', 'Head_Forward')):
+        for n, k in (('s', 'Head_Size'), ('n', 'Neck_Length'), ('w', 'Head_Forward'), ('f', 'Fat_Soft'), ('h', 'Fat_Heavy')):
             if n in expr.replace('max', ''):
                 v = f.driver.variables.new(); v.name = n; v.targets[0].id = c; v.targets[0].data_path = f'["{k}"]'
         f.driver.expression = expr
@@ -183,7 +183,22 @@ def controls(scene, face, anchor, stand, follow, attached, collection):
     for i in range(3):
         drive(anchor, 'scale', 's', i)
     K = face.data.shape_keys.key_blocks; drive(K['HS_HeadSize'], 'value', f'1/s-{1/A.scale:.12f}'); drive(K['HS_NeckLength'], 'value', 'n*.001/s'); drive(K['HS_HeadForward'], 'value', 'w*.001/s')
+    for k in (*K, *rig.data.shape_keys.key_blocks):
+        if k.name.startswith('HS_Fat'):
+            v = 'f' if k.name.endswith('Soft') else 'h'; drive(k, 'value', f'{v}/s' if 'Rim' in k.name else v)
     return c
+
+
+def fat_keys(face, rig, attached, data):
+    """Shape keys for the fullness of face and neck, from data/Face_Fat_H2.npz: on the joined head and, for brows, lashes and hair, on the rig helper."""
+    from .fat import JAW_EDGE, split
+    A = attached; me = face.data; K = me.shape_keys; n = len(me.vertices); B = co(K.reference_key, n); edge = co(K.key_blocks['HS_JawEdge'], n)-B; RK = rig.data.shape_keys; rn = len(rig.data.vertices); RB = co(RK.reference_key, rn); redge = co(RK.key_blocks['HS_JawEdge'], rn)-RB
+    if len(data['head_soft']) != rn or len(data['neck_soft']) != A.neck.topo.count-40:
+        raise ValueError('data/Face_Fat_H2.npz belongs to another head. Run build/build_fat.py')
+    for stage, e in zip(('Soft', 'Heavy'), JAW_EDGE):
+        U = np.zeros((n, 3)); U[:len(A.keep)] = data[f'head_{stage.lower()}'][A.keep]; U[A.ids[40:]] = data[f'neck_{stage.lower()}']; F, R = split(U, A.neck, n, A.ids, U[A.ids[40+len(A.neck.t):]])
+        for ob, name, d in ((face, f'HS_FatFace{stage}', F/A.scale+e*edge), (face, f'HS_FatRim{stage}', R), (rig, f'HS_FatFace{stage}', data[f'head_{stage.lower()}']/A.scale+e*redge)):
+            k = ob.shape_key_add(name=name, from_mix=False); k.data.foreach_set('co', ((B if ob is face else RB)+d).astype(np.float32).ravel()); k.slider_min, k.slider_max, k.value = -1.5, 1.5, 0.
 
 
 class Attached:
