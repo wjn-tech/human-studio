@@ -277,7 +277,10 @@ class TissueModel:
         if not act and self.idle(t, sliders):
             return v
         d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); frame = d.frame(v, on) if on else None; q = v+d.displacement(act, len(v), frame=frame)
-        for k, w in {**self._correctives(act, sliders, on, 0. if tissue_only else float(t.get('edges', 0.)), tissue_only), **self._breasts(act, on*(1-float(t.get('breast_fixed', 0.))), frame)}.items():
+        new = 1-float(t.get('breast_fixed', 0.)); C = self._correctives(act, sliders, on, 0. if tissue_only else float(t.get('edges', 0.)), tissue_only)
+        if new:
+            C.update({f'knot.{k}': new*C[k] for k in d.breast['knots'] if k in C})
+        for k, w in {**C, **self._breasts(act, on*new, frame)}.items():
             i, e = d.cover[k]; q[i] += w*e
         self._guard(v, q)
         q[self.body.body_rim] = v[self.body.body_rim]

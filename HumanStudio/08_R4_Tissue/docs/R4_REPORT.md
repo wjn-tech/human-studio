@@ -1,5 +1,7 @@
 # R4 report: end of the female body stage
 
+**R4.5 approved by the owner on 26 December 2026.** The text below is the report as it was handed in. The breast shapes that followed have their own report, `R4_5b_BREASTS.md`.
+
 25 December 2026. Branch `r4.5-correctives`, based on the approved R4.4 (tag `r4.4-approved`).
 
 This report covers R4.5 (corrective shapes for combinations) and the female half of R4.8 (validation of the whole range). R4.1 to R4.4 have their own reports.

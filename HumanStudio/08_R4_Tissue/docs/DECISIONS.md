@@ -46,3 +46,9 @@
 | 42 | Natural creases (cleft, fold under the buttocks, navel, knee, between the legs) are left out of the smoothing. | They belong to the body. | Yes |
 | 43 | The new line above full hips starts at hip fat 0.8 and is full at 2. | Up to about 1 the approved figure stays practically as it was. | Yes |
 | 44 | R4.8 is done for the female body now. The male half follows with the male body. | The male body is on hold by the owner's order. | With R4.6 and R4.7 |
+| 45 | The breasts get their own shapes on top of the approved fat. | In R4.3 they moved with the ribs and hardly grew. The owner noticed it. | One switch gives R4.5 bit for bit |
+| 46 | Size follows the fat of the chest, and one slider moves it from there to the smallest or largest size. | Women of the same weight differ a lot here. The whole range of the slider works on every body, with no dead end. | Numbers in one file |
+| 47 | Growth has a long slope from below the collarbone and fills the lower half. A plain enlargement was tried first and rejected. | It looked like balls stuck to the chest. | Yes |
+| 48 | Breast tissue counts as fat in the weight. | It keeps muscle mass clean. | Yes |
+| 49 | Tests now compare the chest with the girth under the bust and measure the projection. | The chest girth alone hid the fault. | No |
+| 50 | Two knots of needle triangles beside the spine stay stiff under the R4.4 shapes too. | One of 3,264 test bodies showed a reversed triangle of 0.05 square millimetres. | Off together with the breast switch |

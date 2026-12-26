@@ -9,6 +9,7 @@ import numpy as np
 from scipy import sparse
 from scipy.sparse.linalg import splu
 import geo
+from shapes_r43 import stiff_knots
 
 s = geo.smooth
 SMALL = .52                                      # share of the height that is lost at -1
@@ -42,7 +43,18 @@ def shapes(b):
         low = (.40+.60*s((TIP[1]+.040-b.v[:, 2])/.065))[:, None]                     # the upper half keeps its slope, the lower half fills
         for name, q in STAGES.items():
             d = q['forward']*1e-3*(1-(1-f)**q['blunt'])[:, None]*np.array([sg*q['out'], -1., -q['down']])+q['rounder']*low*h; g = (w-c)*q['wider']*np.array([1., 0, .7]); g[:, 0] *= np.where(g[:, 0]*sg < 0, .6, 1.)
-            d += g*low*s(k/.5)[:, None]; d[:, 2] -= q['rest']*1e-3*s(k/.9); D[name] = d
+            d += g*low*s(k/1.05)[:, None]*1.25; d[:, 2] -= q['rest']*1e-3*s(k/.9); D[name] = d
         for name, d in D.items():
-            d = b.diffuse(d, dict(small=5., full=6., heavy=9.)[name]); d[b.v[:, 0]*sg <= 0] = 0; d[np.linalg.norm(d, axis=1) < 4e-5] = 0; d[b.rim] = 0; out[f'breast_{name}_{side}'] = d
+            d = b.diffuse(d, dict(small=5., full=8., heavy=10.)[name]); d[b.v[:, 0]*sg <= 0] = 0; d[np.linalg.norm(d, axis=1) < 4e-5] = 0; d[b.rim] = 0; out[f'breast_{name}_{side}'] = d
+    return out
+
+
+def knots(b, covered):
+    """Beside the spine the body holds two knots of needle triangles. The R4.4 shapes for covered slider edges still stretch them by up to half a
+    millimetre, which turned one triangle over in one of 3,264 test bodies. These small additions let the knots shift and turn only."""
+    out = {}
+    for k, c in covered.items():
+        d = stiff_knots(b, c)-c; d[np.linalg.norm(d, axis=1) < 1e-7] = 0; d[b.rim] = 0
+        if np.abs(d).max() > 1e-6:
+            out[f'knot.{k}'] = d
     return out

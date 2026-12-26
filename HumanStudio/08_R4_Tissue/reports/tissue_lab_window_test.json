@@ -1,6 +1,6 @@
 {
  "blender": "4.3.2",
- "passed": 33,
+ "passed": 34,
  "total": 34,
  "tests": {
   "Connect button": true,
@@ -8,7 +8,7 @@
   "Ctrl+Z restores slider and body": true,
   "Single fat areas opens": true,
   "drag the belly slider": true,
-  "left and right switch": false,
+  "left and right switch": true,
   "and closes again": true,
   "Single muscles opens": true,
   "drag the shoulder slider": true,

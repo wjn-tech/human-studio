@@ -45,7 +45,7 @@ def s04():
             M.body.sliders(s)
         except ValueError:
             continue
-        t = dict(body_fat=u(-.8, 1.8), body_fat_place=u(-1, 1), body_muscle=u(-.6, 1), body_muscle_place=u(-1, 1)); t['breast_size'] = round(float(g.uniform(-1, 1)), 2); c.append((f'Random {len(c)+1}', [*lines(t, s)[:-1], f"breast size {t['breast_size']:+.2f}"], (s, t)))
+        t = dict(body_fat=u(-.8, 1.8), body_fat_place=u(-1, 1), body_muscle=u(-.6, 1), body_muscle_place=u(-1, 1)); t['breast_size'] = round(float(g.uniform(-1, 1)), 2)+0.; c.append((f'Random {len(c)+1}', [*lines(t, s)[:-1], f"breast size {t['breast_size']:+.2f}"], (s, t)))
     sheet('R4_5b_04_random', 'Eight random people, none picked', 'Ten body sliders, the four main sliders and the breast size drawn at random.', c, WHOLE, (330, 620))
 
 

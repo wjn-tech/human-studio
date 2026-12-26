@@ -1,7 +1,7 @@
 {
- "passed": 66,
- "total": 66,
- "seconds": 434,
+ "passed": 73,
+ "total": 73,
+ "seconds": 521,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -11,7 +11,7 @@
   "another default body is refused": true,
   "a damaged file is refused": true,
   "values out of range, not finite or unknown are refused": true,
-  "the approved files of R4.1 to R4.4 are unchanged, byte for byte": true,
+  "the approved files of R4.1 to R4.5 are unchanged, byte for byte": true,
   "every requested region exists for left and right": true,
   "every requested tissue property exists": true,
   "every field has a value per vertex, a unit and a written meaning": true,
@@ -69,6 +69,13 @@
   "smoothing on one leg follows that leg alone": true,
   "smoothing comes in without a jump": true,
   "smoothing the body does not count as muscle or fat": true,
+  "with fixed breasts the result is the approved R4.5 bit for bit": true,
+  "breasts grow with body fat, also compared with the ribs": true,
+  "breast size works on every body": true,
+  "only the front of the chest moves": true,
+  "each breast has its own size": true,
+  "breast tissue counts as fat and never as muscle": true,
+  "no fault from the smallest to the largest breast": true,
   "all sliders together stay interactive": true
  },
  "numbers": {
@@ -603,19 +610,19 @@
     69.68
    ],
    "fat_chest": [
-    76.64,
-    76.99,
-    77.34,
-    77.69,
+    74.41,
+    75.28,
+    76.18,
+    77.1,
     78.05,
-    79.13,
-    80.23,
-    81.34,
-    82.47,
-    84.89,
-    87.4,
-    90.0,
-    92.68
+    79.96,
+    81.92,
+    83.92,
+    85.96,
+    89.5,
+    93.05,
+    96.66,
+    100.28
    ],
    "fat_forearm": [
     16.51,
@@ -780,7 +787,7 @@
   "heavy_random_stretch_p99": 1.72,
   "golden_states": 12,
   "softer_hip_line_largest_change_mm": 3.99,
-  "largest_mass_change_percent": 4.1,
+  "largest_mass_change_percent": 5.0,
   "lean_back_next_to_full_belly": -0.3,
   "frame_small": {
    "ribs": 0.86,
@@ -837,11 +844,11 @@
    ]
   },
   "largest_move_per_60th_of_the_way_mm": 5.09,
-  "largest_weight_error_kg": 0.0085,
+  "largest_weight_error_kg": 0.0095,
   "weight_estimate_default_kg": 40.8,
   "body_type_states": 144,
   "body_type_failures": 0,
-  "body_type_stretch_p99": 1.97,
+  "body_type_stretch_p99": 1.99,
   "body_type_random_states": 150,
   "body_type_random_failures": 0,
   "body_type_random_failures_already_there": 0,
@@ -896,8 +903,110 @@
   },
   "largest_girth_change_by_smoothing_cm": 1.15,
   "largest_girth_change_at": "thigh_circ -0.8",
-  "largest_move_with_smoothing_mm": 3.42,
-  "tissue_ms": 2.01,
-  "engine_ms": 2.16
+  "largest_move_with_smoothing_mm": 3.47,
+  "golden_states_r45": 16,
+  "breasts_by_fat_chest_under_difference_projection": {
+   "-1.0": {
+    "before": [
+     75.8,
+     57.2,
+     18.5,
+     20.2
+    ],
+    "now": [
+     73.5,
+     57.2,
+     16.3,
+     14.5
+    ]
+   },
+   "0.0": {
+    "before": [
+     78.1,
+     59.7,
+     18.4,
+     21.6
+    ],
+    "now": [
+     78.1,
+     59.7,
+     18.4,
+     21.6
+    ]
+   },
+   "1.0": {
+    "before": [
+     85.2,
+     68.9,
+     16.3,
+     25.2
+    ],
+    "now": [
+     88.6,
+     68.9,
+     19.7,
+     34.8
+    ]
+   },
+   "2.0": {
+    "before": [
+     100.3,
+     87.1,
+     13.1,
+     27.9
+    ],
+    "now": [
+     108.3,
+     87.2,
+     21.1,
+     50.5
+    ]
+   }
+  },
+  "breasts_by_size_chest_under_difference_projection": {
+   "0, size -1": [
+    73.2,
+    59.7,
+    13.5,
+    10.1
+   ],
+   "0, size +1": [
+    90.7,
+    59.8,
+    30.9,
+    56.2
+   ],
+   "1, size -1": [
+    80.2,
+    68.9,
+    11.3,
+    13.6
+   ],
+   "1, size +1": [
+    99.6,
+    68.9,
+    30.7,
+    65.2
+   ],
+   "2, size -1": [
+    95.3,
+    87.1,
+    8.1,
+    17.7
+   ],
+   "2, size +1": [
+    115.7,
+    87.2,
+    28.5,
+    73.1
+   ]
+  },
+  "breast_vertices": 907,
+  "breast_mass_smallest_to_largest_kg": 1.13,
+  "breast_states": 352,
+  "breast_failures": 0,
+  "breast_stretch_p99": 1.97,
+  "tissue_ms": 1.87,
+  "engine_ms": 1.48
  }
 }

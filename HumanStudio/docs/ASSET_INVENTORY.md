@@ -16,7 +16,8 @@ Checked on 2026-12-25 by content and hash, not by file name. Paths start at `Hum
 | Tissue shapes and lines, approved | **R4.2**, `data/Tissue_Shapes_R4_2.npz`, `data/Tissue_Detail_R4_2.npz`, `data/detail/`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | 7a0d5c76, 91604e2f |
 | Tissue shapes, approved | **R4.3**, `data/Tissue_Shapes_R4_3.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | af8cd079 |
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
-| Corrective shapes, in review | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz` | `08_R4_Tissue/` | 4f078191, 8f32add4 |
+| Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
+| Breast shapes, in review | **R4.5b**, `data/Tissue_Breast_R4.json` and `.npz` | `08_R4_Tissue/` | b44522f1, 4891dca8 |
 | Example skeleton, reference for R5 | `Example_Skeleton_AccuRIG.npz`, `HumanStudio_Body_Posable_Example.blend`, cleared by the owner on 2026-12-25 | `09_R5_Rig_Example/` | a689acec, 457ec38a |
 | Body copy for rigging | `HumanStudio_Body_For_Rigging.blend` and `.fbx` | `09_R5_Rig_Example/` | b99216f5, aca7b918 |
 

@@ -8,9 +8,19 @@
   "breast_heavy_l",
   "breast_small_r",
   "breast_full_r",
-  "breast_heavy_r"
+  "breast_heavy_r",
+  "knot.rib_width",
+  "knot.rib_depth",
+  "knot.waist",
+  "knot.waist_width"
  ],
  "by": "fat_chest",
+ "knots": [
+  "rib_width",
+  "rib_depth",
+  "waist",
+  "waist_width"
+ ],
  "follow": {
   "lean": 0.45,
   "soft": 0.55,
@@ -23,10 +33,14 @@
  "room": 0.3,
  "peak_mm": {
   "breast_small_l": 15.85,
-  "breast_full_l": 19.89,
-  "breast_heavy_l": 24.95,
+  "breast_full_l": 19.46,
+  "breast_heavy_l": 24.55,
   "breast_small_r": 15.94,
-  "breast_full_r": 19.9,
-  "breast_heavy_r": 24.75
+  "breast_full_r": 19.41,
+  "breast_heavy_r": 24.31,
+  "knot.rib_width": 0.15,
+  "knot.rib_depth": 0.23,
+  "knot.waist": 0.1,
+  "knot.waist_width": 0.01
  }
 }

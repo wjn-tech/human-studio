@@ -164,7 +164,9 @@ export function createTissueRuntime(body, tissue) {
       else for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += x * d[3 * i + j]; }
       if (a > 1 && c.beyond) { const {index, value} = tissue.shapes[c.beyond + '_' + side].pos; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += (a - 1) * g * value[3 * i + j]; } }
     }
-    for (const [k, w] of Object.entries({...correctives(amount, params, on, tissueOnly ? 0 : values.edges ?? 0, tissueOnly), ...breasts(amount, on * (1 - (values.breast_fixed ?? 0)), size)})) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += w * value[3 * i + j]; } }
+    const fresh = 1 - (values.breast_fixed ?? 0), C = correctives(amount, params, on, tissueOnly ? 0 : values.edges ?? 0, tissueOnly);
+    if (fresh) for (const k of tissue.manifest.breast.knots) if (k in C) C['knot.' + k] = fresh * C[k];
+    for (const [k, w] of Object.entries({...C, ...breasts(amount, on * fresh, size)})) { const {index, value} = tissue.cover[k]; for (let i = 0; i < index.length; i++) { const o = index[i] * 3; for (let j = 0; j < 3; j++) D[o + j] += w * value[3 * i + j]; } }
     const q = new Float64Array(n * 3); for (let i = 0; i < q.length; i++) q[i] = v[i] + D[i];
     const margin = tissue.manifest.guard.margin;                              // thighs press together, they do not cross
     for (const g of tissue.guard) {
