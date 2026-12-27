@@ -5,7 +5,8 @@ from pathlib import Path
 
 import bpy
 
-ROWS = (('T-pose', 'A-pose'), ('Standing', 'Model'), ('Contrapposto', 'Hands on hips'), ('Hands up', 'Sitting'), ('Crouching', None))
+ROWS = (('T-pose', 'A-pose'), ('Standing', 'Model'), ('Contrapposto', 'Hands on hips'), ('Hands up', 'Sitting'), ('Crouching', 'Leaning'), ('Lying', None))
+MOVES = ('Walk', 'Run', 'Jump', 'Turn')
 HANDLES = (('Left', 'Arm'), ('Right', 'Arm'), ('Left', 'Leg'), ('Right', 'Leg'))
 _last, _seen, _note = [None], [None, 0], ['']
 
@@ -19,6 +20,17 @@ def pack():
                 sys.path.insert(0, str(p))
             sys.dont_write_bytecode = True; from rig import blend, motion; return blend, motion
     raise ValueError('Folder 11_Rig_R5 not found next to this file')
+
+
+def more():
+    """Movements and poses of stage R6, from the folder 12_Soft_R6 beside this one."""
+    here = Path(bpy.path.abspath('//'))
+    for p in (here.parent/'12_Soft_R6', here/'12_Soft_R6'):
+        if (p/'soft/moves.py').is_file():
+            if str(p) not in sys.path:
+                sys.path.insert(0, str(p))
+            from soft import moves; return moves
+    return None
 
 
 def arm():
@@ -58,12 +70,13 @@ def play(scene, name):
     if 'head_base' in a:                                           # a talk still holds the head
         from rig import face_blend
         face_blend.quiet(a)
-    if name == 'Walk':
-        B.key_walk(a); scene.frame_start, scene.frame_end = 1, 32; scene.render.fps = 30; scene.frame_set(1)
+    X = more()
+    if name in MOVES:
+        n = X.LENGTH[name] if X else 32; B.key_walk(a, name, n, X.MOVES.get(name) if X else None); scene.frame_start, scene.frame_end = 1, n; scene.render.fps = 30; scene.frame_set(1)
     else:
         if a.animation_data:
             a.animation_data.action = None
-        B.apply_pose(a, P.POSES[name])
+        B.apply_pose(a, {**P.POSES, **(X.POSES if X else {})}[name])
     a['pose'] = name; bpy.context.view_layer.update(); _last[0] = turns(a)
 
 
@@ -102,13 +115,13 @@ class HSR_OT_pose(bpy.types.Operator):
         if ctx.screen and ctx.screen.is_animation_playing:
             bpy.ops.screen.animation_cancel(restore_frame=False)
         play(ctx.scene, self.name)
-        if self.name == 'Walk' and ctx.screen and not bpy.app.background:
+        if self.name in MOVES and ctx.screen and not bpy.app.background:
             bpy.ops.screen.animation_play()
         return {'FINISHED'}
 
 
 class HSR_OT_stop(bpy.types.Operator):
-    bl_idname = 'hsr.stop'; bl_label = 'Stop'; bl_description = 'Stop the walk at this moment'
+    bl_idname = 'hsr.stop'; bl_label = 'Stop'; bl_description = 'Stop the movement at this moment'
 
     def execute(self, ctx):
         if ctx.screen and ctx.screen.is_animation_playing:
@@ -160,8 +173,9 @@ class HSR_PT_pose(bpy.types.Panel):
             for n in r:
                 if n:
                     c.operator('hsr.pose', text=n, depress=a.get('pose') == n).name = n
-                else:
-                    c.operator('hsr.pose', text='Walk', icon='PLAY', depress=a.get('pose') == 'Walk').name = 'Walk'
+        g = l.row(align=True)
+        for n in MOVES:
+            g.operator('hsr.pose', text=n, icon='PLAY', depress=a.get('pose') == n).name = n
         if ctx.screen.is_animation_playing:
             l.operator('hsr.stop', icon='PAUSE')
         l.label(text='Pull at a handle'); g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)

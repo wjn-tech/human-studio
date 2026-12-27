@@ -52,10 +52,14 @@ def s6(): ok('undo goes back to the laugh', H()['mouthSmileRight'] > .8 and H()[
 def s7(): bpy.ops.hse.set(name='Neutral')
 def s8(): click(*ALIVE); K['seen'] = []; bpy.app.timers.register(watch, first_interval=1.5)
 def watch():
-    K['seen'].append((round(H()['Look sideways'], 3), round(H()['eyeBlinkLeft'], 2))); return .05 if len(K['seen']) < 150 else None
+    K['seen'].append((round(H()['Look sideways'], 3), round(H()['eyeBlinkLeft'], 2))); return .05 if len(K['seen']) < 900 and Q().eyes == 'ALIVE' else None
 def s9(): pass
 def s10(): pass
-def s11(): ok('mouse: Alive moves the eyes and blinks by itself', Q().eyes == 'ALIVE' and len({a for a, _ in K['seen']}) > 4 and max(b for _, b in K['seen']) > .2, len(K['seen']), Q().eyes, len({a for a, _ in K['seen']}), max(b for _, b in K['seen']), Q().note); Q().eyes = 'ME'
+def s11():
+    WAIT[0] += 1
+    if max(b for _, b in K['seen']) <= .2 and WAIT[0] < 15:         # a blink takes 0.3 s: without a graphics card the window draws too rarely to see every one
+        N[0] -= 1; return
+    ok('mouse: Alive moves the eyes and blinks by itself', Q().eyes == 'ALIVE' and len({a for a, _ in K['seen']}) > 4 and max(b for _, b in K['seen']) > .2, len(K['seen']), Q().eyes, len({a for a, _ in K['seen']}), max(b for _, b in K['seen']), Q().note); Q().eyes = 'ME'
 def s12():
     r = next(a for a in bpy.context.window.screen.areas if a.type == 'VIEW_3D').spaces.active.region_3d; K['a'] = H()['Look sideways']; from mathutils import Quaternion; r.view_rotation = Quaternion((0, 0, 1), .35)@r.view_rotation
 def s13(): ok('Look at me follows the viewer to her left', H()['Look sideways'] > K['a']+8, round(K['a'], 1), round(H()['Look sideways'], 1)); shot('e4'); Q().eyes = 'STILL'; from mathutils import Quaternion; r = next(a for a in bpy.context.window.screen.areas if a.type == 'VIEW_3D').spaces.active.region_3d; r.view_rotation = Quaternion((0, 0, 1), -.35)@r.view_rotation; Q().sentence = 'Hello! Nice to meet you.'
@@ -73,7 +77,7 @@ def s24(): shot('e7'); t = time.perf_counter(); n = 12; [(H().__setitem__('jawOp
 
 
 LAUGH, WINK, VIEW, ALIVE, SAY = (1085, 150), (1085, 196), (1165, 296), (1163, 326), (1117, 441)
-STEPS = [globals()[f's{i}'] for i in range(25)]; N = [0]
+WAIT = [0]; STEPS = [globals()[f's{i}'] for i in range(25)]; N = [0]
 
 
 def tick():

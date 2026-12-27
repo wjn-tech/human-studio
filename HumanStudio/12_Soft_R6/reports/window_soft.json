@@ -1,0 +1,29 @@
+{
+ "passed": 22,
+ "total": 22,
+ "blender": "4.3.2",
+ "tests": {
+  "the panel Body motion is there": true,
+  "picture b1 shows something": true,
+  "standing nothing hangs differently than approved": true,
+  "mouse: the figure Hourglass": true,
+  "no message": true,
+  "picture b2 shows something": true,
+  "undo brings the figure back": true,
+  "mouse: Walk plays and the soft parts follow": true,
+  "picture b3 shows something": true,
+  "mouse: Sports bra, worked out again while she walks": true,
+  "sitting: the stool stands under her and she presses in": true,
+  "picture b4 shows something": true,
+  "leaning: gravity pulls the other way, the stool is gone": true,
+  "picture b5 shows something": true,
+  "without gravity she stays as posed": true,
+  "live: pushed aside she swings and comes to rest": true,
+  "mouse: sportswear off and the skin comes back": true,
+  "and on again": true,
+  "an animation of the user is worked out on demand": true,
+  "and stored picture by picture": true,
+  "soft tissue off: nothing moves": true,
+  "picture b6 shows something": true
+ }
+}

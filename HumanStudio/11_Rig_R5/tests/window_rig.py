@@ -23,7 +23,10 @@ def shot(n):
 
 
 def points(o):
-    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); m = e.to_mesh(); v = np.empty(len(m.vertices)*3, np.float32); m.vertices.foreach_get('co', v); W = np.array(e.matrix_world); e.to_mesh_clear(); return v.reshape(-1, 3).astype(float)@W[:3, :3].T+W[:3, 3]
+    late = [m for m in o.modifiers if m.name in ('Soft tissue', 'Under the sportswear')]; was = [m.show_viewport for m in late]          # stage R6 has its own test
+    for m in late:
+        m.show_viewport = False
+    dg = bpy.context.evaluated_depsgraph_get(); e = o.evaluated_get(dg); m = e.to_mesh(); v = np.empty(len(m.vertices)*3, np.float32); m.vertices.foreach_get('co', v); W = np.array(e.matrix_world); e.to_mesh_clear(); [setattr(m, 'show_viewport', x) for m, x in zip(late, was)]; return v.reshape(-1, 3).astype(float)@W[:3, :3].T+W[:3, 3]
 
 
 def gap():
@@ -78,8 +81,8 @@ def s13(): bpy.ops.hsr.pose(name='Sitting'); bpy.data.objects['HS_FACE']['Look s
 def s14(): shot('r6'); ok('bones are shown for turning', bpy.context.mode == 'POSE' and not arm().hide_get()); bpy.ops.hsr.bones(); ok('and hidden again', bpy.context.mode == 'OBJECT' and arm().hide_get()); ok('no message in the panel after all this', note() == '', note())
 
 def s15(): click(1223, 497)                                       # the button "Hands on hips"
-def s16(): ok('mouse: the button Hands on hips works', arm()['pose'] == 'Hands on hips' and gap() < 1 and nails() < .5, arm()['pose']); shot('r7'); click(1223, 539)
-def s17(): ok('mouse: the button Walk starts the walk', arm()['pose'] == 'Walk' and bpy.context.screen.is_animation_playing, arm()['pose']); bpy.ops.hsr.stop(); click(1105, 592)
+def s16(): ok('mouse: the button Hands on hips works', arm()['pose'] == 'Hands on hips' and gap() < 1 and nails() < .5, arm()['pose']); shot('r7'); click(1080, 587)
+def s17(): ok('mouse: the button Walk starts the walk', arm()['pose'] == 'Walk' and bpy.context.screen.is_animation_playing, arm()['pose']); bpy.ops.hsr.stop(); click(1105, 639)
 def s18(): ok('mouse: the button Left hand takes the handle', bpy.data.objects['HS_POSE']['Left arm by handle'] == 1. and nails() < .5)
 def undo(redo=False):
     with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]):
@@ -105,7 +108,7 @@ def tick():
         STEPS[N[0]]()
     except Exception:
         ok(f'step {N[0]}', False); traceback.print_exc()
-    N[0] += 1; return 2.5
+    N[0] += 1; return 5.0          # time for a window without a graphics card
 
 
 bpy.app.timers.register(tick, first_interval=6.)

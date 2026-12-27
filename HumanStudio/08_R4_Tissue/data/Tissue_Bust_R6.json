@@ -1,0 +1,70 @@
+{
+ "schema": "human-studio-tissue-bust/1",
+ "status": "experimental, R6",
+ "origin": "computed from the project body",
+ "shapes": [
+  "bust_lift_0_l",
+  "bust_hang_0_l",
+  "bust_close_0_l",
+  "bust_1_l",
+  "bust_lift_1_l",
+  "bust_hang_1_l",
+  "bust_close_1_l",
+  "bust_2_l",
+  "bust_lift_2_l",
+  "bust_hang_2_l",
+  "bust_close_2_l",
+  "bust_3_l",
+  "bust_lift_3_l",
+  "bust_hang_3_l",
+  "bust_close_3_l",
+  "bust_4_l",
+  "bust_lift_4_l",
+  "bust_hang_4_l",
+  "bust_close_4_l",
+  "bust_lift_0_r",
+  "bust_hang_0_r",
+  "bust_close_0_r",
+  "bust_1_r",
+  "bust_lift_1_r",
+  "bust_hang_1_r",
+  "bust_close_1_r",
+  "bust_2_r",
+  "bust_lift_2_r",
+  "bust_hang_2_r",
+  "bust_close_2_r",
+  "bust_3_r",
+  "bust_lift_3_r",
+  "bust_hang_3_r",
+  "bust_close_3_r",
+  "bust_4_r",
+  "bust_lift_4_r",
+  "bust_hang_4_r",
+  "bust_close_4_r"
+ ],
+ "levels": 4,
+ "forms": [
+  "lift",
+  "hang",
+  "close"
+ ],
+ "by": "fat_chest",
+ "old_size_left": 0.3,
+ "volume_cc": {
+  "l": [
+   224,
+   451,
+   644,
+   827,
+   1011
+  ],
+  "r": [
+   209,
+   460,
+   654,
+   832,
+   1001
+  ]
+ },
+ "note": "Weight of size i: straight lines between the sizes 0, 1/4, 1/2, 3/4, 1. The older positive breast size fades to old_size_left while the bust grows."
+}

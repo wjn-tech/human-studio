@@ -1,7 +1,7 @@
 {
  "passed": 88,
  "total": 88,
- "seconds": 509,
+ "seconds": 527,
  "note": "Engineering checks only. Artistic approval is separate.",
  "tests": {
   "zero tissue is the approved body bit for bit": true,
@@ -1050,7 +1050,7 @@
   "unfolded_triangles": 7,
   "model_states": 30,
   "model_failures": 0,
-  "tissue_ms": 1.96,
-  "engine_ms": 1.8
+  "tissue_ms": 3.3,
+  "engine_ms": 3.04
  }
 }

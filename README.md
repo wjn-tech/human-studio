@@ -2,10 +2,12 @@
 
 AAA-style autonomous parametric character editor development handoff (English edition).
 
-The face customizer is R9, in `HumanStudio/01_Face_R9`. The current stage is R4, muscle and fat tissue for the body. The existing full body system, 92 body parameter IDs, material pipeline, and offline editor remain independent and preserved.
+The face customizer is R9, in `HumanStudio/01_Face_R9`. The current stage is R6, soft tissue and movement. The whole character is `HumanStudio/11_Rig_R5/HS_Character.blend`. The existing full body system, 92 body parameter IDs, material pipeline, and offline editor remain independent and preserved.
 
 - [Start here](HumanStudio/START_HERE.md)
-- [Current stage: R4 Tissue Lab](HumanStudio/08_R4_Tissue/README.md)
+- [Whole character with skeleton and moving face](HumanStudio/11_Rig_R5/README.md)
+- [Current stage: R6 soft tissue](HumanStudio/12_Soft_R6/README.md)
+- [R4 Tissue Lab](HumanStudio/08_R4_Tissue/README.md)
 - [Which asset is the valid one](HumanStudio/docs/ASSET_INVENTORY.md)
 - [R9 face](HumanStudio/01_Face_R9/ADDED_TO_PROJECT.md)
 - [Earlier R9 face assignment](HumanStudio/docs/OPUS_NEXT_TASK_R9.md)

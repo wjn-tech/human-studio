@@ -14,6 +14,14 @@ func _ready():
 	print("CHK shapes ", body.mesh.get_blend_shape_count(), " aabb ", body.mesh.get_aabb())
 	var ap = root.find_children("*", "AnimationPlayer", true, false)[0]
 	print("CHK animations ", ap.get_animation_list(), " length ", ap.get_animation(ap.get_animation_list()[0]).length)
+	var soft = []
+	for i in body.mesh.get_blend_shape_count():
+		if String(body.mesh.get_blend_shape_name(i)).begins_with("soft_"): soft.append(i)
+	var low = {}; var high = {}; var clip = ap.get_animation(ap.get_animation_list()[0]); ap.play(ap.get_animation_list()[0])
+	for f in 40:
+		ap.seek(clip.length * f / 40.0, true)
+		for i in soft: var w = body.get_blend_shape_value(i); low[i] = min(low.get(i, 9.0), w); high[i] = max(high.get(i, -9.0), w)
+	print("CHK soft tissue shapes ", soft.size(), " moving ", soft.filter(func(i): return high[i] - low[i] > .2).size(), " range ", low.values().min(), " to ", high.values().max())
 	var cam = Camera3D.new(); cam.position = Vector3(0, .92, 3.3); cam.fov = 36; add_child(cam); cam.current = true
 	var l = DirectionalLight3D.new(); l.rotation_degrees = Vector3(-35, -35, 0); l.shadow_enabled = true; add_child(l)
 	var we = WorldEnvironment.new(); var e = Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color(.33, .33, .33); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.6, .6, .65); e.ambient_light_energy = .7; we.environment = e; add_child(we)

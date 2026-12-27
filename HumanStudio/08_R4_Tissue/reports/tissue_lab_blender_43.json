@@ -2,7 +2,7 @@
  "blender": "4.3.0",
  "passed": 67,
  "total": 67,
- "ms_per_slider_change": 8.9,
+ "ms_per_slider_change": 5.9,
  "tests": {
   "panel and state registered": true,
   "slider before connecting gives a hint, not an error": true,

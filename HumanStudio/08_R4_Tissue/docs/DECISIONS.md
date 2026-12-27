@@ -72,3 +72,18 @@
 | 68 | No jaw bone. The jaw is a movement of the face, teeth turn as one solid piece inside it. | Skin, lips and teeth stay together. Engines get it as one shape. | |
 | 69 | Fine expression lines are a height picture in the skin material. | The mesh of the head is too coarse for them and is frozen. | |
 | 70 | MetaHuman and Humanoit were only looked at. | Nothing of them may enter the project. | |
+| 71 | Sizes above the approved breast range are grown by a volume simulation, not scaled. **Replaced by 79 on the same day.** | Growth still gave a ball: the slope above the tip bulged. | `bust` = 0 is the approved body bit for bit |
+| 72 | Projective dynamics for the soft tissue, own code, instead of XPBD. | Same family. It is stable at 30 pictures a second with few turns and needs no compiled library in Blender. | The cage and all values serve an XPBD solver too |
+| 73 | The approved pose is the rest state. Gravity acts only as a change. | The static shapes already contain gravity. Counting it twice would let everything hang. | |
+| 74 | Default softness is set by published measurements of real movement. | Nothing else says what natural is. | Three presets and sliders |
+| 75 | A finished movement is stored in the file as keys of a hidden cage. | It plays and renders without scripts and at full speed. | Switch *Soft tissue* |
+| 76 | Engines get the movement as at most 20 shapes. | Every engine can play them. A solver in the engine belongs to R10. | |
+| 77 | The character wears sportswear cut from the project's own body, and every picture of the project shows her dressed. | Ordered by the owner on 2026-12-27. | Switch in the panel |
+| 78 | Run, jump and turn are written as rules, like the walk. | No licence question, and they fit every body. | |
+| 79 | The outline of the fuller sizes follows measured proportions: it hangs by its own weight, more with size, with a wide round front, a calm slope above and thin edges. The simulation only does lift, hang and closer together. | The owner saw two lumps stuck on the chest. The first version had a sudden edge and a bulge above the tip. | `bust` = 0 is the approved body bit for bit |
+| 80 | The chest is soft upwards and held downwards. | Real breasts are about nine times firmer downwards. Equal firmness swings like rubber. | `sling` = 0 gives the first version |
+| 81 | The targets of the movement are numbers from motion capture studies, not footage. | Exact, no rights question, no pictures of people. | |
+| 82 | The top spans from one breast to the other. | Stretched fabric does. A top that wraps each breast shows two balls. | `BRIDGE` in `soft/cover.py` |
+| 83 | Lift 0 means hanging by its own weight on the fuller sizes. The file opens with Lift -0.6. | The owner found no sag in the default state unrealistic. | Lift 0 on the start figure is the approved body |
+| 84 | Roundness is measured against the half ball that holds the same volume: width 2 and 3 cm behind the tip. The two large sizes are built from a ball, not from the outline by formula. | The owner found the large sizes pointed. The old test looked only at the radius right at the tip and missed it. | Radius within 10 percent of the half ball, a test |
+| 85 | The breast slides on the ribs in a loose lower layer, and the soft area reaches below the crease and over the breastbone. | Glued to the ribs it swings like a rubber cone: every point moves as far as it stands out. | Share of the skin at a quarter and half of the height, a test |

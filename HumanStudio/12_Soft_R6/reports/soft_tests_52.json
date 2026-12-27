@@ -1,0 +1,128 @@
+{
+ "passed": 27,
+ "total": 27,
+ "seconds": 1170,
+ "blender": "5.2.2 LTS",
+ "note": "Engineering checks. Artistic approval is separate.",
+ "tests": {
+  "the approved figure stays as it is, T-pose and standing: gravity is not counted twice": true,
+  "a pose worked out at once equals the end of a long swing": true,
+  "leaning forward the chest sinks down and to the front": true,
+  "walking: small 0.4 to 1.5 cm, medium 2.5 to 5 cm (people: about 4 cm without a bra, D cup)": true,
+  "running: small 1.5 to 4, medium 5 to 10, large below 15 cm (people: up to 15 cm, D cup)": true,
+  "the front is a ball at every size, as large as the half ball that holds the volume (450, 650, 830, 1010 cc)": true,
+  "running, a medium breast moves as one round mass and not as a cone: skin at a quarter and half of its height goes along, the front stays a ball": true,
+  "running, a large breast moves as one round mass and not as a cone: skin at a quarter and half of its height goes along, the front stays a ball": true,
+  "running, the chest moves up and sideways as measured on 39 women (6.7, 3.3 cm for 728 cc), forwards about half as much as theirs (2.2 cm)": true,
+  "walking it falls faster than it rises: heavy, not springy": true,
+  "it gives way upwards and is held downwards (people: 74 against 658 N/m)": true,
+  "Sports bra halves the run, Very soft moves clearly more in the walk": true,
+  "the inside stays whole in four movements of five figures: cells that turn over hold at most 3 percent of the chest, 5 percent for one picture of a jump, elsewhere slivers at the rim": true,
+  "the skin stays whole in walk, run and turn. For one picture of a jump, and on the heaviest figure, it may fold inside a crease": true,
+  "the chest keeps its volume within 5 percent, and within 10 for a picture of a hard landing": true,
+  "a loop has no jerk where it starts again": true,
+  "hands, arms and legs press the soft parts in instead of going through": true,
+  "a seat flattens what sits on it and pushes it aside": true,
+  "a band around the thigh presses in and the flesh beside it swells: the door for clothes": true,
+  "thrown one metre in one picture she comes to rest again within three seconds": true,
+  "ten random figures run without a fault": true,
+  "twenty shapes carry the run for engines without physics": true,
+  "sportswear covers: no skin comes through, seen from 24 directions": true,
+  "Blender plays the stored movement without any script and equals the reference": true,
+  "sportswear in Blender covers too": true,
+  "switching the sportswear off gives the skin back": true,
+  "soft tissue off is the approved body": true
+ },
+ "numbers": {
+  "tpose_mm": 0.0236,
+  "standing_mm": 0.022,
+  "rest_against_swing_mm": 2.79,
+  "leaning_mm": 9.4,
+  "walk_cm": [
+   0.5,
+   2.7,
+   4.2
+  ],
+  "run_cm": [
+   2.4,
+   6.6,
+   9.5
+  ],
+  "ball_radius_cm": [
+   6.1,
+   7.0,
+   7.4,
+   7.8
+  ],
+  "medium_goes_along": [
+   0.66,
+   0.79
+  ],
+  "medium_ball_cm_rest_least_most": [
+   6.6,
+   6.0,
+   6.6
+  ],
+  "large_goes_along": [
+   0.46,
+   0.75
+  ],
+  "large_ball_cm_rest_least_most": [
+   7.5,
+   5.9,
+   8.2
+  ],
+  "run_side_front_up_cm": [
+   3.6,
+   1.2,
+   7.0
+  ],
+  "rise_fall_m_s": [
+   0.13,
+   0.25
+  ],
+  "same_pull_up_down_mm": [
+   32.7,
+   4.2
+  ],
+  "run_in_a_bra_cm": 2.4,
+  "walk_very_soft_cm": 3.6,
+  "chest_cells_over_percent": [
+   2.18,
+   1.86
+  ],
+  "slivers_percent": 0.07,
+  "folded_mm2": {
+   "Walk": 0.0,
+   "Run": 33.0,
+   "Jump": 27.6,
+   "Turn": 0.0,
+   "heaviest, Walk": 49.2,
+   "heaviest, Run": 1.5,
+   "heaviest, Jump": 95.0,
+   "heaviest, Turn": 0.0
+  },
+  "volume_percent_and_in_the_jump": [
+   4.2,
+   9.1
+  ],
+  "jerk": 1.44,
+  "overlap_before_mm": 4.5,
+  "overlap_after_mm": 0.0,
+  "below_the_seat_mm": 0.0,
+  "aside_mm": 10.5,
+  "band_mm": -19.2,
+  "swell_mm": 0.8,
+  "after_a_throw_mm": 0.1,
+  "flat_cells": 3,
+  "farthest_cm": 7.7,
+  "random_folded_mm2": 26.0,
+  "shapes": 20,
+  "shapes_miss_mm": 1.3,
+  "places": 0,
+  "blender_mm": 0.0001,
+  "blender_places": 0,
+  "fit_ms": 115,
+  "picture_ms": 257
+ }
+}

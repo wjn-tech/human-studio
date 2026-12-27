@@ -32,6 +32,7 @@ MUSCLES = [('muscle_trapezius', 'Neck and trapezius'), ('muscle_deltoid', 'Shoul
 FATS = [('fat_chest', 'Chest and breast'), ('fat_back', 'Back'), ('fat_upper_arm', 'Upper arm'), ('fat_forearm', 'Forearm'), ('fat_abdomen', 'Belly and waist'), ('fat_gluteal', 'Buttocks'), ('fat_thigh', 'Thigh'), ('fat_lower_leg', 'Lower leg')]
 TOP = {k: 2. if k.startswith('fat') else 1. for k, _ in MUSCLES+FATS}            # fat goes on to the heavier figure
 TOP['breast_size'] = 1.; BASES = [k for k, _ in MUSCLES+FATS]+['breast_size']
+BUST = [('bust', 'Fuller bust', 0., 'Grows round, natural breasts, up to about 1000 cc on each side. Zero is the approved breast'), ('bust_lift', 'Lift', -1., 'Left: hangs softly. Right: lifted, as in a bra'), ('bust_close', 'Closer together', 0., 'Pushed to the middle, as in a push-up')]
 MAIN = [('body_muscle', 'Muscle', 'All muscles together'), ('body_muscle_place', 'Legs  /  upper body', 'Where the muscle sits. Left: legs and glutes. Right: shoulders, arms, chest and back. The total stays about the same'),
         ('body_fat', 'Body fat', 'All fat areas together. Above 1 the figure gets heavy'), ('body_fat_place', 'Hips  /  belly', 'Where the fat sits. Left: hips and legs. Right: belly, back and chest. The total stays about the same')]
 _mix = lambda m, f, d=0., mp=0., fp=0.: dict(body_muscle=m, body_fat=f, definition=d, body_muscle_place=mp, body_fat_place=fp)
@@ -127,7 +128,7 @@ def values(scene):
         if q.split:
             for s in 'lr':
                 e = out[k]+getattr(q, f'{k}_{s}'); out[f'{k}_{s}'] = min(TOP[k], max(-1., e))-out[k]
-    out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow), head_follow=q.head_follow if figure() else 0., model_figure=q.model_figure); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed', 'head_follow', 'model_figure'))
+    out.update({k: getattr(q, k) for k, _, _, _ in BUST}); out.update({k: getattr(q, k) for k, _, _ in MAIN}, definition=q.definition, plain=float(not q.linked), edges={'OFF': -1., 'USED': 0., 'ALL': 1.}[q.edges], breast_fixed=float(not q.follow), head_follow=q.head_follow if figure() else 0., model_figure=q.model_figure); used = any(a for k, a in out.items() if k not in ('plain', 'edges', 'breast_fixed', 'head_follow', 'model_figure'))
     return {k: float(a) for k, a in out.items() if a and (used or (k == 'edges' and a > 0) or k == 'model_figure')}
 
 
@@ -252,6 +253,8 @@ def set_values(scene, p):
             setattr(q, k, float(p.get(k, 0.)))
             for s in 'lr':
                 setattr(q, f'{k}_{s}', float(p.get(f'{k}_{s}', 0.)))
+        for k, _, _, _ in BUST:
+            setattr(q, k, float(p.get(k, 0.)))
         q.definition = float(p.get('definition', 0.)); q.model_figure = float(p.get('model_figure', 1.))
     finally:
         _busy.discard(ptr)
@@ -575,6 +578,9 @@ HSTissueState.__annotations__['breast_size'] = FloatProperty(name='Breast size',
 for _s, _t in (('l', 'Left'), ('r', 'Right')):
     HSTissueState.__annotations__[f'breast_size_{_s}'] = FloatProperty(name=f'Breast, {_t.lower()}', min=-1., max=1., default=0., step=5, precision=2, update=_changed, description=f'Extra size for the {_t.lower()} breast')
 
+for _k, _n, _lo, _d in BUST:
+    HSTissueState.__annotations__[_k] = FloatProperty(name=_n, min=_lo, max=1., default=0., step=5, precision=2, update=_changed, description=_d)
+
 
 def _op(idname, label, text, run, undo=True, **props):
     def execute(self, ctx):
@@ -595,7 +601,7 @@ def _preset(self, ctx):
 
 
 def _reset(self, ctx):
-    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_', 'model_'))}; w = ('body_', 'definition', 'breast_') if self.which == 'MAIN' else (self.which.lower()+'_',)
+    q = ctx.scene.hs_tissue_r4; v = {k: getattr(q, k) for k in q.__annotations__ if k.startswith(('muscle_', 'fat_', 'body_', 'definition', 'breast_', 'bust', 'model_'))}; w = ('body_', 'definition', 'breast_', 'bust') if self.which == 'MAIN' else (self.which.lower()+'_',)
     v = {k: a for k, a in v.items() if self.which != 'ALL' and not k.startswith(w)}; return set_values(ctx.scene, v)
 
 
@@ -646,7 +652,9 @@ class HSTL_PT_main(bpy.types.Panel):
             s = c.row(align=True); s.enabled = not (q.keep and k == 'body_fat'); s.prop(q, k, slider=True)
             if k in ('body_muscle_place', 'body_fat_place'):
                 c.separator(factor=.6)
-        c.prop(q, 'breast_size', slider=True)
+        c.prop(q, 'breast_size', slider=True); c.separator(factor=.6)
+        for k, _, _, _ in BUST:
+            c.prop(q, k, slider=True)
         s = b.row(align=True); s.prop(q, 'definition', slider=True); s.prop(q, 'lines', text='', icon='HIDE_OFF' if q.lines else 'HIDE_ON')
         b.prop(q, 'keep', text=f'Keep {q.target:.1f} kg' if q.keep else 'Keep the weight'); b.prop(q, 'linked'); b.prop(q, 'edges', text='Smooth')
         for rows, which, key in ((MUSCLES, 'MUSCLE', 'open_muscle'), (FATS, 'FAT', 'open_fat')):

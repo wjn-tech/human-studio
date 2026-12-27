@@ -1,0 +1,65 @@
+{
+ "passed": 8,
+ "total": 8,
+ "seconds": 10,
+ "note": "Engineering checks only. Artistic approval is separate.",
+ "tests": {
+  "all three controls at zero change nothing": true,
+  "only the chest moves": true,
+  "every step is fuller than the one before, and counts as fat": true,
+  "Lift raises and lowers the tip": true,
+  "Closer together narrows the gap": true,
+  "the slope above the tip is nearly as straight as the ribs, no ball": true,
+  "the front is round and not pointed, at every size": true,
+  "skin stays whole on 150 random bodies": true
+ },
+ "numbers": {
+  "vertices": 1497,
+  "lowest": 1.153,
+  "highest": 1.435,
+  "fat_kg": [
+   0.0,
+   0.5,
+   0.97,
+   1.55,
+   2.13
+  ],
+  "tip_up_and_down_mm": [
+   27.4,
+   -15.8
+  ],
+  "gap_mm": [
+   45.2,
+   24.8
+  ],
+  "bulge_cm": [
+   1.5,
+   1.6,
+   1.9
+  ],
+  "radius_side_and_above_cm": [
+   [
+    5.0,
+    6.6
+   ],
+   [
+    6.8,
+    5.4
+   ],
+   [
+    7.6,
+    6.6
+   ],
+   [
+    8.2,
+    6.9
+   ],
+   [
+    8.7,
+    6.4
+   ]
+  ],
+  "turned_triangles_in_all": 0,
+  "largest_area_mm2": 0.0
+ }
+}

@@ -3,7 +3,7 @@
  "status": "Internal development. No change to the clearance state of existing assets. AccuRIG cleared by the owner on 2026-12-25.",
  "shipped": [
   {
-   "item": "Fields, shapes, controls, proxies, specification, definition height map (R4.2), coupling (R4.4), corrective shapes (R4.5), breast shapes (R4.5b)",
+   "item": "Fields, shapes, controls, proxies, specification, definition height map (R4.2), coupling (R4.4), corrective shapes (R4.5), breast shapes (R4.5b), fuller bust (R6)",
    "source": "Made for this project by the scripts in build/ from the project's own body mesh",
    "license": "Follows the body master. Its open clearance points stay open, see Human_Studio_Core/LICENSE_REGISTRY.json",
    "third_party_content": "none added"

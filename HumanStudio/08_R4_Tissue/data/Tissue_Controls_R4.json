@@ -1675,6 +1675,57 @@
    "label": "Model figure",
    "role": "leads the default body to the proportions and the clean skin of a fashion model",
    "range_note": "0 = default body, 1 = model figure. All other sliders work on top"
+  },
+  "bust": {
+   "tissue": "breast",
+   "stage": "R6",
+   "status": "experimental",
+   "label": "Fuller bust",
+   "role": "grown breast, round and natural",
+   "hard": [
+    0.0,
+    1.0
+   ],
+   "soft": [
+    0.0,
+    1.0
+   ],
+   "default": 0.0,
+   "range_note": "0 the approved breast, 1 about 1000 cc on each side"
+  },
+  "bust_lift": {
+   "tissue": "breast",
+   "stage": "R6",
+   "status": "experimental",
+   "label": "Lift",
+   "role": "how high the breast sits",
+   "hard": [
+    -1.0,
+    1.0
+   ],
+   "soft": [
+    -1.0,
+    1.0
+   ],
+   "default": 0.0,
+   "range_note": "-1 hangs softly, 0 natural, 1 lifted as in a bra"
+  },
+  "bust_close": {
+   "tissue": "breast",
+   "stage": "R6",
+   "status": "experimental",
+   "label": "Closer together",
+   "role": "pushed to the middle",
+   "hard": [
+    0.0,
+    1.0
+   ],
+   "soft": [
+    0.0,
+    1.0
+   ],
+   "default": 0.0,
+   "range_note": "0 natural, 1 as in a push-up"
   }
  }
 }

@@ -8,17 +8,18 @@ import bpy
 
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; FIGURE = ROOT/'10_Head_Body/HS_Figure.blend'
 sys.path[:0] = [str(HERE), str(ROOT/'08_R4_Tissue'), str(ROOT/'08_R4_Tissue/blender')]; sys.dont_write_bytecode = True
-README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, poses, walk, expressions and speech in one file
+README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, soft tissue, poses, movements, expressions and speech in one file
 
 1. Press Allow Execution when the file opens. Put the mouse over the 3D view and press N.
-2. Tab Expression: ready expressions, eyes that live or look at you, a sentence to speak, every single movement of the face.
-3. Tab Figure, panel Pose: poses, Walk, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
-4. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
-5. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
+2. Tab Body motion: Walk, Run, Jump, Turn, the shape of the chest, how softly everything moves, sportswear.
+3. Tab Expression: ready expressions, eyes that live or look at you, a sentence to speak, every single movement of the face.
+4. Tab Figure, panel Pose: poses, movements, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
+5. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
+6. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
 
 Every new character starts as the model figure. Build First body gives the first default body.
 Bones have the names of the humanoid profile of Godot and Unity. The names for Unreal and Mixamo are in data/Rig_R5.json.
-Full notes: docs/R5_SKELETON.md. Credits and open clearances: text START HERE | Figure.
+Full notes: docs/R5_SKELETON.md, docs/R5_FACE.md, ../12_Soft_R6/docs/R6_SOFT_TISSUE.md. Credits and open clearances: text START HERE | Figure.
 """
 
 
@@ -28,7 +29,7 @@ def build():
     s = bpy.context.scene
     if not hasattr(bpy.types.Scene, 'hs_tissue_r4'):
         T.register()
-    s.hs_body_lab.core_path = str(ROOT/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'); lab, model = T.need(s); T.set_values(s, {}); body = T.body_of(s)
+    s.hs_body_lab.core_path = str(ROOT/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'); lab, model = T.need(s); T.set_values(s, {'bust_lift': -.6}); body = T.body_of(s)          # the chest of the start figure hangs a little by its own weight. Lift 0 is the approved figure
     from rig import blend as B
     fr = model.deform(lab.slider_values(s), {'model_figure': s.hs_tissue_r4.model_figure})[0]; model.tissue = T.values(s); face = bpy.data.objects['HS_Face']; on_head = [o for c in ('HEAD', 'HAIR') for o in bpy.data.collections[c].objects if o.type in ('MESH', 'CURVES') and o.name != 'HS_Face' and not o.name.startswith('HS_FaceRig')]
     import numpy as np
@@ -42,6 +43,9 @@ def build():
     import importlib.util
     q = importlib.util.spec_from_file_location('hs_pose_panel', HERE/'rig_panel.py'); P = importlib.util.module_from_spec(q); q.loader.exec_module(P); P.pack = lambda: (B, __import__('rig.motion', fromlist=['motion'])); P.register(); P.play(s, 'Walk'); P.play(s, 'Standing'); s.name = 'Character'; s.frame_set(1)
     q = importlib.util.spec_from_file_location('hs_face_panel', HERE/'face_panel.py'); E = importlib.util.module_from_spec(q); q.loader.exec_module(E); E.pack = lambda: tuple(__import__('rig.'+n, fromlist=[n]) for n in ('face', 'face_blend', 'face_motion')); E.register(); FB.apply({}); bpy.data.objects['HS_FACE'].hide_set(True)
+    soft = ROOT/'12_Soft_R6'; sys.path.insert(0, str(soft)); from soft import blend as X; real = X.lab; X.lab = lambda _: (T, lab, model)
+    X.build(s, body); t = bpy.data.texts.new('HS_SOFT_PANEL.py'); t.write((soft/'soft_panel.py').read_text()); t.use_module = True
+    q = importlib.util.spec_from_file_location('hs_soft_panel', soft/'soft_panel.py'); W = importlib.util.module_from_spec(q); q.loader.exec_module(W); W.pack = lambda: (B, X, __import__('soft.moves', fromlist=['moves'])); W.register(); W.pose(s, B, X, X.mark(W.key(s, B, X))); X.lab = real; bpy.data.objects[X.CAGE].hide_set(True)
     a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
 
 

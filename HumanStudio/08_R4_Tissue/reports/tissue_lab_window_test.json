@@ -1,7 +1,7 @@
 {
  "blender": "4.3.2",
- "passed": 34,
- "total": 34,
+ "passed": 36,
+ "total": 36,
  "tests": {
   "Connect button": true,
   "drag Body fat": true,
@@ -24,6 +24,8 @@
   "and on again": true,
   "the list Smooth can be used with the keyboard": true,
   "dragging the slider Breast size makes them fuller": true,
+  "dragging Fuller bust makes them fuller still": true,
+  "and the start is back": true,
   "drag Definition": true,
   "data section opens": true,
   "All muscles map": true,

@@ -24,6 +24,7 @@ The control 'edges': -1 = off (R4.4 bit for bit), 0 = where muscle or fat is use
 
 Breasts (R4.5b): the size follows the fat of the chest. 'breast_size' then moves it from there, -1 = smallest, 1 = largest, on every body.
 'breast_fixed' = 1 stops the following, which gives R4.5 bit for bit.
+Fuller breasts (R6): 'bust' grows round breasts up to about 1000 cc, 'bust_lift' lifts them or lets them hang, 'bust_close' brings them together. All zero = the approved shapes.
 
 Neck (H2), for the figure with the R9 head only, off unless asked for:
   head_follow 0..1   the neck gets fuller with the fat of chest, back and upper arms. This moves the rim of the neck too, so the head has to
@@ -42,6 +43,7 @@ import numpy as np
 HERE = Path(__file__).resolve().parents[1]
 CORE = HERE.parent/'03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'
 SCHEMA = 'human-studio-tissue-r4/7'
+SIZES = ('breast_size', 'bust', 'bust_lift', 'bust_close')            # controls without a shape of their own name
 BODY_DENSITY = 1.                                   # kg per litre of the whole body with air in the lungs, rounded
 GUARD_MARGIN = .0008                                # metres kept free on each side of the midline between the thighs
 FAT_DENSITY, MUSCLE_DENSITY = .90, 1.06             # g per cm3, common textbook values
@@ -95,6 +97,10 @@ class TissueData:
         self.breast = json.loads((self.root/'Tissue_Breast_R4.json').read_text(encoding='utf8'))
         with np.load(self.root/'Tissue_Breast_R4.npz', allow_pickle=False) as d:
             self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.breast['shapes']})
+        self.bust = json.loads((self.root/'Tissue_Bust_R6.json').read_text(encoding='utf8')) if (self.root/'Tissue_Bust_R6.json').is_file() else None
+        if self.bust:
+            with np.load(self.root/'Tissue_Bust_R6.npz', allow_pickle=False) as d:
+                self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.bust['shapes']})
         self.neck = json.loads((self.root/'Tissue_Neck_R4.json').read_text(encoding='utf8'))
         with np.load(self.root/'Tissue_Neck_R4.npz', allow_pickle=False) as d:
             self.cover.update({k: (_frozen(d[f'{k}.i'].astype(np.int64)), _frozen(d[f'{k}.d'].astype(np.float64))) for k in self.neck['shapes']})
@@ -290,7 +296,7 @@ class TissueModel:
     def apply(self, v, tissue=None, sliders=None, tissue_only=False):
         """v: the body made by the engine from these sliders. Without the sliders their edges stay as they are.
         tissue_only: leave out the shapes that only fair the body itself, used for the mass of muscle and fat."""
-        t = self.tissue if tissue is None else tissue; every = self.data.resolve(t); act = {k: a for k, a in every.items() if f'{k[0]}_{k[1]}' in self.data.shapes or k[0] == 'breast_size'}
+        t = self.tissue if tissue is None else tissue; every = self.data.resolve(t); act = {k: a for k, a in every.items() if f'{k[0]}_{k[1]}' in self.data.shapes or k[0] in SIZES}
         if not act and self.idle(t, sliders):
             return v
         d = self.data; on = 1-float(t.get('plain', 0.)); v = np.asarray(v, float); frame = d.frame(v, on) if on else None; q = v+d.displacement(act, len(v), frame=frame)
@@ -336,9 +342,21 @@ class TissueModel:
         """Weights of the breast shapes: size from the fat of the chest, moved towards the smallest or largest size by the control."""
         c = self.data.breast; g = c['follow']; lo, hi = c['limits']; out = {}
         for s in 'lr':
-            f = act.get((c['by'], s), 0.); e = act.get(('breast_size', s), 0.); a = follow*(g['lean']*min(f, 0.)+g['soft']*min(max(f, 0.), 1.)+g['heavy']*max(f-1, 0.)); a += e*((hi+c['room']*max(f, 0.)-a) if e > 0 else (a-lo))
+            f = act.get((c['by'], s), 0.); e = act.get(('breast_size', s), 0.); a = follow*(g['lean']*min(f, 0.)+g['soft']*min(max(f, 0.), 1.)+g['heavy']*max(f-1, 0.)); a += e*((hi+c['room']*max(f, 0.)-a) if e > 0 else (a-lo)); k = self.data.size(frame, c['by'], s); u = act.get(('bust', s), 0.)
+            if self.data.bust:
+                if a > 0 and u:
+                    a *= 1-(1-self.data.bust['old_size_left'])*u
+                out.update({n: k*w for n, w in self._bust(u, act.get(('bust_lift', s), 0.), act.get(('bust_close', s), 0.), s).items()})
             if a:
-                k = self.data.size(frame, c['by'], s); out.update({f'breast_{n}_{s}': k*w for n, w in (('small', -min(a, 0.)), ('full', min(max(a, 0.), 1.)), ('heavy', max(a-1, 0.))) if w > 0})
+                out.update({f'breast_{n}_{s}': k*w for n, w in (('small', -min(a, 0.)), ('full', min(max(a, 0.), 1.)), ('heavy', max(a-1, 0.))) if w > 0})
+        return out
+
+    def _bust(self, size, lift, close, s):
+        """Weights of the grown breasts: straight lines between the sizes, and at every size its own way to lift, to hang and to come together."""
+        n = self.data.bust['levels']; x = size*n; i = min(int(x), n-1); part = {i: 1-(x-i), i+1: x-i}; out = {f'bust_{j}_{s}': w for j, w in part.items() if j and w}
+        for name, a in (('lift', max(lift, 0.)), ('hang', max(-lift, 0.)), ('close', close)):
+            if a:
+                out.update({f'bust_{name}_{j}_{s}': a*w for j, w in part.items() if w})
         return out
 
     def _guard(self, v, q):

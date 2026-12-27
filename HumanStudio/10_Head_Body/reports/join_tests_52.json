@@ -227,7 +227,7 @@
  "summary": {
   "passed": 31,
   "failed": [],
-  "seconds": 437.9,
+  "seconds": 388.3,
   "blender": "5.2.2 LTS"
  }
 }

@@ -1,0 +1,25 @@
+{
+ "schema": "human-studio-license-registry/1",
+ "stage": "R6 soft tissue",
+ "date": "2026-12-27",
+ "status": "Internal development. No third-party code, data, picture or recorded animation was added in this stage",
+ "shipped": [
+  {"item": "soft/, build/, tests/, review/, soft_panel.py", "source": "Written for this project", "license": "Project code. soft_panel.py is GPL-2.0-or-later, as Blender requires for add-ons"},
+  {"item": "data/Soft_R6.npz, data/Soft_R6.json, data/Cover_R6.npz", "source": "Computed from the project's own body and the tissue data of R4", "license": "Project data"},
+  {"item": "../08_R4_Tissue/data/Tissue_Bust_R6.npz and .json", "source": "Computed on the project's own body by build/bust_r6.py", "license": "Project data"},
+  {"item": "export/HS_Hourglass_Run.glb", "source": "Project body, R9 head without its pictures, movements of the face from ICT FaceKit (MIT)", "license": "See ../11_Rig_R5/LICENSE_REGISTRY_R5.json. The notice of ICT FaceKit must be kept"}
+ ],
+ "methods_from_papers": [
+  "Bouaziz, Martin, Liu, Kavan, Pauly 2014: Projective Dynamics. Method only, own code",
+  "Mueller, Bender, Chentanez, Macklin 2016: rotation extraction. Method only, own code",
+  "Vlachos, Peters, Boyd, Mitchell 2001: Curved PN triangles. Method only, own code",
+  "Wang 2015: Chebyshev acceleration of projective dynamics. Method only, own code"
+ ],
+ "numbers_from_studies": [
+  "Scurr, White, Hedger: breast displacement of 21 D-cup participants on a treadmill, 4.2 cm walking to 15.2 cm running. Used as a target range only",
+  "PMC7365429: 39 women walking and running, movement in three directions, speeds. Used as targets only",
+  "Cai and others 2018, A piecewise mass-spring-damper model of the human breast: 73.5 N/m above and 658 N/m below the resting place. Used as a target only",
+  "Mallucci and Branford 2014, Population analysis of the perfect breast: proportions of the outline. Used as a target only",
+  "Anthropometric breast measurements of Mexican, Saudi, Turkish and Asian women (scirp 115831, PMC6756646, doi 10.1177/1090820X09358078, PMC5305059): place of the nipple, lengths. Used as a target only"
+ ]
+}

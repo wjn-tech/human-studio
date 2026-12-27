@@ -20,7 +20,8 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - H2 face and neck follow body fat. Approved by the owner on 2026-12-26. The neck repair is part of the default body since that day.
 - M1 model figure: one slider that leads the default body to the proportions and the clean skin of a fashion model. Approved by the owner on 2026-12-26. Every new character starts as the model figure. See 08_R4_Tissue/docs/M1_MODEL_FIGURE.md. The owner's priority since 2026-12-26: attractive, slim figures before extreme bodies.
 - R5 skeleton, first part: 64 bones that follow every slider, skin weights, corrective shapes for hip, knee, elbow and shoulder, nine poses, a walk, handles, eyeballs. Engineering checks passed, approved by the owner on 2026-12-26. See 11_Rig_R5.
-- R5 second part, moving face: 47 movements with ARKit names, lids that close on every face, gaze, 16 expressions, speech, fine lines. Engineering checks passed, art review open. See 11_Rig_R5/docs/R5_FACE.md.
+- R5 second part, moving face: 47 movements with ARKit names, lids that close on every face, gaze, 16 expressions, speech, fine lines. Engineering checks passed. The owner went on to R6 on 2026-12-27 without a word on the face itself. See 11_Rig_R5/docs/R5_FACE.md.
+- R6 soft tissue: fuller bust with lift and closer together, soft parts that follow movement, gravity and touch, muscles that swell, run, jump, turn, five ready figures, sportswear. Engineering checks passed, art review open. The owner's priority of 2026-12-27: the chest first. The first version of the chest was rejected by the owner the same day ("like two lumps of rubber"), the second was pointed and did not sag. The third hung by its own weight but swung like a cone. The fourth has the front of a ball at every size and travels as one mass, with the amounts measured on real women. Pictures of the project always show her dressed. See 12_Soft_R6.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -42,11 +43,14 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | R9 face colours | To be repainted later (owner, 2026-12-25). Not a current task |
 | Tissue sliders in the web editor | JavaScript layer ready, including the fine lines, not connected |
 | Skeleton (R5), body: joints, weights, corrective shapes, poses, walk, handles | Approved by the owner on 2026-12-26 |
-| Moving face (R5, second part): jaw, eyelids, gaze, expressions, speech | Built and tested on 2026-12-26, waiting for the owner's art review |
+| Moving face (R5, second part): jaw, eyelids, gaze, expressions, speech | Built and tested on 2026-12-26. No word of approval yet, the owner went on to R6 |
 | Speech from a recording, face capture | Not started. The movements have the names such tools use |
 | Skeleton (R5), animations from other sources | Not started. Name tables are ready |
 | Export to a game engine (part of R10) | Experiment: GLB with skeleton, corrective shapes, walk and 55 face shapes plays in Godot 4.4.1 |
-| Soft-tissue solver (R6) | Not started. Tissue data prepared |
+| Fuller bust, soft tissue in motion, touch, muscles at work, run, jump, turn, sportswear (R6) | Built and tested on 2026-12-27, fourth version of the chest after three reviews by the owner, waiting for the owner's art review |
+| Soft tissue in a game engine (part of R10) | Experiment: finished movements as 20 shapes play in Godot 4.4.1. No live physics in an engine |
+| Skin sliding over muscle (R6) | Not started |
+| Clothes that press into the body (R6, R9) | Door in the solver, tried with a band around the thigh. The rest comes with the clothes |
 
 ## Phase sequence after explicit R9 approval
 1. Head/body integration: adapt the approved new head to the existing body, not the other way around. Measure actual neck cross-sections, plan interface with a short dedicated connector where needed; preserve facial identity, body geometry/UVs/parameters and both source masters. Map boundary semantically, maintain continuous surface/normals/skin, avoid shelves at the nape or lateral protrusions, and test shape combinations including height, shoulder width, neck length/circumference and torso proportions. Refit individual eyes, brows, lashes and oral components as required. No blind index reuse. Validate against default and stress states. Stop for art acceptance.
