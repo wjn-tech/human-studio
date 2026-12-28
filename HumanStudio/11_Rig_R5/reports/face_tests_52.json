@@ -1,7 +1,7 @@
 {
  "passed": 16,
  "total": 16,
- "seconds": 172,
+ "seconds": 167,
  "blender": "5.2.2 LTS",
  "tests": {
   "all 52 movements of the ARKit list are there (three of them per side)": true,
@@ -19,7 +19,7 @@
   "a talk lives in keyframes and leaves nothing behind": true,
   "laughing with a turned neck works": true,
   "expression lines: none at rest, forehead lines with raised brows": true,
-  "the calm paint of the lids shows only while they close": true
+  "the paint of a lid is calm, no crease and no liner is painted into the skin (R7)": true
  },
  "numbers": {
   "controls": 47,

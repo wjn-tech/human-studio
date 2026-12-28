@@ -1,0 +1,107 @@
+{
+ "blender": "5.2.2",
+ "passed": 15,
+ "of": 15,
+ "seconds": 204,
+ "tests": {
+  "fair and deep skin lie where measured skin lies (CIE Lab)": {
+   "ok": true,
+   "info": {
+    "fair": [
+     74.6,
+     9.4,
+     17.6
+    ],
+    "deep": [
+     43.4,
+     13.5,
+     21.0
+    ]
+   }
+  },
+  "more melanin is always darker, more blood is always redder on fair skin": {
+   "ok": true,
+   "info": null
+  },
+  "the redness of forehead, cheek, nose, chin and lip follows measured faces": {
+   "ok": true,
+   "info": [
+    2.3,
+    19.5,
+    21.1
+   ]
+  },
+  "every ready look stays inside the limits, wrong values are dropped": {
+   "ok": true,
+   "info": 10
+  },
+  "500 random looks: valid, lips that can be seen, no blond brows on deep skin": {
+   "ok": true,
+   "info": null
+  },
+  "no picture made from the reference photos is left in the character file": {
+   "ok": true,
+   "info": [
+    "Eye_Iris.png",
+    "Eye_White.png",
+    "Face_Blood.png",
+    "Face_Brow.png",
+    "Face_Dark.png",
+    "Face_Detail.png",
+    "Face_Light.png",
+    "Face_Lines_R5.png",
+    "Face_Makeup.png",
+    "HS_Skin_Table_cool.png",
+    "HS_Skin_Table_gold.png"
+   ]
+  },
+  "every value reaches the materials": {
+   "ok": true,
+   "info": 34
+  },
+  "laughing and anger bring blood to the cheeks, a calm face does not": {
+   "ok": true,
+   "info": [
+    0.22,
+    0.33
+   ]
+  },
+  "head and body have the same colour where they meet, on every skin": {
+   "ok": true,
+   "info": {
+    "Porcelain": 0.26,
+    "Soft glam": 0.3,
+    "Sun kissed": 0.29,
+    "Ebony": 0.32,
+    "Sport": 0.29
+   }
+  },
+  "every slider of the face changes the picture it should change": {
+   "ok": true,
+   "info": 29
+  },
+  "a look goes to a file and comes back the same": {
+   "ok": true,
+   "info": null
+  },
+  "fine structure is fixed to the skin: a raised arm keeps its pores": {
+   "ok": true,
+   "info": null
+  },
+  "light in the skin stops before the edge between the two meshes": {
+   "ok": true,
+   "info": null
+  },
+  "the colour tables are read the way that both render engines read right": {
+   "ok": true,
+   "info": null
+  },
+  "both exports carry pictures of the skin, brows, lashes and eye makeup": {
+   "ok": true,
+   "info": {
+    "HS_Start_Figure_Walk.glb": 24.5,
+    "HS_Hourglass_Run.glb": 24.6
+   }
+  }
+ }
+}

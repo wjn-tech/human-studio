@@ -4,9 +4,9 @@ Chest, belly, hips, thighs, upper arms and calves follow movement, gravity and t
 
 | Part | State |
 |---|---|
-| Fuller bust, lift, closer together (`../08_R4_Tissue`) | Passed the engineering checks. **Waiting for the owner's art review** |
-| Soft tissue in poses and movements, touch, muscles | Passed the engineering checks. **Waiting for the owner's art review** |
-| Run, Jump, Turn, two more poses, five ready figures, sportswear | Passed the engineering checks. **Waiting for the owner's art review** |
+| Fuller bust, lift, closer together (`../08_R4_Tissue`) | Passed the engineering checks. Approved by the owner on 2026-12-28 |
+| Soft tissue in poses and movements, touch, muscles | Passed the engineering checks. Approved by the owner on 2026-12-28 |
+| Run, Jump, Turn, two more poses, five ready figures, sportswear | Passed the engineering checks. Approved by the owner on 2026-12-28 |
 | Movement as shapes in the GLB export | Experiment, played in Godot 4.4.1 |
 | Clothes that press into the body | Only the door for it: `strap`, `solid` and the contact pressure in `soft/solver.py`. Clothes are stage R9 |
 

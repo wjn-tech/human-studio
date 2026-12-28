@@ -1,0 +1,26 @@
+{
+ "schema": "human-studio-license-registry/1",
+ "stage": "R7 skin, eyes and makeup",
+ "date": "2026-12-28",
+ "status": "Internal development. No third-party code, picture, scan or photo was added in this stage. The face maps sampled from the four reference pictures are no longer in the character file and not in the exports",
+ "shipped": [
+  {"item": "skin/, build/, tests/, review/, skin_panel.py", "source": "Written for this project", "license": "Project code. skin_panel.py is GPL-2.0-or-later, as Blender requires for add-ons"},
+  {"item": "data/Face_*.png, data/Eye_*.png", "source": "Painted by build/paint_face.py and build/paint_eye.py from the shape of the project's own face. No photo", "license": "Project data"},
+  {"item": "data/HS_Skin_Table_*.png", "source": "Computed by skin/optics.py", "license": "Project data"},
+  {"item": "data/thumbs/", "source": "Renders of the project's own models. The hair in them has the colours of R9", "license": "Project data. Make again after R8"},
+  {"item": "../11_Rig_R5/export and ../12_Soft_R6/export, GLB files", "source": "Project body, R9 head with the new maps, movements of the face from ICT FaceKit (MIT)", "license": "See ../11_Rig_R5/LICENSE_REGISTRY_R5.json. The notice of ICT FaceKit must be kept, and the credit for the Antonia mesh (CC BY 3.0) of the R9 head"}
+ ],
+ "numbers_from_publications": [
+  "S. Prahl, Tabulated molar extinction coefficient for hemoglobin in water, omlc.org/spectra/hemoglobin. Measured values",
+  "S. Jacques, optical absorption of melanin and optical properties of tissue, omlc.org. Formulas",
+  "Donner and Jensen 2006, A Spectral BSSRDF for Shading Human Skin. Method only, own code",
+  "Jimenez and others 2010, A Practical Appearance Model for Dynamic Facial Color. Idea of blushing by movement only, own code",
+  "Farrell, Patterson, Wilson 1992, diffusion theory of reflected light. Formula",
+  "Wyman, Sloan, Shirley 2013, Simple Analytic Approximations to the CIE XYZ Color Matching Functions. Formula",
+  "PMC5664382, colour of facial skin in several places. Used as targets only"
+ ],
+ "still_open": [
+  "Hair colours of R9 were sampled from the four reference pictures. Replaced in R8",
+  "The folders 01_Face_R8 and 01_Face_R9 still contain the old maps as project history. They must not go into a release"
+ ]
+}

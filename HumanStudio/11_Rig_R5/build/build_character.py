@@ -8,18 +8,19 @@ import bpy
 
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; FIGURE = ROOT/'10_Head_Body/HS_Figure.blend'
 sys.path[:0] = [str(HERE), str(ROOT/'08_R4_Tissue'), str(ROOT/'08_R4_Tissue/blender')]; sys.dont_write_bytecode = True
-README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, soft tissue, poses, movements, expressions and speech in one file
+README = """HUMAN STUDIO  CHARACTER        body, R9 face, muscle, fat, skeleton, soft tissue, poses, movements, expressions, speech, skin and makeup in one file
 
 1. Press Allow Execution when the file opens. Put the mouse over the 3D view and press N.
 2. Tab Body motion: Walk, Run, Jump, Turn, the shape of the chest, how softly everything moves, sportswear.
 3. Tab Expression: ready expressions, eyes that live or look at you, a sentence to speak, every single movement of the face.
-4. Tab Figure, panel Pose: poses, movements, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
-5. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
-6. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
+4. Tab Skin: press Colours, then ready looks, skin tone, makeup, eye colour, freckles, nails.
+5. Tab Figure, panel Pose: poses, movements, handles for hands and feet. Bones: show and turn lets you pose by hand (R turns a bone).
+6. Tab Figure, panel Figure: head size, neck, model figure, hair, views.
+7. Tab Human Studio: builds and body sliders. Tab Face Lab: faces. Joints and pose follow every slider by themselves.
 
 Every new character starts as the model figure. Build First body gives the first default body.
 Bones have the names of the humanoid profile of Godot and Unity. The names for Unreal and Mixamo are in data/Rig_R5.json.
-Full notes: docs/R5_SKELETON.md, docs/R5_FACE.md, ../12_Soft_R6/docs/R6_SOFT_TISSUE.md. Credits and open clearances: text START HERE | Figure.
+Full notes: docs/R5_SKELETON.md, docs/R5_FACE.md, ../12_Soft_R6/docs/R6_SOFT_TISSUE.md, ../13_Skin_R7/docs/R7_SKIN.md. Credits and open clearances: text START HERE | Figure.
 """
 
 
@@ -46,7 +47,20 @@ def build():
     soft = ROOT/'12_Soft_R6'; sys.path.insert(0, str(soft)); from soft import blend as X; real = X.lab; X.lab = lambda _: (T, lab, model)
     X.build(s, body); t = bpy.data.texts.new('HS_SOFT_PANEL.py'); t.write((soft/'soft_panel.py').read_text()); t.use_module = True
     q = importlib.util.spec_from_file_location('hs_soft_panel', soft/'soft_panel.py'); W = importlib.util.module_from_spec(q); q.loader.exec_module(W); W.pack = lambda: (B, X, __import__('soft.moves', fromlist=['moves'])); W.register(); W.pose(s, B, X, X.mark(W.key(s, B, X))); X.lab = real; bpy.data.objects[X.CAGE].hide_set(True)
-    a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
+    skin(s, a.users_collection[0]); a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
+
+
+def skin(s, collection):
+    """R7: skin, eyes and makeup, the tab Skin, new small pictures on the buttons. Sliders of the older tabs that worked on the old skin leave their panels."""
+    home = ROOT/'13_Skin_R7'; sys.path.insert(0, str(home)); from skin import blend as K; K.build(s, collection).hide_set(True); K.thumbs(); T = bpy.data.texts
+    for name, a, b in (('HS_FaceLab.py', 'for k,_ in LOOK:q.prop(L,k,slider=True)', "q.prop(L,'Look_HairHue',slider=True);q.label(text='Skin, lips, eyes: tab Skin')"), ('HS_FIGURE_PANEL.py', ", ('Skin_Match', 'Body skin like the face'))", ')')):
+        x = T[name].as_string()
+        if a not in x:
+            raise ValueError(f'{name} has changed')
+        T[name].clear(); T[name].write(x.replace(a, b))
+    t = T.new('HS_SKIN_PANEL.py'); t.write((home/'skin_panel.py').read_text()); t.use_module = True; t.cursor_set(0)
+    import importlib.util
+    q = importlib.util.spec_from_file_location('hs_skin_panel', home/'skin_panel.py'); P = importlib.util.module_from_spec(q); q.loader.exec_module(P); P.pack = lambda: (K, __import__('skin.values', fromlist=['values'])); P.register()
 
 
 def finish(out):

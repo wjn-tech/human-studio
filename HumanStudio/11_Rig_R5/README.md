@@ -49,7 +49,7 @@ The whole character with a skeleton and a moving face: body, R9 face, muscle, fa
 | `python build/build_psd.py` | Corrective shapes, about 4 minutes. Needed after every change of joints or weights |
 | `python build/face/make.py ICT_FOLDER WORK OUT` | Data of the moving face, about 15 minutes. Needs ICT FaceKit |
 | `blender HS_Figure.blend --python build/build_character.py` | The .blend, from `../10_Head_Body/HS_Figure.blend` |
-| `python build/export_glb.py` | The GLB. With `OUT.glb Run Hourglass` another movement and another ready figure |
+| `python build/export_glb.py` | The GLB. With `OUT.glb Run Hourglass Evening` another movement, ready figure and look of the skin. It carries baked pictures since R7 |
 | `python tests/test_rig.py` | Tests, half a minute |
 | `python tests/test_face.py` | Tests of the face, about 3 minutes |
 | `python review/make_sheets_face.py` | Sheets of the face, 12 minutes. With `film` the talking film, about an hour |

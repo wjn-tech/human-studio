@@ -1,0 +1,28 @@
+{
+ "blender": "4.3.2",
+ "passed": 21,
+ "of": 21,
+ "tests": {
+  "the panel Skin is there": true,
+  "picture k1 shows something": true,
+  "picture k2 shows something": true,
+  "mouse: the button Evening paints the lips": true,
+  "the live view changes with it": true,
+  "no white places in the live view (a)": true,
+  "no white places in the live view (b)": true,
+  "the live view shows skin colour": true,
+  "the look Honey is dark skin": true,
+  "Makeup only leaves the skin tone": true,
+  "a random look with Makeup only leaves the person": true,
+  "a random look changes the person": true,
+  "save and load bring a look back": true,
+  "a wrong file is refused": true,
+  "small colour buttons work": true,
+  "picture k3 shows something": true,
+  "no white places on deep skin": true,
+  "undo brings the look before back": true,
+  "picture k4 shows something": true,
+  "laughing: no white places but the shine on teeth and eyes": true,
+  "back to the shape view": true
+ }
+}

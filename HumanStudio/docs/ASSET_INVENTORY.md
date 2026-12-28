@@ -18,16 +18,17 @@ Checked on 2026-12-27 by content and hash, not by file name. Paths start at `Hum
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
 | Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
 | Whole figure | `HS_Figure.blend`, R9 face on the body, face and neck follow body fat (H2), starts as the model figure (M1), made by `build/build_join.py`. Earlier states: Git tags `h1-approved`, `h2-approved`, `m1-approved` | `10_Head_Body/` | 0b840369 |
-| Whole character with skeleton, moving face, soft tissue and sportswear | **R5 and R6**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure. Skeleton approved by the owner on 2026-12-26 (Git tag `r5-body-approved`). Moving face (state before R6: tag `r5-face-review`) and soft tissue in review | `11_Rig_R5/` | d8f561ae |
+| Whole character with skeleton, moving face, soft tissue, sportswear, skin and makeup | **R5, R6 and R7**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure. Skeleton approved by the owner on 2026-12-26 (Git tag `r5-body-approved`). Moving face and soft tissue approved on 2026-12-28 (tag `r6-approved`). Skin in review | `11_Rig_R5/` | 2839035c |
 | Skeleton and weights, approved | `data/Rig_R5.npz` and `.json` | `11_Rig_R5/` | 2a2e1165, 2fa81819 |
 | Corrective shapes for bent joints, approved | `data/Pose_Shapes_R5.npz`, `data/Pose_Rules_R5.json` | `11_Rig_R5/` | f04c35fe, 5ac54e57 |
-| Export for game engines, experiment | `export/HS_Start_Figure_Walk.glb` | `11_Rig_R5/` | f19115c3 |
-| Export with the run, experiment | `export/HS_Hourglass_Run.glb`, `export/HS_Hourglass_Run.rules.json` | `12_Soft_R6/` | d9150903, c36e3865 |
-| Fuller bust, in review | **R6**, `data/Tissue_Bust_R6.json` and `.npz` | `08_R4_Tissue/` | 29d360b0, 3c6243a3 |
-| Cage of the soft tissue, in review | **R6**, `data/Soft_R6.npz` and `.json` | `12_Soft_R6/` | 51114ac4, 969f6028 |
-| Cut of the sportswear, in review | **R6**, `data/Cover_R6.npz` | `12_Soft_R6/` | 0a937a5c |
-| Movements of the face, in review | `data/Face_Shapes_R5.npz`, `data/Face_Lids_R5.npz`, `data/Face_Lines_R5.png` | `11_Rig_R5/` | 26d439dc, f37140fc, 6707f030 |
+| Export for game engines, experiment | `export/HS_Start_Figure_Walk.glb` | `11_Rig_R5/` | ea564778 |
+| Export with the run, experiment | `export/HS_Hourglass_Run.glb`, `export/HS_Hourglass_Run.rules.json` | `12_Soft_R6/` | f7d352bb, c36e3865 |
+| Fuller bust, approved on 2026-12-28 | **R6**, `data/Tissue_Bust_R6.json` and `.npz` | `08_R4_Tissue/` | 29d360b0, 3c6243a3 |
+| Cage of the soft tissue, approved on 2026-12-28 | **R6**, `data/Soft_R6.npz` and `.json` | `12_Soft_R6/` | 51114ac4, 969f6028 |
+| Cut of the sportswear, approved on 2026-12-28 | **R6**, `data/Cover_R6.npz` | `12_Soft_R6/` | 0a937a5c |
+| Movements of the face, approved on 2026-12-28 | `data/Face_Shapes_R5.npz`, `data/Face_Lids_R5.npz`, `data/Face_Lines_R5.png` | `11_Rig_R5/` | 26d439dc, f37140fc, 6707f030 |
 | Sounds of English words, spoken sample | `data/Words_CMUdict.txt.gz`, `data/voice/Sample_sentence.wav` | `11_Rig_R5/` | 499be871, ed70944b |
+| Maps of skin, lips, eyes, in review | **R7**, `data/Face_*.png`, `data/Eye_*.png`, `data/HS_Skin_Table_*.png`, made by `build/` | `13_Skin_R7/` | da01c13a, 4b7ebc84, 49f30f12, 9c4b27ea, 5646ae3a, 55045db8, 79efa130, b2a754c2, eaad0579, f987fca5 |
 | Tissue Lab file | `HS_Tissue_Lab_R4_5b.blend`, starts as the model figure | `08_R4_Tissue/` | 4be04bb8 |
 | Neck shapes, approved | **H2**, `data/Tissue_Neck_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | f7eda39b, 6f956cab |
 | Model figure, approved | **M1**, `data/Tissue_Model_R4.json` and `.npz`, approved by the owner on 2026-12-26, start of every new character | `08_R4_Tissue/` | 389137c0, d270c972 |
@@ -40,6 +41,6 @@ Not valid for new work: the old default body (points 93b72862) in the archives, 
 ## Open points
 
 - The hair of the R9 file has no crown, it was made for portraits. New hair is a stage of its own (R8 of the plan).
-- The skin maps and colours of the R8 and R9 faces were sampled from four reference pictures without cleared rights. The owner has decided to repaint them later. Until then the R9 face stays internal.
+- The skin maps and colours of the R8 and R9 faces were sampled from four reference pictures without cleared rights. Since R7 the character file and the exports use own maps instead. The colours of the hair are still sampled and follow with R8. The old maps stay in `01_Face_R8` and `01_Face_R9` as history and must not go into a release.
 - The approved body has small mesh faults at the left armpit, the back beside the spine and the right ankle. See `08_R4_Tissue/review/sheets/R4_1_11_faults_in_master.jpg`. They are documented and not changed. The spike at the right side of the chest is repaired in the default body. The ankle needs sculpting by hand. Two small dents and some scratches in the upper neck show in hard side light, see `10_Head_Body/review/sheets/H2_6_Neck_Dents.jpg`. A switch repairs them, the default body is unchanged.
 - AccuRIG: cleared for commercial use by the owner on 2026-12-25.
