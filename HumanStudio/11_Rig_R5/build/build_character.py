@@ -45,8 +45,14 @@ def build():
     q = importlib.util.spec_from_file_location('hs_pose_panel', HERE/'rig_panel.py'); P = importlib.util.module_from_spec(q); q.loader.exec_module(P); P.pack = lambda: (B, __import__('rig.motion', fromlist=['motion'])); P.register(); P.play(s, 'Walk'); P.play(s, 'Standing'); s.name = 'Character'; s.frame_set(1)
     q = importlib.util.spec_from_file_location('hs_face_panel', HERE/'face_panel.py'); E = importlib.util.module_from_spec(q); q.loader.exec_module(E); E.pack = lambda: tuple(__import__('rig.'+n, fromlist=[n]) for n in ('face', 'face_blend', 'face_motion')); E.register(); FB.apply({}); bpy.data.objects['HS_FACE'].hide_set(True)
     soft = ROOT/'12_Soft_R6'; sys.path.insert(0, str(soft)); from soft import blend as X; real = X.lab; X.lab = lambda _: (T, lab, model)
-    X.build(s, body); t = bpy.data.texts.new('HS_SOFT_PANEL.py'); t.write((soft/'soft_panel.py').read_text()); t.use_module = True
+    X.build(s, body, face=face)
+    from soft import touch as TT                                      # pressing and squeezing, live
+    with np.load(ROOT/'08_R4_Tissue/data/Tissue_Fields_R4.npz', allow_pickle=False) as d:
+        TT.build(s, body, face, bpy.data.objects[X.CAGE].users_collection[0], {k: d[k] for k in ('tissue__fat_thickness_mm', 'tissue__muscle_thickness_mm', 'tissue__stiffness')})
+    t = bpy.data.texts.new('HS_SOFT_PANEL.py'); t.write((soft/'soft_panel.py').read_text()); t.use_module = True
     q = importlib.util.spec_from_file_location('hs_soft_panel', soft/'soft_panel.py'); W = importlib.util.module_from_spec(q); q.loader.exec_module(W); W.pack = lambda: (B, X, __import__('soft.moves', fromlist=['moves'])); W.register(); W.pose(s, B, X, X.mark(W.key(s, B, X))); X.lab = real; bpy.data.objects[X.CAGE].hide_set(True)
+    for k in TT.OUT.values():
+        bpy.data.objects[k].hide_set(True)
     skin(s, a.users_collection[0]); a.hide_set(True); a.hide_render = True; bpy.data.objects['HS_POSE'].hide_set(True); s.hs_body_lab.core_path = '//../03_Body_Blender/HumanStudio_P23R_Batch5_Blender_INTERNAL/Human_Studio_Core'; bpy.context.view_layer.objects.active = body
 
 

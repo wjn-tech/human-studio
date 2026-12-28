@@ -1,6 +1,6 @@
 """Paint the skin of the face from nothing: no photograph, no picture of a person. Everything is placed on the surface in millimetres and then unrolled into the texture space of the face.
     blender -b --python build/paint_face.py          reads the shape from ../11_Rig_R5/HS_Character.blend or data/face_shape.npz
-Writes data/Face_Blood.png (blood, melanin, freckles), Face_Makeup.png (blush, eye shadow, liner), Face_Light.png (contour, highlight, shine), Face_Detail.png (height of pores and lip creases), Face_Dark.png (nostrils and hollows, where a flush shows)."""
+Writes data/Face_Blood.png (blood, melanin, freckles), Face_Makeup.png (blush, eye shadow, liner), Face_Light.png (contour, highlight, shine), Face_Dark.png (nostrils and hollows, where a flush shows, small moles). The pores are painted by paint_relief.py."""
 import sys
 from pathlib import Path
 
@@ -103,7 +103,7 @@ def main():
     full = np.exp(-.5*((q[:, 0]/9.)**2))*np.exp(-.5*((de-3.4)/2.)**2)
     pic = lambda a, b_, c_, la, lb_, lc_, fa=0.: _pack(cov, lc, (a, b_, c_), (la, lb_, lc_))
     save('Face_Blood', pic(.5+b, .5+m, f, lb, lm, 0*lb)); save('Face_Makeup', pic(blush, shadow, liner, ease(de/1.5), ease(1-di/3.2), full)); save('Face_Light', pic(contour, glow, oil, 0*lb, full, .7+0*lb))
-    fine(up, dn, tip, dark, cov, flush); brows()
+    hollows(dark, cov, flush, (.25+blob(p, at(40, -45), (26, 30, 30))+.6*neckw(p))*ease((lidd-5)/3)*ease((dl-4)/3)*(y < 90)*(z < 40)); brows()
 
 
 def brows():
@@ -112,6 +112,9 @@ def brows():
     for k in range(4):
         P, cov = raster(n, Z[f'v{k+1}']*1000., MAT == SKIN); yx = np.argwhere(cov); d, i = cKDTree(P[cov]).query(Z[f'brow{k+1}']*1000.); a = np.zeros((n, n), np.float32); np.add.at(a, tuple(yx[i].T), 1.); a = gaussian_filter(a, 2.4); top = np.percentile(a[a > a.max()*.05], 80); im[..., k] = np.clip(a/top, 0, 1)**.8
     cv2.imwrite(str(OUT/'Face_Brow.png'), (gaussian_filter(im, (1.2, 1.2, 0))[..., [2, 1, 0, 3]]*255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
+
+
+def neckw(p): return ease((-p[:, 2]-108)/14)
 
 
 def _put(cov, x):
@@ -163,29 +166,14 @@ def save(name, im, bits=8):
     im = np.clip(im, 0, 1); im = im if im.ndim == 2 else im[..., ::-1]; d = rng.random(im.shape)-.5; cv2.imwrite(str(OUT/f'{name}.png'), np.clip(im*255+d*.9, 0, 255).round().astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9]); print(name, (OUT/f'{name}.png').stat().st_size//1024, 'kB')
 
 
-def _cells(p, mm, seed):
-    """Distance to the nearest and second nearest of evenly scattered points on the surface, and the number of the nearest."""
-    r = np.random.default_rng(seed); n = int(min(len(p), 45000/mm**2)); q = p[r.choice(len(p), n, replace=False)]; keep = np.ones(len(q), bool); pairs = cKDTree(q).query_pairs(mm*.62, output_type='ndarray')
-    pairs = pairs[np.argsort(pairs.max(1))]
-    for a, b in pairs:
-        if keep[a] and keep[b]:
-            keep[max(a, b)] = False
-    q = q[keep]; d, i = cKDTree(q).query(p, k=2, workers=-1); return d[:, 0], d[:, 1], i[:, 0], len(q)
-
-
-def fine(up, dn, tip, dark, cov2, flush):
-    """Pores, the fine net of lines between them and the creases of the lips, as height: .5 is the skin, 1/255 is about 0.4 thousandths of a mm."""
-    P, cov = raster(FINE, V, MAT == SKIN); full = P[cov]; ax = np.abs(full[:, 0]); near = (full[:, 1] < 70) & (full[:, 2] < 62) & (full[:, 2] > -118); p = full[near]; a = np.abs(p[:, 0]); h = np.zeros(len(full), np.float32)
-    d1, d2, i, n = _cells(p, 1.15, 1); r = np.random.default_rng(3); size = np.exp(r.normal(-1.55, .28, n))[i]; deep = (.45+.9*r.random(n))[i]; print('pores', n)
-    e1, e2, _, n2 = _cells(p, .55, 2); print('fine cells', n2)
-    nose = np.exp(-.5*((p[:, 0]/13)**2+((p[:, 2]-tip[2]-6)/15)**2))*(p[:, 1] < 6); cheek = blob(p, np.array([27., -8., -32.]), (15, 13, 22)); brow = np.exp(-.5*((p[:, 0]/16)**2+((p[:, 2]-22)/12)**2)); chin = np.exp(-.5*((p[:, 0]/14)**2+((p[:, 2]+92)/9)**2))
-    lid = np.minimum(cKDTree(up).query(np.c_[a, p[:, 1:]])[0], cKDTree(dn).query(np.c_[a, p[:, 1:]])[0]); calm = ease((lid-5)/7)
-    pore = np.clip(.30+.75*nose+.70*cheek+.30*brow+.40*chin, 0, 1.25)*calm; net = (.35+.35*brow+.25*(1-calm))
-    h[near] = -1.*pore*deep*np.exp(-(d1/size)**2)-.17*net*np.exp(-((e2-e1)/.10)**2)+.10*noise(p, 1.6, 3, 21)
-    Q, lc = raster(FINE, V, MAT == LIPS); q = Q[lc]; edge = _border(LIPS, SKIN); de = cKDTree(edge).query(q)[0]; mid = np.median(edge[:, 2]); s = q[:, 0]*(1-.020*np.abs(q[:, 2]-mid))+.35*noise(q*[1, .35, .35], 2.4, 2, 31); g = lambda w, k: map_coordinates(np.random.default_rng(k).random(512).astype(np.float32), [(s/w+200) % 512], order=2, mode='grid-wrap', prefilter=False)
-    lines = -np.clip(1-np.abs(g(1.05, 41)-.5)*7, 0, 1)*.9-np.clip(1-np.abs(g(.6, 42)-.5)*6, 0, 1)*.45; lh = lines*ease(de/1.4)*ease((9-de)/4)+.12*noise(q, .9, 2, 32)
-    im = np.zeros((FINE, FINE), np.float32); im[cov] = h; im[lc] = lh; im = gaussian_filter(im, .6); im = spread(im, cov | lc, 40); save('Face_Detail', .62+im*.36)
-    D_ = lambda x, s_: spread(gaussian_filter(_put(cov2, x), s_)/np.maximum(gaussian_filter(cov2.astype(np.float32), s_), 1e-3), cov2); save('Face_Dark', np.dstack([D_(dark, 1.5), D_(flush, 6.), np.zeros((SIZE, SIZE), np.float32)]))
+def hollows(dark, cov, flush, w):
+    """Nostrils and folds, where a flush shows, and small moles. Every mole has a rank, the slider lets them appear one after the other."""
+    P = raster(SIZE, V, MAT == SKIN)[0][cov]; r = np.random.default_rng(23); n = 70; tree = cKDTree(P); s = np.zeros(len(P), np.float32)
+    for k, rad, rank in zip(r.choice(len(P), n, p=w/w.sum()), np.exp(r.normal(-.75, .42, n)), (np.argsort(r.random(n))+1)/n):
+        i = np.array(tree.query_ball_point(P[k], rad*2.2+.2), int)
+        if len(i):
+            d = np.linalg.norm((P[i]-P[k])*(1+.25*noise(P[i], .9, 1, 9))[:, None], axis=1); s[i] = np.maximum(s[i], (.35+.65*rank)*(1-ease((d/rad-.45)/.95)))
+    D_ = lambda x, s_: spread(gaussian_filter(_put(cov, x), s_)/np.maximum(gaussian_filter(cov.astype(np.float32), s_), 1e-3), cov); save('Face_Dark', np.dstack([D_(dark, 1.5), D_(flush, 6.), _put(cov, s)]))
 
 
 if __name__ == '__main__':

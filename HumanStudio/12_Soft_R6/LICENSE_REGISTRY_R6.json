@@ -1,13 +1,34 @@
 {
  "schema": "human-studio-license-registry/1",
  "stage": "R6 soft tissue",
- "date": "2026-12-27",
+ "date": "2026-12-28",
  "status": "Internal development. No third-party code, data, picture or recorded animation was added in this stage",
  "shipped": [
-  {"item": "soft/, build/, tests/, review/, soft_panel.py", "source": "Written for this project", "license": "Project code. soft_panel.py is GPL-2.0-or-later, as Blender requires for add-ons"},
-  {"item": "data/Soft_R6.npz, data/Soft_R6.json, data/Cover_R6.npz", "source": "Computed from the project's own body and the tissue data of R4", "license": "Project data"},
-  {"item": "../08_R4_Tissue/data/Tissue_Bust_R6.npz and .json", "source": "Computed on the project's own body by build/bust_r6.py", "license": "Project data"},
-  {"item": "export/HS_Hourglass_Run.glb", "source": "Project body, R9 head without its pictures, movements of the face from ICT FaceKit (MIT)", "license": "See ../11_Rig_R5/LICENSE_REGISTRY_R5.json. The notice of ICT FaceKit must be kept"}
+  {
+   "item": "soft/, build/, tests/, review/, soft_panel.py",
+   "source": "Written for this project",
+   "license": "Project code. soft_panel.py is GPL-2.0-or-later, as Blender requires for add-ons"
+  },
+  {
+   "item": "data/Soft_R6.npz, data/Soft_R6.json, data/Cover_R6.npz",
+   "source": "Computed from the project's own body and the tissue data of R4",
+   "license": "Project data"
+  },
+  {
+   "item": "data/Flesh_R7.npz",
+   "source": "Computed from the project's own body, head and tissue data by build/build_flesh.py",
+   "license": "Project data"
+  },
+  {
+   "item": "../08_R4_Tissue/data/Tissue_Bust_R6.npz and .json",
+   "source": "Computed on the project's own body by build/bust_r6.py",
+   "license": "Project data"
+  },
+  {
+   "item": "export/HS_Hourglass_Run.glb",
+   "source": "Project body, R9 head without its pictures, movements of the face from ICT FaceKit (MIT)",
+   "license": "See ../11_Rig_R5/LICENSE_REGISTRY_R5.json. The notice of ICT FaceKit must be kept"
+  }
  ],
  "methods_from_papers": [
   "Bouaziz, Martin, Liu, Kavan, Pauly 2014: Projective Dynamics. Method only, own code",
@@ -21,5 +42,6 @@
   "Cai and others 2018, A piecewise mass-spring-damper model of the human breast: 73.5 N/m above and 658 N/m below the resting place. Used as a target only",
   "Mallucci and Branford 2014, Population analysis of the perfect breast: proportions of the outline. Used as a target only",
   "Anthropometric breast measurements of Mexican, Saudi, Turkish and Asian women (scirp 115831, PMC6756646, doi 10.1177/1090820X09358078, PMC5305059): place of the nipple, lengths. Used as a target only"
- ]
+ ],
+ "second_part_of_2026-12-28": "Touch and the elastic layer: written for this project. The answer of a soft layer to a push (hollow with a wall around it, no change of volume) and contact as a problem with one-sided forces are textbook mechanics, no code or data was taken from anywhere"
 }

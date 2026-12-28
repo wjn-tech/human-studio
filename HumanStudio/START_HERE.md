@@ -7,7 +7,7 @@ Current state (2026-12-28): the owner has declared the face stage R3 complete. T
 - New default body: [chest](docs/default_body_2026-12-25/README.md), [neck](docs/default_body_2026-12-26/README.md)
 - [Whole figure: R9 face on the body](10_Head_Body/README.md)
 - [Character with skeleton, poses, walk and moving face](11_Rig_R5/README.md), [report on the face](11_Rig_R5/docs/R5_FACE.md)
-- [Soft tissue, movement, fuller chest, sportswear](12_Soft_R6/README.md), [report](12_Soft_R6/docs/R6_SOFT_TISSUE.md)
+- [Soft tissue, movement, fuller chest, sportswear](12_Soft_R6/README.md), [report](12_Soft_R6/docs/R6_SOFT_TISSUE.md), [live touch and elastic flesh](12_Soft_R6/docs/R6_2_TOUCH_AND_ELASTIC.md)
 - [Skin, eyes and makeup](13_Skin_R7/README.md), [report](13_Skin_R7/docs/R7_SKIN.md)
 - [Example skeleton](09_R5_Rig_Example/EXAMPLE_SKELETON_CHECK.md)
 - [R9 face](01_Face_R9/ADDED_TO_PROJECT.md)

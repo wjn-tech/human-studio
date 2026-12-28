@@ -1,7 +1,7 @@
 {
  "passed": 16,
  "total": 16,
- "seconds": 167,
+ "seconds": 152,
  "blender": "5.2.2 LTS",
  "tests": {
   "all 52 movements of the ARKit list are there (three of them per side)": true,

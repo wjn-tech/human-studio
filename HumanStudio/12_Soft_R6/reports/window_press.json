@@ -1,0 +1,20 @@
+{
+ "passed": 10,
+ "of": 10,
+ "results": {
+  "mouse: a finger presses into the thigh": true,
+  "a quick double is shown while pressing": true,
+  "the note says how hard": true,
+  "let go: she springs back": true,
+  "Esc ends the tool, the real body is back": true,
+  "nothing is left in her shape": true,
+  "mouse: a hand takes hold of her arm": true,
+  "mouse: a finger presses into the cheek": true,
+  "the tool is closed again": true,
+  "nothing hidden is left behind": true
+ },
+ "speed": {
+  "solver_ms": 12.3,
+  "hand_ms": 29.7
+ }
+}

@@ -22,7 +22,7 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - R5 skeleton, first part: 64 bones that follow every slider, skin weights, corrective shapes for hip, knee, elbow and shoulder, nine poses, a walk, handles, eyeballs. Engineering checks passed, approved by the owner on 2026-12-26. See 11_Rig_R5.
 - R5 second part, moving face: 47 movements with ARKit names, lids that close on every face, gaze, 16 expressions, speech, fine lines. Engineering checks passed, approved by the owner on 2026-12-28. See 11_Rig_R5/docs/R5_FACE.md.
 - R6 soft tissue: fuller bust with lift and closer together, soft parts that follow movement, gravity and touch, muscles that swell, run, jump, turn, five ready figures, sportswear. Engineering checks passed, approved by the owner on 2026-12-28. The owner's priority of 2026-12-27: the chest first. The first version of the chest was rejected by the owner the same day ("like two lumps of rubber"), the second was pointed and did not sag. The third hung by its own weight but swung like a cone. The fourth has the front of a ball at every size and travels as one mass, with the amounts measured on real women. Pictures of the project always show her dressed. See 12_Soft_R6.
-- R7 skin and face colours: one skin for head and body, its colour computed from melanin and blood, own maps instead of the ones sampled from the references, eyes, brows, lashes, makeup, nails, ten ready looks, random looks, blushing with feeling, the tab Skin, GLB with baked pictures. Engineering checks passed on 2026-12-28, art review open. See 13_Skin_R7. The owner asked the same day for a face as real as the browser demo "Nobody", still as a game asset. Proposal, not started: docs/REAL_FACE_PLAN.md.
+- R7 skin and face colours: one skin for head and body, its colour computed from melanin and blood, own maps instead of the ones sampled from the references, eyes, brows, lashes, makeup, nails, ten ready looks, random looks, blushing with feeling, the tab Skin, GLB with baked pictures. Engineering checks passed on 2026-12-28. The owner missed skin detail, wanted freckles only on request, live pressing and squeezing, and flesh that is elastic everywhere. All four were built the same day, art review open. See 13_Skin_R7 and 12_Soft_R6/docs/R6_2_TOUCH_AND_ELASTIC.md. The owner asked the same day for a face as real as the browser demo "Nobody", still as a game asset. Proposal, not started: docs/REAL_FACE_PLAN.md.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -50,10 +50,13 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | Export to a game engine (part of R10) | Experiment: GLB with skeleton, corrective shapes, walk and 55 face shapes plays in Godot 4.4.1 |
 | Fuller bust, soft tissue in motion, touch, muscles at work, run, jump, turn, sportswear (R6) | Built and tested on 2026-12-27, fourth version of the chest after three reviews by the owner. Approved by the owner on 2026-12-28 |
 | Soft tissue in a game engine (part of R10) | Experiment: finished movements as 20 shapes play in Godot 4.4.1. No live physics in an engine |
-| Skin sliding over muscle (R6) | Not started |
+| Live pressing, squeezing, pinching, a hand that takes hold, pale and red skin, ripples (R6) | Built and tested on 2026-12-28, waiting for the owner's art review |
+| Elastic flesh on the rest of the body and the cheeks (R6) | Built and tested on 2026-12-28, waiting for the owner's art review |
+| Live touch in a game engine (part of R10) | Not started |
+| Skin sliding over muscle (R6) | Skin goes along with a finger and slides back. Sliding over a working muscle is not started |
 | Skin, eyes, makeup, nails, ready looks (R7) | Built and tested on 2026-12-28, waiting for the owner's art review |
-| Scars, tattoos, skin that turns pale under pressure, freckles below the neck, new mouth colours (R7) | Not started |
-| Baked pictures for engines (R7, R10) | Experiment, opened in Godot 4.4.1. No detail map for the body yet |
+| Scars, tattoos, freckles below the neck, new mouth colours (R7) | Not started |
+| Baked pictures for engines (R7, R10) | Experiment, opened in Godot 4.4.1. A repeating detail map for the body exists, not connected in the GLB |
 | Clothes that press into the body (R6, R9) | Door in the solver, tried with a band around the thigh. The rest comes with the clothes |
 
 ## Phase sequence after explicit R9 approval

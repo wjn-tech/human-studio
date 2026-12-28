@@ -58,7 +58,7 @@ def _():
 def _():
     """500 random looks: valid, lips that can be seen, no blond brows on deep skin"""
     for s in range(500):
-        d = V.chance(s); assert V.check(d) == V.check(V.check(d)) and set(d) == set(V.ALL); assert all(np.isclose(V.check(d)[k], d[k]).all() for k in d), s; assert d['tone'] < .4 or max(d['brow']) < .2, s
+        d = V.chance(s); assert V.check(d) == V.check(V.check(d)) and set(d) == set(V.ALL)-set(V.OWN); assert all(np.isclose(V.check(d)[k], d[k]).all() for k in d), s; assert d['tone'] < .4 or max(d['brow']) < .2, s
         assert V.chance(s) == d
 
 
@@ -118,22 +118,27 @@ def per_point(o):
 @test
 def _():
     """head and body have the same colour where they meet, on every skin"""
-    t = np.empty(len(face.data.vertices), np.float32); face.data.attributes['HS_Neck'].data.foreach_get('value', t); ring = np.flatnonzero(t > .9999); out = {}
+    t = np.empty(len(face.data.vertices), np.float32); face.data.attributes['HS_Neck'].data.foreach_get('value', t); ring = np.flatnonzero(t > .9999); out = {}; around = {}
     for n in ('Porcelain', 'Soft glam', 'Sun kissed', 'Ebony', 'Sport'):
-        K.put(V.look(n)); bpy.context.view_layer.update(); a, ca = per_point(face); b, cb = per_point(body); j = np.array([np.linalg.norm(b-p, axis=1).argmin() for p in a[ring]]); out[n] = round(float(np.linalg.norm(P.lab(ca[ring])-P.lab(cb[j]), axis=1).max()), 2)
-    K.put(V.START); assert max(out.values()) < 2., out; return out
+        for grain in (0., 1.):                                       # single points without the fine lines, which are thinner than the place that is measured; with them the mean of eight pieces of the edge
+            K.put({**V.look(n), 'grain': grain}); bpy.context.view_layer.update(); a, ca = per_point(face); b, cb = per_point(body); j = np.array([np.linalg.norm(b-p, axis=1).argmin() for p in a[ring]]); d = P.lab(ca[ring])-P.lab(cb[j])
+            if grain:
+                c = a[ring]-a[ring].mean(0); s = ((np.arctan2(c[:, 1], c[:, 0])/np.pi+1)*4).astype(int) % 8; around[n] = round(float(max(np.linalg.norm(d[s == i].mean(0)) for i in range(8))), 2)
+            else:
+                out[n] = round(float(np.linalg.norm(d, axis=1).max()), 2)
+    K.put(V.START); assert max(out.values()) < 1. and max(around.values()) < 1., (out, around); return dict(largest_at_one_point=out, mean_of_a_piece_with_fine_lines=around)
 
 
 @test
 def _():
     """every slider of the face changes the picture it should change"""
-    size = 160; none = []; base = dict(V.look('Evening'), mark=.5, freckles=.4, flush=.3)
+    size = 160; none = []; base = dict(V.look('Evening'), mark=.5, mark_x=.1, mark_y=-.2, freckles=.4, spots=.3, flush=.3)
     def pics(slots, what): bpy.context.view_layer.update(); return {w: np.array(im.pixels[:]) for w, im in Q.pictures(S, face, slots, 'T', size, what, 1).items()}
-    groups = {(0, 7): ('tone', 'warmth', 'rosy', 'regions', 'freckles', 'pores', 'shine', 'flush', 'blush', 'blush_colour', 'contour', 'glow', 'shadow', 'shadow_colour', 'liner', 'liner_colour', 'lipstick', 'lipstick_colour', 'gloss', 'mark', 'mark_x', 'mark_y', 'brow', 'lines'), (1,): ('veins',), (2, 3): ('iris', 'iris_inner', 'iris_ring', 'iris_light')}
+    groups = {(0, 7): ('tone', 'warmth', 'rosy', 'regions', 'freckles', 'spots', 'uneven', 'grain', 'pores', 'shine', 'flush', 'blush', 'blush_colour', 'contour', 'glow', 'shadow', 'shadow_colour', 'liner', 'liner_colour', 'lipstick', 'lipstick_colour', 'gloss', 'mark', 'mark_x', 'mark_y', 'brow', 'lines'), (1,): ('veins',), (2, 3): ('iris', 'iris_inner', 'iris_ring', 'iris_light')}
     for slots, names in groups.items():
         what = ('Colour', 'Roughness', 'Normal') if 0 in slots else ('Colour',); K.put(base); a = pics(slots, what)
         for k in names:
-            v = V.ALL[k]; now = base[k]; x = (.05, .3, .6) if v[1] is None else (v[1] if abs(now-v[1]) > abs(now-v[2]) else v[2]); K.put({**base, k: x}); w = ('Normal',) if k in ('pores', 'lines') else ('Roughness',) if k in ('shine', 'gloss') else ('Colour',); b = pics(slots, w); d = max(float(np.abs(a[q]-b[q]).max()) for q in w)
+            v = V.ALL[k]; now = base[k]; x = (.05, .3, .6) if v[1] is None else (v[1] if abs(now-v[1]) > abs(now-v[2]) else v[2]); K.put({**base, k: x}); w = ('Normal',) if k in ('pores', 'lines', 'grain') else ('Roughness',) if k in ('shine', 'gloss') else ('Colour',); b = pics(slots, w); d = max(float(np.abs(a[q]-b[q]).max()) for q in w)
             if d < (.004 if w == ('Normal',) else .02):
                 none.append((k, round(d, 4)))
     K.put(V.START); assert not none, none; return sum(len(x) for x in groups.values())
@@ -150,7 +155,25 @@ def _():
 @test
 def _():
     """fine structure is fixed to the skin: a raised arm keeps its pores"""
-    t = M['HS_Skin_Body'].node_tree; bad = [n.name for n in t.nodes if n.type == 'NEW_GEOMETRY' and n.outputs['Position'].links]; assert not bad, bad; assert any(l.to_socket.name == 'Position M' and l.from_node.type == 'ATTRIBUTE' and l.from_node.attribute_name == 'HS_Skin_Rest' for l in t.links)
+    def nodes(t):
+        for n in t.nodes:
+            yield n
+            if n.type == 'GROUP' and n.node_tree:
+                yield from nodes(n.node_tree)
+    for m in ('HS_Skin_Body', 'HS_Skin'):
+        q = list(nodes(M[m].node_tree)); bad = [n.name for n in q if n.type == 'NEW_GEOMETRY' and n.outputs['Position'].links]; names = {n.attribute_name for n in q if n.type == 'ATTRIBUTE' and any(o.links for o in n.outputs)}; assert not bad, (m, bad); assert {'HS_Skin_Rest', 'HS_Rest_Normal'} <= names, (m, names)
+
+
+@test
+def _():
+    """freckles, moles and beauty mark are off, and no look, no random look and no tone ever switches them on"""
+    assert all(V.START[k] == 0 for k in ('freckles', 'spots', 'mark')); assert not any(k in d for d in V.LOOKS.values() for k in V.OWN); assert not any(k in V.look(n) for n in V.LOOKS for k in V.OWN); assert not any(k in V.chance(s, p) for s in range(200) for p in (True, False) for k in V.OWN); K.put(dict(freckles=.3)); K.put(V.look('Sun kissed')); assert abs(K.get()['freckles']-.3) < 1e-6; K.put({**V.START}); return 'a choice of the user stays when the look changes'
+
+
+@test
+def _():
+    """pores and furrows: thousands of them, on every part of the face"""
+    f = HERE/'data/Face_Relief.png'; im = bpy.data.images.load(str(f)); im.colorspace_settings.name = 'Non-Color'; w, h = im.size; x = np.empty(w*h*4, np.float32); im.pixels.foreach_get(x); x = x.reshape(h, w, 4); u, v = int(w*.40), int(h*.50); c = x[v-128:v+128, u-128:u+128, 2]; q = np.stack([np.roll(np.roll(c, i, 0), j, 1) for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j]).max(0); low = (c > .07) & (c > q); slope = np.abs(x[v-128:v+128, u-128:u+128, :2]-.5).max(); assert (w, h) == (4096, 4096) and 60 < low.sum() < 6000 and slope > .06, (w, h, int(low.sum()), float(slope)); bpy.data.images.remove(im); return dict(pores_in_the_test_square=int(low.sum()), steepest=round(float(slope), 2))
 
 
 @test

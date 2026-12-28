@@ -11,7 +11,8 @@ import bpy
 import numpy as np
 
 from .cover import BLUR, BRIDGE, OUT, SPAN, UNDER, Cover
-from .solver import Soft, plane, solid
+from .flesh import Whole
+from .solver import plane, solid
 
 CAGE, MOD, BACK, WEAR, TOUCH, STOOL = 'HS_Soft', 'Soft tissue', 'Under the sportswear', 'HS_Sportswear', 'HS Touch', 'HS_Stool'
 _kept = {}
@@ -85,18 +86,29 @@ def _attribute(me, name, kind, field, v):
     a = me.attributes.get(name) or me.attributes.new(name, kind, 'POINT'); a.data.foreach_set(field, np.ascontiguousarray(v).ravel())
 
 
-def build(scene, body, collection=None):
-    """Cage, modifier and sportswear. Once per file."""
-    S = Soft(); z = S.z; c = collection or bpy.data.collections.new('SOFT TISSUE')
-    if c.name not in scene.collection.children:
-        scene.collection.children.link(c)
-    me = bpy.data.meshes.new(CAGE); me.from_pydata(np.zeros((S.n, 3)).tolist(), [], S.tri.tolist()); cage = bpy.data.objects.new(CAGE, me); c.objects.link(cage); cage.hide_render = True; cage['for'] = ''
-    N, K = len(body.data.vertices), z['spread_node'].shape[1]; i = z['skin_vertex'].astype(int); node, share = np.zeros((N, K), np.float32), np.zeros((N, K), np.float32); node[i], share[i] = z['spread_node'], z['spread_weight']; g, inn, out = _tree('HS soft tissue'); info = g.new('GeometryNodeObjectInfo', transform_space='ORIGINAL'); info.inputs['Object'].default_value = cage; where = g.out(info, 'GEOMETRY'); pos = g.new('GeometryNodeInputPosition').outputs[0]; total = None
+def _follow(o, cage, node, share, after, name):
+    """The skin of o goes along with the points of the cage: attributes and a modifier behind the modifier `after`."""
+    N, K = node.shape; g, inn, out = _tree(name); info = g.new('GeometryNodeObjectInfo', transform_space='ORIGINAL'); info.inputs['Object'].default_value = cage; where = g.out(info, 'GEOMETRY'); pos = g.new('GeometryNodeInputPosition').outputs[0]; total = None
     for k in range(0, K, 3):
-        _attribute(body.data, f'HS_SoftNode{k//3}', 'FLOAT_VECTOR', 'vector', node[:, k:k+3]); _attribute(body.data, f'HS_SoftShare{k//3}', 'FLOAT_VECTOR', 'vector', share[:, k:k+3]); a, b = (g.new('ShaderNodeSeparateXYZ') for _ in 'ab'); g.put(a.inputs[0], g.attr(f'HS_SoftNode{k//3}', 'FLOAT_VECTOR')); g.put(b.inputs[0], g.attr(f'HS_SoftShare{k//3}', 'FLOAT_VECTOR'))
+        _attribute(o.data, f'HS_SoftNode{k//3}', 'FLOAT_VECTOR', 'vector', node[:, k:k+3]); _attribute(o.data, f'HS_SoftShare{k//3}', 'FLOAT_VECTOR', 'vector', share[:, k:k+3]); a, b = (g.new('ShaderNodeSeparateXYZ') for _ in 'ab'); g.put(a.inputs[0], g.attr(f'HS_SoftNode{k//3}', 'FLOAT_VECTOR')); g.put(b.inputs[0], g.attr(f'HS_SoftShare{k//3}', 'FLOAT_VECTOR'))
         for j in range(3):
             q = g.vec('SCALE', g.at(where, pos, a.outputs[j]), b.outputs[j]); total = q if total is None else g.vec('ADD', total, q)
-    on = np.zeros(N, np.float32); on[i] = 1; _attribute(body.data, 'HS_SoftOn', 'FLOAT', 'value', on); g.put(out, g.move(inn, offset=total, where=g.math('GREATER_THAN', g.attr('HS_SoftOn', 'FLOAT'), .5))); m = body.modifiers.new(MOD, 'NODES'); m.node_group = g.t; a = body.modifiers.find('Skeleton'); body.modifiers.move(len(body.modifiers)-1, a+1); wear(scene, body, c)
+    _attribute(o.data, 'HS_SoftOn', 'FLOAT', 'value', (share.sum(1) > 1e-4).astype(np.float32)); g.put(out, g.move(inn, offset=total, where=g.math('GREATER_THAN', g.attr('HS_SoftOn', 'FLOAT'), .5))); m = o.modifiers.new(MOD, 'NODES'); m.node_group = g.t; o.modifiers.move(len(o.modifiers)-1, o.modifiers.find(after)+1)
+
+
+def build(scene, body, collection=None, face=None):
+    """Cage, modifiers and sportswear. Once per file."""
+    S = Whole(); z, f = S.z, S.f; c = collection or bpy.data.collections.new('SOFT TISSUE')
+    if c.name not in scene.collection.children:
+        scene.collection.children.link(c)
+    me = bpy.data.meshes.new(CAGE); me.from_pydata(np.zeros((S.all, 3)).tolist(), [], S.tri.tolist()); cage = bpy.data.objects.new(CAGE, me); c.objects.link(cage); cage.hide_render = True; cage['for'] = ''; K = z['spread_node'].shape[1]
+    for o, after, table in ((body, 'Skeleton', (('skin_vertex', z['skin_vertex'], z['spread_node'], z['spread_weight']), ('rest', f['spread_vertex'], f['spread_node'], f['spread_weight']))), (face, 'Skeleton', (('head', np.arange(len(f['head_node'])), f['head_node'], f['head_weight']),))):
+        if o is not None:
+            k = K if o is body else 6; node, share = np.zeros((len(o.data.vertices), k), np.float32), np.zeros((len(o.data.vertices), k), np.float32)
+            for _, i, a, b in table:
+                node[i.astype(int), :a.shape[1]], share[i.astype(int), :a.shape[1]] = a, b
+            _follow(o, cage, node, share, after, 'HS soft tissue' if o is body else 'HS soft tissue of the head')
+    wear(scene, body, c)
     if TOUCH not in bpy.data.collections:
         c.children.link(bpy.data.collections.new(TOUCH))
     stool(bpy.data.collections[TOUCH]); return cage
@@ -164,10 +176,10 @@ def fitted(scene, choice):
     """The solver for this figure and these choices."""
     T, L, m = lab(scene); s = L.slider_values(scene); key = (figure(scene), choice)
     if _kept.get('key') != key:
-        t = T.values(scene); lean = m.deform(s, {'model_figure': t.get('model_figure', 0.), 'breast_size': -1.})[0].copy(); S = _kept.get('S') or Soft(); c = dict(choice); base = S.spec['values']
+        t = T.values(scene); lean = m.deform(s, {'model_figure': t.get('model_figure', 0.), 'breast_size': -1.})[0].copy(); S = _kept.get('S') or Whole(); c = dict(choice); base = S.spec['values']
         for k in S.parts:
             part = 'chest' if k.startswith('chest') else 'hips' if k in ('hips', 'belly') else 'limbs'; S.soft[k] = max(c[part], .04); S.values[k] = dict(base[k], gravity=base[k]['gravity']*c['gravity'])
-        S.calm = c['calm']; S.touch = c['touch']; S.tension = c['muscles']; S.fit(m.deform(s, t)[0], lean); _kept.update(S=S, key=key)
+        S.live_ = c['body']; S.calm = c['calm']; S.touch = c['touch']; S.tension = c['muscles']; S.fit(m.deform(s, t)[0], lean); _kept.update(S=S, key=key)
     return _kept['S']
 
 

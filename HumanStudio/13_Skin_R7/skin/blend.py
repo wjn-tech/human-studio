@@ -7,7 +7,7 @@ import numpy as np
 from . import optics, values as V
 
 HERE = Path(__file__).resolve().parents[1]; DATA = HERE/'data'; CONTROL, GROUP, COLOUR, SURFACE = 'HS_SKIN', 'HS R7 | Controls', 'HS R7 | Colour of skin', 'HS R7 | Skin surface'
-BODY = 'Body Canonical | P2.1 v14 Long Arc Toe Ends'; COOL, GOLD = -1., 1.
+BODY = 'Body Canonical | P2.1 v14 Long Arc Toe Ends'; COOL, GOLD, REST = -1., 1., 'HS_Rest_Normal'; FOLD = 'HS_Fold'
 
 
 class Net:
@@ -150,9 +150,9 @@ def write_table(path, warm):
 
 def surface_group():
     """How skin reflects: soft light from below, a broad sheen, a second thin sheen where it is oily."""
-    g, N, i, o = group(SURFACE, [('Colour', 'c', (.6, .4, .3, 1.)), ('Roughness', 'f', .48), ('Oil', 'f', 0.), ('Normal', 'v'), ('Fine Normal', 'v'), ('Scatter', 'f', .75)], [('Shader', 's')])
-    p = N.new('ShaderNodeBsdfPrincipled'); p.subsurface_method = 'RANDOM_WALK'; q = p.inputs; N.put(q['Base Color'], i['Colour']); N.put(q['Roughness'], i['Roughness']); N.put(q['Normal'], i['Normal']); q['IOR'].default_value = 1.42; q['Specular IOR Level'].default_value = .5; N.put(q['Subsurface Weight'], i['Scatter']); q['Subsurface Radius'].default_value = (1., .36, .20); q['Subsurface Scale'].default_value = .0030
-    N.put(q['Coat Weight'], N.mul(i['Oil'], .42)); q['Coat Roughness'].default_value = .30; N.put(q['Coat Normal'], i['Fine Normal']); q['Coat IOR'].default_value = 1.4; g.links.new(p.outputs[0], o['Shader']); return g
+    g, N, i, o = group(SURFACE, [('Colour', 'c', (.6, .4, .3, 1.)), ('Roughness', 'f', .48), ('Oil', 'f', 0.), ('Normal', 'v'), ('Fine Normal', 'v'), ('Scatter', 'f', .75), ('Hollow', 'f', 0.), ('Fuzz', 'f', 0.)], [('Shader', 's')])
+    p = N.new('ShaderNodeBsdfPrincipled'); p.subsurface_method = 'RANDOM_WALK'; q = p.inputs; N.put(q['Base Color'], i['Colour']); N.put(q['Roughness'], i['Roughness']); N.put(q['Normal'], i['Normal']); q['IOR'].default_value = 1.42; N.put(q['Specular IOR Level'], N.sub(.5, N.mul(i['Hollow'], .42))); N.put(q['Subsurface Weight'], i['Scatter']); q['Subsurface Radius'].default_value = (1., .36, .20); q['Subsurface Scale'].default_value = .0030
+    N.put(q['Sheen Weight'], N.mul(i['Fuzz'], .16)); q['Sheen Roughness'].default_value = .34; q['Sheen Tint'].default_value = (1., .90, .80, 1.); N.put(q['Coat Weight'], N.mul(N.mul(i['Oil'], .42), N.sub(1., N.mul(i['Hollow'], .9)))); q['Coat Roughness'].default_value = .30; N.put(q['Coat Normal'], i['Fine Normal']); q['Coat IOR'].default_value = 1.4; g.links.new(p.outputs[0], o['Shader']); return g
 
 
 def clear(m, keep=()):
@@ -175,6 +175,53 @@ def clear(m, keep=()):
     N = Net(nt); return N, N.new('ShaderNodeOutputMaterial').inputs['Surface']
 
 
+def slope(N, colour):
+    """Red and green of the relief are the slope. Blue holds something else, so it is replaced before the picture is read as a normal map."""
+    c = N.rgb(colour); q = N.new('ShaderNodeCombineColor'); N.put(q.inputs[0], c[0]); N.put(q.inputs[1], c[1]); q.inputs[2].default_value = 1.; return q.outputs[0]
+
+
+def grain(N, rest, strength, normal=None):
+    """The fine net of lines that covers all skin, 40 mm of it, laid on from three sides in the place and direction the skin has at rest. So it bends and turns with every limb. Gives the bumped surface and the height, .5 in the middle."""
+    p = N.new('ShaderNodeSeparateXYZ'); N.put(p.inputs[0], rest); q = N.new('ShaderNodeSeparateXYZ'); N.put(q.inputs[0], N.attr(REST)['Vector']); im = picture('Skin_Tile.png'); w = [N.math('POWER', N.math('ABSOLUTE', x), 5.) for x in q.outputs[:3]]; h, total = 0., N.add(N.add(w[0], w[1]), N.add(w[2], 1e-6))
+    for k, (i, j) in enumerate(((1, 2), (0, 2), (0, 1))):
+        v = N.new('ShaderNodeCombineXYZ'); N.put(v.inputs[0], N.mul(p.outputs[i], 25.)); N.put(v.inputs[1], N.mul(p.outputs[j], 25.)); h = N.add(h, N.mul(w[k], N.new('ShaderNodeTexImage', image=im, extension='REPEAT').outputs[0])); N.t.links.new(v.outputs[0], h.node.inputs[1].links[0].from_node.inputs[1].links[0].from_node.inputs[0])
+    h = N.math('DIVIDE', h, total); b = N.new('ShaderNodeBump'); b.inputs['Distance'].default_value = .00019; N.put(b.inputs['Strength'], strength); N.put(b.inputs['Height'], h); N.put(b.inputs['Normal'], normal); return b.outputs[0], h
+
+
+def rest_normals(o):
+    """The direction every point of the skin faces while she stands as she was modelled."""
+    me = o.data; n = len(me.vertices); x = np.empty(n*3, np.float32); me.vertices.foreach_get('normal', x); a = me.attributes.get(REST) or me.attributes.new(REST, 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', x)
+
+
+def same_direction(face, body):
+    """At the neck two meshes meet. Each works out its own directions there, so the grain would lie a little differently on both sides. The head takes over the directions of the body."""
+    read = lambda o, k, w: (lambda a: (o.data.attributes[k].data.foreach_get('vector' if w == 3 else 'value', a), a.reshape(-1, w) if w > 1 else a)[1])(np.empty(len(o.data.vertices)*w, np.float32)); p, q, m, d, k = read(face, 'HS_Skin_Rest', 3), read(body, 'HS_Skin_Rest', 3), read(face, REST, 3).copy(), read(body, REST, 3), np.clip(read(face, 'HS_Neck', 1), 0, 1)
+    for i in np.flatnonzero(k > 0):
+        j = np.argmin(((q-p[i])**2).sum(1)); m[i] = (1-k[i])*m[i]+k[i]*d[j]; m[i] /= max(np.linalg.norm(m[i]), 1e-9)
+    face.data.attributes[REST].data.foreach_set('vector', m.ravel())
+
+
+JOINTS = [(f'{s}{f}{a}', w, wide) for s in ('Left', 'Right') for f in ('Index', 'Middle', 'Ring', 'Little') for a, w, wide in (('Proximal', .55, 6.), ('Intermediate', 1., 5.), ('Distal', .9, 3.6))]+[(f'{s}Thumb{a}', w, wide) for s in ('Left', 'Right') for a, w, wide in (('Proximal', .8, 6.), ('Distal', 1., 5.))]+[(f'{s}{a}', w, wide) for s in ('Left', 'Right') for a, w, wide in (('Hand', .8, 7.), ('LowerArm', .5, 15.), ('LowerLeg', .45, 20.))]
+
+
+def joint_lines(o, rig):
+    """Where the skin folds at a joint: how far a point lies from the joint along the bone in mm, and how much it folds there. The material draws the lines, so they stay sharp at every size."""
+    me = o.data; n = len(me.vertices); v = np.empty(n*3, np.float32); me.vertices.foreach_get('co', v); v = v.reshape(-1, 3)*1000.; s, w = np.zeros(n), np.zeros(n)
+    for name, power, wide in JOINTS:
+        b = rig.data.bones[name]; a = np.array(b.head_local)*1000.; d = np.array(b.tail_local)*1000.-a; long_ = np.linalg.norm(d); d /= long_; q = v-a; t = q@d; off = np.linalg.norm(q-t[:, None]*d, axis=1); k = np.exp(-(t/wide)**2)*power*(off < max(2.6*wide, 14.)); best = k > w; s[best], w[best] = t[best], k[best]
+    x = np.zeros((n, 3), np.float32); x[:, 0], x[:, 1] = s, w; a = me.attributes.get(FOLD) or me.attributes.new(FOLD, 'FLOAT_VECTOR', 'POINT'); a.data.foreach_set('vector', x.ravel())
+
+
+def marks(N, C, rest, scale, seed):
+    """Small moles, scattered over the body. Every one has a rank, the slider lets them appear one after the other."""
+    v = N.new('ShaderNodeVectorMath', operation='ADD'); N.put(v.inputs[0], rest); v.inputs[1].default_value = (seed, seed*.7, seed*1.3); o = N.new('ShaderNodeTexVoronoi'); o.inputs['Scale'].default_value = scale; N.put(o.inputs['Vector'], v.outputs[0]); c = N.rgb(o.outputs['Color']); size = N.lerp(N.mul(c[1], c[1]), .0006, .0019); d = N.math('DIVIDE', N.math('DIVIDE', o.outputs['Distance'], scale), size); return N.mul(N.ramp(d, 1.25, .55), N.mul(N.ramp(N.sub(N.mul(C['spots'], .75), c[0]), 0., .04), N.lerp(c[2], .35, 1.)))
+
+
+def pressed(N, blood):
+    """Pressed skin is pale, because the blood is pushed out. Afterwards it comes back and the place is red for a few seconds. The numbers come from soft/touch.py, without it they are 0."""
+    q = N.new('ShaderNodeSeparateXYZ'); N.put(q.inputs[0], N.attr('HS_Press_Skin')['Vector']); return N.add(N.mul(blood, N.sub(1., N.mul(q.outputs[0], .58))), N.mul(q.outputs[1], .17))
+
+
 def zones(N, C, face, region=None):
     """Melanin, blood and roughness of body skin from the approved masks of the body: R red places, G calm places, B palms and soles."""
     m = N.rgb(N.attr('HS_Skin_Masks')['Color']); rest = N.attr('HS_Skin_Rest')['Vector']; k = C['regions']
@@ -183,7 +230,7 @@ def zones(N, C, face, region=None):
         N.put(n.inputs['Vector'], rest)
     big, small = N.sub(a.outputs[0], .5), N.sub(b.outputs[0], .5); xyz = N.new('ShaderNodeSeparateXYZ'); N.put(xyz.inputs[0], rest)
     chest = N.mul(N.ramp(xyz.outputs[2], 1.27, 1.41), N.mul(N.ramp(xyz.outputs[1], .0, -.05), N.ramp(N.math('ABSOLUTE', xyz.outputs[0]), .16, .08)))          # where a flush shows below the neck
-    blood = N.add(C['rosy'], N.add(N.mul(k, N.add(N.mul(m[0], .52), N.add(N.mul(m[2], .10), N.add(N.mul(big, .13), N.mul(small, .03))))), N.mul(C['flush'], N.add(N.mul(chest, .12), N.mul(N.ramp(xyz.outputs[2], 1.33, 1.46), .054))))); mel = N.add(C['tone'], N.mul(k, N.add(N.mul(m[1], .16), N.add(N.mul(m[2], N.add(-.02, N.mul(C['tone'], -.62))), N.add(N.mul(big, .04), N.mul(small, .018)))))); return mel, blood, rest
+    blood = N.add(C['rosy'], N.add(N.mul(k, N.add(N.mul(m[0], .52), N.add(N.mul(m[2], .10), N.add(N.mul(big, .13), N.mul(small, .03))))), N.mul(C['flush'], N.add(N.mul(chest, .12), N.mul(N.ramp(xyz.outputs[2], 1.33, 1.46), .054))))); blood = pressed(N, blood); mel = N.add(C['tone'], N.mul(k, N.add(N.mul(m[1], .16), N.add(N.mul(m[2], N.add(-.02, N.mul(C['tone'], -.62))), N.add(N.mul(big, .04), N.mul(small, .018)))))); return mel, blood, rest
 
 
 def body_skin(m, C_=None):
@@ -193,29 +240,29 @@ def body_skin(m, C_=None):
 
 def body_part(N, C, old):
     """Light inside the skin does not cross from one mesh to the next, so it fades out towards the ring where head and body meet."""
-    mel, blood, rest = zones(N, C, False); q = N.new('ShaderNodeSeparateXYZ'); N.put(q.inputs[0], rest); z = q.outputs[2]; col = N.use(COLOUR, Melanin=mel, Blood=blood, Warmth=C['warmth'])[0]; geo = N.new('ShaderNodeNewGeometry')
-    g = N.new('ShaderNodeGroup', node_tree=bpy.data.node_groups['HS 03 | Pores and Micro Normal']); opt = N.attr('HS_Skin_Optics')['Color']
-    for k, x in (('Position M', rest), ('Optics', opt), ('Strength', N.mul(C['pores'], 1.1)), ('Pore Scale', 1.), ('Pore Diameter', .115), ('Pore Depth M', 5.5e-5), ('Base Normal', geo.outputs['Normal'])):
-        N.put(g.inputs[k], x)
+    mel, blood, rest = zones(N, C, False); q = N.new('ShaderNodeSeparateXYZ'); N.put(q.inputs[0], rest); z = q.outputs[2]
+    opt = N.attr('HS_Skin_Optics')['Color']; m = N.rgb(N.attr('HS_Skin_Masks')['Color']); deep = N.new('ShaderNodeTexNoise'); deep.inputs['Scale'].default_value = 38.; N.put(deep.inputs['Vector'], rest); hill = N.new('ShaderNodeTexNoise'); hill.inputs['Scale'].default_value = 330.; hill.inputs['Detail'].default_value = 2.; N.put(hill.inputs['Vector'], rest)
+    low = N.new('ShaderNodeBump'); low.inputs['Distance'].default_value = .00022; N.put(low.inputs['Strength'], N.mul(C['grain'], .55, clamp=True)); fold = N.new('ShaderNodeSeparateXYZ'); N.put(fold.inputs[0], N.attr(FOLD)['Vector']); wave = N.math('POWER', N.math('ABSOLUTE', N.math('COSINE', N.add(N.mul(fold.outputs[0], 1.45), N.mul(N.sub(deep.outputs[0], .5), 9.)))), 9.); crease = N.mul(wave, N.mul(fold.outputs[1], N.ramp(hill.outputs[0], .30, .62, .35, 1.)), clamp=True); N.put(low.inputs['Height'], N.sub(hill.outputs[0], N.mul(crease, .95))); fine, h = grain(N, rest, N.mul(C['grain'], N.add(N.lerp(deep.outputs[0], .30, 1.05), N.mul(m[0], .9)), clamp=True), low.outputs[0]); inside = N.mul(N.add(N.ramp(h, .42, .05), N.mul(crease, .9)), N.mul(C['grain'], .8), clamp=True)
+    mel = N.add(mel, N.mul(marks(N, C, rest, 21., 3.1), .42)); blood = N.add(blood, N.mul(C['uneven'], N.add(N.mul(inside, .07), N.mul(N.sub(hill.outputs[0], .5), .16)))); col = N.use(COLOUR, Melanin=mel, Blood=blood, Warmth=C['warmth'])[0]; col = N.mix(N.mul(inside, .17), col, N.mix(1., col, (.62, .42, .36), 'MULTIPLY'))
     r = N.new('ShaderNodeGroup', node_tree=bpy.data.node_groups['HS 02 | Roughness Specular SSS']); N.put(r.inputs['Rest'], rest); N.put(r.inputs['Optics'], opt); N.put(r.inputs['Roughness Bias'], N.add(.075, N.mul(C['shine'], -.16)))
-    return N.use(SURFACE, Colour=col, Roughness=r.outputs['Roughness'], Oil=N.mul(C['shine'], .28), Normal=g.outputs['Normal'], Fine_Normal=geo.outputs['Normal'], Scatter=N.mul(N.ramp(z, 1.484, 1.440), .75))[0]
+    return N.use(SURFACE, Colour=col, Roughness=r.outputs['Roughness'], Oil=N.mul(C['shine'], .28), Normal=fine, Fine_Normal=fine, Scatter=N.mul(N.ramp(z, 1.484, 1.440), .75), Hollow=inside, Fuzz=C['fuzz'])[0]
 
 
 def face_skin(m, hair_nodes=('Hue/Saturation/Value', 'Math.003')):
     """Face: painted maps, makeup, expression lines (kept from R5), scalp under the hair (kept from R9), and at the rim of the neck exactly the skin of the body."""
-    nt = m.node_tree; scalp = nt.nodes['Mix.004']; hair = scalp.inputs[7].links[0].from_socket if scalp.inputs[7].links else None; fac = scalp.inputs[0].links[0].from_socket; lines = nt.nodes['HS Lines bump']; keep = [hair.node.name, fac.node.name, 'HS Lines bump']; b0 = lines.inputs['Normal'].links[0]; nt.links.remove(b0); old = bpy.data.node_groups['Human Studio Skin Master V1.0']
+    nt = m.node_tree; scalp = None if any(n.type == 'TEX_IMAGE' and n.image and n.image.name.startswith('Face_') for n in nt.nodes) else nt.nodes['Mix.004']; lines = nt.nodes['HS Lines bump']; keep = [scalp.inputs[7].links[0].from_node.name, scalp.inputs[0].links[0].from_node.name, 'HS Lines bump'] if scalp else [*hair_nodes, 'HS Lines bump']; nt.links.remove(lines.inputs['Normal'].links[0]); old = bpy.data.node_groups['Human Studio Skin Master V1.0']
     N, out = clear(m, keep); C = N.use(GROUP); lines = nt.nodes['HS Lines bump']; hair, fac = nt.nodes[keep[0]].outputs[0], nt.nodes[keep[1]].outputs[0]
-    B = N.rgb(N.image(picture('Face_Blood.png'))[0]); K = N.rgb(N.image(picture('Face_Makeup.png'))[0]); G = N.rgb(N.image(picture('Face_Light.png'))[0]); dk = N.rgb(N.image(picture('Face_Dark.png'))[0]); dark = dk[0]; D = N.image(picture('Face_Detail.png'), interpolation='Cubic')[0]; k = C['regions']
+    B = N.rgb(N.image(picture('Face_Blood.png'))[0]); K = N.rgb(N.image(picture('Face_Makeup.png'))[0]); G = N.rgb(N.image(picture('Face_Light.png'))[0]); dk = N.rgb(N.image(picture('Face_Dark.png'))[0]); dark = dk[0]; rel = N.image(picture('Face_Relief.png', False, True)); hollow = N.mul(N.rgb(rel[0])[2], N.mul(C['pores'], N.lerp(fac, 1., 0.)), clamp=True); k = C['regions']
     db, dm = N.sub(B[0], .5), N.sub(B[1], .5); neck = N.ramp(N.attr('HS_Neck')['Fac'], .1, 1.)
     uv = N.new('ShaderNodeUVMap'); spot = beauty(N, C, uv.outputs[0]); dot = N.mul(N.mul(N.ramp(B[2], N.sub(1.0, N.mul(C['freckles'], .80)), 1.05, smooth=False), N.ramp(C['freckles'], 0., .06)), N.sub(1., spot))          # the oldest ones are the darkest, all have soft edges
-    blood = N.add(N.add(C['rosy'], N.mul(k, db)), N.mul(C['flush'], N.mul(dk[1], .34))); mel = N.add(N.add(C['tone'], N.mul(k, dm)), N.mul(dot, N.lerp(C['tone'], .46, .16))); mel = N.add(mel, N.mul(spot, .62)); col = N.use(COLOUR, Melanin=mel, Blood=blood, Warmth=C['warmth'])[0]
+    blood = N.add(N.add(N.add(C['rosy'], N.mul(k, db)), N.mul(C['uneven'], N.mul(N.sub(rel[1], .5), .95))), N.mul(C['flush'], N.mul(dk[1], .34))); blood = pressed(N, blood); mel = N.add(N.add(C['tone'], N.mul(k, dm)), N.mul(dot, N.lerp(C['tone'], .46, .16))); mel = N.add(mel, N.mul(spot, .62)); mel = N.add(mel, N.mul(N.ramp(dk[2], N.sub(1.02, C['spots']), N.sub(1.22, C['spots']), smooth=False), .50)); col = N.use(COLOUR, Melanin=mel, Blood=blood, Warmth=C['warmth'])[0]
     col = N.mix(N.mul(C['contour'], N.mul(G[0], .62)), col, N.mix(1., col, (.60, .44, .36), 'MULTIPLY')); deep = N.ramp(C['tone'], .45, .95)
     col = N.mix(N.mul(C['blush'], N.mul(K[0], .52)), col, N.mix(.55, C['blush_colour'], N.mix(1., col, C['blush_colour'], 'MULTIPLY'))); col = N.mix(N.mul(C['shadow'], N.mul(N.math('POWER', K[1], .62), .95)), col, N.mix(deep, C['shadow_colour'], N.mix(.35, C['shadow_colour'], col))); col = N.mix(N.mul(C['liner'], N.mul(K[2], .62)), col, C['liner_colour'])
     col = N.mix(N.mul(under_brow(N), N.mul(N.sub(1., N.mul(C['tone'], .5)), .50)), col, N.mix(.5, C['brow'], N.mix(1., col, C['brow'], 'MULTIPLY')))
-    col = N.mix(N.mul(C['glow'], N.mul(G[1], .22)), col, N.mix(.6, (1., .90, .80), col, 'SCREEN')); col = N.mix(dark, col, N.mix(1., col, (.16, .055, .045), 'MULTIPLY')); col = N.mix(fac, col, hair)
-    rough = N.add(N.add(.565, N.mul(C['shine'], -.17)), N.add(N.mul(G[2], N.mul(C['shine'], -.13)), N.add(N.mul(N.sub(D, .62), -.12), N.mul(N.mul(C['glow'], G[1]), -.10)))); rough = N.lerp(fac, rough, .55)
-    bump = N.new('ShaderNodeBump'); N.put(bump.inputs['Strength'], N.mul(C['pores'], N.lerp(fac, .85, 0.))); bump.inputs['Distance'].default_value = .00024; N.put(bump.inputs['Height'], D); nt.links.new(bump.outputs[0], lines.inputs['Normal']); steady(nt, C)
-    oil = N.add(N.mul(C['shine'], N.add(.30, N.mul(G[2], .75))), N.mul(C['glow'], N.mul(G[1], .85))); face = N.use(SURFACE, Colour=col, Roughness=rough, Oil=N.lerp(fac, oil, 0.), Normal=lines.outputs[0], Fine_Normal=lines.outputs[0], Scatter=N.sub(.75, N.mul(N.ramp(K[1], .0, .45), .70)))[0]          # a lid is thin and the eyeball lies right behind it
+    col = N.mix(N.mul(C['glow'], N.mul(G[1], .22)), col, N.mix(.6, (1., .90, .80), col, 'SCREEN')); col = N.mix(dark, col, N.mix(1., col, (.16, .055, .045), 'MULTIPLY')); col = N.mix(N.mul(hollow, .13), col, N.mix(1., col, (.50, .29, .24), 'MULTIPLY')); col = N.mix(fac, col, hair)
+    rough = N.add(N.add(.565, N.mul(C['shine'], -.17)), N.add(N.mul(G[2], N.mul(C['shine'], -.13)), N.add(N.mul(hollow, .10), N.mul(N.mul(C['glow'], G[1]), -.10)))); rough = N.lerp(fac, rough, .55)
+    bump = N.new('ShaderNodeNormalMap', uv_map='UVMap'); N.put(bump.inputs['Strength'], N.mul(C['pores'], N.lerp(fac, 1.9, 0.))); N.put(bump.inputs['Color'], slope(N, rel[0])); fine, _ = grain(N, N.attr('HS_Skin_Rest')['Vector'], N.mul(C['grain'], N.lerp(fac, N.lerp(K[1], .34, .12), 0.)), bump.outputs[0]); nt.links.new(fine, lines.inputs['Normal']); steady(nt, C)
+    oil = N.add(N.mul(C['shine'], N.add(.30, N.mul(G[2], .75))), N.mul(C['glow'], N.mul(G[1], .85))); face = N.use(SURFACE, Colour=col, Roughness=rough, Oil=N.lerp(fac, oil, 0.), Normal=lines.outputs[0], Fine_Normal=lines.outputs[0], Scatter=N.sub(.75, N.mul(N.ramp(K[1], .0, .45), .70)), Hollow=hollow, Fuzz=N.mul(C['fuzz'], N.sub(1., K[1])))[0]          # a lid is thin and the eyeball lies right behind it
     mx = N.new('ShaderNodeMixShader'); N.put(mx.inputs[0], neck); nt.links.new(face, mx.inputs[1]); nt.links.new(body_part(N, C, old), mx.inputs[2]); N.put(out, mx.outputs[0])
 
 
@@ -232,8 +279,8 @@ def under_brow(N):
 
 def steady(nt, C):
     """Fine lines: the expression lines get a part that stays."""
-    for n in [n for n in nt.nodes if n.type == 'VALUE' and n.name.startswith('HS Lines ')]:
-        a = nt.nodes.new('ShaderNodeMath'); a.operation = 'MAXIMUM'; to = [l.to_socket for l in n.outputs[0].links]; q = nt.nodes.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; q.inputs[1].default_value = .42 if 'smile' in n.name else .30; nt.links.new(C['lines'], q.inputs[0]); nt.links.new(n.outputs[0], a.inputs[0]); nt.links.new(q.outputs[0], a.inputs[1])
+    for n in [n for n in nt.nodes if n.type == 'VALUE' and n.name.startswith('HS Lines ') and not any(l.to_node.name.startswith('HS Stay') for l in n.outputs[0].links)]:
+        a = nt.nodes.new('ShaderNodeMath'); a.name = 'HS Stay'; a.operation = 'MAXIMUM'; to = [l.to_socket for l in n.outputs[0].links]; q = nt.nodes.new('ShaderNodeMath'); q.operation = 'MULTIPLY'; q.inputs[1].default_value = .42 if 'smile' in n.name else .30; nt.links.new(C['lines'], q.inputs[0]); nt.links.new(n.outputs[0], a.inputs[0]); nt.links.new(q.outputs[0], a.inputs[1])
         for s in to:
             nt.links.new(a.outputs[0], s)
 
@@ -244,11 +291,11 @@ def beauty(N, C, uv):
 
 
 def lips(m):
-    N, out = clear(m); C = N.use(GROUP); B = N.rgb(N.image(picture('Face_Blood.png'))[0]); K = N.rgb(N.image(picture('Face_Makeup.png'))[0]); D = N.image(picture('Face_Detail.png'), interpolation='Cubic')[0]; k = C['regions']; edge, inside = K[0], N.sub(1., K[1])
+    N, out = clear(m); C = N.use(GROUP); B = N.rgb(N.image(picture('Face_Blood.png'))[0]); K = N.rgb(N.image(picture('Face_Makeup.png'))[0]); rel = N.image(picture('Face_Relief.png', False, True)); hollow = N.rgb(rel[0])[2]; k = C['regions']; edge, inside = K[0], N.sub(1., K[1])
     blood = N.lerp(edge, N.add(C['rosy'], .13), N.add(C['lip_blood'], N.add(N.mul(k, N.sub(B[0], .5)), N.add(N.mul(inside, .10), N.mul(C['flush'], .10))))); mel = N.add(N.lerp(edge, C['tone'], N.add(N.mul(C['tone'], .80), .055)), N.sub(B[1], .5)); col = N.use(COLOUR, Melanin=mel, Blood=blood, Warmth=N.sub(N.mul(C['warmth'], .25), .75))[0]
     paint = N.mix(.18, C['lipstick_colour'], N.mix(1., C['lipstick_colour'], col, 'MULTIPLY')); col = N.mix(N.mul(C['lipstick'], N.lerp(C['lipstick'], N.mul(edge, .92), N.add(.35, N.mul(edge, .60)))), col, paint); col = N.mix(N.mul(inside, .35), col, N.mix(1., col, (.55, .38, .38), 'MULTIPLY'))
-    b = N.new('ShaderNodeBump'); b.inputs['Strength'].default_value = .8; b.inputs['Distance'].default_value = .00042; N.put(b.inputs['Height'], D); b2 = N.new('ShaderNodeBump'); b2.inputs['Strength'].default_value = .35; b2.inputs['Distance'].default_value = .0003; N.put(b2.inputs['Height'], D)
-    s = N.use(SURFACE, Colour=col, Roughness=N.add(.50, N.mul(C['gloss'], -.24)), Oil=N.add(.10, N.mul(C['gloss'], 2.0)), Normal=b.outputs[0], Fine_Normal=b2.outputs[0], Scatter=.55); N.put(out, s[0])
+    col = N.mix(N.mul(hollow, .40), col, N.mix(1., col, (.52, .34, .34), 'MULTIPLY')); b, b2 = (N.new('ShaderNodeNormalMap', uv_map='UVMap') for _ in range(2)); b.inputs['Strength'].default_value = 1.5; N.put(b2.inputs['Strength'], N.lerp(C['gloss'], 1.2, .55)); sl = slope(N, rel[0]); N.put(b.inputs['Color'], sl); N.put(b2.inputs['Color'], sl)
+    s = N.use(SURFACE, Colour=col, Roughness=N.add(.50, N.mul(C['gloss'], -.24)), Oil=N.add(.10, N.mul(C['gloss'], 2.0)), Normal=b.outputs[0], Fine_Normal=b2.outputs[0], Scatter=.55, Hollow=N.mul(hollow, .7)); N.put(out, s[0])
 
 
 def eyes(iris, sclera, tear):
@@ -301,6 +348,10 @@ GONE = ('skin4_warm.jpg', 'skin8_Face', 'skin9_Face', 'Lids_Face', 'head_bump.pn
 def build(scene, collection):
     """Put the skin on the character that is open. Returns the control object."""
     o = control(scene, collection); controls(o); colour_group(); surface_group(); M = bpy.data.materials; O = bpy.data.objects
+    for n in ('HS_Face', BODY):
+        rest_normals(O[n])
+    same_direction(O['HS_Face'], O[BODY])
+    joint_lines(O[BODY], O['HS_Rig'])
     face_skin(M['HS_Skin']); body_skin(M['HS_Skin_Body']); lips(M['HS_Lips']); eyes(M['HS_Iris'], M['HS_Sclera'], M['HS_TearDuct']); eye_makeup([O[f'HS_EyeMakeup_Face{k}'] for k in range(1, 5)])
     for k in range(1, 5):
         hairs(M[f'HS_Brows_Face{k}'], 'brow'); hairs(M[f'HS_Lashes_Face{k}'], 'lash')

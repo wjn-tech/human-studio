@@ -36,7 +36,7 @@ def look(name, **soft):
     for k in lab.slider_values(s):
         lab._write_control(s.hs_body_lab, k, b.get(k, 0.))
     T.set_values(s, dict(t)); P.follow(s, True)
-    for k in ('chest', 'hips', 'limbs', 'calm'):
+    for k in ('chest', 'hips', 'limbs', 'body', 'calm'):
         setattr(s.hs_soft, k, soft.get(k, 1.))
 
 
@@ -45,7 +45,7 @@ def pose(name, on=True):
     if on:
         W.pose(s, B, X, 'x')
     else:
-        S, g, _ = X.ready(s, W.choice(s.hs_soft), R, M); X.sit(S, g, name == 'Sitting'); X.rest(np.zeros((S.n, 3)))
+        S, g, _ = X.ready(s, W.choice(s.hs_soft), R, M); X.sit(S, g, name == 'Sitting'); X.rest(np.zeros((S.all, 3)))
 
 
 def move(name):

@@ -52,14 +52,18 @@ def s8(): pass
 def s9(): pass
 def s10():
     WAIT[0] += 1
-    if keys() != 33 and WAIT[0] < 12:                               # working it out takes about 16 s, longer while the window draws without a graphics card
+    if keys() != 33 and WAIT[0] < 40:                               # working it out takes about 16 s, longer while the window draws without a graphics card
         N[0] -= 1; return
     ok('mouse: Walk plays and the soft parts follow', bpy.context.screen.is_animation_playing and keys() == 33 and moved() > 3, keys(), round(moved(), 1)); shot('b3')
 def s11(): click(*BRA)
 def s12(): pass
 def s13(): pass
 def s14(): pass
-def s15(): ok('mouse: Sports bra, worked out again while she walks', abs(Q().chest-.11) < .01 and keys() == 33 and bpy.context.screen.is_animation_playing, round(Q().chest, 2), keys()); bpy.ops.hsr.stop(); Q().chest = 1.; bpy.ops.hsr.pose(name='Sitting')
+def s15():
+    WAIT[0] += 1
+    if keys() != 33 and WAIT[0] < 40:
+        N[0] -= 1; return
+    ok('mouse: Sports bra, worked out again while she walks', abs(Q().chest-.11) < .01 and keys() == 33 and bpy.context.screen.is_animation_playing, round(Q().chest, 2), keys()); bpy.ops.hsr.stop(); Q().chest = 1.; bpy.ops.hsr.pose(name='Sitting')
 def s16(): pass
 def s17(): o = bpy.data.objects['HS_Stool']; ok('sitting: the stool stands under her and she presses in', not o.hide_viewport and .3 < o.scale.z < .6 and moved() > 5, round(o.scale.z, 3), round(moved(), 1)); shot('b4'); bpy.ops.hsr.pose(name='Leaning')
 def s18(): pass
@@ -80,7 +84,7 @@ def s31(): ok('soft tissue off: nothing moves', moved() == 0., moved()); Q().on 
 def s32(): shot('b6')
 
 
-LOOK, WALK, BRA, WEAR = (1221, 236), (1080, 128), (1089, 480), (1055, 681)
+LOOK, WALK, BRA, WEAR = (1221, 236), (1080, 128), (1089, 480), (1055, 874)
 WAIT = [0]; STEPS = [globals()[f's{i}'] for i in range(33)]; N = [0]
 
 

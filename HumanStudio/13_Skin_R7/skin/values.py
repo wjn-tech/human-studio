@@ -7,8 +7,12 @@ SKIN = {
     'warmth': (-.45, -1., 1., 'Undertone', 'Left rosy and cool, right golden'),
     'rosy': (.23, .05, .60, 'Blood under the skin', 'Pale or rosy skin, everywhere'),
     'regions': (1., 0., 2., 'Natural variation', 'Redder cheeks, nose, chin, ears and hands, fine unevenness. 0 is one flat colour'),
-    'freckles': (0., 0., 1., 'Freckles', 'They appear one after the other'),
-    'pores': (.55, 0., 1.5, 'Pores and fine skin', 'Depth of the pores and of the fine net of lines'),
+    'freckles': (0., 0., 1., 'Freckles', 'Off at 0. They appear one after the other. No look switches them on'),
+    'pores': (1., 0., 2., 'Pores', 'Depth of the pores, furrows and small bumps of the face'),
+    'grain': (1., 0., 2., 'Skin grain', 'The fine net of lines on the whole body'),
+    'uneven': (.45, 0., 1.5, 'Uneven colour', 'Fine redness and small vessels. 0 looks like makeup out of a bottle'),
+    'spots': (0., 0., 1., 'Small moles', 'Off at 0. More and more small dark marks, on face and body. No look switches them on'),
+    'fuzz': (.50, 0., 1., 'Fine fuzz', 'The soft edge that tiny hairs give the skin against the light'),
     'lines': (0., 0., 1., 'Fine lines', 'Forehead, brow and eye lines that stay, for a riper face'),
     'shine': (.45, 0., 1., 'Shine', 'Left powdered, right dewy'),
     'flush': (0., 0., 1., 'Flushed', 'Blood rushes to cheeks, nose, ears, neck and chest: heat, sport, shyness'),
@@ -39,22 +43,30 @@ HAIRS = {'Blond': (.30, .19, .105), 'Light brown': (.15, .085, .05), 'Brown': (.
 
 # ready looks: only what differs from the start
 LOOKS = {
-    'Natural': dict(blush=.12, contour=0., glow=.12, shadow=0., liner=.25, lipstick=0., gloss=.25, freckles=.12),
+    'Natural': dict(blush=.12, contour=0., glow=.12, shadow=0., liner=.25, lipstick=0., gloss=.25),
     'Soft glam': dict(),
     'Evening': dict(blush=.30, contour=.40, glow=.45, shadow=.85, shadow_colour=(.10, .055, .05), liner=1., lipstick=.92, lipstick_colour=(.36, .018, .022), gloss=.30, nails=1., nail_colour=(.33, .012, .018), shine=.35),
-    'Sun kissed': dict(tone=.36, warmth=.12, rosy=.28, freckles=.45, blush=.30, blush_colour=(.66, .22, .13), glow=.55, shadow=.30, shadow_colour=(.42, .20, .09), lipstick=.30, lipstick_colour=(.52, .15, .10), gloss=.55, shine=.60, iris=(.20, .27, .13), iris_inner=(.36, .22, .07), brow=(.09, .05, .028)),
+    'Sun kissed': dict(tone=.36, warmth=.12, rosy=.28, blush=.30, blush_colour=(.66, .22, .13), glow=.55, shadow=.30, shadow_colour=(.42, .20, .09), lipstick=.30, lipstick_colour=(.52, .15, .10), gloss=.55, shine=.60, iris=(.20, .27, .13), iris_inner=(.36, .22, .07), brow=(.09, .05, .028)),
     'Porcelain': dict(tone=.0, warmth=-.8, rosy=.15, blush=.28, blush_colour=(.80, .26, .30), glow=.35, contour=.10, shadow=.40, shadow_colour=(.44, .16, .19), lipstick=.60, lipstick_colour=(.62, .10, .13), gloss=.70, iris=(.20, .22, .30), iris_inner=(.30, .30, .36), brow=(.10, .07, .06)),
     'Rose': dict(tone=.06, warmth=-.7, rosy=.20, blush=.34, blush_colour=(.80, .20, .24), shadow=.55, shadow_colour=(.46, .13, .15), liner=.6, lipstick=.70, lipstick_colour=(.60, .055, .10), gloss=.80, flush=.05),
     'Honey': dict(tone=.54, warmth=-.05, rosy=.30, blush=.30, blush_colour=(.60, .16, .09), shadow=.45, shadow_colour=(.24, .10, .05), lipstick=.55, lipstick_colour=(.36, .085, .06), gloss=.55, glow=.50, shine=.55, iris=(.14, .065, .025), iris_inner=(.24, .11, .035), brow=(.030, .018, .012), lip_blood=.60),
     'Ebony': dict(tone=.86, warmth=.0, rosy=.32, blush=.45, blush_colour=(.42, .06, .05), shadow=.50, shadow_colour=(.20, .085, .03), lipstick=.65, lipstick_colour=(.20, .022, .035), gloss=.70, glow=.75, shine=.70, iris=(.055, .024, .012), iris_inner=(.10, .042, .016), brow=(.010, .007, .006), lip_blood=.55),
-    'Sport': dict(blush=0., contour=0., glow=0., shadow=0., liner=0., lipstick=0., gloss=.15, flush=.55, shine=.90, freckles=.12),
-    'Bare skin': dict(blush=0., contour=0., glow=0., shadow=0., liner=0., lipstick=0., gloss=.10, freckles=.18, shine=.40, nails=0.),
+    'Sport': dict(blush=0., contour=0., glow=0., shadow=0., liner=0., lipstick=0., gloss=.15, flush=.55, shine=.90),
+    'Bare skin': dict(blush=0., contour=0., glow=0., shadow=0., liner=0., lipstick=0., gloss=.10, shine=.40, nails=0.),
 }
-KEEP = ('tone', 'warmth', 'rosy', 'regions', 'feel', 'freckles', 'pores', 'lines', 'iris', 'iris_inner', 'iris_ring', 'iris_light', 'veins', 'brow', 'lash', 'mark', 'mark_x', 'mark_y')          # the person: "Makeup only" leaves these alone
+KEEP = ('tone', 'warmth', 'rosy', 'regions', 'feel', 'freckles', 'pores', 'grain', 'uneven', 'spots', 'fuzz', 'lines', 'iris', 'iris_inner', 'iris_ring', 'iris_light', 'veins', 'brow', 'lash', 'mark', 'mark_x', 'mark_y')          # the person: "Makeup only" leaves these alone
+
+
+OWN = ('freckles', 'spots', 'mark', 'mark_x', 'mark_y')          # only the user switches these on or off, never a look or a random look
+AMOUNT = {'None': 0., 'A few': .30, 'Many': .70}
+
+
+def own(d):
+    return {k: v for k, v in d.items() if k not in OWN}
 
 
 def look(name):
-    return {**START, **LOOKS[name]}
+    return own({**START, **LOOKS[name]})
 
 
 def chance(seed, person=True):
@@ -62,9 +74,9 @@ def chance(seed, person=True):
     import random
     r = random.Random(seed); o = dict(START); pick = lambda d: d[r.choice(list(d))]
     if person:
-        t = r.choice(list(TONES)); a, w, b = TONES[t]; o.update(tone=min(max(a+r.gauss(0, .04), 0.), 1.), warmth=min(max(w+r.gauss(0, .2), -1.), 1.), rosy=min(max(b+r.gauss(0, .03), .05), .6), freckles=max(0., r.gauss(.45, .25)) if a < .5 and r.random() < .35 else 0.)
+        t = r.choice(list(TONES)); a, w, b = TONES[t]; o.update(tone=min(max(a+r.gauss(0, .04), 0.), 1.), warmth=min(max(w+r.gauss(0, .2), -1.), 1.), rosy=min(max(b+r.gauss(0, .03), .05), .6))
         o['iris'], o['iris_inner'] = pick(IRIS if a < .4 else {k: IRIS[k] for k in ('Hazel', 'Amber', 'Brown', 'Dark')}); o['brow'] = pick(HAIRS if a < .3 else {k: HAIRS[k] for k in ('Brown', 'Black')}); o['shine'] = r.uniform(.35, .65)
-    deep = min(max((o['tone']-.35)/.5, 0.), 1.); full = r.random(); o['lipstick_colour'] = tuple(x*(1-.45*deep) for x in pick(LIPS)); o['lipstick'] = r.uniform(.15, .55)+.4*(full > .6); o['gloss'] = r.uniform(.2, .8); o['shadow_colour'] = tuple(x*(1-.35*deep) for x in pick(SHADOWS)); o['shadow'] = r.uniform(0., .4)+.45*(full > .6); o['liner'] = r.uniform(.3, 1.); o['blush'] = r.uniform(.05, .4); o['blush_colour'] = tuple(x*(1-.35*deep) for x in ((.72, .24, .22), (.80, .22, .27), (.66, .24, .14))[r.randrange(3)]); o['contour'] = r.uniform(0., .3); o['glow'] = r.uniform(.1, .5); return check(o)
+    deep = min(max((o['tone']-.35)/.5, 0.), 1.); full = r.random(); o['lipstick_colour'] = tuple(x*(1-.45*deep) for x in pick(LIPS)); o['lipstick'] = r.uniform(.15, .55)+.4*(full > .6); o['gloss'] = r.uniform(.2, .8); o['shadow_colour'] = tuple(x*(1-.35*deep) for x in pick(SHADOWS)); o['shadow'] = r.uniform(0., .4)+.45*(full > .6); o['liner'] = r.uniform(.3, 1.); o['blush'] = r.uniform(.05, .4); o['blush_colour'] = tuple(x*(1-.35*deep) for x in ((.72, .24, .22), (.80, .22, .27), (.66, .24, .14))[r.randrange(3)]); o['contour'] = r.uniform(0., .3); o['glow'] = r.uniform(.1, .5); return own(check(o))
 
 
 def check(d):

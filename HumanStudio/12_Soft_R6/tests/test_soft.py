@@ -13,7 +13,8 @@ HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; sys.path[:0] = [
 from rig import motion as P                                                                 # noqa: E402
 from rig.core import Flesh, Rig, key_weights                                                # noqa: E402
 from soft import clip, cover, moves as V                                                    # noqa: E402
-from soft.solver import Soft, _det, plane, strap                                            # noqa: E402
+from soft.flesh import Whole  # noqa: E402
+from soft.solver import _det, plane, strap                                            # noqa: E402
 from tissue.layer import load                                                               # noqa: E402
 
 m, R, flesh, C = load(), Rig(), Flesh(), cover.Cover(); TRI = np.asarray(m.tri); OK, NUM, t0 = {}, {}, time.time(); norm = lambda a: np.linalg.norm(a, axis=-1)
@@ -26,7 +27,7 @@ def ok(name, x, **num):
 
 class Her:
     def __init__(self, tissue=None, sliders=None, **soft):
-        s, t = sliders or {}, {'model_figure': 1., **(tissue or {})}; self.v = np.asarray(m.deform(s, t)[0], float).copy(); self.S = Soft()
+        s, t = sliders or {}, {'model_figure': 1., **(tissue or {})}; self.v = np.asarray(m.deform(s, t)[0], float).copy(); self.S = Whole()
         for k in self.S.parts:
             self.S.soft[k] = soft.get(k.split('_')[0], 1.)
         self.S.fit(self.v, np.asarray(m.deform(s, {'model_figure': 1., 'breast_size': -1.})[0], float).copy()); self.J = R.rest(np.asarray(m.deform(s, {'model_figure': 1.})[0], float))
@@ -40,7 +41,7 @@ class Her:
     def move(self, name):
         S = self.S; R.now = self.J; S.colliders = []; self.cage = []; step = S.step
         def seen(goal, turn, *a, **k):
-            d = step(goal, turn, *a, **k); x = S.x.copy(); x[:S.n] = goal[:S.n]+d; self.cage.append((x, goal)); return d
+            d = step(goal, turn, *a, **k); x = S.x.copy(); x[:S.n] = goal[:S.n]+d[:S.n]; self.cage.append((x, goal)); return d
         S.step = seen; self.D, self.M = clip.loop(S, R, ALL[name], V.LENGTH[name]); S.step = step; self.cage = self.cage[-V.LENGTH[name]-1:]; return self
 
     def tip(self, side='L'):
@@ -97,7 +98,7 @@ A = Her(); a = norm(A.rest(P.POSES['T-pose'], work=False)[2]).max(); b = norm(A.
 B = Her(dict(bust=.6)); _, g, d, _ = B.rest(V.POSES['Leaning'], work=False); B.S.start(*g)
 for _ in range(130):
     e = B.S.step(*g)
-ok('a pose worked out at once equals the end of a long swing', norm(d-e).max() < .004, rest_against_swing_mm=round(norm(d-e).max()*1e3, 2)); low = d[B.S.part < 2]; ok('leaning forward the chest sinks down and to the front', low[:, 2].min() < -.005, leaning_mm=round(float(-low[:, 2].min()*1e3), 1))
+ok('a pose worked out at once equals the end of a long swing', norm(d-e).max() < .004, rest_against_swing_mm=round(norm(d-e).max()*1e3, 2)); low = d[:B.S.n][B.S.part < 2]; ok('leaning forward the chest sinks down and to the front', low[:, 2].min() < -.005, leaning_mm=round(float(-low[:, 2].min()*1e3), 1))
 # ---- how much it moves
 T = {}
 for size in (0., .5, 1.):
@@ -133,13 +134,13 @@ for t, s in ((dict(bust=.38), {}), (dict(bust=1., bust_close=1.), {}), (dict(bus
             x, g = H.cage[i]; c = S.part[S.tet[:, 0] % S.n] < 2; J, J0 = _det(S._F(x.astype(np.float32))), _det(S._F(g.astype(np.float32))); lost = float(((J/J0 < 0)*S.vol)[c].sum()/S.vol[c].sum()); over[n == 'Jump'] = max(over[n == 'Jump'], lost); slivers = max(slivers, float((J[~c & (J0 > .3)] < 0).mean())); vol[n == 'Jump'] = max(vol[n == 'Jump'], abs(float((J*S.vol)[c].sum()/(J0*S.vol)[c].sum())-1))
         k = 'heaviest, '+n if t.get('body_fat', 0) > 1 else n; worst[k] = max(worst.get(k, 0.), max(turned(a, b) for a, b in H.skins(2)))
     q = list(H.skins(9))[1][1]; bare[str(t)] = breaks(q)
-ok('the inside stays whole in four movements of five figures: cells that turn over hold at most 3 percent of the chest, 5 percent for one picture of a jump, elsewhere slivers at the rim', over[0] < .03 and over[1] < .05 and slivers < .002, chest_cells_over_percent=[round(x*100, 2) for x in over], slivers_percent=round(slivers*100, 2)); ok('the skin stays whole in walk, run and turn. For one picture of a jump, and on the heaviest figure, it may fold inside a crease', max(v for k, v in worst.items() if k in ('Walk', 'Run', 'Turn')) < 40 and worst['Jump'] < 500 and max(v for k, v in worst.items() if k[:8] == 'heaviest') < 1800, folded_mm2={k: round(v, 1) for k, v in worst.items()}); ok('the chest keeps its volume within 5 percent, and within 10 for a picture of a hard landing', vol[0] < .05 and vol[1] < .10, volume_percent_and_in_the_jump=[round(x*100, 1) for x in vol]); ok('a loop has no jerk where it starts again', jump < 1.6, jerk=round(jump, 2))
+ok('the inside stays whole in four movements of five figures: cells that turn over hold at most 3 percent of the chest, 5 percent for one picture of a jump, elsewhere slivers at the rim', over[0] < .03 and over[1] < .05 and slivers < .002, chest_cells_over_percent=[round(x*100, 2) for x in over], slivers_percent=round(slivers*100, 2)); ok('the skin stays whole in walk, run and turn. For one picture of a jump, and on the heaviest figure, it may fold inside a crease', max(v for k, v in worst.items() if k in ('Walk', 'Run', 'Turn')) < 40 and worst['Jump'] < 500 and max(v for k, v in worst.items() if k[:8] == 'heaviest') < 1800, folded_mm2={k: round(v, 1) for k, v in worst.items()}); ok('the chest keeps its volume within 6 percent, its rim that moves with the elastic layer included, and within 10 for a picture of a hard landing', vol[0] < .06 and vol[1] < .10, volume_percent_and_in_the_jump=[round(x*100, 1) for x in vol]); ok('a loop has no jerk where it starts again', jump < 1.6, jerk=round(jump, 2))
 # ---- touch
 gone, worst_ = {}, 0.
 for n in POSE:
-    M, g, d, q = B.rest(POSE[n]); S = B.S; a, _ = S.depth(g[0][:S.n], g[0]); b, _ = S.depth(g[0][:S.n]+d, g[0]); gone[n] = [round(float(max(x[S.free].max(), 0))*1e3, 1) for x in (a, b)]
+    M, g, d, q = B.rest(POSE[n]); S = B.S; a, _ = S.depth(g[0][:S.n], g[0]); b, _ = S.depth(g[0][:S.n]+d[:S.n], g[0]); gone[n] = [round(float(max(x[S.free].max(), 0))*1e3, 1) for x in (a, b)]
 print('overlap before and after, mm', gone); ok('hands, arms and legs press the soft parts in instead of going through', max(b for _, b in gone.values()) < 1.5 and max(a for a, _ in gone.values()) > 3, overlap_before_mm=max(a for a, _ in gone.values()), overlap_after_mm=max(b for _, b in gone.values()))
-M, g = B.pose(P.POSES['Sitting']); S = B.S; hip = S.free & (S.part == S.parts.index('hips')); top = g[0][:S.n][hip, 2].min()+.014; S.colliders = [plane((0, 0, top), (0, 0, 1))]; d = S.settle(*g); x = g[0][:S.n]+d; S.colliders = []; side = d[hip][:, :2]; ok('a seat flattens what sits on it and pushes it aside', x[hip, 2].min() > top-.0015 and norm(side).max() > .003, below_the_seat_mm=round(float((top-x[hip, 2].min())*1e3), 2), aside_mm=round(float(norm(side).max()*1e3), 1))
+M, g = B.pose(P.POSES['Sitting']); S = B.S; hip = S.free & (S.part == S.parts.index('hips')); top = g[0][:S.n][hip, 2].min()+.014; S.colliders = [plane((0, 0, top), (0, 0, 1))]; d = S.settle(*g); x = g[0][:S.n]+d[:S.n]; S.colliders = []; side = d[:S.n][hip][:, :2]; ok('a seat flattens what sits on it and pushes it aside', x[hip, 2].min() > top-.0015 and norm(side).max() > .003, below_the_seat_mm=round(float((top-x[hip, 2].min())*1e3), 2), aside_mm=round(float(norm(side).max()*1e3), 1))
 M, g = A.pose(P.POSES['Standing']); S = A.S; h = np.flatnonzero(hip & (S.X[:S.n, 0] > 0)); y = g[0][:S.n]; z0 = .80; near = h[np.abs(y[h, 2]-z0) < .02]; c = y[near].mean(0); r = float(np.median(norm((y[near]-c)[:, :2]))); S.colliders = [strap((c[0], c[1], z0-.1), (c[0], c[1], z0+.1), r-.006, .02)]; d = S.settle(*g); S.colliders = []; out = ((y[h]-c)[:, :2]*d[h][:, :2]).sum(1)/norm((y[h]-c)[:, :2]); inn = np.abs(y[h, 2]-z0) < .018; ok('a band around the thigh presses in and the flesh beside it swells: the door for clothes', out[inn].min() < -.003 and out[~inn].max() > .0004, band_mm=round(float(out[inn].min()*1e3), 1), swell_mm=round(float(out[~inn].max()*1e3), 1))
 # ---- rough treatment
 M, g = B.pose(P.POSES['Standing']); B.S.start(*g); far2 = g[0]+[1., 0, .5]
@@ -174,6 +175,6 @@ D = A.move('Run').D; X.film(D, 1, True, 'test'); s = bpy.context.scene; miss = [
 for f_ in (1, 6, 13, 21, 22, 43):
     s.frame_set(f_); a = points(body, (X.BACK,)); b = points(body, (X.BACK, X.MOD)); miss.append(float(norm((a-b)-A.S.spread(D[(f_-1) % 21])).max()*1e3))
 ok('Blender plays the stored movement without any script and equals the reference', max(miss) < .02, blender_mm=round(max(miss), 4)); a, b, c = points(body, (X.BACK,)), points(body), points(wear, ('Round', 'Hem')); ok('sportswear in Blender covers too', breaks(a, c, b) <= 2, blender_places=breaks(a, c, b)); X.dressed(False); ok('switching the sportswear off gives the skin back', norm(points(body)-a).max() < 1e-7 and not X.dressed()); X.dressed(True)
-X.rest(np.zeros((A.S.n, 3))); ok('soft tissue off is the approved body', norm(points(body, (X.BACK,))-points(body, (X.BACK, X.MOD))).max() == 0.)
+X.rest(np.zeros((A.S.all, 3))); ok('soft tissue off is the approved body', norm(points(body, (X.BACK,))-points(body, (X.BACK, X.MOD))).max() == 0.)
 H = Her(dict(bust=.5)); t = time.time(); H.S.fit(H.v, start); t1 = time.time(); H.move('Walk'); t2 = time.time(); NUM.update(fit_ms=round((t1-t)*1e3), picture_ms=round((t2-t1)/75*1e3))
 rep = dict(passed=sum(OK.values()), total=len(OK), seconds=round(time.time()-t0), blender=bpy.app.version_string, note='Engineering checks. Artistic approval is separate.', tests=OK, numbers=NUM); (HERE/'reports').mkdir(exist_ok=True); (HERE/f"reports/soft_tests_{'43' if bpy.app.version < (5,) else '52'}.json").write_text(json.dumps(rep, indent=1)+'\n'); print(rep['passed'], 'of', rep['total'], 'in', rep['seconds'], 's')

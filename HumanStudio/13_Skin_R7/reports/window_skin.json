@@ -1,7 +1,7 @@
 {
  "blender": "4.3.2",
- "passed": 21,
- "of": 21,
+ "passed": 23,
+ "of": 23,
  "tests": {
   "the panel Skin is there": true,
   "picture k1 shows something": true,
@@ -17,6 +17,8 @@
   "a random look changes the person": true,
   "save and load bring a look back": true,
   "a wrong file is refused": true,
+  "freckles come and go only by their own button": true,
+  "and None takes them away": true,
   "small colour buttons work": true,
   "picture k3 shows something": true,
   "no white places on deep skin": true,

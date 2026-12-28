@@ -1,8 +1,8 @@
 {
  "blender": "4.3.0",
- "passed": 15,
- "of": 15,
- "seconds": 119,
+ "passed": 17,
+ "of": 17,
+ "seconds": 289,
  "tests": {
   "fair and deep skin lie where measured skin lies (CIE Lab)": {
    "ok": true,
@@ -47,17 +47,18 @@
     "Face_Blood.png",
     "Face_Brow.png",
     "Face_Dark.png",
-    "Face_Detail.png",
     "Face_Light.png",
     "Face_Lines_R5.png",
     "Face_Makeup.png",
+    "Face_Relief.png",
     "HS_Skin_Table_cool.png",
-    "HS_Skin_Table_gold.png"
+    "HS_Skin_Table_gold.png",
+    "Skin_Tile.png"
    ]
   },
   "every value reaches the materials": {
    "ok": true,
-   "info": 34
+   "info": 38
   },
   "laughing and anger bring blood to the cheeks, a calm face does not": {
    "ok": true,
@@ -69,16 +70,25 @@
   "head and body have the same colour where they meet, on every skin": {
    "ok": true,
    "info": {
-    "Porcelain": 0.26,
-    "Soft glam": 0.3,
-    "Sun kissed": 0.29,
-    "Ebony": 0.32,
-    "Sport": 0.29
+    "largest_at_one_point": {
+     "Porcelain": 0.42,
+     "Soft glam": 0.46,
+     "Sun kissed": 0.43,
+     "Ebony": 0.39,
+     "Sport": 0.45
+    },
+    "mean_of_a_piece_with_fine_lines": {
+     "Porcelain": 0.35,
+     "Soft glam": 0.33,
+     "Sun kissed": 0.28,
+     "Ebony": 0.14,
+     "Sport": 0.32
+    }
    }
   },
   "every slider of the face changes the picture it should change": {
    "ok": true,
-   "info": 29
+   "info": 32
   },
   "a look goes to a file and comes back the same": {
    "ok": true,
@@ -87,6 +97,17 @@
   "fine structure is fixed to the skin: a raised arm keeps its pores": {
    "ok": true,
    "info": null
+  },
+  "freckles, moles and beauty mark are off, and no look, no random look and no tone ever switches them on": {
+   "ok": true,
+   "info": "a choice of the user stays when the look changes"
+  },
+  "pores and furrows: thousands of them, on every part of the face": {
+   "ok": true,
+   "info": {
+    "pores_in_the_test_square": 3224,
+    "steepest": 0.1
+   }
   },
   "light in the skin stops before the edge between the two meshes": {
    "ok": true,
@@ -99,8 +120,8 @@
   "both exports carry pictures of the skin, brows, lashes and eye makeup": {
    "ok": true,
    "info": {
-    "HS_Start_Figure_Walk.glb": 24.5,
-    "HS_Hourglass_Run.glb": 24.6
+    "HS_Start_Figure_Walk.glb": 34.1,
+    "HS_Hourglass_Run.glb": 34.1
    }
   }
  }

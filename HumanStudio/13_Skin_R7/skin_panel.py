@@ -53,7 +53,7 @@ def redraw():
 
 
 class HSK_OT_look(bpy.types.Operator):
-    bl_idname = 'hsk.look'; bl_label = 'Look'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Put on this look. With Makeup only, skin tone, freckles and eye colour stay'; look: bpy.props.StringProperty()
+    bl_idname = 'hsk.look'; bl_label = 'Look'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Put on this look. With Makeup only, skin tone and eye colour stay. Freckles, moles and the beauty mark always stay as they are'; look: bpy.props.StringProperty()
 
     def execute(self, ctx):
         K, V = pack(); d = V.look(self.look)
@@ -73,6 +73,8 @@ class HSK_OT_colour(bpy.types.Operator):
             d = dict(zip(('iris', 'iris_inner'), V.IRIS[n]))
         elif w == 'mark':
             now = K.get(); d = dict(mark=0.) if n == 'None' else dict(mark=max(now['mark'], .8), mark_x=V.MARKS[n][0]*(-1. if now['mark_x'] < 0 else 1.), mark_y=V.MARKS[n][1])
+        elif w in ('freckles', 'spots'):
+            d = {w: V.AMOUNT[n]}
         else:
             d = {w: dict(lipstick_colour=V.LIPS, nail_colour=V.LIPS, shadow_colour=V.SHADOWS, brow=V.HAIRS)[w][n]}; s = dict(lipstick_colour=('lipstick', .7), nail_colour=('nails', 1.), shadow_colour=('shadow', .5)).get(w)
             if s and K.get()[s[0]] < .1:                            # a colour that nobody would see
@@ -120,7 +122,7 @@ class HSK_OT_view(bpy.types.Operator):
 
 
 class HSSkin(bpy.types.PropertyGroup):
-    only: bpy.props.BoolProperty(name='Makeup only', default=False, description='Looks and random looks leave skin tone, freckles, eyes and brows alone')
+    only: bpy.props.BoolProperty(name='Makeup only', default=False, description='Looks and random looks leave skin tone, eyes and brows alone')
     seed: bpy.props.IntProperty(name='Number', default=1, min=1, description='The same number gives the same random look')
 
 
@@ -165,7 +167,7 @@ class HSK_PT_skin(Side, bpy.types.Panel):
     bl_label = 'Skin'; bl_parent_id = 'HSK_PT_main'
 
     def draw(self, ctx):
-        l = self.layout; K, V = pack(); from skin import optics as P; chips(l, 'tone', V.TONES, lambda x: tuple(float(q) for q in P.colour(P.melanin(x[0]), P.blood(x[2]), x[1]))); rows(l, V.SKIN, V)
+        l = self.layout; K, V = pack(); from skin import optics as P; chips(l, 'tone', V.TONES, lambda x: tuple(float(q) for q in P.colour(P.melanin(x[0]), P.blood(x[2]), x[1]))); rows(l, [k for k in V.SKIN if k not in V.OWN], V)
 
 
 class HSK_PT_eyes(Side, bpy.types.Panel):
@@ -185,16 +187,29 @@ class HSK_PT_makeup(Side, bpy.types.Panel):
 
 
 class HSK_PT_more(Side, bpy.types.Panel):
-    bl_label = 'Beauty mark and nails'; bl_parent_id = 'HSK_PT_main'; bl_options = {'DEFAULT_CLOSED'}
+    bl_label = 'Freckles, moles, beauty mark'; bl_parent_id = 'HSK_PT_main'; bl_options = {'DEFAULT_CLOSED'}
 
     def draw(self, ctx):
-        l = self.layout; K, V = pack(); g = l.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
+        l = self.layout; K, V = pack()
+        for k in ('freckles', 'spots'):
+            l.label(text=V.ALL[k][3]); g = l.row(align=True)
+            for n in V.AMOUNT:
+                q = g.operator('hsk.colour', text=n, depress=abs(box()[k]-V.AMOUNT[n]) < 1e-3); q.what = k; q.name = n
+            rows(l, (k,), V)
+        l.label(text='Beauty mark'); g = l.grid_flow(row_major=True, columns=3, even_columns=True, align=True)
         for n in ('None', *V.MARKS):
             q = g.operator('hsk.colour', text=n); q.what = 'mark'; q.name = n
-        rows(l, ('mark', 'mark_x', 'mark_y'), V); chips(l, 'nail_colour', V.LIPS, lambda x: x); rows(l, ('nails', 'nail_colour'), V)
+        rows(l, ('mark', 'mark_x', 'mark_y'), V)
 
 
-CLASSES = (HSSkin, HSK_OT_look, HSK_OT_colour, HSK_OT_chance, HSK_OT_save, HSK_OT_load, HSK_OT_view, HSK_PT_main, HSK_PT_skin, HSK_PT_eyes, HSK_PT_makeup, HSK_PT_more)
+class HSK_PT_nails(Side, bpy.types.Panel):
+    bl_label = 'Nails'; bl_parent_id = 'HSK_PT_main'; bl_options = {'DEFAULT_CLOSED'}
+
+    def draw(self, ctx):
+        l = self.layout; K, V = pack(); chips(l, 'nail_colour', V.LIPS, lambda x: x); rows(l, ('nails', 'nail_colour'), V)
+
+
+CLASSES = (HSSkin, HSK_OT_look, HSK_OT_colour, HSK_OT_chance, HSK_OT_save, HSK_OT_load, HSK_OT_view, HSK_PT_main, HSK_PT_skin, HSK_PT_eyes, HSK_PT_makeup, HSK_PT_more, HSK_PT_nails)
 
 
 def register():

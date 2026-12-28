@@ -93,3 +93,9 @@
 | 89 | The start look is Soft glam: fair, rosy, light makeup. | The owner wants an attractive start figure. The orange eyes and lips of R9 came out of the references. | Any look can be the start, one line in `values.py` |
 | 90 | The painted pieces around the eyes from R9 stay, only their colour became free. | They were shaped for every face and follow the lids. | |
 | 91 | Exports carry baked pictures, one for the whole body. | Colours per point are read differently by different engines. | `skin/bake.py` |
+| 92 | Freckles, moles and beauty mark belong to the user. No look and no random look sets them. | Order of the owner, 2026-12-28. | `OWN` in `skin/values.py` |
+| 93 | The relief of the face is stored as directions, the skin of the body as a repeating piece laid on in the resting pose. | Heights in 8 bits lose the fine pores. A picture of the whole body cannot be sharp enough. | The painting script writes both |
+| 94 | Pressing has its own solver, the answer of a soft layer to a push, and not the cage of the soft parts. | The cage has points every 2 to 3 cm, a fingertip is 1.5 cm wide. It works on the head and everywhere else, and in a few milliseconds. | `soft/press.py` can be replaced alone |
+| 95 | A finger presses with a force, not with a depth. | So thick and thin places give way differently by themselves. | |
+| 96 | While she is touched, plain copies are shown instead of the real body. | Blender needs 0.2 to 0.3 seconds for one change of the real body on this computer, 5 milliseconds for the copy. | `soft/stage.py` |
+| 97 | The rest of the body gets damped springs over the thickness of its flesh, not more cells in the cage. | Back, forearm and shin move by millimetres. Cells there would triple the work and the approved soft parts would have to be tuned again. | Slider at 0 gives the state before |

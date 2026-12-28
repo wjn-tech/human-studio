@@ -90,10 +90,10 @@ def same_movement(o, source):
 
 
 def main(out, move='Walk', figure='Model', look='Natural', size=2048):
-    sys.path[:0] = [str(HERE.parent/'12_Soft_R6'), str(HERE.parent/'13_Skin_R7')]; from skin import blend as K, values as V, bake as Q; from soft import clip, moves; from soft.solver import Soft; import ast
+    sys.path[:0] = [str(HERE.parent/'12_Soft_R6'), str(HERE.parent/'13_Skin_R7')]; from skin import blend as K, values as V, bake as Q; from soft import clip, moves; from soft.flesh import Whole; import ast
     text = (HERE.parent/'12_Soft_R6/soft_panel.py').read_text(); looks = next(n for n in ast.parse(text).body if isinstance(n, ast.Assign) and n.targets[0].id == 'LOOKS'); _, tissue, sliders = next(x for x in eval(ast.unparse(looks.value), {'dict': dict}) if x[0] == figure); how = moves.MOVES.get(move, P.walk); count = moves.LENGTH[move]
     F = Posed(samples=1, clay=False); F.state(sliders, tissue); s = F.s; K.build(s, F.body.users_collection[0]); K.put(V.look(look)); bpy.context.view_layer.update(); rig = B.rig(); flesh = B.flesh(); (HERE/'data/Pose_Rules_R5.json' if figure == 'Model' else Path(out).with_suffix('.rules.json')).write_text(json.dumps(rules(rig), indent=1)+'\n'); a = B.key_walk(F.arm, move, count, moves.MOVES.get(move))
-    S = Soft(); S.fit(F.v, F.m.deform(sliders, {'model_figure': 1., 'breast_size': -1.})[0]); D, Ms = clip.loop(S, rig, how, count); extra, weights, left = clip.shapes(S, rig, D, Ms); print('SOFT', len(extra), 'shapes, rest', round(left*1000, 2), 'mm')
+    S = Whole(); S.fit(F.v, F.m.deform(sliders, {'model_figure': 1., 'breast_size': -1.})[0]); D, Ms = clip.loop(S, rig, how, count); extra, weights, left = clip.shapes(S, rig, D, Ms); print('SOFT', len(extra), 'shapes, rest', round(left*1000, 2), 'mm')
     base = np.asarray(F.m.base); src = F.body.data; me = bpy.data.meshes.new('Body'); me.from_pydata(F.v.astype(np.float32).tolist(), [], [tuple(p.vertices) for p in src.polygons]); uv = src.uv_layers['Body_UV_v14']; q = me.uv_layers.new(name='UV'); x = np.empty(len(src.loops)*2, np.float32); uv.data.foreach_get('uv', x); q.data.foreach_set('uv', x); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); ob = bpy.data.objects.new('BodyMesh', me); s.collection.objects.link(ob); ob.parent = F.arm; ob.modifiers.new('Skeleton', 'ARMATURE').object = F.arm; B._group(ob, rig.names, rig.bone, rig.weight)
     ob.shape_key_add(name='Basis'); keys = sorted(flesh.shape)
     for k in keys:

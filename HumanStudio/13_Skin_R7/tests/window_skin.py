@@ -45,7 +45,10 @@ def face(n):
 
 def s0():
     ok('the panel Skin is there', hasattr(bpy.types, 'HSK_PT_main')); a = view(); a.spaces.active.show_region_ui = True; next(x for x in a.regions if x.type == 'UI').active_panel_category = 'Skin'; run(bpy.ops.hsf.view, kind='HEAD'); run(bpy.ops.hsk.view, kind='MATERIAL')
-def s1(): pass
+def s1():                                                              # drawn by software the shaders take a while the first time
+    X['wait'] = X.get('wait', 0)+1
+    if X['wait'] < 14:
+        n[0] -= 1
 def s2(): shot('k1'); X['a'] = face('k1'); click(*EVENING)
 def s3(): pass
 def s4():
@@ -62,6 +65,7 @@ def s6():
         run(bpy.ops.hsk.load, filepath=str(f)); ok('a wrong file is refused', False)
     except RuntimeError as e:
         ok('a wrong file is refused', 'not a saved look' in str(e))
+    run(bpy.ops.hsk.colour, what='freckles', name='A few'); run(bpy.ops.hsk.look, look='Sun kissed'); run(bpy.ops.hsk.chance); ok('freckles come and go only by their own button', abs(H()['freckles']-.3) < 1e-6); run(bpy.ops.hsk.colour, what='freckles', name='None'); ok('and None takes them away', H()['freckles'] == 0.)
     for w, n, k in (('tone', 'Deep', 'tone'), ('iris', 'Green', 'iris'), ('mark', 'Cheek', 'mark'), ('shadow_colour', 'Blue', 'shadow_colour')):
         run(bpy.ops.hsk.colour, what=w, name=n)
     ok('small colour buttons work', H()['tone'] == .8 and abs(H()['iris'][1]-.22) < 1e-6 and H()['mark'] >= .8 and abs(H()['shadow_colour'][2]-.2) < 1e-6)
