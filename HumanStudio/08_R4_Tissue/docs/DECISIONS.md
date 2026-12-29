@@ -99,3 +99,10 @@
 | 95 | A finger presses with a force, not with a depth. | So thick and thin places give way differently by themselves. | |
 | 96 | While she is touched, plain copies are shown instead of the real body. | Blender needs 0.2 to 0.3 seconds for one change of the real body on this computer, 5 milliseconds for the copy. | `soft/stage.py` |
 | 97 | The rest of the body gets damped springs over the thickness of its flesh, not more cells in the cage. | Back, forearm and shin move by millimetres. Cells there would triple the work and the approved soft parts would have to be tuned again. | Slider at 0 gives the state before |
+| 98 | Clothes come before hair. | Order of the owner, 2026-12-28. | Hair (R8) is next |
+| 99 | Clothes hang on the skin itself, nine places per carrier point, and not on the skeleton or on the sliders. | So one binding covers sliders, skeleton, soft tissue and touch. A new slider needs no work on the clothes. | Tied to the frozen vertex order |
+| 100 | Skin below clothes steps back up to 22 mm. The body data are not touched, it is a modifier. | Cheaper and safer than pushing thin cloth outwards everywhere, and usual in games. | Undressed she is exactly as before |
+| 101 | Even quads only for plain tight pieces, adaptive triangles for pieces with layers, folds and buckles. | Quads of the same size lost lapels and folds. | A second quad pass is possible per piece |
+| 102 | Own cloth solver in NumPy instead of Blender's cloth. | It has to know leather and metal, follow every figure without settings, close loops and go into an engine later. | `clothes/cloth.py` can be replaced alone |
+| 103 | Leather is soft armor: it bends with the body and does not flutter. Metal and boxes are hard armor: they never bend and grow only as a whole. | Order of the owner to separate both, decided by looking at the pieces and by the metal in the pictures. | `build/plan.py`, `clothes/materials.py` |
+| 104 | The originals of the outfits stay out of the repository, only names and checksums are recorded. | 325 MB, and their rights are not cleared. | `LICENSE_REGISTRY_R9.json` |

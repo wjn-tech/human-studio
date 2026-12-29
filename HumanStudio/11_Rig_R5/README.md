@@ -13,7 +13,7 @@ The whole character with a skeleton and a moving face: body, R9 face, muscle, fa
 ## Open it
 
 1. Open `HS_Character.blend` in Blender 4.3 or newer from inside the project folder and allow the scripts.
-2. Press N over the 3D view, tab **Figure**, panel **Pose**: eleven poses, **Walk**, **Run**, **Jump** and **Turn**. Space bar or the button stops the movement. Tab **Body motion**: how softly she moves, ready figures, sportswear.
+2. Press N over the 3D view, tab **Figure**, panel **Pose**: eleven poses, **Walk**, **Run**, **Jump** and **Turn**. Space bar or the button stops the movement. Tab **Body motion**: how softly she moves, ready figures, sportswear. Tab **Clothes**: six outfits with cloth simulation, see `../14_Clothes_R9`.
 3. All sliders for body, tissue and face work as before. The skeleton follows about a quarter of a second after a slider stops.
 4. Tab **Expression**: ready expressions, **Look at the face**, eyes that are still, alive or look at you, a sentence to speak, and every single movement.
 5. **Pull at a handle** moves a hand or foot like a puppet: select the handle in the view and press G. **Bones: show and turn** lets you turn single bones with R.

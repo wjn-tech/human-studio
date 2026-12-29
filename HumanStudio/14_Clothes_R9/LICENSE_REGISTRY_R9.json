@@ -1,0 +1,43 @@
+{
+ "schema": "human-studio-license-registry/1",
+ "stage": "R9 clothes",
+ "date": "2026-12-28",
+ "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open",
+ "shipped": [
+  {
+   "item": "clothes/, build/, tests/, review/, clothes_panel.py",
+   "source": "Written for this project",
+   "license": "Project code. clothes_panel.py and clothes/blend.py run inside Blender and are GPL-2.0-or-later, as Blender requires for add-ons"
+  },
+  {
+   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/",
+   "source": "Made from six FBX files supplied by the owner on 2026-12-28 (package 20261027230051.zip). Shapes were split, thinned out, remeshed and fitted, colours transferred onto new UVs. The originals are not in the repository",
+   "license": "Open. Supplied by the owner, origin and terms not stated",
+   "originals_sha256": {
+    "knit": ["20261027230051_e7c624b3.fbx", "c2e3af27bafdb99d9e760a814ea98ea1c02901b3c28ac005686a35c10ae24e75"],
+    "qipao_armor": ["20261028182546_6c10ee58.fbx", "8a0596f93b1c6da5326d00f6c03afa8a37cf8e4479e30efa973b4e230bc31d49"],
+    "coat": ["20261028182903_baf956f3.fbx", "c7d6436c1e93d98e15319e0dcaa217b1c4066af8188bcbebe42159c32bcfba1c"],
+    "casual": ["20261028183216_4ecd6610.fbx", "e5bd214650ca79310c08b0f9b38afb88247015a82aef653cacea46de4601faa1"],
+    "rogue": ["20261028185709_8dc52ed4.fbx", "950575f568a79f9ed72aa4aa7a7972b92ae622c4e9e28dbb304b2fc4a5834bc0"],
+    "qipao_flower": ["20261102174730_d4b29a02.fbx", "f932400821694db669da9cb2a90e62e2f31a8b9de10bfa71a3778376afea0cbd"]
+   }
+  }
+ ],
+ "tools_used_to_prepare_the_data_not_shipped": [
+  "Instant Meshes, BSD-3-Clause, through the package pynanoinstantmeshes: even quads for plain pieces",
+  "xatlas, MIT: new UVs",
+  "trimesh, MIT, and Embree, Apache-2.0: rays",
+  "OpenCV, Apache-2.0, SciPy and NumPy, BSD-3-Clause",
+  "Blender 4.3, GPL: Decimate, Lattice, import of FBX. What Blender produces belongs to its user"
+ ],
+ "methods_from_publications_own_code": [
+  "Macklin, Mueller, Chentanez 2016, XPBD: Position-Based Simulation of Compliant Constrained Dynamics",
+  "Macklin and others 2019, Small Steps in Physics Simulation",
+  "Mueller and others 2005, Meshless Deformations Based on Shape Matching: hard parts stay hard"
+ ],
+ "still_open": [
+  "The files look like the result of an AI generator for 3D models. The owner has to name the service and the plan. Free plans of such services often do not allow commercial use",
+  "Small labels in the pictures: back patch of the jeans, the shape and side mark of the sneakers. Change before a release",
+  "The style of some outfits may follow existing games. To be checked before a release"
+ ]
+}

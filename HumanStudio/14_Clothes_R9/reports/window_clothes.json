@@ -1,0 +1,20 @@
+{
+ "passed": 12,
+ "of": 12,
+ "results": {
+  "mouse: the button puts the knit dress on": true,
+  "sportswear is off, the dress is worked out by itself": true,
+  "the dress lies outside the skin": true,
+  "another outfit takes its place": true,
+  "she stands on her heels": true,
+  "two sliders of the figure: the outfit goes along at once and is worked out again": true,
+  "Walk: the clothes are worked out while she walks": true,
+  "pieces off: she stands lower again and the nails are back": true,
+  "the trench coat over jeans and T-shirt, both move": true,
+  "live: the coat answers when an arm is turned": true,
+  "no outfit: the sportswear is back": true,
+  "her skin is as before": true
+ },
+ "walk_seconds": 58.3,
+ "pictures_in_2_s": 6
+}

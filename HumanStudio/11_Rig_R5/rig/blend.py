@@ -271,6 +271,11 @@ def snap(arm, side, kind):
     x = P[f'{side}{kind}Pole']; q = x.matrix.copy(); q.translation = k+d*.45; x.matrix = q; bpy.context.view_layer.update()
 
 
+def curves(a):
+    """All curves of an action, in Blender 4 and in Blender 5, which keeps them in layers."""
+    return list(a.fcurves) if hasattr(a, 'fcurves') else [c for l in a.layers for t in l.strips for b in t.channelbags for c in b.fcurves]
+
+
 def key_walk(arm, name='Walk', frames=32, how=None, **k):
     """One loop of the walk as an action, frame 1 to frames + 1 (the last equals the first). how: another movement, a function 0..1 -> pose."""
     old = bpy.data.actions.get(name)
@@ -279,7 +284,7 @@ def key_walk(arm, name='Walk', frames=32, how=None, **k):
     arm.animation_data_create(); a = bpy.data.actions.new(name); a.use_fake_user = True; arm.animation_data.action = a
     for f in range(frames+1):
         apply_pose(arm, (how or motion.walk)((f % frames)/frames, **k), f+1)
-    for c in a.fcurves:
+    for c in curves(a):
         c.modifiers.new('CYCLES')
         for q in c.keyframe_points:
             q.interpolation = 'LINEAR'

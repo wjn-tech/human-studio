@@ -1,0 +1,4 @@
+CHK load 0
+CHK bones 64 triangles 36658 painted points { "hard armor": 4447, "soft armor": 15337, "free cloth": 11710 } size (1.725573, 1.589484, 0.592996)
+CHK animation Walk 1.10000002384186 s, cloth shapes 31 moving 30 range -0.99122262001038 to 1.0
+CHK material colour true relief true roughness true metal true

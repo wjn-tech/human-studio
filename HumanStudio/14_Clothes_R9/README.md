@@ -1,0 +1,45 @@
+# Clothes (R9)
+
+Six outfits that fit every figure by themselves, with cloth simulation.
+
+| Part | State |
+|---|---|
+| Six outfits: light meshes, own textures, fitted on the character | Passed the engineering checks. **Waiting for the owner's art review** |
+| They follow every figure, pose, movement and touch | Passed the engineering checks. **Waiting for the owner's art review** |
+| Cloth simulation with soft armor and hard armor | Passed the engineering checks. **Waiting for the owner's art review** |
+| Export of an outfit for game engines | Experiment |
+| Clothes that press into the body, sewing patterns, own designs | Not started |
+| Commercial use of the outfits | **Open: the owner has to name the service and the plan that made them** |
+
+## Use
+1. Open `11_Rig_R5/HS_Character.blend`, press **Allow Execution**, put the mouse over the 3D view, press N, tab **Clothes**.
+2. Click an outfit. **No outfit** brings the sportswear back.
+3. **Coat over it** puts the trench coat over the knit dress or over T-shirt and jeans.
+4. Change her figure in any other tab. The clothes follow at once. A moment later the cloth is worked out again.
+5. **Walk, Run, Jump, Turn, Sitting**: the bar shows how far the clothes are worked out.
+6. Under the name of the outfit are its pieces. Click one to take it off or put it on. The colour field next to the name tints the whole outfit.
+7. **Stretch, Stiffness, Weight** change all cloth, 1 is as chosen for each material. **Breeze** is wind from the front, press play to see it. **Live** lets the clothes answer at once while you pull a handle.
+8. An animation of your own: first **Work out this animation** in the tab Body motion, then the same button here.
+
+## Files
+| File | What it is |
+|---|---|
+| `clothes/fit.py` | How clothes follow the skin. NumPy only |
+| `clothes/cloth.py`, `clothes/materials.py` | Cloth solver and the values of every material |
+| `clothes/skin.py` | The skin as the solver needs it, in every pose |
+| `clothes/blend.py`, `clothes_panel.py` | The same inside Blender, the tab |
+| `data/<outfit>.npz`, `data/textures/` | The outfits |
+| `build/prepare/` | The way from the original files to the light fitted pieces |
+| `build/plan.py`, `build/build_outfits.py` | What every part is made of, makes `data/` |
+| `build/export_outfit.py`, `export/` | An outfit as GLB with skeleton, movement and paint for cloth tools |
+| `docs/R9_CLOTHES.md` | Report |
+| `review/` | Sheets and film |
+
+| Command | Does |
+|---|---|
+| `python tests/test_clothes.py` | All outfits on 14 random figures (or the number you give) and in three movements, about 25 minutes. Needs Python with bpy |
+| `blender --enable-autoexec HS_Character.blend --python tests/window_clothes.py` | The tab with a real mouse, Linux |
+| `python build/export_outfit.py qipao_armor Walk "Full curves"` | One outfit for a game engine. `tests/godot` loads it in Godot |
+| `python review/make_sheets.py FOLDER`, `review/make_film.py FOLDER` | Pictures and film |
+
+The original files of the package (318 MB) are not in this folder. Their names and fingerprints are in `LICENSE_REGISTRY_R9.json`.
