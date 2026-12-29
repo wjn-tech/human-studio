@@ -30,7 +30,7 @@ Checked on 2026-12-27 by content and hash, not by file name. Paths start at `Hum
 | Movements of the face, approved on 2026-12-28 | `data/Face_Shapes_R5.npz`, `data/Face_Lids_R5.npz`, `data/Face_Lines_R5.png` | `11_Rig_R5/` | 26d439dc, f37140fc, 6707f030 |
 | Sounds of English words, spoken sample | `data/Words_CMUdict.txt.gz`, `data/voice/Sample_sentence.wav` | `11_Rig_R5/` | 499be871, ed70944b |
 | Maps of skin, lips, eyes, in review | **R7**, `data/Face_*.png`, `data/Skin_Tile*.png`, `data/Eye_*.png`, `data/HS_Skin_Table_*.png`, made by `build/` | `13_Skin_R7/` | 79efa130, b2a754c2, da01c13a, 55045db8, 508582af, 49f30f12, 4b7ebc84, 10ddfe00, eaad0579, f987fca5, 320fd5c1, 1f0695a8 |
-| Ten pairs of shoes, in review, own work | **R9**, `data/shoes/<name>.npz`, `data/textures/shoes_*`, made by `build/build_shoes.py` | `14_Clothes_R9/` | f2d61574, eaffe8ef, 70764862, be9d43e9, d29ac38f, e7510260, 94948f8b, 8a1df905, 252065b9, b2aeed96 |
+| Ten pairs of shoes, in review, own work | **R9**, `data/shoes/<name>.npz`, `data/textures/shoes_*`, made by `build/build_shoes.py` | `14_Clothes_R9/` | c9d10a7c, 399fd048, 436077ba, 723bf184, d2b943ff, daca9fb5, cbe6fd90, 1517df2a, 8ca8db9c, 4b61d725 |
 | Stockings and lace, in review, own work | **R9**, `data/stockings.npz`, `data/textures/stockings_lace.png`, made by `build/build_stockings.py` and `build/make_lace.py` | `14_Clothes_R9/` | 779c2b37, 2526fc3f |
 | Six outfits, in review, **rights not cleared** | **R9**, `data/<outfit>.npz`, `data/textures/`, made by `build/` from files of the owner | `14_Clothes_R9/` | 57fb7f8d, 6097d86d, cf38eb53, 82f237cc, d5bd3542, 4b38622c |
 | Tissue Lab file | `HS_Tissue_Lab_R4_5b.blend`, starts as the model figure | `08_R4_Tissue/` | 4be04bb8 |

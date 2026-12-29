@@ -1,7 +1,7 @@
 {
  "passed": 25,
  "total": 25,
- "seconds": 30,
+ "seconds": 24,
  "blender": "4.3.0",
  "tests": {
   "weights: at most four bones per point, sum one": true,

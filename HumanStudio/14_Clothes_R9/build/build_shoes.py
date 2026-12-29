@@ -8,7 +8,7 @@ from pathlib import Path
 
 import numpy as np
 
-HERE = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(HERE/'build'), str(HERE)]
+HERE = Path(__file__).resolve().parents[1]; sys.path[:0] = [str(HERE/'build'), str(HERE), str(HERE.parent/'11_Rig_R5')]
 import cv2                                                                                 # noqa: E402
 from scipy.spatial import cKDTree                                                          # noqa: E402
 
@@ -47,21 +47,21 @@ def main(names):
     from clothes import shoes as S
     if not L_.KEEP.exists() or 'right_w' not in np.load(L_.KEEP).files:
         foot_file()
-    foot = L_.Foot(); z = np.load(L_.KEEP); v = z['v'].astype(float); (HERE/'data/shoes').mkdir(exist_ok=True); mk = np.stack([marks(v, z['foot_w'], 1), marks(v, z['right_w'], -1)]); base = S.frames(np.stack([v[mk[k]].mean(1) for k in (0, 1)])); left = np.flatnonzero((v[:, 0] > .03) & (v[:, 0] < .22) & (v[:, 2] < .30)); right = np.flatnonzero((v[:, 0] < -.03) & (v[:, 0] > -.22) & (v[:, 2] < .30))
-    np.savez_compressed(HERE/'data/shoes/_frames.npz', marks=mk.astype(np.int32), **{f'base_{k}': np.asarray(q, np.float64) for k, q in base.items()}, joints=np.array([L_.HINGE, L_.ANKLE]))
+    foot = L_.Foot(); z = np.load(L_.KEEP); v = z['v'].astype(float); (HERE/'data/shoes').mkdir(exist_ok=True); mk = np.stack([marks(v, z['foot_w'], 1), marks(v, z['right_w'], -1)]); left = np.flatnonzero((v[:, 0] > .03) & (v[:, 0] < .22) & (v[:, 2] < .30)); right = np.flatnonzero((v[:, 0] < -.03) & (v[:, 0] > -.22) & (v[:, 2] < .30))
+    np.savez_compressed(HERE/'data/shoes/_frames.npz', marks=mk.astype(np.int32), joints=np.array([L_.HINGE, L_.ANKLE]))
     for n in names or D.SHOES:
-        parts, q = D.SHOES[n](foot); A = M.assemble(parts); st = q['stand']; P = A['v']; wB, wC = L_.TOE_SHARE(P[:, 1]), L_.LEG_SHARE(P[:, 2])*(P[:, 1] > -.06); low = st(P)[:, 2]; (T, a, b), (Tr, ar, br) = cover(foot, v, left, q), cover(foot, v*(-1, 1, 1), right, q); tone = tones(A, len(P)); inner = np.zeros(len(P), bool)
+        parts, q = D.SHOES[n](foot); A = M.assemble(parts); st = q['stand']; P = A['v']; wB, wC = L_.TOE_SHARE(P[:, 1]), st.leg(P); done = np.isin(A['part'], [i for i, p in enumerate(parts) if p.name in ('heel', 'heel tip')]); wB, wC = np.where(done, 0, wB), np.where(done, 0, wC); low = st(P, done=done)[:, 2]; (T, a, b), (Tr, ar, br) = cover(foot, v, left, q), cover(foot, v*(-1, 1, 1), right, q); tone = tones(A, len(P)); inner = np.zeros(len(P), bool)
         if 'shape' in q:
             inner = (A['part'] == [p.name for p in parts].index('upper')) & (q['shape'][0].value(P) < -.7*q['shape'][1])
-        off = S.offsets(P, base); f = A['f']; spec = dict(name=n, title=q['title'], colours=[list(c) for c in q['colours']], pitch=st.pitch, toes=st.toes, sole=st.sole, lift=round(st.lift, 5), tip=float(contact(P, st)), covers=q['cover'], gold=bool(q.get('gold')), triangles=int((np.array([len(set(k)) for k in f])-2).sum()*2), parts=[p.name for p in parts])
-        np.savez_compressed(HERE/f'data/shoes/{n}.npz', spec=json.dumps(spec), v=P.astype(np.float32), f=f.astype(np.int32), uv=A['uv'].astype(np.float32), part=A['part'].astype(np.int16), off=off.astype(np.float32), wb=wB.astype(np.float32), wc=wC.astype(np.float32), tone=tone.astype(np.float32), inner=inner, under=left.astype(np.int32), under_r=right.astype(np.int32), t=T.astype(np.float32), t_r=Tr.astype(np.float32), to_a=a.astype(np.int32), to_b=b.astype(np.int32), to_a_r=ar.astype(np.int32), to_b_r=br.astype(np.int32))
+        m = v[mk].copy(); [m.__setitem__((k, j), st.bent(m[k, j]) if j < 3 else m[k, j]+st.slide if j < 6 else m[k, j]) for k in (0, 1) for j in range(10)]; base = S.frames(m.mean(2), hinge=st.H1, ankle=st.axis); VA = np.where(done[:, None], P, st.bent(P)); off = S.offsets(np.stack([VA, P+st.slide, P], 1), base); f = A['f']; spec = dict(name=n, title=q['title'], colours=[list(c) for c in q['colours']], pitch=st.pitch, arch=st.bow, toes=st.toes, sole=st.sole, lift=round(st.lift, 5), tip=float(contact(P, st, done)), high=round(float(st.rear(np.array([.1045, .045, 0]))[2]), 4), covers=q['cover'], gold=bool(q.get('gold')), triangles=int((np.array([len(set(k)) for k in f])-2).sum()*2), parts=[p.name for p in parts])
+        np.savez_compressed(HERE/f'data/shoes/{n}.npz', spec=json.dumps(spec), **{f'base_{k}': np.asarray(q_, np.float64) for k, q_ in base.items()}, v=P.astype(np.float32), f=f.astype(np.int32), uv=A['uv'].astype(np.float32), part=A['part'].astype(np.int16), off=off.astype(np.float32), wb=wB.astype(np.float32), wc=wC.astype(np.float32), tone=tone.astype(np.float32), inner=inner, under=left.astype(np.int32), under_r=right.astype(np.int32), t=T.astype(np.float32), t_r=Tr.astype(np.float32), to_a=a.astype(np.int32), to_b=b.astype(np.int32), to_a_r=ar.astype(np.int32), to_b_r=br.astype(np.int32))
         t_ = HERE/'data/textures'; jpg = lambda k, im, qu: cv2.imwrite(str(t_/f'shoes_{n}_{k}.jpg'), np.clip(im*255+.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, qu]); jpg('detail', A['extra'][..., ::-1], 90); jpg('normal', (A['normal']*.5+.5)[..., ::-1], 92); cv2.imwrite(str(t_/f'shoes_{n}_areas.png'), (A['mask'][..., [2, 1, 0]]*255+.5).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 9])
         print('SHOE', n, spec['triangles'], 'triangles', 'lift', spec['lift'], 'lowest mm', round(low.min()*1e3, 2), 'covered', int((T > 0).sum()), 'deepest', round(float(T.max()), 2), flush=True)
 
 
-def contact(P, st):
+def contact(P, st, done):
     """Where the heel touches the floor, metres behind the ankle."""
-    q = st(P); m = (q[:, 2] < .0015) & (P[:, 1] > .0); return q[m, 1].max()-st.K[1] if m.any() else .035
+    q = st(P, done=done); m = (q[:, 2] < .0015) & (P[:, 1] > .0); return q[m, 1].max()-st.K[1] if m.any() else .035
 
 
 def tones(A, n):

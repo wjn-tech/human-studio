@@ -1,7 +1,7 @@
 {
  "passed": 27,
  "total": 27,
- "seconds": 973,
+ "seconds": 1160,
  "blender": "4.3.0",
  "note": "Engineering checks. Artistic approval is separate.",
  "tests": {
@@ -122,7 +122,7 @@
   "places": 0,
   "blender_mm": 0.0003,
   "blender_places": 0,
-  "fit_ms": 82,
-  "picture_ms": 258
+  "fit_ms": 86,
+  "picture_ms": 275
  }
 }

@@ -57,18 +57,62 @@ def leg(rig, rest, H, s, ankle, F, knee):
     side = knee-(knee@d)*d; side /= np.linalg.norm(side); q = p+d*l1*c+side*l1*np.sqrt(max(0., 1-c*c)); e = p+d*m; fwd = np.array([0., -1., 0.]); T = align(k-h, q-p, fwd, side); S = align(a-k, e-q, fwd, side); return {s+'UpperLeg': H[:, :3].T@T, s+'LowerLeg': T.T@S, s+'Foot': S.T@F}
 
 
+BEND, MIDDLE = (.0388, .0958), .030                                # where the foot bends, metres behind the ball, and the height at which nothing gets longer
+
+
+def arch(p, ball, size, angle):
+    """The bend of the middle foot in a heel: the front half turns down by `angle` degrees against the back half, evenly between BEND. The back half stays. p: places on the flat foot, ball: joint of the ball, size: length of this foot
+    against the model figure. High places near the ankle belong to the back half."""
+    p = np.asarray(p, float); u = (p[..., 1]-ball[1])/size; w = u+1.2*np.maximum(p[..., 2]-.045, 0); g = np.linspace(-.12, BEND[1], 500); t = np.clip((g-BEND[0])/(BEND[1]-BEND[0]), 0, 1); a = np.radians(angle)*(1-t*t*(3-2*t)); h = g[1]-g[0]; cum = lambda f: np.r_[np.cumsum((.5*(f[1:]+f[:-1])*h)[::-1])[::-1], 0.]; cy, cz = -cum(np.cos(a)), -cum(np.sin(a)); f = lambda q: np.interp(w, g, q, right=0.); A = f(a); more = u-np.minimum(w, BEND[1]); y = BEND[1]+f(cy); y = np.where(w < BEND[1], y+more*np.cos(A), u); z0 = f(cz)+more*np.sin(A)*(w < BEND[1]); e = p[..., 2]-MIDDLE
+    return np.stack([p[..., 0], ball[1]+size*y-e*np.sin(A), MIDDLE+size*z0+e*np.cos(A)], -1)
+
+
+AXIS = (0., -.0090, -.0291)                                          # from the ankle joint of the skeleton to the real axis just below the tips of both ankle bones, metres on the model figure
+
+
+def leg_share(p, axis, size=1.):
+    """Which skin around the ankle goes along with the leg, 0..1. The ankle bones are the ends of tibia and fibula, so the skin over them belongs to the leg. The heel bone and everything below belongs to the foot. Behind the ankle
+    the skin over the tendon goes over from one to the other on a long way, from the place where the tendon is fixed to the heel bone up to the calf."""
+    p = np.asarray(p, float); t = (p[..., 1]-axis[1])/size; z = p[..., 2]-axis[2]+.069; k = [-.050, -.030, -.012, .010, .024, .036, .050]; lo, hi = np.interp(t, k, [.064, .060, .046, .040, .042, .046, .046]), np.interp(t, k, [.106, .102, .082, .078, .100, .138, .145]); q = np.clip((z-lo)/(hi-lo), 0, 1); return q*q*(3-2*q)
+
+
+def tendon(p, axis, angle, size=1.):
+    """How far the Achilles tendon holds the skin behind the ankle back when the heel goes up by `angle` degrees, metres. The tendon runs almost straight from the calf to the heel bone, so the skin over it cannot sink into the bend. The
+    amount is what is missing between the turned outline and that line, compared with the foot at rest. Left and right of it the hollows stay."""
+    p = np.asarray(p, float); m = np.abs(p[..., 0])-abs(axis[0])+.0012; z = p[..., 2]-axis[2]+.069; q = np.clip(((p[..., 1]-axis[1])/size-.018)/.012, 0, 1); return .0170*np.sin(np.radians(max(angle, 0.)))*np.exp(-(m/.0095)**2-((z-.087)/np.where(z < .087, .026, .022))**2)*q*q*(3-2*q)
+
+
 def shod(rig, rest):
-    """What the shoes she wears do to her feet, None when barefoot. The back of the foot is raised by `pitch` degrees about the ball, the toes stay on the floor. rig.shoe: dict(pitch, toes, sole, tip) for the model figure.
-    foot, toes: turns about the axes of the T-pose, lift: how much higher she stands, heel: place where the heel touches the floor, metres behind the ankle. Longer feet get a flatter foot in the same heel."""
+    """What the shoes she wears do to her feet, None when barefoot. rig.shoe: dict(pitch, arch, toes, sole, tip) for the model figure. The heel lies on a seat that rises by `pitch` degrees. The foot bends in the middle by `arch` degrees, so its
+    front half is steeper than the seat, as in a real shoe. The heel bone turns about the real axis of the ankle, below the ankle bones. The toes stay on the floor.
+    foot, toes: turns about the axes of the T-pose, axis: the place the foot turns about, step: shift that belongs to it, slide: how far the bend moves the joint of the ball, lift: how much higher she stands, heel: place where the heel touches the
+    floor, metres behind the axis. Longer feet get a flatter seat in the same heel."""
     q = getattr(rig, 'shoe', None)
     if not q:
         return None
-    J, E = rest; a, b = J[rig.row['LeftFoot']], J[rig.row['LeftToes']]; t = np.degrees(np.arcsin(np.clip(np.sin(np.radians(q['pitch']))*.1063/max(a[1]-b[1], .05), 0, .9))); A = turn((t, 0, 0)); d = A@(a-b); return dict(pitch=t, foot=A, toes=turn((-t-q['toes'], 0, 0)), lift=float(b[2]+q['sole']+d[2]-a[2]), ball=-d, heel=q['tip'])
+    J, E = rest; a, b = J[rig.row['LeftFoot']], J[rig.row['LeftToes']]; size = max((a[1]-b[1])/.1063, .5); bow = q.get('arch', 0.); H = arch(b, b, size, bow); seat = lambda t, a, b, size, H: (turn((t, 0, 0))@(np.array([a[0], a[1]+.0225*size, 0.])-H))[2]+b[2]; a0, b0 = np.array([.1022, .0225, .0981]), np.array([.1076, -.0838, .018]); goal = seat(q['pitch'], a0, b0, 1., arch(b0, b0, 1., bow)); t = q['pitch']
+    for _ in range(6):
+        t -= (seat(t, a, b, size, H)-goal)/max((seat(t+.5, a, b, size, H)-seat(t-.5, a, b, size, H)), 1e-5)
+    A = turn((t, 0, 0)); c = np.array(AXIS)*(1, size, 1) if bow else np.zeros(3); P = a+c; d = A@(P-H); return dict(pitch=t, arch=bow, size=size, foot=A, toes=turn((-t-q['toes'], 0, 0)), axis=P, step=c-A@c, slide=H-b, lift=float(b[2]+q['sole']+d[2]-P[2]), ball=-d, heel=q['tip'])
+
+
+def foot_shape(rig, rest, v):
+    """The shape of ankle and foot in this heel, as a step in front of the skeleton: {side: (points, shifts)}. Where every point has to be is worked out from the anatomy: heel bone, leg, bend of the middle foot, toes, tendon. Then the shift is
+    solved so that the mixture of the bones, with the shares they have, brings it exactly there."""
+    q = shod(rig, rest); out = {}
+    if q is None or not q['arch']:
+        return out
+    b, A, Rt = rest[0][rig.row['LeftToes']], q['foot'], q['toes']; H = b+q['slide']
+    for s, m in (('Left', 1), ('Right', -1)):
+        P = q['axis']*(m, 1, 1); w = {n: ((rig.bone == rig.row[s+n])*rig.weight).sum(1) for n in ('Foot', 'Toes')}; side = v[:, 0]*m > .02; i = np.flatnonzero((w['Foot'] > 1e-4) | (side & (v[:, 2] < P[2]+.12) & (w['Toes'] < 1e-4) & (v[:, 2] > .01))); p = v[i]; wa, wb = w['Foot'][i], w['Toes'][i]; wc = np.clip(1-wa-wb, 0, 1); k = leg_share(p, P, q['size'])*(wb < 1e-6); up = p.copy(); up[:, 1] += tendon(p, P, q['pitch'], q['size'])
+        hind = arch(p, b, q['size'], q['arch']); leg_ = P+(up-P)@A; toe = H*(0, 1, 1)+(p-b*(0, 1, 1))@Rt.T; f = 1-wb; goal = f[:, None]*((1-k)[:, None]*hind+k[:, None]*leg_)+wb[:, None]*toe
+        M = wa[:, None, None]*np.eye(3)+wb[:, None, None]*Rt+wc[:, None, None]*A.T; r = goal-wb[:, None]*(H*(0, 1, 1)-Rt@(b*(0, 1, 1)))-wc[:, None]*(P-A.T@P); d = np.linalg.solve(M, r[..., None])[..., 0]-p; n = np.linalg.norm(d, axis=1) > 1e-6; out[s] = i[n], d[n]
+    return out
 
 
 def shoe_place(rig, rest, s, at, yaw, pitch, lift, q):
     """The same as foot_place in shoes. The floor lies `lift` below, because the hips are raised by that much afterwards. The sole bends at the ball, the part below the toes stays flat on the floor. In high heels the foot rolls less, and she sets it down flatter."""
-    J, E = rest; a = J[rig.row[s+'Foot']]; k = min(q['pitch']/33, 1.); p = pitch*(1-.55*k) if pitch > 0 else pitch*(1-.75*k); m = 1. if s == 'Left' else -1.; c = a+q['ball']*(m, 1, 1) if p > 0 else np.array([a[0], a[1]+q['heel'], -q['lift']]); Y = turn((0, 0, yaw)); P = turn((p, 0, 0)); w = c+P@(a-c); w = a*(1, 1, 0)+Y@(w-a*(1, 1, 0))+(at[0], at[1], lift); return w, Y@P@q['foot'], p
+    J, E = rest; j = J[rig.row[s+'Foot']]; k = min((q['pitch']+q['arch'])/36, 1.); p = pitch*(1-.55*k) if pitch > 0 else pitch*(1-.75*k); m = 1. if s == 'Left' else -1.; a = q['axis']*(m, 1, 1); c = a+q['ball']*(m, 1, 1) if p > 0 else np.array([a[0], a[1]+q['heel'], -q['lift']]); Y = turn((0, 0, yaw)); P = turn((p, 0, 0)); w = c+P@(a-c); w = a*(1, 1, 0)+Y@(w-a*(1, 1, 0))+(at[0], at[1], lift); F = Y@P@q['foot']; return w-F@q['foot'].T@q['step']-F@(a-j), F, p
 
 
 def foot_place(rig, rest, s, at, yaw, pitch, lift=0.):
@@ -96,7 +140,9 @@ def solve(rig, rest, pose, bare=False):
         for s, k in (('Left', 'L'), ('Right', 'R')):
             if k not in pose.get('feet', {}):
                 ang[s+'Foot'] = ang.get(s+'Foot', np.eye(3))@shoe['foot']
-            ang[s+'Toes'] = shoe['toes']@ang.get(s+'Toes', np.eye(3))
+            t = shoe['toes']@ang.get(s+'Toes', np.eye(3)); ang[s+'Toes'] = np.c_[t, shoe['slide']] if shoe['arch'] else t
+            if shoe['arch']:
+                ang[s+'Foot'] = np.c_[ang[s+'Foot'], ang[s+'Foot']@shoe['foot'].T@shoe['step']]
     for q, h in pose.get('hands', {}).items():
         ang.update(arm(rig, rest, rig.pose(rest, ang, root), {'L': 'Left', 'R': 'Right'}[q], h))
     return ang, root

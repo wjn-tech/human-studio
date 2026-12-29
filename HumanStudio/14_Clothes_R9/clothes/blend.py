@@ -233,7 +233,7 @@ def ground(scene, choice, R, S, M):
     from rig import motion
     from rig.core import key_weights
     for w in worn():
-        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c, shoes.base()[1].ravel() if shoes.worn() else []]).astype(int); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); s_.shoes = shoes.Layer(shoes.worn(), need) if shoes.worn() else None; ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
+        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c, shoes.base(shoes.worn())[1].ravel() if shoes.worn() else []]).astype(int); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); s_.shoes = shoes.Layer(shoes.worn(), need) if shoes.worn() else None; ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
     R.now = R.now; _kept.update({'solver key': key, 'solver': out}); return out
 
 

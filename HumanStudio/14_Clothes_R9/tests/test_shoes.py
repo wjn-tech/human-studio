@@ -70,7 +70,7 @@ for f in ('Model', 'Long feet', 'Wide feet', 'Heavier'):
 ok('straps lie on the foot, not in it', all(a < 1.5 for a, _ in st.values()), percent_and_deepest_mm=st)
 figure({}, {}); m, e = {}, 0.
 for n in ('pumps', 'boots', 'skate', 'slides', 'runner'):
-    F.change(s, n); b_, mk = F.base(); hc = C.body().evaluated_get(dg()).data.attributes['HC_Skin']; a = np.empty(len(hc.data)*3, np.float32); hc.data.foreach_get('vector', a); f_ = F.frames(np.stack([a.reshape(-1, 3).astype(float)[mk[k]].mean(1) for k in (0, 1)]), b_); e = max(e, float(np.abs(np.r_[F.placed(F.load(n), f_, 0), F.placed(F.load(n), f_, 1)]-shoe()).max()*1e3))
+    F.change(s, n); b_, mk = F.base(n); hc = C.body().evaluated_get(dg()).data.attributes['HC_Skin']; a = np.empty(len(hc.data)*3, np.float32); hc.data.foreach_get('vector', a); f_ = F.frames(np.stack([a.reshape(-1, 3).astype(float)[mk[k]].mean(1) for k in (0, 1)]), b_); e = max(e, float(np.abs(np.r_[F.placed(F.load(n), f_, 0), F.placed(F.load(n), f_, 1)]-shoe()).max()*1e3))
     for act in ('Walk', 'Run'):
         P.play(s, act); r = B.rig(); how = V.MOVES.get(act, motion.walk); k = V.LENGTH[act]; under, away, thro = [], [], []
         for i in range(0, k, 2):
@@ -87,7 +87,7 @@ for n in ('pumps', 'skate'):
         pose(p); q_[n][p] = [round(turned(bones(), want(motion.POSES[p])), 3), round(float(shoe()[:, 2].min()*1e3), 1), out_of()]
 ok('heels in every pose, also sitting', all(a < .1 and b > -12 and c < .6 for r in q_.values() for a, b, c in r.values()), degrees_lowest_mm_through=q_)
 # a pose made by hand
-F.change(s, None); pose('Standing'); b = arm.pose.bones['LeftUpperArm']; b.rotation_quaternion = (.9, .1, .2, .3); keep = [tuple(x.rotation_quaternion) for x in arm.pose.bones]; F.change(s, 'pumps', play=lambda p: pose(p)); bpy.context.view_layer.update(); r = B.rig(); M = bones(); i = [r.row['LeftLowerLeg'], r.row['LeftFoot']]; t = M[i[0], :, :3].T@M[i[1], :, :3]; a = float(np.degrees(np.arccos(np.clip((np.trace(t)-1)/2, -1, 1)))); ok('a pose made by hand stays, the feet get the turn of the heel', keep == [tuple(x.rotation_quaternion) for x in arm.pose.bones] and abs(a-33) < 3.5, degrees=round(a, 1))
+F.change(s, None); pose('Standing'); b = arm.pose.bones['LeftUpperArm']; b.rotation_quaternion = (.9, .1, .2, .3); keep = [tuple(x.rotation_quaternion) for x in arm.pose.bones]; F.change(s, 'pumps', play=lambda p: pose(p)); bpy.context.view_layer.update(); r = B.rig(); M = bones(); i = [r.row['LeftLowerLeg'], r.row['LeftFoot']]; t = M[i[0], :, :3].T@M[i[1], :, :3]; a = float(np.degrees(np.arccos(np.clip((np.trace(t)-1)/2, -1, 1)))); ok('a pose made by hand stays, the feet get the turn of the heel', keep == [tuple(x.rotation_quaternion) for x in arm.pose.bones] and abs(a-19) < 3.5, degrees=round(a, 1))
 # off again
 F.change(s, None); wear(); figure({}, {}); pose('Standing'); a, m0, h0 = skin(), bones(), C.outfit_heel(); F.change(s, 'pumps', play=lambda p: pose(p)); up = C.outfit_heel(); F.change(s, None, play=lambda p: pose(p)); ok('taken off: she stands as before', np.abs(skin()-a).max() < 1e-6 and np.abs(bones()-m0).max() < 1e-6 and C.outfit_heel() == h0 == 0 and F.on() is None, higher_in_heels_mm=round(up*1e3, 1), mm=round(float(np.abs(skin()-a).max()*1e3), 6))
 # with outfits: their own shoes go, come back, hems lie on high shoes

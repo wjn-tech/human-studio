@@ -6,6 +6,19 @@
  "foot_turn_about_side_axis_degrees": 0.65,
  "toes_turn_about_side_axis_degrees": -0.65,
  "axis": "x of the T-pose, positive lifts the heel. Turn Foot against LowerLeg and Toes against Foot, after the turns of the pose",
+ "foot_shift_before_the_turn_of_the_shoe": [
+  0.0,
+  0.0,
+  0.0
+ ],
+ "toes_shift": [
+  0.0,
+  -0.0,
+  0.0
+ ],
+ "bend_of_the_middle_foot_degrees": 0.0,
+ "shape_of_the_foot": {},
+ "shape_note": "shifts of skin points of the body in the T-pose, metres, x outwards of the figure, y back, z up; before the skeleton",
  "hips_higher_metres": 0.0157,
  "hide_below": "skin of the foot, for closed shoes"
 }

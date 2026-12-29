@@ -39,11 +39,12 @@ func stockings(root):
 	get_viewport().get_texture().get_image().save_png(OS.get_environment("HS_OUT") + "/g0.png"); get_tree().quit()
 
 func shoes(root):
-	var x = root.find_children("Shoes*", "MeshInstance3D", true, false)[0]; var sk = root.find_children("*", "Skeleton3D", true, false)[0]; var a = x.mesh.surface_get_arrays(0); var m = x.mesh.surface_get_material(0); var turn = float(OS.get_environment("HS_PITCH"))
+	var x = root.find_children("Shoes*", "MeshInstance3D", true, false)[0]; var sk = root.find_children("*", "Skeleton3D", true, false)[0]; var a = x.mesh.surface_get_arrays(0); var m = x.mesh.surface_get_material(0); var st = JSON.parse_string(FileAccess.get_file_as_string(OS.get_environment("HS_GLB").replace(".glb", ".stand.json"))); var up = func(v): return Vector3(v[0], v[2], -v[1])
 	print("CHK shoes: bones ", sk.get_bone_count(), " triangles ", a[Mesh.ARRAY_INDEX].size() / 3, " size ", x.mesh.get_aabb().size, " colour ", m.albedo_texture.get_size(), " relief ", m.normal_enabled, " rough and metal ", m.roughness_texture != null and m.metallic_texture != null)
 	for q in ["Left", "Right"]:
-		for k in [["Foot", turn], ["Toes", -turn]]:
+		for k in [["Foot", st.foot_turn_about_side_axis_degrees, st.foot_shift_before_the_turn_of_the_shoe], ["Toes", st.toes_turn_about_side_axis_degrees, st.toes_shift]]:
 			var b = sk.find_bone(q + k[0]); var g = sk.get_bone_global_rest(b).basis.orthonormalized(); var t = Basis(g.inverse() * Vector3(1, 0, 0), deg_to_rad(k[1])); sk.set_bone_pose_rotation(b, sk.get_bone_pose_rotation(b) * t.get_rotation_quaternion())
+			var d = up.call(k[2]) * Vector3(1 if q == "Left" else -1, 1, 1); d = Basis(Vector3(1, 0, 0), deg_to_rad(k[1])) * d if k[0] == "Foot" else d; var pr = sk.get_bone_global_rest(sk.get_bone_parent(b)).basis.orthonormalized(); sk.set_bone_pose_position(b, sk.get_bone_pose_position(b) + pr.inverse() * d)
 	var cam = Camera3D.new(); cam.position = Vector3(.75, .30, .55); cam.fov = 26; add_child(cam); cam.look_at(Vector3(0, .05, 0)); cam.current = true
 	var l = DirectionalLight3D.new(); l.rotation_degrees = Vector3(-50, 60, 0); l.light_energy = 1.3; add_child(l); var we = WorldEnvironment.new(); var e = Environment.new(); e.background_mode = Environment.BG_COLOR; e.background_color = Color(.75, .74, .73); e.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR; e.ambient_light_color = Color(.8, .8, .8); we.environment = e; add_child(we)
 	await get_tree().process_frame; await get_tree().process_frame; await RenderingServer.frame_post_draw

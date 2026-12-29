@@ -121,12 +121,18 @@ rx = lambda a: np.array([[1, 0, 0], [0, np.cos(a), -np.sin(a)], [0, np.sin(a), n
 
 
 class Stand:
-    """The foot in this shoe: pitch = degrees the back of the foot is raised, toes = degrees the toes point up, sole = metres below the ball."""
-    def __init__(s, pitch=0., sole=.01, toes=0.):
-        s.pitch, s.sole, s.toes = pitch, sole, toes; s.A, s.B = rx(np.radians(pitch)), rx(np.radians(-toes)); s.H = HINGE+(0, 0, sole); s.K = s.H+s.A@(ANKLE-HINGE); s.lift = float(s.K[2]-ANKLE[2])
+    """The foot in this shoe. pitch: degrees the seat below the heel rises to the back, bow: degrees the foot bends in the middle, so its front half is steeper than the seat, toes: degrees the toes point up, sole: metres below the ball.
+    Shoes are drawn on the flat foot. bent() gives the foot its bend with the heel still flat, rear() then raises it."""
+    def __init__(s, pitch=0., sole=.01, toes=0., bow=0.):
+        from rig.motion import AXIS, arch, leg_share, tendon
+        s.pitch, s.sole, s.toes, s.bow = pitch, sole, toes, bow; s.bent = lambda p: arch(p, HINGE, 1., bow) if bow else np.asarray(p, float); s.A, s.B = rx(np.radians(pitch)), rx(np.radians(-toes)); s.H = HINGE+(0, 0, sole); s.H1 = s.bent(HINGE); s.slide = s.H1-HINGE; s.axis = ANKLE+np.array(AXIS)*(1 if bow else 0); s.K = s.H+s.A@(s.axis-s.H1); s.lift = float(s.K[2]-s.axis[2]); s.leg = (lambda p: leg_share(p, s.axis)*(p[..., 1] > -.06)) if bow else (lambda p: LEG_SHARE(p[..., 2])*(p[..., 1] > -.06)); s.up = lambda p: np.stack([p[..., 0], p[..., 1]+(tendon(p, s.axis, pitch) if bow else 0), p[..., 2]], -1)
 
-    def rear(s, p): return s.H+(p-HINGE)@s.A.T
-    def back(s, p): return HINGE+(p-s.H)@s.A
+    def rear(s, p): return s.H+(p-s.H1)@s.A.T
+    def back(s, p): return s.H1+(p-s.H)@s.A
 
-    def __call__(s, p, toe=None, leg=None):
-        p = np.asarray(p, float); b = TOE_SHARE(p[..., 1]) if toe is None else toe; c = LEG_SHARE(p[..., 2])*(p[..., 1] > -.06) if leg is None else leg; a = 1-b-c; return s.rear(p)*a[..., None]+(s.H+(p-HINGE)@s.B.T)*b[..., None]+(s.K+(p-ANKLE))*c[..., None]
+    def __call__(s, p, toe=None, leg=None, done=None):
+        """Places on the flat foot -> places as she stands in the shoe. done: points that have the bend already."""
+        p = np.asarray(p, float); b = TOE_SHARE(p[..., 1]) if toe is None else toe; c = s.leg(p) if leg is None else leg; q = s.bent(p)
+        if done is not None:
+            q = np.where(done[..., None], p, q); b, c = np.where(done, 0, b), np.where(done, 0, c)
+        a = 1-b-c; return s.rear(q)*a[..., None]+(s.H+(p-HINGE)@s.B.T)*b[..., None]+(s.K+(s.up(p)-s.axis))*c[..., None]

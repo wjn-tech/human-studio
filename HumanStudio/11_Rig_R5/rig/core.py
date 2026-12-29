@@ -47,10 +47,12 @@ class Rig:
         return J, E
 
     def pose(self, rest, angles, root=(0., 0., 0.)):
-        """World matrices (3 x 4) that move the rest body into the pose. angles: degrees about the world axes of the T-pose, relative to the parent."""
-        J, E = rest; L = [np.eye(3)]*len(J)
+        """World matrices (3 x 4) that move the rest body into the pose. angles: degrees about the world axes of the T-pose, relative to the parent. A 3 x 4 matrix is a turn with a shift of the joint."""
+        J, E = rest; L = [np.eye(3)]*len(J); S = {}
         for n, r in angles.items():
-            L[self.row[n]] = turn(r) if not isinstance(r, np.ndarray) or r.ndim == 1 else r
+            r = turn(r) if not isinstance(r, np.ndarray) or r.ndim == 1 else r; L[self.row[n]] = r[:, :3]
+            if r.shape[1] == 4:
+                S[self.row[n]] = r[:, 3]
         for i, n in enumerate(self.names):
             s = next((q for q in ('Left', 'Right') if n.startswith(q)), ''); kind = self.spec['twist'].get(n[len(s):])
             if kind == 'cancel':                                    # upper arm, thigh: this part swings with the limb but does not turn about it
@@ -59,7 +61,7 @@ class Rig:
                 h = self.row[s+kind]; f = lambda k: (E[k]-J[k])/np.linalg.norm(E[k]-J[k]); L[i] = about(f(i), .75*twist_of(L[h], f(h)))
         self.local = L; G = []
         for i, p in enumerate(self.parent):
-            R, o = L[i], J[i]; M = np.c_[R, o-R@o]
+            R, o = L[i], J[i]; M = np.c_[R, o-R@o+S.get(i, 0.)]
             if p >= 0:
                 M = np.c_[G[p][:, :3]@M[:, :3], G[p][:, :3]@M[:, 3]+G[p][:, 3]]
             else:
@@ -116,6 +118,8 @@ def key_weights(rig, rest, L):
                     w = hat(x, [q[1] for q in f], k)
                     if w > 1e-6:
                         out[key, s] = w
+    if getattr(rig, 'arch', False):                                  # the foot bends in the middle when she stands in a heel, see motion.arch
+        out['shoe', 'Left'] = out['shoe', 'Right'] = 1.
     return out
 
 
@@ -128,5 +132,6 @@ class Flesh:
     def add(self, v, weights):
         q = np.array(v, float)
         for k, w in weights.items():
-            i, d = self.shape[k]; q[i] += w*d
+            if k in self.shape:
+                i, d = self.shape[k]; q[i] += w*d
         return q

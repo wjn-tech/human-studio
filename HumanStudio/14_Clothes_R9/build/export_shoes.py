@@ -1,6 +1,7 @@
 """Shoes for a game engine: python build/export_shoes.py pumps [OUT.glb]
-Both shoes as one mesh in the T-pose on the skeleton of the character, held by foot, toes and lower leg, with colour, relief, roughness and metal as pictures. OUT.stand.json tells how foot and toes turn and how much higher
-she stands in them: the same numbers as in Blender, to be added to every pose. The full exporter is stage R10."""
+Both shoes as one mesh on the skeleton of the character, held by foot, toes and lower leg, with colour, relief, roughness and metal as pictures. The mesh is the T-pose without a heel, worked back from the shoe she wears, so with the
+turns below it lies exactly where it lies in Blender. OUT.stand.json tells how foot and toes turn and shift and how much higher she stands: the same numbers as in Blender, to be added to every pose. In heels it also holds the shape of
+the foot (heel bone, bend of the middle foot, tendon) as shifts of skin points before the skeleton, a morph target. The full exporter is stage R10."""
 import json
 import sys
 from pathlib import Path
@@ -14,7 +15,10 @@ from soft.blend import get                                                      
 
 def main(name='pumps', out=None, colours=None):
     import cv2
-    out = Path(out or HERE/f'export/HS_shoes_{name}.glb'); out.parent.mkdir(exist_ok=True); figure({}, {}); wear(); F.change(s, name); r = B.rig(); st = motion.shod(r, r.now); q = F.load(name); colours = colours or q['spec']['colours']; F.change(s, None); pose('T-pose'); hc = C.body().evaluated_get(bpy.context.evaluated_depsgraph_get()).data.attributes['HC_Skin']; a = np.empty(len(hc.data)*3, np.float32); hc.data.foreach_get('vector', a); base, mk = F.base(); f = F.frames(np.stack([a.reshape(-1, 3).astype(float)[mk[k]].mean(1) for k in (0, 1)]), base); v = np.r_[F.placed(q, f, 0), F.placed(q, f, 1)]; n = len(q['v'])
+    out = Path(out or HERE/f'export/HS_shoes_{name}.glb'); out.parent.mkdir(exist_ok=True); figure({}, {}); wear(); F.change(s, name); r = B.rig(); st = motion.shod(r, r.now); q = F.load(name); colours = colours or q['spec']['colours']; pose('T-pose'); M = C.matrices(r); v = get(F.on().evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices, 'co', 3).astype(float)-(0, 0, C.outfit_heel()); n = len(q['v']); wb, wc = q['wb'].astype(float), q['wc'].astype(float)
+    for i, side in enumerate(('Left', 'Right')):                     # back to the feet without a heel
+        T = sum(w[:, None, None]*M[r.row[side+b]] for b, w in (('Foot', 1-wb-wc), ('Toes', wb), ('LowerLeg', wc))); k = slice(i*n, i*n+n); v[k] = np.linalg.solve(T[:, :, :3], (v[k]-T[:, :, 3])[..., None])[..., 0]
+    shape = {k: dict(points=i.tolist(), shifts=np.round(d, 6).tolist()) for k, (i, d) in motion.foot_shape(r, r.now, r.body).items()}; F.change(s, None); pose('T-pose')
     me = F.mesh(name); me.vertices.foreach_set('co', v.astype(np.float32).ravel()); me.update(); [me.attributes.remove(x) for x in list(me.attributes) if x.name.startswith('HC_')]; me.color_attributes.remove(me.color_attributes['HS_Tissue_View']); ob = bpy.data.objects.new('Shoes', me); s.collection.objects.link(ob)
     m_ = cv2.imread(str(DATA/f'textures/shoes_{name}_areas.png')).astype(np.float32)[..., ::-1]/255; d = cv2.imread(str(DATA/f'textures/shoes_{name}_detail.jpg')).astype(np.float32)[..., ::-1]/255; c = np.broadcast_to(np.array(colours[3], np.float32), m_.shape).copy()
     for i in range(3):
@@ -27,7 +31,7 @@ def main(name='pumps', out=None, colours=None):
     for i, side in enumerate(('Left', 'Right')):
         for b, w in (('Foot', 1-q['wb']-q['wc']), ('Toes', q['wb']), ('LowerLeg', q['wc'])):
             g = ob.vertex_groups.new(name=side+b); [g.add([int(j)+i*n], float(w[j]), 'REPLACE') for j in np.flatnonzero(w > .002)]
-    ob.parent = arm; ob.modifiers.new('Skeleton', 'ARMATURE').object = arm; tri = q['spec']['triangles']; g = lambda A: [round(float(x), 5) for x in __import__('mathutils').Matrix(A.tolist()).to_euler()]; out.with_suffix('.stand.json').write_text(json.dumps(dict(schema='human-studio-shoes/1', shoe=name, title=q['spec']['title'], triangles=tri, foot_turn_about_side_axis_degrees=round(st['pitch'], 3), toes_turn_about_side_axis_degrees=round(-st['pitch']-q['spec']['toes'], 3), axis='x of the T-pose, positive lifts the heel. Turn Foot against LowerLeg and Toes against Foot, after the turns of the pose', hips_higher_metres=round(st['lift'], 5), hide_below='skin of the foot, for closed shoes'), indent=1))
+    ob.parent = arm; ob.modifiers.new('Skeleton', 'ARMATURE').object = arm; tri = q['spec']['triangles']; g = lambda A: [round(float(x), 5) for x in __import__('mathutils').Matrix(A.tolist()).to_euler()]; out.with_suffix('.stand.json').write_text(json.dumps(dict(schema='human-studio-shoes/1', shoe=name, title=q['spec']['title'], triangles=tri, foot_turn_about_side_axis_degrees=round(st['pitch'], 3), toes_turn_about_side_axis_degrees=round(-st['pitch']-q['spec']['toes'], 3), axis='x of the T-pose, positive lifts the heel. Turn Foot against LowerLeg and Toes against Foot, after the turns of the pose', foot_shift_before_the_turn_of_the_shoe=[round(float(x), 6) for x in st['foot'].T@st['step']], toes_shift=[round(float(x), 6) for x in st['slide']], bend_of_the_middle_foot_degrees=st['arch'], shape_of_the_foot=shape, shape_note='shifts of skin points of the body in the T-pose, metres, x outwards of the figure, y back, z up; before the skeleton', hips_higher_metres=round(st['lift'], 5), hide_below='skin of the foot, for closed shoes'), indent=1))
     for x in s.objects:
         x.select_set(False)
     for x in (arm, ob):

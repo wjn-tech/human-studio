@@ -9,7 +9,7 @@ from mathutils import Matrix, Vector
 from . import motion
 from .core import KEY_ANGLES, PATHS, Flesh, Rig, key_weights, path_direction
 
-ARM, HOLD, SHAPES, SHOE = 'HS_Rig', 'HS_POSE', 'Pose shapes', 'HS_Shoe'
+ARM, HOLD, SHAPES, SHOE, BEND = 'HS_Rig', 'HS_POSE', 'Pose shapes', 'HS_Shoe', 'Foot in the shoe'
 IK = {'Arm': ('UpperArm', 'LowerArm', 'Hand'), 'Leg': ('UpperLeg', 'LowerLeg', 'Foot')}
 SIDES = (('Left', 1.), ('Right', -1.))
 _rig, _flesh = [None], [None]
@@ -20,7 +20,7 @@ def rig():
         _rig[0] = Rig()
     a = bpy.data.objects.get(ARM); q = a.get('hs_shoe', '') if a else ''
     if q != getattr(_rig[0], 'shoe_text', ''):
-        _rig[0].shoe_text, _rig[0].shoe = q, json.loads(q) if q else None
+        _rig[0].shoe_text, _rig[0].shoe = q, json.loads(q) if q else None; _rig[0].arch = bool(_rig[0].shoe and _rig[0].shoe.get('arch'))
     return _rig[0]
 
 
@@ -37,10 +37,39 @@ def shoe_turns(arm):
             B = np.array(arm.data.bones[s+n].matrix_local)[:3, :3]; T = Matrix((B.T@q['foot' if n == 'Foot' else 'toes']@B).tolist()).to_quaternion(); out[s+n] = T
             if o is None:
                 o = bpy.data.objects.new(f'{SHOE} {s} {n}', None); (arm.users_collection[0] if arm.users_collection else bpy.context.scene.collection).objects.link(o); o.empty_display_size = .01; o.rotation_mode = 'QUATERNION'; o.hide_render = True; o.hide_select = True; o.hide_set(True)
+            if c is not None and c.type != 'COPY_TRANSFORMS':       # from the first version of the shoes
+                b.constraints.remove(c); c = None
             if c is None:
-                c = b.constraints.new('COPY_ROTATION'); c.name = SHOE; c.target = o; c.mix_mode = 'AFTER'; c.target_space = 'WORLD'; c.owner_space = 'LOCAL'          # a free object has no turn of its own in local space
-            o.rotation_quaternion = T; c.influence = 1.
-    return out
+                c = b.constraints.new('COPY_TRANSFORMS'); c.name = SHOE; c.target = o; c.mix_mode = 'AFTER_FULL' if n == 'Foot' else 'BEFORE_FULL'; c.target_space = 'WORLD'; c.owner_space = 'LOCAL'          # a free object has no turn of its own in local space
+            o.location = (B.T@q['step' if n == 'Foot' else 'slide']).tolist(); o.rotation_quaternion = T; c.influence = 1.
+    foot_bend(R, q); return out
+
+
+def foot_bend(R, q):
+    """Write the bend of the middle foot into the body, as a step in front of the skeleton, and into the shapes the solvers use. Only when shoes or feet have changed."""
+    k = (getattr(R, 'shoe_text', ''), tuple(np.round(R.now[0][[R.row['LeftFoot'], R.row['LeftToes']]], 5).ravel()) if q and q['arch'] else ()); b = next((o for o in bpy.data.objects if o.type == 'MESH' and SHAPES in o.modifiers), None); F = flesh()
+    if b is None or (_bent.get('key') == k and _bent.get('body') == b.data.session_uid and (not k[1] or BEND in b.modifiers)):
+        return
+    _bent.update(key=k, body=b.data.session_uid); new = motion.foot_shape(R, R.now, R.body) if q and q['arch'] and getattr(R, 'body', None) is not None else {}
+    for s, _ in SIDES:
+        F.shape.pop(('shoe', s), None)
+        if s in new:
+            F.shape['shoe', s] = new[s]
+    m = b.modifiers.get(BEND)
+    if not new:
+        if m is not None:
+            m.show_viewport = m.show_render = False
+        return
+    a = b.data.attributes.get('HC_Arch') or b.data.attributes.new('HC_Arch', 'FLOAT_VECTOR', 'POINT'); d = np.zeros((len(b.data.vertices), 3), np.float32)
+    for i, x in new.values():
+        d[i] = x
+    a.data.foreach_set('vector', d.ravel()); b.data.update()
+    if m is None:
+        g = bpy.data.node_groups.new('HS foot in the shoe', 'GeometryNodeTree'); g.interface.new_socket('Geometry', in_out='INPUT', socket_type='NodeSocketGeometry'); g.interface.new_socket('Geometry', in_out='OUTPUT', socket_type='NodeSocketGeometry'); N, L = g.nodes, g.links; i, o, p, v = N.new('NodeGroupInput'), N.new('NodeGroupOutput'), N.new('GeometryNodeSetPosition'), N.new('GeometryNodeInputNamedAttribute'); v.data_type = 'FLOAT_VECTOR'; v.inputs['Name'].default_value = 'HC_Arch'; L.new(i.outputs[0], p.inputs['Geometry']); L.new(next(x for x in v.outputs if x.type == 'VECTOR' and x.enabled), p.inputs['Offset']); L.new(p.outputs[0], o.inputs[0]); m = b.modifiers.new(BEND, 'NODES'); m.node_group = g; b.modifiers.move(len(b.modifiers)-1, b.modifiers.find('Skeleton'))
+    m.show_viewport = m.show_render = True
+
+
+_bent = {}
 
 
 def flesh():
@@ -281,7 +310,7 @@ def pose_turns(arm, pose):
         s = next((q for q, _ in SIDES if n.startswith(q)), ''); B = np.array(arm.data.bones[n].matrix_local)[:3, :3]
         if n[len(s):] in R.spec['twist'] or n.endswith('Eye'):
             continue
-        q = local(ang.get(n, np.eye(3)), B); out[n] = q@added[n].inverted() if n in added else q          # the shoe adds its turn by itself
+        q = local(ang.get(n, np.eye(3))[:, :3], B); out[n] = q if n not in added else q@added[n].inverted() if n.endswith('Foot') else added[n].inverted()@q          # the shoe adds its turn by itself
         if n == 'Hips':
             place = Vector((B.T@(root+np.array([0, 0, lift]))).tolist())
     return out, place

@@ -85,9 +85,9 @@ def s40(): o = O.get('HC stockings'); ok('stockings off again', not S().hs_stock
 def low(): e = O['HC shoes'].evaluated_get(bpy.context.evaluated_depsgraph_get()).data; v = np.empty(len(e.vertices)*3, np.float32); e.vertices.foreach_get('co', v); return float(v.reshape(-1, 3)[:, 2].min()*1e3)
 def s41(): bpy.ops.hsc.shoes(name='skate'); look((0, 0, .45), 1.9, 30)
 def s42(): ok('shoes: put on by the button, colours in the panel', O['HC shoes']['shoe'] == 'skate' and abs(S().hs_shoes.main[1]-.05) < .02 and abs(low()) < 1.5, round(low(), 2)); shot('c13'); S().hs_shoes.main = (.5, .08, .05); bpy.ops.hsc.shoes(name='pumps')
-def s43(): ok('high heels: she stands higher, on the ball, soles on the floor', abs(O['HS_Heel'].location.z-.048) < .001 and abs(low()) < 1.5 and O['HS_Rig'].pose.bones['LeftFoot'].constraints['HS_Shoe'].influence == 1., round(low(), 2)); bpy.ops.hsc.wear(name='casual')
+def s43(): ok('high heels: she stands higher, on the ball, soles on the floor', abs(O['HS_Heel'].location.z-.0505) < .001 and abs(low()) < 1.5 and O['HS_Rig'].pose.bones['LeftFoot'].constraints['HS_Shoe'].influence == 1., round(low(), 2)); bpy.ops.hsc.wear(name='casual')
 def s44(): return mark('casual') not in ('', 'off')
-def s45(): a = np.empty(len(O['HC casual'].data.vertices), np.float32); O['HC casual'].data.attributes['HC_Away'].data.foreach_get('value', a); ok('the heels take the place of the sneakers of the outfit', a.sum() > 1000 and abs(O['HS_Heel'].location.z-.048) < .001); shot('c14'); bpy.ops.hsr.pose(name='Walk')
+def s45(): a = np.empty(len(O['HC casual'].data.vertices), np.float32); O['HC casual'].data.attributes['HC_Away'].data.foreach_get('value', a); ok('the heels take the place of the sneakers of the outfit', a.sum() > 1000 and abs(O['HS_Heel'].location.z-.0505) < .001); shot('c14'); bpy.ops.hsr.pose(name='Walk')
 def s46(): return film('casual') == 33
 def s47(): z = low(); ok('walking in heels', -2 < z < 3, round(z, 2)); shot('c15'); bpy.ops.hsc.shoes(name='runner')
 def s48(): return film('casual') == 33 and bpy.context.screen.is_animation_playing
