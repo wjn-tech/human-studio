@@ -2,7 +2,7 @@
  "schema": "human-studio-license-registry/1",
  "stage": "R9 clothes",
  "date": "2026-12-29",
- "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open. The stockings are own work and not affected",
+ "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open. The stockings and the shoes are own work and not affected",
  "shipped": [
   {
    "item": "clothes/, build/, tests/, review/, clothes_panel.py",
@@ -15,7 +15,12 @@
    "license": "Project asset, own work, no material of others"
   },
   {
-   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/HS_qipao_*  (everything of the six outfits, not the stockings)",
+   "item": "data/shoes/*, data/textures/shoes_*, data/pictures/shoe_*, export/HS_shoes_*, build/shoes/",
+   "source": "Designed, modelled and drawn by formulas for this project on 2026-12-29. No brand marks, side stripes, sole patterns or shapes copied from a product",
+   "license": "Project asset, own work, no material of others"
+  },
+  {
+   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/HS_qipao_*  (everything of the six outfits, not the stockings and shoes)",
    "source": "Made from six FBX files supplied by the owner on 2026-12-28 (package 20261027230051.zip). Shapes were split, thinned out, remeshed and fitted, colours transferred onto new UVs. The originals are not in the repository",
    "license": "Open. Supplied by the owner, origin and terms not stated",
    "originals_sha256": {
@@ -60,7 +65,7 @@
  ],
  "still_open": [
   "The files look like the result of an AI generator for 3D models. The owner has to name the service and the plan. Free plans of such services often do not allow commercial use",
-  "Small labels in the pictures: back patch of the jeans, the shape and side mark of the sneakers. Change before a release",
+  "Small labels in the pictures: back patch of the jeans, the shape and side mark of the sneakers. Change before a release. The own shoes of 2026-12-29 can already take the place of these sneakers",
   "The style of some outfits may follow existing games. To be checked before a release"
  ]
 }

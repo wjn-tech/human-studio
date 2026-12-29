@@ -1,7 +1,7 @@
 {
  "passed": 27,
  "total": 27,
- "seconds": 1059,
+ "seconds": 973,
  "blender": "4.3.0",
  "note": "Engineering checks. Artistic approval is separate.",
  "tests": {
@@ -93,11 +93,11 @@
   ],
   "slivers_percent": 0.08,
   "folded_mm2": {
-   "Walk": 8.0,
+   "Walk": 1.5,
    "Run": 34.1,
    "Jump": 27.5,
    "Turn": 0.0,
-   "heaviest, Walk": 8.0,
+   "heaviest, Walk": 1.5,
    "heaviest, Run": 45.0,
    "heaviest, Jump": 41.0,
    "heaviest, Turn": 0.0
@@ -122,7 +122,7 @@
   "places": 0,
   "blender_mm": 0.0003,
   "blender_places": 0,
-  "fit_ms": 131,
-  "picture_ms": 294
+  "fit_ms": 82,
+  "picture_ms": 258
  }
 }

@@ -1,6 +1,6 @@
 # R9: clothes
 
-Stockings and tights have their own chapter below. The six outfits are from the owner's package of 2026-12-28, made light, fitted on the character, following every figure and every movement, with cloth simulation.
+Stockings and shoes have their own chapters below. The six outfits are from the owner's package of 2026-12-28, made light, fitted on the character, following every figure and every movement, with cloth simulation.
 
 | Outfit | Original | Now | Cloth | Soft armor | Hard armor |
 |---|---|---|---|---|---|
@@ -61,7 +61,7 @@ In the walk and the run she moves on the spot. The simulation adds the air that 
 | Character without clothes against the last delivery | The same to the last bit: 26 meshes, at rest, with bent limbs, with changed sliders |
 | Exported outfit in Godot 4.4.1 | Loads with skeleton, textures and the cloth movement of the walk |
 | Tests in Blender 4.3 and 5.2 | 18 of 18, 18 of 18 |
-| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress, stockings | 17 of 17 |
+| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress, stockings, shoes | 23 of 23 |
 
 ## Stockings and tights
 Ordered by the owner on 2026-12-29. Own work from the first point to the last thread, no files of others.
@@ -104,6 +104,56 @@ Limits of the stockings:
 - There are no wrinkles, no runs and no garters.
 - The dent of the band belongs to the character file. For a game engine it has to be put into the body mesh. That is part of the exporter, stage R10.
 - An engine shows the usual opacity from the exported picture. For the darker edge its material needs one line, which is in the file next to the export.
+
+## Shoes
+Ordered by the owner on 2026-12-29. Own designs and own work, no files, marks, side stripes or patterns of others.
+
+![Shoes](../review/sheets/R9_7_Shoes.jpg)
+
+| Shoe | Made of | Heel | Triangles of the pair |
+|---|---|---|---|
+| Skate shoes | Suede and canvas, flat rubber sole, padded collar and tongue, wide laces | Flat | 29,872 |
+| Running shoes | Knit with small holes, sculpted light sole, darker tread, pull tab | Flat | 32,464 |
+| High sneakers | Leather, padded collar above the ankle, eight pairs of holes | Flat | 36,224 |
+| House slippers | Curly plush with a fluffy edge, open at the back | Flat | 22,052 |
+| Slides | Foam footbed with ribs, one wide strap | Flat | 13,384 |
+| High heels | Patent leather, pointed, thin heel | 7.5 cm | 17,088 |
+| Block heel sandals | Leather straps, buckle, heel of leather layers | 6 cm | 18,432 |
+| Ballet flats | Soft leather, bound edge, small bow | Flat | 17,968 |
+| Loafers | Polished leather, seam round the toe, saddle with a slot, low heel | 2 cm | 22,560 |
+| Ankle boots | Grained leather, elastic at both sides, pull tab, block heel | 4.5 cm | 25,360 |
+
+Every shoe has four free colours: main, second, sole, laces with lining.
+
+**How they are made.** A shoe has its own shape: a sole outline from above, a height from the side, rounded sections in between. This shape is joined with her foot, so it hugs heel and instep and always has room. The upper is an even net on it. Seams, holes, knit, leather, plush and treads are drawn by formulas and become colour and relief. Laces, eyelets, buckles, straps, tongues and heels are real geometry.
+
+**How they stay on.** Three frames are read from her finished skin: back of the foot, toes and lower leg. Every point of the shoe takes the same share of each as the skin has there. So the sole bends at the ball exactly where she bends, and the shoe grows with length and width of her foot. No simulation.
+
+**Heels.** In heels the foot itself stands on the ball. The turn is added to foot and toes of the skeleton, so it is there in every pose, also in one made by hand. The ready poses and movements are solved anew for the height of the heel: soles stay on the floor, she sets the foot down flatter and rolls less. Longer feet stand a little flatter in the same heel.
+
+**With other clothes.** Shoes take the place of the shoes or boots of an outfit and give the place back. Hems lie on high shoes in the cloth simulation. Stockings go inside.
+
+| Check of the shoes | Result |
+|---|---|
+| Seven figures and sizes of feet, ten shoes: foot that comes through | At most 0.0 percent of the covered skin |
+| Soles on the floor while standing | Within 2.8 mm. The largest is the high heel on the longest foot |
+| Walk, five shoes: lowest point of the foot that stands | Between -1.3 and 0.8 mm |
+| Straps | At most 1.56 mm in the skin |
+| Turn of the foot in Blender against the solver | At most 0.039 degrees |
+| Hems of jeans and coat inside a high shoe | At most 1.1 percent of the lower edge |
+| Taken off | Skin and bones as before |
+| Tests in Blender 4.3 and 5.2 | 17 of 17, 17 of 17 |
+| Export of two shoes in Godot 4.4.1 | Load with skeleton and pictures, stand on the ball |
+
+Two faults were found on the way and repaired. The toes used to stretch at once when the foot left the floor in the walk, and dipped up to 32 mm into it. Now they stretch bit by bit. And after a change of the foot length alone, soft tissue and clothes still worked with the old place of the toes.
+
+Limits of the shoes:
+- While she sits, the soles dip up to 5.6 mm into the floor.
+- The folds at the ball come from the bend alone, there are no fine wrinkles. In the deepest fold, while the foot leaves the floor, up to 4 percent of the lining crosses the upper (measured on the high sneakers). It was not visible in the pictures.
+- Laces are fixed in their bow and do not swing.
+- The plush is a relief, without single hairs.
+- Not every shoe goes with every outfit by itself: very long hems touch the floor less in heels, and nothing is shortened.
+- An engine has to add the turn of foot and toes and the height. The numbers are in the file next to the export.
 
 ## Known limits of the outfits
 - The clothes do not press into her body yet. Tight belts and straps lie on the skin.

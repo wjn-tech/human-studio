@@ -1,6 +1,6 @@
 {
- "passed": 17,
- "of": 17,
+ "passed": 23,
+ "of": 23,
  "results": {
   "mouse: the button puts the knit dress on": true,
   "sportswear is off, the dress is worked out by itself": true,
@@ -18,8 +18,14 @@
   "stockings: put on by the button": true,
   "now tights, more mesh": true,
   "tights below the knit dress": true,
-  "stockings off again": true
+  "stockings off again": true,
+  "shoes: put on by the button, colours in the panel": true,
+  "high heels: she stands higher, on the ball, soles on the floor": true,
+  "the heels take the place of the sneakers of the outfit": true,
+  "walking in heels": true,
+  "other shoes while she walks: the walk is made anew": true,
+  "shoes off: she stands on her feet": true
  },
- "walk_seconds": 53.1,
+ "walk_seconds": 51.8,
  "pictures_in_2_s": 6
 }

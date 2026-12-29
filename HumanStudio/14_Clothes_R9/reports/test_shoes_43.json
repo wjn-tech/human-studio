@@ -1,0 +1,665 @@
+{
+ "blender": "4.3.0",
+ "passed": 17,
+ "of": 17,
+ "seconds": 544,
+ "results": {
+  "seven figures, ten shoes: no foot comes through": {
+   "ok": true,
+   "percent": {
+    "Model": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Slim": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Heavier": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Long feet": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Short feet": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Wide feet": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    },
+    "Tall": {
+     "skate": 0.0,
+     "runner": 0.0,
+     "high_top": 0.0,
+     "slipper": 0.0,
+     "pumps": 0.0,
+     "flats": 0.0,
+     "loafers": 0.0,
+     "boots": 0.0
+    }
+   }
+  },
+  "soles stand on the floor on every foot": {
+   "ok": true,
+   "lowest_mm": {
+    "Model": {
+     "skate": [
+      0.2,
+      -0.5
+     ],
+     "runner": [
+      0.3,
+      0.0
+     ],
+     "high_top": [
+      0.0,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -0.9
+     ],
+     "slides": [
+      -0.6,
+      -1.2
+     ],
+     "pumps": [
+      0.1,
+      0.4
+     ],
+     "sandals": [
+      0.1,
+      0.3
+     ],
+     "flats": [
+      0.3,
+      -0.5
+     ],
+     "loafers": [
+      0.3,
+      -0.5
+     ],
+     "boots": [
+      0.2,
+      -0.2
+     ]
+    },
+    "Slim": {
+     "skate": [
+      0.2,
+      -0.5
+     ],
+     "runner": [
+      0.3,
+      0.0
+     ],
+     "high_top": [
+      0.0,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -0.9
+     ],
+     "slides": [
+      -0.6,
+      -1.2
+     ],
+     "pumps": [
+      0.1,
+      0.4
+     ],
+     "sandals": [
+      0.1,
+      0.3
+     ],
+     "flats": [
+      0.3,
+      -0.5
+     ],
+     "loafers": [
+      0.3,
+      -0.5
+     ],
+     "boots": [
+      0.2,
+      -0.2
+     ]
+    },
+    "Heavier": {
+     "skate": [
+      0.2,
+      -0.5
+     ],
+     "runner": [
+      0.3,
+      0.0
+     ],
+     "high_top": [
+      0.0,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -0.9
+     ],
+     "slides": [
+      -0.6,
+      -1.2
+     ],
+     "pumps": [
+      0.1,
+      0.4
+     ],
+     "sandals": [
+      0.1,
+      0.3
+     ],
+     "flats": [
+      0.3,
+      -0.5
+     ],
+     "loafers": [
+      0.3,
+      -0.5
+     ],
+     "boots": [
+      0.2,
+      -0.2
+     ]
+    },
+    "Long feet": {
+     "skate": [
+      0.1,
+      -0.6
+     ],
+     "runner": [
+      0.3,
+      -0.2
+     ],
+     "high_top": [
+      -0.0,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -1.0
+     ],
+     "slides": [
+      -0.8,
+      -1.3
+     ],
+     "pumps": [
+      -2.8,
+      -2.4
+     ],
+     "sandals": [
+      -1.7,
+      -1.7
+     ],
+     "flats": [
+      0.3,
+      -0.6
+     ],
+     "loafers": [
+      0.1,
+      -0.8
+     ],
+     "boots": [
+      -0.7,
+      -1.1
+     ]
+    },
+    "Short feet": {
+     "skate": [
+      0.2,
+      -0.5
+     ],
+     "runner": [
+      0.4,
+      0.3
+     ],
+     "high_top": [
+      0.1,
+      -0.6
+     ],
+     "slipper": [
+      -0.4,
+      -0.9
+     ],
+     "slides": [
+      -0.5,
+      -1.1
+     ],
+     "pumps": [
+      0.3,
+      0.6
+     ],
+     "sandals": [
+      0.2,
+      0.5
+     ],
+     "flats": [
+      0.3,
+      -0.3
+     ],
+     "loafers": [
+      0.3,
+      -0.2
+     ],
+     "boots": [
+      0.2,
+      0.5
+     ]
+    },
+    "Wide feet": {
+     "skate": [
+      0.1,
+      -0.6
+     ],
+     "runner": [
+      0.2,
+      0.0
+     ],
+     "high_top": [
+      0.0,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -0.9
+     ],
+     "slides": [
+      -0.7,
+      -1.2
+     ],
+     "pumps": [
+      0.0,
+      0.3
+     ],
+     "sandals": [
+      -0.0,
+      0.2
+     ],
+     "flats": [
+      0.2,
+      -0.5
+     ],
+     "loafers": [
+      0.1,
+      -0.6
+     ],
+     "boots": [
+      0.0,
+      -0.2
+     ]
+    },
+    "Tall": {
+     "skate": [
+      0.2,
+      -0.5
+     ],
+     "runner": [
+      0.3,
+      0.0
+     ],
+     "high_top": [
+      0.1,
+      -0.6
+     ],
+     "slipper": [
+      -0.5,
+      -0.9
+     ],
+     "slides": [
+      -0.6,
+      -1.1
+     ],
+     "pumps": [
+      0.1,
+      0.6
+     ],
+     "sandals": [
+      0.0,
+      0.2
+     ],
+     "flats": [
+      0.3,
+      -0.4
+     ],
+     "loafers": [
+      0.2,
+      -0.5
+     ],
+     "boots": [
+      0.1,
+      -0.2
+     ]
+    }
+   }
+  },
+  "feet stand in the heels as worked out": {
+   "ok": true,
+   "degrees": 0.039
+  },
+  "straps lie on the foot, not in it": {
+   "ok": true,
+   "percent_and_deepest_mm": {
+    "slides, Model": [
+     0.0,
+     -1.77
+    ],
+    "sandals, Model": [
+     0.0,
+     1.56
+    ],
+    "slides, Long feet": [
+     0.0,
+     -1.57
+    ],
+    "sandals, Long feet": [
+     0.0,
+     0.3
+    ],
+    "slides, Wide feet": [
+     0.0,
+     -2.74
+    ],
+    "sandals, Wide feet": [
+     0.0,
+     0.64
+    ],
+    "slides, Heavier": [
+     0.0,
+     -1.77
+    ],
+    "sandals, Heavier": [
+     0.0,
+     1.16
+    ]
+   }
+  },
+  "geometry nodes and NumPy agree": {
+   "ok": true,
+   "mm": 0.0002
+  },
+  "walk: soles touch the floor and do not dip into it": {
+   "ok": true,
+   "mm": {
+    "pumps, Walk": {
+     "deepest": -0.3,
+     "highest_of_the_lower_foot": 0.2,
+     "foot_through": 0.0
+    },
+    "boots, Walk": {
+     "deepest": -0.5,
+     "highest_of_the_lower_foot": 0.1,
+     "foot_through": 0.0
+    },
+    "skate, Walk": {
+     "deepest": -0.7,
+     "highest_of_the_lower_foot": 0.4,
+     "foot_through": 0.0
+    },
+    "slides, Walk": {
+     "deepest": -1.3,
+     "highest_of_the_lower_foot": 0.6,
+     "foot_through": 0.0
+    },
+    "runner, Walk": {
+     "deepest": -0.7,
+     "highest_of_the_lower_foot": 0.8,
+     "foot_through": 0.0
+    }
+   }
+  },
+  "run: shoes do not dip into the floor": {
+   "ok": true,
+   "mm": {
+    "pumps, Run": {
+     "deepest": -0.3,
+     "highest_of_the_lower_foot": 74.4,
+     "foot_through": 0.0
+    },
+    "boots, Run": {
+     "deepest": -0.4,
+     "highest_of_the_lower_foot": 73.7,
+     "foot_through": 0.0
+    },
+    "skate, Run": {
+     "deepest": -0.7,
+     "highest_of_the_lower_foot": 74.3,
+     "foot_through": 0.0
+    },
+    "slides, Run": {
+     "deepest": -1.4,
+     "highest_of_the_lower_foot": 74.0,
+     "foot_through": 0.0
+    },
+    "runner, Run": {
+     "deepest": -0.2,
+     "highest_of_the_lower_foot": 74.5,
+     "foot_through": 0.0
+    }
+   }
+  },
+  "the lining stays inside the upper, also in walk and run": {
+   "ok": true,
+   "percent": {
+    "skate": 0.0,
+    "runner": 0.0,
+    "high_top": 1.03,
+    "slipper": 0.88,
+    "pumps": 0.0,
+    "flats": 0.0,
+    "loafers": 0.0,
+    "boots": 0.0
+   },
+   "note": "What is left are folds at the ball while the foot leaves the floor"
+  },
+  "walk and run: no foot comes through": {
+   "ok": true
+  },
+  "heels in every pose, also sitting": {
+   "ok": true,
+   "degrees_lowest_mm_through": {
+    "pumps": {
+     "Model": [
+      0.01,
+      -0.6,
+      0.0
+     ],
+     "Contrapposto": [
+      0.022,
+      -0.3,
+      0.0
+     ],
+     "Crouching": [
+      0.012,
+      -0.6,
+      0.0
+     ],
+     "Sitting": [
+      0.0,
+      -5.6,
+      0.0
+     ],
+     "T-pose": [
+      0.024,
+      -0.6,
+      0.0
+     ]
+    },
+    "skate": {
+     "Model": [
+      0.02,
+      -0.3,
+      0.0
+     ],
+     "Contrapposto": [
+      0.02,
+      -1.0,
+      0.0
+     ],
+     "Crouching": [
+      0.012,
+      -1.0,
+      0.0
+     ],
+     "Sitting": [
+      0.0,
+      -4.9,
+      0.0
+     ],
+     "T-pose": [
+      0.024,
+      -1.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "a pose made by hand stays, the feet get the turn of the heel": {
+   "ok": true,
+   "degrees": 31.2
+  },
+  "taken off: she stands as before": {
+   "ok": true,
+   "higher_in_heels_mm": 48.0,
+   "mm": 0.0
+  },
+  "own shoes take the place of the shoes of an outfit and give it back": {
+   "ok": true,
+   "points_away_and_height": {
+    "casual": [
+     0,
+     2512,
+     0,
+     24.0,
+     18.2,
+     24.0
+    ],
+    "qipao_armor": [
+     0,
+     2542,
+     0,
+     78.0,
+     18.2,
+     78.0
+    ],
+    "rogue": [
+     0,
+     2498,
+     0,
+     32.0,
+     18.2,
+     32.0
+    ]
+   }
+  },
+  "hems lie over high shoes": {
+   "ok": true,
+   "percent_of_the_lower_edge_inside_the_shoe": {
+    "casual, high_top": [
+     0.5,
+     0.9,
+     1.1,
+     1.0,
+     1.1
+    ],
+    "casual, boots": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "casual, skate": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "coat, boots": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "stockings stay inside closed shoes": {
+   "ok": true,
+   "percent": {
+    "skate": 0.0,
+    "runner": 0.0,
+    "high_top": 0.0,
+    "slipper": 0.0,
+    "pumps": 0.0,
+    "flats": 0.0,
+    "loafers": 0.0,
+    "boots": 0.0
+   }
+  },
+  "light enough for a game": {
+   "ok": true,
+   "triangles_of_both_shoes": {
+    "skate": 29872,
+    "runner": 32464,
+    "high_top": 36224,
+    "slipper": 22052,
+    "slides": 13384,
+    "pumps": 17088,
+    "sandals": 18432,
+    "flats": 17968,
+    "loafers": 22560,
+    "boots": 25360
+   }
+  },
+  "panel: button and colours work": {
+   "ok": true
+  }
+ }
+}

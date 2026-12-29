@@ -185,7 +185,7 @@ def fitted(scene, choice):
 
 def matrices(arm, R):
     """World matrices of the bones as Blender shows them, in the order of the rig."""
-    k = (arm.data.session_uid, tuple(round(x, 5) for n in ('Hips', 'LeftUpperArm', 'RightLowerLeg') for x in arm.data.bones[n].head_local))
+    B = arm.data.bones; k = (arm.data.session_uid, *(np.round(get(B, q, 3), 5).tobytes() for q in ('head_local', 'tail_local')))          # all bones: a longer foot moves only the toes
     if _kept.get('rest') != k:
         _kept.update(rest=k, back=np.array([np.linalg.inv(np.array(arm.data.bones[n].matrix_local)) for n in R.names]))
     return np.einsum('kij,kjl->kil', np.array([arm.pose.bones[n].matrix for n in R.names]), _kept['back'])[:, :3]
@@ -244,7 +244,7 @@ def film(D, first, loop, mark=''):
 
 
 def mark(key):
-    return hashlib.md5(repr(key).encode()).hexdigest()
+    a = bpy.data.objects.get('HS_Rig'); return hashlib.md5((repr(key)+(a.get('hs_shoe', '') if a else '')).encode()).hexdigest()          # other shoes, another walk
 
 
 class Loop:

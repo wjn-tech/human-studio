@@ -63,6 +63,11 @@ def move(name):
 def wear(*names): C.wear(s, names); bpy.context.view_layer.update()
 
 
+def shoes(name, colours=None):
+    from clothes import shoes as F
+    o = F.change(s, name, colours, play=lambda p: pose(p) if p not in V.LENGTH else move(p)); bpy.context.view_layer.update(); return o
+
+
 def camera(turn, middle, height, lens=70., x=0.):
     """From the front (0) turned to her left side, looking level at `middle`, showing `height` metres."""
     c = O.get('HS review camera')
@@ -78,6 +83,11 @@ def studio(size, samples, hair=False):
     if f is None:
         bpy.ops.mesh.primitive_plane_add(size=14); f = bpy.context.object; f.name = 'HC floor'; m = bpy.data.materials.new('HC floor'); m.use_nodes = True; m.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (.30, .31, .325, 1); m.node_tree.nodes['Principled BSDF'].inputs['Roughness'].default_value = .9; f.data.materials.append(m)
     s.cycles.max_bounces = 5; s.cycles.transparent_max_bounces = 12
+
+
+def near(turn, at, height, up=.1, lens=70.):
+    """The review camera close to a place, `up` metres above it."""
+    camera(turn, at[2], height, lens); c = s.camera; t = Vector(at); a = math.radians(turn); d = height*lens/24.; c.location = t+Vector((math.sin(a)*d, -math.cos(a)*d, up)); c.rotation_euler = (t-c.location).to_track_quat('-Z', 'Y').to_euler()
 
 
 def shot(f): s.render.filepath = str(f); bpy.ops.render.render(write_still=True)

@@ -1,5 +1,7 @@
 """The skeleton inside Blender: bones, weights, live corrective shapes, head, nails, hand and foot controls. Works on the open figure file.
 Nothing is written into the body mesh except vertex groups and attributes. Its points stay under the control of Body Lab and Tissue Lab."""
+import json
+
 import bpy
 import numpy as np
 from mathutils import Matrix, Vector
@@ -7,7 +9,7 @@ from mathutils import Matrix, Vector
 from . import motion
 from .core import KEY_ANGLES, PATHS, Flesh, Rig, key_weights, path_direction
 
-ARM, HOLD, SHAPES = 'HS_Rig', 'HS_POSE', 'Pose shapes'
+ARM, HOLD, SHAPES, SHOE = 'HS_Rig', 'HS_POSE', 'Pose shapes', 'HS_Shoe'
 IK = {'Arm': ('UpperArm', 'LowerArm', 'Hand'), 'Leg': ('UpperLeg', 'LowerLeg', 'Foot')}
 SIDES = (('Left', 1.), ('Right', -1.))
 _rig, _flesh = [None], [None]
@@ -16,7 +18,29 @@ _rig, _flesh = [None], [None]
 def rig():
     if _rig[0] is None:
         _rig[0] = Rig()
+    a = bpy.data.objects.get(ARM); q = a.get('hs_shoe', '') if a else ''
+    if q != getattr(_rig[0], 'shoe_text', ''):
+        _rig[0].shoe_text, _rig[0].shoe = q, json.loads(q) if q else None
     return _rig[0]
+
+
+def shoe_turns(arm):
+    """Shoes with a heel turn foot and toes on top of every pose, also of one made by hand: four hidden objects hold the turns. Returns {bone: turn in its own axes}."""
+    R = rig(); q = motion.shod(R, R.now) if hasattr(R, 'now') else None; out = {}
+    for s, _ in SIDES:
+        for n in ('Foot', 'Toes'):
+            b = arm.pose.bones[s+n]; c = b.constraints.get(SHOE); o = bpy.data.objects.get(f'{SHOE} {s} {n}')
+            if q is None:
+                if c is not None:
+                    c.influence = 0.
+                continue
+            B = np.array(arm.data.bones[s+n].matrix_local)[:3, :3]; T = Matrix((B.T@q['foot' if n == 'Foot' else 'toes']@B).tolist()).to_quaternion(); out[s+n] = T
+            if o is None:
+                o = bpy.data.objects.new(f'{SHOE} {s} {n}', None); (arm.users_collection[0] if arm.users_collection else bpy.context.scene.collection).objects.link(o); o.empty_display_size = .01; o.rotation_mode = 'QUATERNION'; o.hide_render = True; o.hide_select = True; o.hide_set(True)
+            if c is None:
+                c = b.constraints.new('COPY_ROTATION'); c.name = SHOE; c.target = o; c.mix_mode = 'AFTER'; c.target_space = 'WORLD'; c.owner_space = 'LOCAL'          # a free object has no turn of its own in local space
+            o.rotation_quaternion = T; c.influence = 1.
+    return out
 
 
 def flesh():
@@ -98,6 +122,8 @@ def fit(scene, body, face, points):
         for kind, (a, b_, c) in IK.items():
             for s, m in SIDES:
                 h, k, e = (J[R.row[s+x]] for x in (a, b_, c)); q = d.edit_bones[f'{s}{c}Control']; f = E[R.row[s+c]]-e; q.head, q.tail = e, e+f*1.15; q.align_roll(roll(s+c)); p = d.edit_bones[f'{s}{kind}Pole']; o = np.array((0, .45, 0)) if kind == 'Arm' else np.array((0, -.50, 0)); p.head, p.tail = k+o, k+o+(0, 0, .05)
+    if getattr(R, 'shoe', None):
+        shoe_turns(arm)
     return J, E
 
 
@@ -246,19 +272,34 @@ def local(L, B):
     return Matrix((B.T@L@B).tolist()).to_quaternion()
 
 
-def apply_pose(arm, pose, frame=None):
-    """Set a pose of rig/motion.py on the bones. With a frame number it is keyed."""
-    R = rig(); ang, root = motion.solve(R, R.now, pose); lift = 0.
+def pose_turns(arm, pose):
+    """({bone: quaternion}, place of the hips) of a pose of rig/motion.py on this figure."""
+    R = rig(); ang, root = motion.solve(R, R.now, pose); lift = 0.; added = shoe_turns(arm); out = {}
     if pose.get('floor'):
-        M = R.pose(R.now, ang, root); lift = -min(float((R.skin(R.body, M))[:, 2].min()), 9.)
+        M = R.pose(R.now, *motion.solve(R, R.now, pose, bare=True)); lift = -min(float((R.skin(R.body, M))[:, 2].min()), 9.)
     for n in R.names:
-        s = next((q for q, _ in SIDES if n.startswith(q)), ''); b = arm.pose.bones[n]; B = np.array(arm.data.bones[n].matrix_local)[:3, :3]
+        s = next((q for q, _ in SIDES if n.startswith(q)), ''); B = np.array(arm.data.bones[n].matrix_local)[:3, :3]
         if n[len(s):] in R.spec['twist'] or n.endswith('Eye'):
             continue
-        q = local(ang.get(n, np.eye(3)), B)
+        q = local(ang.get(n, np.eye(3)), B); out[n] = q@added[n].inverted() if n in added else q          # the shoe adds its turn by itself
+        if n == 'Hips':
+            place = Vector((B.T@(root+np.array([0, 0, lift]))).tolist())
+    return out, place
+
+
+def holds(arm, pose, much=.002):
+    """True if she stands in this pose now and nothing was turned by hand."""
+    q, _ = pose_turns(arm, pose); return all(1-abs(arm.pose.bones[n].rotation_quaternion.normalized().dot(t)) < much*much for n, t in q.items())
+
+
+def apply_pose(arm, pose, frame=None):
+    """Set a pose of rig/motion.py on the bones. With a frame number it is keyed."""
+    turns, place = pose_turns(arm, pose)
+    for n, q in turns.items():
+        b = arm.pose.bones[n]
         if frame is not None and b.rotation_quaternion.dot(q) < 0:
             q.negate()
-        b.rotation_quaternion = q; b.location = Vector((B.T@(root+np.array([0, 0, lift]))).tolist()) if n == 'Hips' else (0, 0, 0)
+        b.rotation_quaternion = q; b.location = place if n == 'Hips' else (0, 0, 0)
         if frame is not None:
             b.keyframe_insert('rotation_quaternion', frame=frame)
             if n == 'Hips':

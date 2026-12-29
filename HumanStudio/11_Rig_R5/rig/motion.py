@@ -57,22 +57,46 @@ def leg(rig, rest, H, s, ankle, F, knee):
     side = knee-(knee@d)*d; side /= np.linalg.norm(side); q = p+d*l1*c+side*l1*np.sqrt(max(0., 1-c*c)); e = p+d*m; fwd = np.array([0., -1., 0.]); T = align(k-h, q-p, fwd, side); S = align(a-k, e-q, fwd, side); return {s+'UpperLeg': H[:, :3].T@T, s+'LowerLeg': T.T@S, s+'Foot': S.T@F}
 
 
+def shod(rig, rest):
+    """What the shoes she wears do to her feet, None when barefoot. The back of the foot is raised by `pitch` degrees about the ball, the toes stay on the floor. rig.shoe: dict(pitch, toes, sole, tip) for the model figure.
+    foot, toes: turns about the axes of the T-pose, lift: how much higher she stands, heel: place where the heel touches the floor, metres behind the ankle. Longer feet get a flatter foot in the same heel."""
+    q = getattr(rig, 'shoe', None)
+    if not q:
+        return None
+    J, E = rest; a, b = J[rig.row['LeftFoot']], J[rig.row['LeftToes']]; t = np.degrees(np.arcsin(np.clip(np.sin(np.radians(q['pitch']))*.1063/max(a[1]-b[1], .05), 0, .9))); A = turn((t, 0, 0)); d = A@(a-b); return dict(pitch=t, foot=A, toes=turn((-t-q['toes'], 0, 0)), lift=float(b[2]+q['sole']+d[2]-a[2]), ball=-d, heel=q['tip'])
+
+
+def shoe_place(rig, rest, s, at, yaw, pitch, lift, q):
+    """The same as foot_place in shoes. The floor lies `lift` below, because the hips are raised by that much afterwards. The sole bends at the ball, the part below the toes stays flat on the floor. In high heels the foot rolls less, and she sets it down flatter."""
+    J, E = rest; a = J[rig.row[s+'Foot']]; k = min(q['pitch']/33, 1.); p = pitch*(1-.55*k) if pitch > 0 else pitch*(1-.75*k); m = 1. if s == 'Left' else -1.; c = a+q['ball']*(m, 1, 1) if p > 0 else np.array([a[0], a[1]+q['heel'], -q['lift']]); Y = turn((0, 0, yaw)); P = turn((p, 0, 0)); w = c+P@(a-c); w = a*(1, 1, 0)+Y@(w-a*(1, 1, 0))+(at[0], at[1], lift); return w, Y@P@q['foot'], p
+
+
 def foot_place(rig, rest, s, at, yaw, pitch, lift=0.):
     """Ankle place and turn of a foot on the floor. pitch > 0: heel up, turning about the ball. pitch < 0: toes up, turning about the heel."""
     J, E = rest; r = rig.row; a, b = J[r[s+'Foot']], J[r[s+'Toes']]; heel = np.array([a[0], a[1]+.035, 0.]); ball = np.array([b[0], b[1], 0.]); Y = turn((0, 0, yaw)); P = turn((pitch, 0, 0)); c = ball if pitch > 0 else heel; q = c+P@(a-c); q = a*(1, 1, 0)+Y@(q-a*(1, 1, 0))+(at[0], at[1], lift); return q, Y@P
 
 
-def solve(rig, rest, pose):
-    """Pose dictionary -> (local turns {bone: matrix}, root shift)."""
-    ang = {k: compose(v) for k, v in expand(pose.get('angles', {})).items()}; root = np.array(pose.get('shift', (0., 0., 0.)), float)
+def solve(rig, rest, pose, bare=False):
+    """Pose dictionary -> (local turns {bone: matrix}, root shift). Shoes with a heel change the feet, not the height of the hips. bare: as if she wore none."""
+    shoe = None if bare else shod(rig, rest); ang = {k: compose(v) for k, v in expand(pose.get('angles', {})).items()}; root = np.array(pose.get('shift', (0., 0., 0.)), float)
     if 'hips' in pose:
         ang['Hips'] = turn(pose['hips'])
     if 'feet' in pose:
         i = rig.row['Hips']; R = ang.get('Hips', np.eye(3)); H = np.c_[R, rest[0][i]-R@rest[0][i]+root]
         for q, f in pose['feet'].items():
-            s = {'L': 'Left', 'R': 'Right'}[q]; p, F = foot_place(rig, rest, s, f['at'], f['turn'], f['pitch'], f.get('lift', 0.)); knee = turn((0, 0, f.get('knee', f['turn'])))@np.array([0., -1., 0.]); ang.update(leg(rig, rest, H, s, p, F, knee))
+            s = {'L': 'Left', 'R': 'Right'}[q]; roll = f['pitch']
+            if shoe:
+                p, F, roll = shoe_place(rig, rest, s, f['at'], f['turn'], f['pitch'], f.get('lift', 0.), shoe)
+            else:
+                p, F = foot_place(rig, rest, s, f['at'], f['turn'], f['pitch'], f.get('lift', 0.))
+            knee = turn((0, 0, f.get('knee', f['turn'])))@np.array([0., -1., 0.]); ang.update(leg(rig, rest, H, s, p, F, knee))
             if f['pitch'] > 0 and f.get('toes', True):
-                ang[s+'Toes'] = turn((-f['pitch'], 0, 0))
+                ang[s+'Toes'] = turn((-roll*float(f.get('toes', True)), 0, 0))          # a share: the toes stretch again while the foot leaves the floor
+    if shoe:                                                         # also feet that do not stand on the floor have the shape of the shoe
+        for s, k in (('Left', 'L'), ('Right', 'R')):
+            if k not in pose.get('feet', {}):
+                ang[s+'Foot'] = ang.get(s+'Foot', np.eye(3))@shoe['foot']
+            ang[s+'Toes'] = shoe['toes']@ang.get(s+'Toes', np.eye(3))
     for q, h in pose.get('hands', {}).items():
         ang.update(arm(rig, rest, rig.pose(rest, ang, root), {'L': 'Left', 'R': 'Right'}[q], h))
     return ang, root
@@ -103,8 +127,8 @@ def walk(t, stride=1.22, narrow=.55, sway=1.):
         else:
             z = (u-stance)/(1-stance); g = z*z*(3-2*z); slope = stride*(1-stance); y = half+(-2*half)*g+slope*(z*(1-z)**2-z*z*(1-z)); lift = .042*np.sin(np.pi*z)**1.5*(1-.25*z)
         feet[q] = dict(at=(-m*.055*narrow, y), turn=m*5, pitch=pitch, lift=lift, knee=m*3, toes=u < stance+.04)
-        if u >= stance+.04:                                         # toes stretch again in the air
-            feet[q]['toes'] = False
+        if u >= stance+.04:                                         # the toes stretch again in the air, bit by bit, so they do not dip into the floor
+            z = np.clip((u-stance-.04)/.15, 0, 1); feet[q]['toes'] = 1-z*z*(3-2*z)
     a = np.cos(w*t); b = np.sin(w*t); roll = 5.*sway*np.sin(w*t+.25); yaw = 7*a; hips = (2.5, roll, -yaw); shift = (.026*sway*np.sin(w*t-.15), 0., -.030-.017*np.cos(2*w*t-.35))
     ang = {**HAND, 'Spine': (1.5, -.55*roll, .5*yaw), 'Chest': (0, -.45*roll, .75*yaw), 'UpperChest': (-1.5, -.2*roll, .65*yaw), 'Neck': (1, .1*roll, -.45*yaw), 'Head': (0, .1*roll, -.45*yaw)}
     for q, m in (('L', 1), ('R', -1)):

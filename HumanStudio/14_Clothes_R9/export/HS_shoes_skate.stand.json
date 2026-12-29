@@ -1,0 +1,11 @@
+{
+ "schema": "human-studio-shoes/1",
+ "shoe": "skate",
+ "title": "Skate shoes",
+ "triangles": 29872,
+ "foot_turn_about_side_axis_degrees": 0.65,
+ "toes_turn_about_side_axis_degrees": -0.65,
+ "axis": "x of the T-pose, positive lifts the heel. Turn Foot against LowerLeg and Toes against Foot, after the turns of the pose",
+ "hips_higher_metres": 0.0157,
+ "hide_below": "skin of the foot, for closed shoes"
+}

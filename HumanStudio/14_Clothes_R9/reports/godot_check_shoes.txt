@@ -1,0 +1,4 @@
+CHK load 0
+CHK shoes: bones 64 triangles 17088 size (0.292502, 0.116811, 0.239267) colour (2048.0, 2048.0) relief true rough and metal true
+CHK load 0
+CHK shoes: bones 64 triangles 29872 size (0.303902, 0.130722, 0.230418) colour (2048.0, 2048.0) relief true rough and metal true

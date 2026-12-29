@@ -111,3 +111,7 @@
 | 107 | The band makes its dent as a step in the modifier, from the soft layer and the body fat. | The body data stay untouched. The same door is ready for tight belts and straps. | Switch it off with the slider at 0 |
 | 108 | The knit is a formula, the lace is drawn by formulas. | Sharp at any distance, free settings, no licence questions. | An engine gets a baked picture |
 | 109 | The tab in the character file renews itself from the folder. | A change of the tab does not need a new file of 72 MB. | One function, `newest()` |
+| 110 | Shoes are own designs, modelled by code around her foot. | No licence questions, one kit makes many shoes, and a changed foot only needs a new run. | `build/shoes/designs.py` |
+| 111 | Shoes hang on three frames of the skin with the shares of the skin, and not on cloth simulation. | A sole must not stretch or flutter, and it has to bend exactly where the foot bends. | The same shares serve as bone weights in an engine |
+| 112 | The turn of the foot in heels is added to the skeleton on top of every pose, and the ready movements are solved for the heel. | Poses made by hand keep working, and no foot hovers or sinks in walk and run. | Without shoes nothing changes |
+| 113 | The toes stretch bit by bit after the foot has left the floor. | In the approved walk they dipped into the floor for two pictures. | One line in `motion.walk` |

@@ -161,9 +161,10 @@ def piece(name, k, on):
 
 def refresh():
     """Everything that depends on which pieces are worn: covered skin, nails, hair, height of the heels."""
-    b = body(); n = len(b.data.vertices); T, A, B = np.zeros(n, np.float32), np.zeros(n, np.int32), np.zeros(n, np.int32); feet, hands, hood, heel = False, set(), False, 0.
+    from . import shoes
+    b = body(); n = len(b.data.vertices); own = shoes.worn(); T, A, B = np.zeros(n, np.float32), np.zeros(n, np.int32), np.zeros(n, np.int32); feet, hands, hood, heel = False, set(), False, 0.
     for w in worn():
-        q, x = outfit(w), mesh_of(w); away = [int(i) for i in x['away']]; on = lambda k: k not in away; below = (q.z['limb'][q.on_nodes.index] > 0)*q.on_nodes.share if w != 'coat' and 'coat' in worn() else np.zeros((q.m, 1)); _attribute(x.data, 'HC_Away', 'FLOAT', 'value', (np.isin(q.piece, away) | (below.sum(1) > .5)).astype(np.float32));          # short sleeves are left out below the coat
+        q, x = outfit(w), mesh_of(w); away = [int(i) for i in x['away']]+[k for k, p in enumerate(q.spec['pieces']) if own and p['name'][:-2] in ('shoe', 'boot')]; on = lambda k: k not in away; below = (q.z['limb'][q.on_nodes.index] > 0)*q.on_nodes.share if w != 'coat' and 'coat' in worn() else np.zeros((q.m, 1)); _attribute(x.data, 'HC_Away', 'FLOAT', 'value', (np.isin(q.piece, away) | (below.sum(1) > .5)).astype(np.float32));          # short sleeves are left out below the coat
         x.data.update(); t = np.where(np.isin(q.under_by, away) | (q.under_by < 0), 0, q.under)[:n]; m = t > T; T[m] = t[m]; A[m], B[m] = q.under_to[:n][m, 0], q.under_to[:n][m, 1]
         for k, p in enumerate(q.spec['pieces']):
             s = p['name']
@@ -173,6 +174,10 @@ def refresh():
                     heel = max(heel, q.spec['heel'])
                 if s[:-2] in ('glove', 'arm'):
                     hands.add(s[-1])
+    if own:                                                          # own shoes take the place of the shoes of an outfit
+        t, a, c = shoes.under(n); m = t > T; T[m], A[m], B[m] = t[m], a[m], c[m]; feet |= shoes.spec(own)['covers'] != 'open'
+        from rig import blend as RB
+        heel = shoes.lift(RB.rig())
     prepare(b)
     for k, v in (('HC_T', T), ('HC_ToA', A), ('HC_ToB', B)):
         b.data.attributes[k].data.foreach_set('value', v)
@@ -217,9 +222,10 @@ def ground(scene, choice, R, S, M):
     """(outfit, skin, solver) of everything worn, for this figure. S: fitted soft tissue solver, M: bones now. choice: (soft, stiff, heavy)."""
     from rig import blend as RB
     from soft import blend as X
+    from . import shoes
     from .cloth import Solver
     from .skin import Skin, thin
-    fig = X.figure(scene); key = (fig, tuple(np.round(R.now[0], 4).ravel().tolist()), tuple(worn()), choice)
+    fig = X.figure(scene); key = (fig, tuple(np.round(R.now[0], 4).ravel().tolist()), tuple(worn()), choice, getattr(R, 'shoe_text', ''))
     if _kept.get('solver key') == key:
         return _kept['solver']
     T, L, m = X.lab(scene); v = np.asarray(m.deform(L.slider_values(scene), T.values(scene))[0], float); b, f = body(), face(); tri = np.array([p for p in _tris(b)]); ft = _tris(f); e = f.evaluated_get(bpy.context.evaluated_depsgraph_get()); n = len(f.data.vertices); W = np.array(e.matrix_world); h = get(e.data.vertices, 'co', 3)[:n].astype(float)@W[:3, :3].T+W[:3, 3]-(0, 0, outfit_heel()); H = M[R.row['Head']]; h = (h-H[:, 3])@H[:, :3]          # the head in the T-pose, carried by its bone
@@ -227,7 +233,7 @@ def ground(scene, choice, R, S, M):
     from rig import motion
     from rig.core import key_weights
     for w in worn():
-        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c]); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
+        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c, shoes.base()[1].ravel() if shoes.worn() else []]).astype(int); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); s_.shoes = shoes.Layer(shoes.worn(), need) if shoes.worn() else None; ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
     R.now = R.now; _kept.update({'solver key': key, 'solver': out}); return out
 
 
@@ -284,12 +290,13 @@ class Work:
         s.sets, s.poses, s.warm, s.closed, s.stay = sets, poses, warm, closed, stay; s.i = -warm; s.D = [[] for _ in sets]; s.done = 0.; s.total = warm+len(poses); s.lead = min(len(poses)//2, warm-1, 20) if closed else 0; s.way = [{} for _ in sets]
 
     def step(s):
+        from . import shoes
         i = s.i; n = len(s.poses); M, w, d, wind = s.poses[i % n if s.closed else max(i, 0)]; below = []
         for k, (q, skin, sol) in enumerate(s.sets):
             p, nn = skin(M, w, d); sol.wind = np.asarray(wind, float)
             if i == -s.warm and not s.stay:
                 sol.begin(p, nn)
-            old = sol.x.copy() if sol.x is not None else None; j = i-n; w_ = s.way[k]; x = sol.step(p, nn, extra=below, lead=(w_[j-1], w_[j], (j+s.lead)/(s.lead+1), (j+s.lead+1)/(s.lead+1)) if s.lead and j >= -s.lead else None)
+            old = sol.x.copy() if sol.x is not None else None; j = i-n; w_ = s.way[k]; x = sol.step(p, nn, extra=below+shoes.layer(sol, p), lead=(w_[j-1], w_[j], (j+s.lead)/(s.lead+1), (j+s.lead+1)/(s.lead+1)) if s.lead and j >= -s.lead else None)
             if s.lead and -s.lead-1 <= i < 0:
                 w_[i] = x.copy()
             if i >= 0:

@@ -25,6 +25,7 @@ A standalone, modular character creator and game-production pipeline: appealing 
 - R7 skin and face colours: one skin for head and body, its colour computed from melanin and blood, own maps instead of the ones sampled from the references, eyes, brows, lashes, makeup, nails, ten ready looks, random looks, blushing with feeling, the tab Skin, GLB with baked pictures. Engineering checks passed on 2026-12-28. The owner missed skin detail, wanted freckles only on request, live pressing and squeezing, and flesh that is elastic everywhere. All four were built the same day, art review open. See 13_Skin_R7 and 12_Soft_R6/docs/R6_2_TOUCH_AND_ELASTIC.md. The owner asked the same day for a face as real as the browser demo "Nobody", still as a game asset. Proposal, not started: docs/REAL_FACE_PLAN.md.
 - R9 clothes: six outfits supplied by the owner, five with about 500,000 triangles and one with 10,475, now 5,000 to 43,000, new UVs and textures, fitted on the character. They follow every figure, pose, movement and touch from nine places of the skin per carrier point. Own cloth solver with eleven materials: cloth, soft armor (leather), hard armor (metal, boxes). Tab Clothes. Ordered on 2026-12-28 before the hair (R8). Engineering checks passed on 2026-12-29, art review open. See 14_Clothes_R9. The right to sell the outfits is not cleared.
 - R9 stockings: stockings, tights and socks as own work, eight looks, any length, thickness, pattern and colour, a band that presses into the thigh. They are the skin of the legs itself, so they follow everything without simulation. Ordered and engineering checks passed on 2026-12-29, art review open.
+- R9 shoes: ten own designs from skate shoes to high heels, with four free colours, held by foot, toes and lower leg. In heels the foot stands on the ball in every pose, and walk and run are solved for the height. Ordered and engineering checks passed on 2026-12-29, art review open.
 - R9 face added to the repository in 01_Face_R9 on 2026-12-25.
 
 ## R4 status
@@ -60,6 +61,7 @@ A standalone, modular character creator and game-production pipeline: appealing 
 | Scars, tattoos, freckles below the neck, new mouth colours (R7) | Not started |
 | Baked pictures for engines (R7, R10) | Experiment, opened in Godot 4.4.1. A repeating detail map for the body exists, not connected in the GLB |
 | Six outfits that fit every figure, cloth simulation, soft and hard armor (R9) | Built and tested on 2026-12-29, waiting for the owner's art review |
+| Shoes, flat and with heels (R9) | Built and tested on 2026-12-29, waiting for the owner's art review |
 | Stockings and tights (R9) | Built and tested on 2026-12-29, waiting for the owner's art review |
 | Clothes that press into the body (R6, R9) | The band of stockings does. The outfits do not yet |
 | Own designs, sewing patterns, free combination of pieces (R9) | Not started. Single pieces can be taken off, the coat goes over two other outfits |

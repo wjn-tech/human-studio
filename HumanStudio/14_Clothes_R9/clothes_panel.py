@@ -126,19 +126,20 @@ def soft_choice(s):
 
 def live(s, B, X, C, w):
     """The clothes answer at once while somebody pulls her, turns a bone or a movement plays."""
+    from clothes import shoes as F
     from rig.core import key_weights
     q = s.hs_clothes; R = B.rig(); now = time.perf_counter(); M = C.matrices(R); sets = C.ground(s, choice(q), R, X.fitted(s, soft_choice(s)), M); k = key_weights(R, R.now, X.turns(R, M)); c = cage(); d = None if not s.hs_soft.on else C.swing() if c.data.shape_keys is None else C.swing(s.frame_current-1); new = _live[0] is not sets or now-_live[1] > 3.
     for (o, skin, sol), n in zip(sets, w):
         p, nn = skin(M, k, d)
         if new:
             sol.begin(p, nn)
-        sol.wind = C.breeze(q.wind, (now % 4)/4); x = sol.step(p, nn, dt=min(max(now-_live[1], 1/40), 1/15) if not new else 1/30); C.rest(n, x-sol.T, 'live')
+        sol.wind = C.breeze(q.wind, (now % 4)/4); x = sol.step(p, nn, dt=min(max(now-_live[1], 1/40), 1/15) if not new else 1/30, extra=F.layer(sol, p)); C.rest(n, x-sol.T, 'live')
     _live[:] = [sets, now]; redraw(); return .01
 
 
 def tick():
     try:
-        follow_stockings(); w = work(); _note[0] = ''; return w
+        follow_shoes(); follow_stockings(); w = work(); _note[0] = ''; return w
     except Exception as e:                                          # a timer must not die, the panel shows the reason
         _job[:] = [None, '']; _note[0] = str(e)[:90]; redraw(); return 1.5
 
@@ -334,6 +335,68 @@ class HSC_PT_stockings(bpy.types.Panel):
         c.row(align=True).prop(q, 'pattern', expand=True); f = c.column(align=True); f.prop(q, 'size' if q.pattern == 'NET' else 'denier', slider=True); f.prop(q, 'shine', slider=True); f.prop(q, 'tight', slider=True); r = c.row(align=True); r.prop(q, 'colour', text=''); r.prop(q, 'reinforced')
 
 
+SHOES = (('skate', 'Skate shoes'), ('runner', 'Running shoes'), ('high_top', 'High sneakers'), ('slipper', 'House slippers'), ('slides', 'Slides'), ('pumps', 'High heels'), ('sandals', 'Heel sandals'), ('flats', 'Ballet flats'), ('loafers', 'Loafers'), ('boots', 'Ankle boots'))
+
+
+def shoe_on(): o = bpy.data.objects.get('HC shoes'); return o['shoe'] if o is not None else ''
+
+
+def paint_shoes(self, ctx):
+    """A colour of the shoes was changed."""
+    if not _quiet[0] and shoe_on():
+        pack(); from clothes import shoes as F; F.colour(shoe_on(), [self.main, self.second, self.sole, self.trim])
+
+
+def follow_shoes():
+    if shoe_on() and cage() is not None:
+        pack(); from clothes import shoes as F; F.follow()
+
+
+class HSShoes(bpy.types.PropertyGroup):
+    main: bpy.props.FloatVectorProperty(name='Main', subtype='COLOR', size=3, default=(.5, .5, .5), min=0., max=1., update=paint_shoes)
+    second: bpy.props.FloatVectorProperty(name='Second', subtype='COLOR', size=3, default=(.5, .5, .5), min=0., max=1., update=paint_shoes)
+    sole: bpy.props.FloatVectorProperty(name='Sole', subtype='COLOR', size=3, default=(.5, .5, .5), min=0., max=1., update=paint_shoes)
+    trim: bpy.props.FloatVectorProperty(name='Laces and lining', subtype='COLOR', size=3, default=(.5, .5, .5), min=0., max=1., update=paint_shoes)
+
+
+class HSC_OT_shoes(bpy.types.Operator):
+    bl_idname = 'hsc.shoes'; bl_label = 'Shoes'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Put these shoes on. They take the place of the shoes of an outfit. In heels she stands on the ball of the foot, in every pose'; name: bpy.props.StringProperty()
+
+    def execute(self, ctx):
+        pack(); from clothes import shoes as F; q = ctx.scene.hs_shoes
+        try:
+            F.change(ctx.scene, self.name or None, play=lambda p: bpy.ops.hsr.pose(name=p))
+            if self.name:
+                _quiet[0] = True; q.main, q.second, q.sole, q.trim = F.spec(self.name)['colours']
+        except Exception as e:
+            self.report({'ERROR'}, str(e)); return {'CANCELLED'}
+        finally:
+            _quiet[0] = False
+        return {'FINISHED'}
+
+
+class HSC_PT_shoes(bpy.types.Panel):
+    bl_label = 'Shoes'; bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = 'Clothes'; bl_order = 4
+
+    @classmethod
+    def poll(cls, ctx):
+        return cage() is not None and arm() is not None
+
+    def draw(self, ctx):
+        l = self.layout; q = ctx.scene.hs_shoes; w = shoe_on(); g = l.grid_flow(row_major=True, columns=5, even_columns=True, align=True)
+        for k, t in SHOES:
+            c = g.column(align=True); i = picture('shoe_'+k)
+            if i:
+                c.template_icon(icon_value=i, scale=3.2)
+            c.operator('hsc.shoes', text=t.split()[0] if k not in ('high_top', 'pumps', 'sandals', 'boots', 'flats') else dict(high_top='High top', pumps='Heels', sandals='Sandals', boots='Boots', flats='Flats')[k], depress=k == w).name = k
+        l.operator('hsc.shoes', text='No shoes', depress=not w).name = ''
+        if w:
+            b = l.box(); b.label(text=dict(SHOES)[w]); f = b.grid_flow(row_major=True, columns=2, even_columns=True, align=False)
+            for k in ('main', 'second', 'sole', 'trim'):
+                f.prop(q, k)
+            b.operator('hsc.shoes', text='First colours again', icon='LOOP_BACK').name = w
+
+
 def made_of(o):
     """Which cloth, which soft armor, which hard armor."""
     from clothes.materials import CLOTH
@@ -343,7 +406,7 @@ def made_of(o):
     return [t for t in out if t]
 
 
-CLASSES = (HSClothes, HSStockings, HSC_OT_stockings, HSC_PT_stockings, HSC_OT_wear, HSC_OT_piece, HSC_OT_reset, HSC_OT_mine, HSC_PT_main)
+CLASSES = (HSClothes, HSStockings, HSShoes, HSC_OT_stockings, HSC_PT_stockings, HSC_OT_shoes, HSC_PT_shoes, HSC_OT_wear, HSC_OT_piece, HSC_OT_reset, HSC_OT_mine, HSC_PT_main)
 
 
 def newest():
@@ -365,7 +428,7 @@ def register():
         if old is not None:
             bpy.utils.unregister_class(old)
         bpy.utils.register_class(k)
-    bpy.types.Scene.hs_clothes = bpy.props.PointerProperty(type=HSClothes); bpy.types.Scene.hs_stockings = bpy.props.PointerProperty(type=HSStockings)
+    bpy.types.Scene.hs_clothes = bpy.props.PointerProperty(type=HSClothes); bpy.types.Scene.hs_stockings = bpy.props.PointerProperty(type=HSStockings); bpy.types.Scene.hs_shoes = bpy.props.PointerProperty(type=HSShoes)
     if not bpy.app.background and not bpy.app.timers.is_registered(tick):
         bpy.app.timers.register(tick, first_interval=2.4)
 
