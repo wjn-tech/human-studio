@@ -2,7 +2,7 @@
  "schema": "human-studio-license-registry/1",
  "stage": "R9 clothes",
  "date": "2026-12-29",
- "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open. The stockings and the shoes are own work and not affected",
+ "status": "Internal development. The right to sell the nine outfits and the armour boots is NOT cleared yet, see still_open. The stockings, the eleven own pairs of shoes and the undersuit are own work and not affected",
  "shipped": [
   {
    "item": "clothes/, build/, tests/, review/, clothes_panel.py",
@@ -15,12 +15,12 @@
    "license": "Project asset, own work, no material of others"
   },
   {
-   "item": "data/shoes/*, data/textures/shoes_*, data/pictures/shoe_*, export/HS_shoes_*, build/shoes/",
+   "item": "data/shoes/* and data/textures/shoes_* without armor_boots, data/pictures/shoe_*, export/HS_shoes_*, build/shoes/",
    "source": "Designed, modelled and drawn by formulas for this project on 2026-12-29. No brand marks, side stripes, sole patterns or shapes copied from a product",
    "license": "Project asset, own work, no material of others"
   },
   {
-   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/HS_qipao_*  (everything of the six outfits, not the stockings and shoes)",
+   "item": "data/{knit,casual,coat,qipao_armor,qipao_flower,rogue}.npz with their textures and pictures, export/HS_qipao_*",
    "source": "Made from six FBX files supplied by the owner on 2026-12-28 (package 20261027230051.zip). Shapes were split, thinned out, remeshed and fitted, colours transferred onto new UVs. The originals are not in the repository",
    "license": "Open. Supplied by the owner, origin and terms not stated",
    "originals_sha256": {
@@ -49,6 +49,25 @@
      "f932400821694db669da9cb2a90e62e2f31a8b9de10bfa71a3778376afea0cbd"
     ]
    }
+  },
+  {
+   "item": "data/{pilot,gown,bow}.npz with their textures and pictures, data/shoes/armor_boots.npz, data/textures/shoes_armor_boots_*",
+   "source": "Made from three FBX files supplied by the owner on 2026-12-29 (package 20261229234239_d64b4609.zip). Split, thinned out, partly built again, fitted, colours transferred onto new UVs. The undersuit in pilot.npz is own work. The originals are not in the repository",
+   "license": "Open. Supplied by the owner, origin and terms not stated",
+   "originals_sha256": {
+    "pilot": [
+     "20261229234239_d64b4609.fbx",
+     "7d81bf080bf078b85fee3b4aeb5bfd32db3e5faeeb2c9f8da93243f201c2f207"
+    ],
+    "gown": [
+     "20261229234358_5cb1670e.fbx",
+     "1b4e6d385f8b155574aa0b72d0a758dc3adab99f08c1687a15099cc48275f041"
+    ],
+    "bow": [
+     "20261230000139_f999f7da.fbx",
+     "51689465da336f1d3ea4236c278bf4a29ab516cd823d8fdf3244030aac479aa6"
+    ]
+   }
   }
  ],
  "tools_used_to_prepare_the_data_not_shipped": [
@@ -64,7 +83,7 @@
   "Mueller and others 2005, Meshless Deformations Based on Shape Matching: hard parts stay hard"
  ],
  "still_open": [
-  "The files look like the result of an AI generator for 3D models. The owner has to name the service and the plan. Free plans of such services often do not allow commercial use",
+  "The files of both packages look like the result of an AI generator for 3D models. The owner has to name the service and the plan. Free plans of such services often do not allow commercial use",
   "Small labels in the pictures: back patch of the jeans, the shape and side mark of the sneakers. Change before a release. The own shoes of 2026-12-29 can already take the place of these sneakers",
   "The style of some outfits may follow existing games. To be checked before a release"
  ]

@@ -62,10 +62,10 @@ for f in FIG:
         F.change(s, n); F.follow(); P.play(s, 'Standing'); bpy.context.view_layer.update(); x = shoe(); h = len(x)//2; low[f][n] = [round(float(x[:h, 2].min()*1e3), 1), round(float(x[h:, 2].min()*1e3), 1)]; same = max(same, turned(bones(), want(motion.POSES['Standing'])))
         if n in closed:
             res[f][n] = out_of(); line[n] = max(line.get(n, 0.), lining()) if f in ('Model', 'Long feet', 'Tall') else line[n]
-ok('seven figures, ten shoes: no foot comes through', max(v for r in res.values() for v in r.values()) < .5, percent=res); ok('soles stand on the floor on every foot', all(-3.6 < v < 1.2 for r in low.values() for q in r.values() for v in q), lowest_mm=low); ok('feet stand in the heels as worked out', same < .1, degrees=round(same, 3)); st = {}
+ok('seven figures, all shoes: no foot comes through', max(v for r in res.values() for v in r.values()) < .5, percent=res); ok('soles stand on the floor on every foot', all(-3.6 < v < 1.2 for r in low.values() for q in r.values() for v in q), lowest_mm=low); ok('feet stand in the heels as worked out', same < .1, degrees=round(same, 3)); st = {}
 for f in ('Model', 'Long feet', 'Wide feet', 'Heavier'):
     figure(*FIG[f])
-    for n in ('slides', 'sandals'):
+    for n in ('slides', 'sandals', 'evening'):
         F.change(s, n); F.follow(); P.play(s, 'Standing'); bpy.context.view_layer.update(); st[f'{n}, {f}'] = sunk()
 ok('straps lie on the foot, not in it', all(a < 1.5 for a, _ in st.values()), percent_and_deepest_mm=st)
 figure({}, {}); m, e = {}, 0.

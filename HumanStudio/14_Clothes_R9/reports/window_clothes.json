@@ -1,6 +1,6 @@
 {
- "passed": 23,
- "of": 23,
+ "passed": 29,
+ "of": 29,
  "results": {
   "mouse: the button puts the knit dress on": true,
   "sportswear is off, the dress is worked out by itself": true,
@@ -24,8 +24,14 @@
   "the heels take the place of the sneakers of the outfit": true,
   "walking in heels": true,
   "other shoes while she walks: the walk is made anew": true,
-  "shoes off: she stands on her feet": true
+  "shoes off: she stands on her feet": true,
+  "armour: its boots come with it, she stands on their heels": true,
+  "gown: other shoes, colours of the panel go along": true,
+  "shoes she chose herself stay": true,
+  "without the cardigan the whole blouse is there": true,
+  "flats come back with the outfit": true,
+  "no outfit: its shoes go too": true
  },
- "walk_seconds": 64.4,
- "pictures_in_2_s": 6
+ "walk_seconds": 83.9,
+ "pictures_in_2_s": 4
 }

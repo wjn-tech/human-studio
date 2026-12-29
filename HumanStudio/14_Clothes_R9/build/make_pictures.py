@@ -14,8 +14,8 @@ if names[:1] == ["shoes"]:                                                      
         for o in O:
             if o.type in ("MESH", "CURVES", "CURVE"):
                 o.hide_render = o.name not in (F.NAME, "HC floor")
-        x = F.on(); x.data.attributes["HC_Right"]; m = x.modifiers.new("left only", "MASK"); g = x.vertex_groups.new(name="left"); g.add(list(range(len(x.data.vertices)//2)), 1., "REPLACE"); m.vertex_group = "left"; high = .235 if n == "boots" else .185 if n == "high_top" else .13; near(62, (.105, -.040, high*.42), max(.20, high*1.32), .075); shot(OUT/f"shoe_{n}.jpg"); x.modifiers.remove(m); x.vertex_groups.remove(g)
+        x = F.on(); x.data.attributes["HC_Right"]; m = x.modifiers.new("left only", "MASK"); g = x.vertex_groups.new(name="left"); g.add(list(range(len(x.data.vertices)//2)), 1., "REPLACE"); m.vertex_group = "left"; high = .235 if n in ("boots", "armor_boots") else .165 if n == "evening" else .185 if n == "high_top" else .13; near(62, (.105, -.040, high*.42), max(.20, high*1.32), .075); shot(OUT/f"shoe_{n}.jpg"); x.modifiers.remove(m); x.vertex_groups.remove(g)
 else:
     studio((320, 320), 40, True); camera(20, 1.02, 1.62)
     for n in names or C.TITLES:
-        wear(n); pose("Standing"); shot(OUT/f"{n}.jpg")
+        dress(n); pose("Standing"); shot(OUT/f"{n}.jpg")

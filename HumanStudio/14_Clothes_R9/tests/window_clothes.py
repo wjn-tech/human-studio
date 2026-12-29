@@ -21,7 +21,7 @@ def view(): return next(a for a in bpy.context.window_manager.windows[0].screen.
 def mouse(*a): subprocess.Popen(['xdotool', *map(str, a)])
 def click(x, y): mouse('mousemove', x+6, y+4, 'sleep', '.3', 'mousemove', x, y, 'sleep', '.4', 'click', 1)
 def look(at, dist, turn=0.): r = view().spaces.active.region_3d; r.view_perspective = 'PERSP'; r.view_location = Vector(at); r.view_distance = dist; r.view_rotation = Quaternion((0, 0, 1), np.radians(turn))@Quaternion((1, 0, 0), np.radians(86))
-def worn(): return [n for n in ('knit', 'casual', 'coat', 'qipao_armor', 'qipao_flower', 'rogue') if 'HC '+n in O]
+def worn(): return [n for n in ('knit', 'casual', 'coat', 'qipao_armor', 'qipao_flower', 'rogue', 'pilot', 'gown', 'bow') if 'HC '+n in O]
 def mark(n): return O[f'HC {n} points'].get('for', '')
 
 
@@ -95,8 +95,19 @@ def s49(): z = low(); ok('other shoes while she walks: the walk is made anew', O
 def s50(): bpy.ops.hsc.shoes(name=''); bpy.ops.hsc.wear(name='')
 def s51(): ok('shoes off: she stands on her feet', 'HC shoes' not in O and abs(O['HS_Heel'].location.z) < 1e-6 and O['HS_Rig'].pose.bones['LeftFoot'].constraints['HS_Shoe'].influence == 0.); shot('c16')
 
+def s52(): bpy.ops.hsc.wear(name='pilot'); look((0, 0, .92), 3.1, 20)
+def s53(): return mark('pilot') not in ('', 'off')
+def s54(): d = skin_and_cloth('pilot'); ok('armour: its boots come with it, she stands on their heels', worn() == ['pilot'] and O['HC shoes']['shoe'] == 'armor_boots' and abs(O['HS_Heel'].location.z-.054) < .002 and abs(low()) < 2., d, round(low(), 2)); shot('c17'); bpy.ops.hsc.wear(name='gown')
+def s55(): return mark('gown') not in ('', 'off')
+def s56(): ok('gown: other shoes, colours of the panel go along', O['HC shoes']['shoe'] == 'evening' and S().hs_shoes.main[1] > S().hs_shoes.main[0]*3); shot('c18'); bpy.ops.hsc.shoes(name='boots'); bpy.ops.hsc.wear(name='bow')
+def s57(): return mark('bow') not in ('', 'off')
+def s58(): ok('shoes she chose herself stay', O['HC shoes']['shoe'] == 'boots'); a = np.empty(len(O['HC bow'].data.vertices), np.float32); g = lambda: (O['HC bow'].data.attributes['HC_Away'].data.foreach_get('value', a), a.sum())[1]; n = g(); bpy.ops.hsc.piece(name='bow', piece=2, on=False); ok('without the cardigan the whole blouse is there', g()-n > 1500, n, g()); shot('c19'); bpy.ops.hsc.shoes(name=''); bpy.ops.hsc.wear(name='bow')
+def s59(): return mark('bow') not in ('', 'off')
+def s60(): ok('flats come back with the outfit', O['HC shoes']['shoe'] == 'flats'); shot('c20'); bpy.ops.hsc.wear(name='')
+def s61(): ok('no outfit: its shoes go too', 'HC shoes' not in O and not worn() and abs(O['HS_Heel'].location.z) < 1e-6)
 
-STEPS = [(f's{i}{c}', globals()[f's{i}{c}']) for i in range(99) for c in ('', *'abc') if f's{i}{c}' in globals()]; N = [0]; WAIT = {'s4', 's7', 's10', 's13', 's19', 's22', 's35', 's37', 's44', 's46', 's48'}; START = [0.]
+
+STEPS = [(f's{i}{c}', globals()[f's{i}{c}']) for i in range(99) for c in ('', *'abc') if f's{i}{c}' in globals()]; N = [0]; WAIT = {'s4', 's7', 's10', 's13', 's19', 's22', 's35', 's37', 's44', 's46', 's48', 's53', 's55', 's57', 's59'}; START = [0.]
 
 
 def run():

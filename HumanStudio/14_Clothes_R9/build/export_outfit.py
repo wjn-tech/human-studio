@@ -27,7 +27,7 @@ def weights(q, R, most=4):
 
 
 def main(name, act='Walk', fig='Model', out=None):
-    q = C.outfit(name); out = Path(out or HERE/f'export/HS_{name}_{fig.replace(" ", "_").replace(",", "")}_{act}.glb'); out.parent.mkdir(exist_ok=True); look(fig); wear(name); R = B.rig(); J = R.now; bone, w = weights(q, R); v = np.asarray(model.deform(lab.slider_values(s), T.values(s))[0], float); fo = C.face()
+    q = C.outfit(name); out = Path(out or HERE/f'export/HS_{name}_{fig.replace(" ", "_").replace(",", "")}_{act}.glb'); out.parent.mkdir(exist_ok=True); look(fig); wear(name); a_ = C.mesh_of(name).data; a_.attributes['HC_Away'].data.foreach_set('value', np.zeros(q.m, np.float32)); a_.update(); seen = C.hidden(q, lambda k: True)[q.tri].sum(1) < 2; R = B.rig(); J = R.now; bone, w = weights(q, R); v = np.asarray(model.deform(lab.slider_values(s), T.values(s))[0], float); fo = C.face()
     pose('T-pose'); e = fo.evaluated_get(bpy.context.evaluated_depsgraph_get()); h = get(e.data.vertices, 'co', 3)[:len(fo.data.vertices)].astype(float); M = np.array(e.matrix_world); rest = q.on_nodes(q.on_skin(np.r_[v, h@M[:3, :3].T+M[:3, 3]-(0, 0, C.outfit_heel())])); n = move(act); how = V.MOVES.get(act, motion.walk); D = []
     for f in range(n):
         s.frame_set(f+1); m = get(C.mesh_of(name).evaluated_get(bpy.context.evaluated_depsgraph_get()).data.vertices, 'co', 3)[:q.m].astype(float)-(0, 0, C.outfit_heel()); ang, root = motion.solve(R, J, how(f/n)); G = R.pose(J, ang, root); K_ = np.einsum('vk,vkij->vij', w, G[bone]); D.append(np.linalg.solve(K_[:, :, :3], (m-K_[:, :, 3])[:, :, None])[:, :, 0]-rest)
@@ -37,7 +37,7 @@ def main(name, act='Walk', fig='Model', out=None):
         if err < .003:
             break
     P_ = U[:, o[:k]]; X_ = (P_.T@A).reshape(k, -1, 3); size = np.abs(P_).max(0); X_ *= size[:, None, None]; P_ = P_/size; print('shapes', k+1, 'left over mm', round(float(err*1e3), 1))
-    act_ = B.key_walk(arm, act, n, V.MOVES.get(act)); me = bpy.data.meshes.new(name); me.from_pydata(rest.tolist(), [], q.tri.tolist()); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); me.uv_layers.new(name='UV').data.foreach_set('uv', q.uv.astype(np.float32).ravel()); ob = bpy.data.objects.new('Outfit_'+name, me); s.collection.objects.link(ob)
+    act_ = B.key_walk(arm, act, n, V.MOVES.get(act)); me = bpy.data.meshes.new(name); me.from_pydata(rest.tolist(), [], q.tri[seen].tolist()); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); me.uv_layers.new(name='UV').data.foreach_set('uv', q.uv[seen].astype(np.float32).ravel()); ob = bpy.data.objects.new('Outfit_'+name, me); s.collection.objects.link(ob)
     part = q.z['part'] >= 0; kinds = np.array(q.spec['kinds'])[q.kind[q.on_nodes.index[:, 0]]]; free = np.clip((1-np.einsum('nk,nk->n', q.on_nodes.share, q.hold[q.on_nodes.index]))*np.minimum(q.z['most'], .4)[q.on_nodes.index[:, 0]]/.4, 0, 1); code = np.where(part, 1., np.where(kinds == 'leather', .5, 0.)); L_ = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L_); me.uv_layers.new(name='Cloth').data.foreach_set('uv', np.c_[free, 1-code][L_].astype(np.float32).ravel()); me.uv_layers.active_index = 0          # glTF turns v around
     m = bpy.data.materials.new('Outfit_'+name); m.use_nodes = True; N_, L = m.node_tree.nodes, m.node_tree.links; p = N_['Principled BSDF']; t = {}
     for c_, sp in (('color', 'sRGB'), ('normal', 'Non-Color'), ('orm', 'Non-Color')):
@@ -54,7 +54,7 @@ def main(name, act='Walk', fig='Model', out=None):
         for f in range(n+1):
             b.value = float(W_[f % n, j]); b.keyframe_insert('value', frame=f+1)
     me.shape_keys.animation_data.action.name = act+'_cloth'; heel = q.spec['heel']; tri = C._tris(C.body()); u = q.under[:q.spec['body']] > .02
-    out.with_suffix('.cloth.json').write_text(json.dumps(dict(schema='human-studio-outfit/1', outfit=q.spec['title'], figure=fig, movement=act, lift_of_the_character_metres=heel, cloth={k_: CLOTH[k_]._asdict() for k_ in np.unique(kinds)}, second_uv_set='u: free distance, 1 = 0.40 m; v: 0 cloth, 0.5 soft armor, 1 hard armor', hard_parts=q.spec['hard'], pieces=q.spec['pieces'], body_triangles_that_may_be_hidden=np.flatnonzero(u[tri].all(1)).tolist(), textures='colour, normal (OpenGL), roughness in green, metal in blue'), default=float))
+    out.with_suffix('.cloth.json').write_text(json.dumps(dict(schema='human-studio-outfit/1', outfit=q.spec['title'], figure=fig, movement=act, lift_of_the_character_metres=heel, shoes=q.spec.get('shoes'), cloth={k_: CLOTH[k_]._asdict() for k_ in np.unique(kinds)}, second_uv_set='u: free distance, 1 = 0.40 m; v: 0 cloth, 0.5 soft armor, 1 hard armor', hard_parts=q.spec['hard'], pieces=q.spec['pieces'], body_triangles_that_may_be_hidden=np.flatnonzero(u[tri].all(1)).tolist(), textures='colour, normal (OpenGL), roughness in green, metal in blue'), default=float))
     for o_ in s.objects:
         o_.select_set(False)
     for o_ in (arm, ob):

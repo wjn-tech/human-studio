@@ -68,6 +68,12 @@ def shoes(name, colours=None):
     o = F.change(s, name, colours, play=lambda p: pose(p) if p not in V.LENGTH else move(p)); bpy.context.view_layer.update(); return o
 
 
+def dress(name):
+    """An outfit together with the shoes that belong to it, as the button does it."""
+    from clothes import shoes as F
+    C.wear(s, [name] if name else []); F.with_outfit(s, [name] if name else [], play=lambda p: pose(p) if p not in V.LENGTH else move(p)); bpy.context.view_layer.update()
+
+
 def camera(turn, middle, height, lens=70., x=0.):
     """From the front (0) turned to her left side, looking level at `middle`, showing `height` metres."""
     c = O.get('HS review camera')

@@ -1,4 +1,4 @@
-"""The six outfits by numbers: python tests/test_clothes.py [number of figures] (Python with bpy). Uses HS_Character.blend and writes nothing into it.
+"""The outfits by numbers: python tests/test_clothes.py [number of figures] [only these outfits] (Python with bpy). Uses HS_Character.blend and writes nothing into it.
 Random figures from the range people really use, all outfits, poses and movements: does skin come through, do hard parts stay hard, does cloth keep its size, do loops close, does Blender show what the solver says."""
 import json
 import sys
@@ -13,7 +13,7 @@ from clothes.fit import normals                                                 
 from clothes.materials import CLOTH                                                        # noqa: E402
 from soft.blend import get                                                                 # noqa: E402
 
-COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 14; N = {}; ALL = list(C.TITLES); rng = np.random.default_rng(9); norm = lambda a: np.linalg.norm(a, axis=-1)
+COUNT = int(sys.argv[1]) if len(sys.argv) > 1 else 14; N = {}; ALL = sys.argv[2:] or list(C.TITLES); rng = np.random.default_rng(9); norm = lambda a: np.linalg.norm(a, axis=-1)
 
 
 def ok(name, x, **info): N[name] = dict(passed=bool(x), **info); print('ok  ' if x else 'FAIL', name, info, flush=True)
@@ -21,6 +21,9 @@ def ok(name, x, **info): N[name] = dict(passed=bool(x), **info); print('ok  ' if
 
 def now(name):
     """(carriers, mesh, skin before it steps back, finished skin, outward directions) as Blender shows them."""
+    x = C.mesh_of(name).data
+    if 'behind' in C.outfit(name).z:                                 # layers below other layers are left out: here they are counted too
+        x.attributes['HC_Away'].data.foreach_set('value', np.zeros(len(x.vertices), np.float32)); x.update()
     dg = bpy.context.evaluated_depsgraph_get(); q = C.outfit(name); b = C.body().evaluated_get(dg).data; f = lambda k: (lambda a: (b.attributes[k].data.foreach_get('vector', a), a.reshape(-1, 3).astype(float))[1])(np.empty(len(b.vertices)*3, np.float32)); return get(C.points_of(name).evaluated_get(dg).data.vertices, 'co', 3).astype(float), get(C.mesh_of(name).evaluated_get(dg).data.vertices, 'co', 3).astype(float)[:q.m], f('HC_Skin'), get(b.vertices, 'co', 3).astype(float), f('HC_Normal')
 
 
@@ -50,7 +53,7 @@ keys = lab.slider_values(s); FIG = [(t, {k: v for k, v in b.items() if k in keys
 for j, (t, b) in enumerate(FIG):
     wear(); figure(t, b)
     for n in ALL:
-        wear(n)
+        dress(n)
         for p in (('Standing',) if j % 3 else ('Standing', 'Sitting')):
             P.play(s, p); bpy.context.view_layer.update(); W.pose(s, B, X, 'x'); C.rest(n, np.zeros((C.outfit(n).n, 3))); bpy.context.view_layer.update(); x, m, sk, fin, nn = now(n); q = C.outfit(n); k = (q.pair >= 0) & (q.pair < q.spec['body']) & (np.einsum('nk,nk->n', q.on_nodes.share, q.hold[q.on_nodes.index]) > .9); i = q.pair[k]; least[n] += [float(((m[k]-sk[i])*nn[i]).sum(1).min())] if p == 'Standing' else []; far[n].append(through(n, m, fin, nn)); wide[n].append(rigid(n, x))
     print('  figure', j+1, 'of', len(FIG), {k: round(v, 2) for k, v in {**t, **b}.items()}, 'skin through %', {n: round(100*far[n][-1], 2) for n in ALL}, flush=True)
@@ -60,7 +63,7 @@ ok('hard armor is never bent, on no figure', max(max(v) for v in wide.values()) 
 # ---- movements, with the soft tissue below
 wear(); figure(dict(bust=.38), {}); loops = {}
 for n in ALL:
-    wear(n); q = C.outfit(n); r = {}
+    dress(n); q = C.outfit(n); r = {}
     for a in ('Walk', 'Run', 'Jump'):
         t0 = time.time(); move(a); r[a] = dict(seconds=round(time.time()-t0, 1)); k = C.points_of(n).data.shape_keys.key_blocks; D = np.array([get(b.data, 'co', 3) for b in k]).astype(float); g_ = norm(np.diff(D, axis=0)); g_ = np.quantile(g_, .98, axis=1); r[a].update(end_fits=float(np.abs(D[-1]-D[0]).max()), seam=round(float(g_[-1]/g_.max()), 2)); bad, bent, st = [], [], []
         for f in range(1, V.LENGTH[a]+1, 6):
@@ -70,6 +73,9 @@ for n in ALL:
 f = lambda k: {n: {a: v[k] for a, v in r.items()} for n, r in loops.items()}
 ok('walk, run, jump: no skin comes through', max(v['through'] for r in loops.values() for v in r.values()) < 2.5, worst_percent=f('through')); ok('the end of every movement goes over into its beginning like any other picture into the next', max(v['end_fits'] for r in loops.values() for v in r.values()) < 1e-6 and max(v['seam'] for r in loops.values() for v in r.values()) <= 1., step_against_largest=f('seam'))
 ok('hard armor stays hard while she runs and jumps', max(v['bent'] for r in loops.values() for v in r.values()) < .15, mm=f('bent')); ok('hanging cloth keeps its size, 98 of 100 threads', all(v['stretch'] < 1.25 for r in loops.values() for v in r.values()), longer=f('stretch'), worst_picture=f('worst')); ok('fast enough', max(v['seconds'] for r in loops.values() for v in r.values()) < 60, seconds=f('seconds'), swing_mm=f('swing_mm'))
+dress(None)
+if sys.argv[2:]:                                                     # only a part: movements and figures, nothing else
+    g = sum(v['passed'] for v in N.values()); print(f'{g} of {len(N)}'); sys.exit(0)
 # ---- every cloth behaves in its own way
 wear('qipao_armor'); q = C.outfit('qipao_armor'); move('Run'); D = np.array([get(b.data, 'co', 3) for b in C.points_of('qipao_armor').data.shape_keys.key_blocks]); a = np.ptp(D, 0).max(1)*1e3; K_ = q.spec['kinds']; by = {K_[k]: round(float(np.quantile(a[q.kind == k], .9)), 1) for k in np.unique(q.kind)}; ok('silk flies, leather stays on the body, metal moves only as a whole', by['brocade'] > 60 and by['leather'] < 12 and by['brocade'] > 5*by['leather'], swing_mm=by, kinds={k: CLOTH[k].soft for k in by})
 q_ = s.hs_clothes; res = {}

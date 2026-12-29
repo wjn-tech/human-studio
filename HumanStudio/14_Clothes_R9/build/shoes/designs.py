@@ -298,15 +298,38 @@ def strap_look(cols, area=MAIN, stitched=True):
     return paint
 
 
-def sandals(foot):
-    st = Stand(13., .0055, 0., 14.); o = offset(closed(HEELED, 400), -.0008); o[:, 1] = np.where(o[:, 1] < -.1, -.1+(o[:, 1]+.1)*.955, o[:, 1]); last = Last(foot, o, [(-.150, .006), (-.12, .008), (0, .010), (.05, .012)], crown=2.6, room=.0010, join=.004, soft=1.5); W_, low = foxing(last, .0006, lambda y: .0008+0*y, lambda y: .0055-.0012*smooth(y, -.07, -.03), .0025, 0., rows=6, share=[0, .12, .5, .88, 1.], lip=.004)
+def sandals(foot, evening=False):
+    """evening: on a thin high heel, one wide band over the toes, smooth satin."""
+    st = Stand(19., .0045, 0., 20.) if evening else Stand(13., .0055, 0., 14.); o = offset(closed(HEELED, 400), -.0008); o[:, 1] = np.where(o[:, 1] < -.1, -.1+(o[:, 1]+.1)*.955, o[:, 1]); last = Last(foot, o, [(-.150, .006), (-.12, .008), (0, .010), (.05, .012)], crown=2.6, room=.0010, join=.004, soft=1.5); W_, low = foxing(last, .0006, lambda y: .0008+0*y, lambda y: st.sole-.0012*smooth(y, -.07, -.03), .0025, 0., rows=6, share=[0, .12, .5, .88, 1.], lip=.004)
     base = last; last = Last(foot, offset(o, -.0006), [(-.150, .010), (-.135, .018), (-.12, .0265), (-.105, .034), (-.09, .0405), (-.075, .046), (-.06, .050), (-.04, .046), (-.01, .032), (.02, .016), (.05, .010)], crown=2.3, room=.0016, join=.010, soft=3.2)
-    parts = [Part('sole edge', W_, True, leather_sole, dense=.8), Part('sole', K.plate(W_[0], None), False, leather_sole, dense=.5), bed(base.outline, -.0003, look=leather_bed, inset=.0006)]; B, L = K.block(st, offset(o, -.0004), low, (float(st.rear(np.array([.1045, .040, 0]))[1]), .0155, .0150, 4.2), .0165, lambda t: .10*t+.90*t**1.5, rows=9); parts += [Part('heel', B, True, stacked(st)), Part('heel tip', L, True, lid, dense=.6)]
-    a = band(last, (-.1135, -.0985), (-.1190, -.1035), (-.1150, -.1000), z0=-.0020, rows=7, cols=30); p = strap_part('toe strap', last, a, .0018, strap_look(7)); parts.append(p); a = band(last, (-.0800, -.0665), (-.0960, -.0825), (-.0850, -.0715), z0=-.0020, rows=7, cols=30); parts.append(strap_part('second strap', last, a, .0018, strap_look(7)))
-    c = K.feather(last, -.0015); c = np.roll(c, -int(c[:, 1].argmin()), 0); c = c if c[len(c)//4, 0] > .105 else np.r_[c[:1], c[1:][::-1]]; k = int(c[:, 1].argmax()); i, j = np.argmin(np.abs(c[:k, 1]-.012)), k+np.argmin(np.abs(c[k:, 1]-.012)); lowc = even(c[i:j+1], 36, wrap=False); q = [last.side(.0145, .010, True), last.side(.024, .030, True), last.side(.040, .042, True), last.heel(.0485), last.side(.040, .042, False), last.side(.024, .030, False), last.side(.0145, .010, False)]; high = last.onto(K.spline(np.array(q), 400), turns=4); cup = patch(last, lowc, even(high, 36, wrap=False), 11); parts.append(strap_part('heel cup', last, cup, .0018, strap_look(11)))
-    e, _ = K.rim_line(last, .0935, [('s', .022, .0930)], ('f', .0985)); e = even(e, 64); n = last.normal(e); al = unit(np.roll(e, -1, 0)-np.roll(e, 1, 0)); up = unit(np.cross(n, al)); up *= np.sign(up[:, 2:]); sh = np.linspace(-.5, .5, 5)[:, None, None]; r = last.onto((e[None]+up[None]*sh*.0095).reshape(-1, 3), turns=4, away=.0022).reshape(5, 64, 3); nn = last.normal(r.reshape(-1, 3)).reshape(r.shape); ring_ = np.concatenate([r, (r-nn*.0018)[::-1], r[:1]]); parts.append(Part('ankle strap', ring_, True, ankle_look, dense=1.)); b = K.spline([last.heel(.040), last.heel(.055), last.heel(.072), last.heel(.0915)], 14); parts.append(Part('back strap', K.ribbon(b+last.normal(b)*.0016, last.normal(b), np.linspace(.013, .0105, 14), .0019, 10, 5.), True, plain_leather))
+    parts = [Part('sole edge', W_, True, leather_sole, dense=.8), Part('sole', K.plate(W_[0], None), False, leather_sole, dense=.5), bed(base.outline, -.0003, look=leather_bed, inset=.0006)]; side = (lambda n: satin_strap(n)) if evening else strap_look
+    if evening:
+        B, L = K.block(st, offset(o, -.0004), low, (float(st.rear(np.array([.1045, .0455, 0]))[1]), .0050, .0048, 2.7), .0265, lambda t: .10*t+.90*t**4.2, rows=16, lean=-.0012); parts += [Part('heel', B, True, heel_look(.0040, st, .34)), Part('heel tip', L, True, lid, dense=.6)]; a = band(last, (-.1130, -.0745), (-.1200, -.0865), (-.1155, -.0775), z0=-.0020, rows=13, cols=34); parts.append(strap_part('toe strap', last, a, .0018, side(13)))
+    else:
+        B, L = K.block(st, offset(o, -.0004), low, (float(st.rear(np.array([.1045, .040, 0]))[1]), .0155, .0150, 4.2), .0165, lambda t: .10*t+.90*t**1.5, rows=9); parts += [Part('heel', B, True, stacked(st)), Part('heel tip', L, True, lid, dense=.6)]
+        a = band(last, (-.1135, -.0985), (-.1190, -.1035), (-.1150, -.1000), z0=-.0020, rows=7, cols=30); p = strap_part('toe strap', last, a, .0018, strap_look(7)); parts.append(p); a = band(last, (-.0800, -.0665), (-.0960, -.0825), (-.0850, -.0715), z0=-.0020, rows=7, cols=30); parts.append(strap_part('second strap', last, a, .0018, strap_look(7)))
+    c = K.feather(last, -.0015); c = np.roll(c, -int(c[:, 1].argmin()), 0); c = c if c[len(c)//4, 0] > .105 else np.r_[c[:1], c[1:][::-1]]; k = int(c[:, 1].argmax()); i, j = np.argmin(np.abs(c[:k, 1]-.012)), k+np.argmin(np.abs(c[k:, 1]-.012)); lowc = even(c[i:j+1], 36, wrap=False); q = [last.side(.0145, .010, True), last.side(.024, .030, True), last.side(.040, .042, True), last.heel(.0485), last.side(.040, .042, False), last.side(.024, .030, False), last.side(.0145, .010, False)]; high = last.onto(K.spline(np.array(q), 400), turns=4); cup = patch(last, lowc, even(high, 36, wrap=False), 11); parts.append(strap_part('heel cup', last, cup, .0018, side(11)))
+    e, _ = K.rim_line(last, .0935, [('s', .022, .0930)], ('f', .0985)); e = even(e, 64); n = last.normal(e); al = unit(np.roll(e, -1, 0)-np.roll(e, 1, 0)); up = unit(np.cross(n, al)); up *= np.sign(up[:, 2:]); sh = np.linspace(-.5, .5, 5)[:, None, None]; r = last.onto((e[None]+up[None]*sh*.0095).reshape(-1, 3), turns=4, away=.0022).reshape(5, 64, 3); nn = last.normal(r.reshape(-1, 3)).reshape(r.shape); ring_ = np.concatenate([r, (r-nn*.0018)[::-1], r[:1]]); parts.append(Part('ankle strap', ring_, True, satin_ring if evening else ankle_look, dense=1.)); b = K.spline([last.heel(.040), last.heel(.055), last.heel(.072), last.heel(.0915)], 14); parts.append(Part('back strap', K.ribbon(b+last.normal(b)*.0016, last.normal(b), np.linspace(.013, .0105, 14), .0019, 10, 5.), True, satin if evening else plain_leather))
     m = r[2, 9]; nm = last.normal(m[None])[0]; t = unit(r[2, 10]-r[2, 8]); u = np.cross(nm, t); a = 2*np.pi*np.arange(24)/24; g = lambda v: np.sign(v)*np.abs(v)**.45; path = m+nm*.0012+t[None]*(g(np.cos(a))*.0068)[:, None]+u[None]*(g(np.sin(a))*.0075)[:, None]; d = unit(np.roll(path, -1, 0)-np.roll(path, 1, 0)); w = np.cross(d, nm); q = 2*np.pi*np.arange(8)/8; tube = path[None]+.0009*(np.cos(q)[:, None, None]*nm+np.sin(q)[:, None, None]*w[None]); parts.append(Part('buckle', tube, True, metal, dense=.5)); pin = K.spline([m-t*.0068+nm*.0012, m+nm*.0024, m+t*.0068+nm*.0022], 6); parts.append(Part('pin', K.ribbon(pin, nm, .0014, .0014, 6, 2.), True, metal, dense=.5))
+    if evening:
+        return parts, dict(title='Evening sandals', colours=[(.012, .098, .062), (.012, .098, .062), (.010, .060, .040), (.40, .27, .17)], stand=st, cover='open', gold=True)
     return parts, dict(title='Block heel sandals', colours=[(.235, .092, .036), (.235, .092, .036), (.13, .065, .032), (.52, .34, .21)], stand=st, cover='open', gold=True)
+
+
+def satin(s): s.plain(.34); s.high += (.00002*np.sin(2*np.pi*(s.U+s.V)/.0007)).astype(np.float32)
+
+
+def satin_strap(cols):
+    leather = strap_look(cols, stitched=False)
+
+    def look(s): leather(s); s.high[:] = 0; s.shade[:] = np.where(s.mask[..., 0] > .5, 1., s.shade); s.rough[:] = np.where(s.mask[..., 0] > .5, .32, s.rough)
+    return look
+
+
+def satin_ring(s): ankle_look(s); s.high[:] = 0; s.rough[:] = np.where(s.mask[..., 0] > .5, .32, s.rough)
+
+
+def evening(foot): return sandals(foot, True)
 
 
 def plain_leather(s): s.grain(.0016, .00005, .40)
@@ -370,4 +393,4 @@ def tab_look(s): s.mask[:] = (0, 1, 0, 0); s.weave(s.uu, s.V, .0012)
 def boot_edge(s): s.mask[:] = (0, 0, 1, 0); s.rubber(.6); s.stitch(s.V.max()-s.V, .0024, long=.0022, gap=.0014, colour=TRIM, tint=.6)
 
 
-SHOES = dict(skate=skate, runner=runner, high_top=high_top, slipper=slipper, slides=slides, pumps=pumps, sandals=sandals, flats=flats, loafers=loafers, boots=boots)
+SHOES = dict(skate=skate, runner=runner, high_top=high_top, slipper=slipper, slides=slides, pumps=pumps, sandals=sandals, evening=evening, flats=flats, loafers=loafers, boots=boots)

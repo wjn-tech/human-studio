@@ -33,6 +33,8 @@ Checked on 2026-12-27 by content and hash, not by file name. Paths start at `Hum
 | Ten pairs of shoes, in review, own work | **R9**, `data/shoes/<name>.npz`, `data/textures/shoes_*`, made by `build/build_shoes.py` | `14_Clothes_R9/` | c9d10a7c, 399fd048, 436077ba, 723bf184, d2b943ff, daca9fb5, cbe6fd90, 1517df2a, 8ca8db9c, 4b61d725 |
 | Stockings and lace, in review, own work | **R9**, `data/stockings.npz`, `data/textures/stockings_lace.png`, made by `build/build_stockings.py` and `build/make_lace.py` | `14_Clothes_R9/` | 779c2b37, 2526fc3f |
 | Six outfits, in review, **rights not cleared** | **R9**, `data/<outfit>.npz`, `data/textures/`, made by `build/` from files of the owner | `14_Clothes_R9/` | 57fb7f8d, 6097d86d, cf38eb53, 82f237cc, d5bd3542, 4b38622c |
+| Three outfits of the second package with boots, in review, **rights not cleared** | **R9**, `data/{pilot,gown,bow}.npz`, `data/shoes/armor_boots.npz`, `data/textures/`, made by `build/` from files of the owner. The undersuit in `pilot.npz` is own work | `14_Clothes_R9/` | b33e7b86, c62a8533, 8139464c, 6400f386 |
+| Evening sandals, in review, own work | **R9**, `data/shoes/evening.npz`, made by `build/build_shoes.py` | `14_Clothes_R9/` | 32631cd3 |
 | Tissue Lab file | `HS_Tissue_Lab_R4_5b.blend`, starts as the model figure | `08_R4_Tissue/` | 4be04bb8 |
 | Neck shapes, approved | **H2**, `data/Tissue_Neck_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | f7eda39b, 6f956cab |
 | Model figure, approved | **M1**, `data/Tissue_Model_R4.json` and `.npz`, approved by the owner on 2026-12-26, start of every new character | `08_R4_Tissue/` | 389137c0, d270c972 |
@@ -47,5 +49,5 @@ Not valid for new work: the old default body (points 93b72862) in the archives, 
 - The hair of the R9 file has no crown, it was made for portraits. New hair is a stage of its own (R8 of the plan).
 - The skin maps and colours of the R8 and R9 faces were sampled from four reference pictures without cleared rights. Since R7 the character file and the exports use own maps instead. The colours of the hair are still sampled and follow with R8. The old maps stay in `01_Face_R8` and `01_Face_R9` as history and must not go into a release.
 - The approved body has small mesh faults at the left armpit, the back beside the spine and the right ankle. See `08_R4_Tissue/review/sheets/R4_1_11_faults_in_master.jpg`. They are documented and not changed. The spike at the right side of the chest is repaired in the default body. The ankle needs sculpting by hand. Two small dents and some scratches in the upper neck show in hard side light, see `10_Head_Body/review/sheets/H2_6_Neck_Dents.jpg`. A switch repairs them, the default body is unchanged.
-- The six outfits: the owner has to name the service and the plan that made them. See `14_Clothes_R9/LICENSE_REGISTRY_R9.json`.
+- The nine outfits and the armour boots: the owner has to name the service and the plan that made them. See `14_Clothes_R9/LICENSE_REGISTRY_R9.json`.
 - AccuRIG: cleared for commercial use by the owner on 2026-12-25.

@@ -22,6 +22,11 @@ CLOTH = {
     'leather': Cloth('Leather, soft armor', 'soft armor', .90, .010, .85, 1.0, .60, 90., .0010, 0),
     'metal': Cloth('Metal, hard armor', 'hard armor', 6.0, .0, 1., .3, .30, 0., .0, 1),
     'box': Cloth('Stiff leather box on a belt', 'hard armor', 3.0, .0, 1., .5, .50, 0., .0, 1),
+    'cotton': Cloth('Cotton blouse', 'cloth', .16, .02, .22, 2.8, .40, 22., .0035, 0),
+    'pleats': Cloth('Pleated wool', 'cloth', .26, .015, .42, 2.0, .35, 26., .0040, 0),
+    'chiffon': Cloth('Chiffon', 'cloth', .07, .02, .05, 4.2, .30, 5., .0060, 0),
+    'stretch': Cloth('Stretch fabric, tight', 'cloth', .25, .12, .10, 2.0, .60, 40., .0015, 0),
+    'shell': Cloth('Composite shell, hard armor', 'hard armor', 3.5, .0, 1., .4, .35, 0., .0, 1),
     'tassel': Cloth('Tassels, cords, straps', 'cloth', .50, .01, .04, 1.4, .30, 2., .0, 0)}
 
 

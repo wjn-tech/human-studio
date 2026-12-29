@@ -1,6 +1,6 @@
 # R9: clothes
 
-Stockings and shoes have their own chapters below. The six outfits are from the owner's package of 2026-12-28, made light, fitted on the character, following every figure and every movement, with cloth simulation.
+Stockings and shoes have their own chapters below. Six outfits are from the owner's package of 2026-12-28, three more from the package of 2026-12-29 (chapter "The second package"). They are made light, fitted on the character, following every figure and every movement, with cloth simulation.
 
 | Outfit | Original | Now | Cloth | Soft armor | Hard armor |
 |---|---|---|---|---|---|
@@ -10,6 +10,9 @@ Stockings and shoes have their own chapters below. The six outfits are from the 
 | Armoured dress | 499,952 triangles | 36,669 triangles | Embroidered silk, tassels | Gloves and boots of leather | 11 plates, buckles and boxes |
 | Embroidered dress | 10,475 triangles | 24,054 triangles | Satin, tassels, cords |  |  |
 | Hooded rogue | 499,906 triangles | 42,868 triangles | Canvas, jersey | Corset, gloves, boots, straps | 9 plates and buckles |
+| Pilot armour | 1,975,306 triangles | 44,857 triangles | Tight stretch fabric (own undersuit) | Harness, belt, straps, gloves | 22 plates and buckles |
+| Evening gown | 49,618 triangles | 31,045 triangles | Satin, chiffon |  |  |
+| Bow blouse and skirt | 499,110 triangles | 33,659 triangles | Cotton, pleated wool, knit wool |  |  |
 
 The embroidered dress was light already, but its triangles were long and uneven. It has more now, small enough for the cloth to fold.
 
@@ -20,6 +23,35 @@ The embroidered dress was light already, but its triangles were long and uneven.
 4. **Make it light.** Plain tight pieces (knit dress, T-shirt, jeans) have even quads. Pieces with layers, folds and buckles have triangles that are small where the shape needs it.
 5. **New pictures.** Colour, relief, roughness and metal were transferred from the original onto new UVs, 4096 points for colour and relief. The tool for this was written for the project: every point of the picture looks for the surface that faces the same way, so there are no holes and no dark spots.
 6. **Repairs.** The coat had its sleeves grown together with its sides, and they were too narrow for her arms. Sleeves and side walls were measured with rays and built again as clean surfaces: where the original was good they have its folds, where it was grown together they run on evenly. A gusset made from her own skin shape is hidden below the arm and closes the gap when the arm goes up. Shade that was painted into the light cloth was taken out. White places the original had left unpainted took the colour next to them.
+
+## The second package
+![Three new outfits](../review/sheets/R9_9_New_outfits.jpg)
+
+The owner supplied three more outfits on 2026-12-29 and asked for the same treatment. The way is the same as above. What was special:
+
+**Pilot armour.** Sixteen separate parts of armour and boots, no suit below them. The undersuit is own work: her body shape, drawn tight, with ribbed panels at neck, waist, elbows and knees, seams and thin orange lines, all by formulas. Plates are one stiff piece each. Harness, belt and straps are soft leather, pouches on the belt swing a little. Gloves were matched finger by finger.
+
+**Evening gown.** The seams of the bodice had cloth folded inwards that broke open in movement. It was cut away and both sides joined. The straps were brought down onto the shoulders. The train lies on the floor and follows. In a floor-length skirt, heel and sole of the shoes push the cloth too.
+
+**Bow blouse and skirt.** Blouse and cardigan were one mesh. They were cut apart, sleeves were separated from the sides, holes were closed, and unpainted places took the knit from the back of the same garment. The skirt had deep folds inside its pleats that hung down as strips in movement. It was measured from outside and built again as one clean sheet. Carriers now sit on a plain sheet, and pleats and ribs are a relief on it. So pleats stay in order when she runs.
+
+**Layers.** Where a piece lies hidden below another piece of the same outfit, it is left out while that piece is worn: the sleeves of the blouse in the cardigan, the suit below plates. Take the cardigan off and the whole blouse is there.
+
+**Shoes.** Each new outfit brings shoes from the shoe system. They go when the outfit goes. Shoes that somebody chose stay.
+
+| Outfit | Shoes |
+|---|---|
+| Pilot armour | The supplied boots, made light (10,400 triangles a pair), in the shoe system: she stands on their heels in every pose, four free colours |
+| Evening gown | Own design "Evening sandals", modelled after the look of the supplied pair. The supplied pair has a doll's foot melted into it and cannot be used |
+| Bow blouse and skirt | The own ballet flats in cream with a brown sole. The supplied pair looks almost the same |
+
+Limits of the new outfits:
+- The slit of the gown is as high as in the original. When she sits or takes long steps, the leg is free up to the thigh.
+- The chiffon of the shawl is not see-through.
+- Up close the cardigan shows small uneven places at the left armpit and above the left pocket, where the original was torn.
+- Pleats do not open and close by themselves. They bend with the cloth.
+- Pouches of the armour can touch the thigh when she sits.
+- The mesh of the armour is at the upper end for a game: 44,857 triangles without boots.
 
 ## How an outfit follows the body
 Every outfit has 600 to 3500 carrier points. A carrier knows nine places of her skin. From these nine places alone it works out where it is, which way it is turned and how much the skin below has grown. So it follows the sliders, the skeleton, the soft tissue and a touch at once, without any adjustment. The fine mesh follows the carriers in the same way. At the end every point is checked against the skin below it and pushed out if it is too near.
@@ -50,18 +82,22 @@ In the walk and the run she moves on the spot. The simulation adds the air that 
 | Check | Result |
 |---|---|
 | 8 random figures, 6 outfits, standing and sitting: skin that comes through the cloth | At most 0.27 percent of the covered skin, on average 0.072 percent or less |
+| The three new outfits: 4 random figures, standing and sitting | At most 0.2 percent, on average 0.078 percent or less |
+| The three new outfits in walk, run and jump | At most 0.13 percent |
 | Walk, run and jump with moving flesh below: skin that comes through | At most 1.12 percent |
 | Hard armor in walk, run and jump: largest change of a distance inside a plate or button | 0.126 mm |
-| Hanging cloth in walk, run and jump: 98 of 100 threads are longer than cut by at most | 14 percent. In single pictures of the run and the jump up to 26 percent |
+| Hanging cloth in walk, run and jump: 98 of 100 threads are longer than cut by at most | 17 percent. In single pictures of the run and the jump up to 32 percent |
 | Share of clear folds, coat in the walk | Limp 8.9, usual 5.4, stiff 1.9 percent |
 | End of a loop against its beginning | A step like any other |
-| Working out one movement on two slow processor cores | 19 to 39 seconds, soft tissue included |
+| Working out one movement on two slow processor cores | 19 to 44 seconds, soft tissue included |
 | Blender shows what the solver worked out | Difference below 0.02 mm |
 | Taking the clothes off | Body and all data as before |
 | Character without clothes against the last delivery | The same to the last bit: 26 meshes, at rest, with bent limbs, with changed sliders |
 | Exported outfit in Godot 4.4.1 | Loads with skeleton, textures and the cloth movement of the walk |
-| Tests in Blender 4.3 and 5.2 | 18 of 18, 18 of 18 |
-| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress, stockings, shoes | 23 of 23 |
+| Bow blouse and skirt exported and opened in Godot 4.4.1 (the file is not in the project, `build/export_outfit.py bow Walk` makes it) | Loads with skeleton, textures and cloth movement. Hidden layers are left out |
+| Tests in Blender 4.3, all nine outfits on 4 figures | 18 of 18 |
+| Tests in Blender 5.2 | First six: 18 of 18. New three, figures and movements only: 8 of 8 |
+| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress, stockings, shoes, new outfits with their shoes | 29 of 29 |
 
 ## Stockings and tights
 Ordered by the owner on 2026-12-29. Own work from the first point to the last thread, no files of others.
@@ -122,6 +158,8 @@ Ordered by the owner on 2026-12-29. Own designs and own work, no files, marks, s
 | Ballet flats | Soft leather, bound edge, small bow | Flat | 17,968 |
 | Loafers | Polished leather, seam round the toe, saddle with a slot, low heel | 2 cm | 22,560 |
 | Ankle boots | Grained leather, elastic at both sides, pull tab, block heel | 4 cm | 25,360 |
+| Evening sandals | One wide band, heel cup, ankle strap with a gold buckle, satin | 6.5 cm | 19,024 |
+| Armour boots | From the pilot armour, supplied | 7 cm | 10,400 |
 
 Every shoe has four free colours: main, second, sole, laces with lining.
 
@@ -146,7 +184,7 @@ Sources for the numbers: slope of the heel seat by heel height from a wear study
 
 | Check of the shoes | Result |
 |---|---|
-| Seven figures and sizes of feet, ten shoes: foot that comes through | At most 0.0 percent of the covered skin |
+| Seven figures and sizes of feet, all twelve pairs: foot that comes through | At most 0.223 percent of the covered skin |
 | Soles on the floor while standing | Within 1.5 mm |
 | Walk, five shoes: lowest point of the foot that stands | Between -0.8 and 0.4 mm |
 | Straps | At most 2.35 mm in the skin |

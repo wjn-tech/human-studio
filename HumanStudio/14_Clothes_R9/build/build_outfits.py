@@ -13,7 +13,10 @@ from scipy.spatial import cKDTree
 HERE = Path(__file__).resolve().parents[1]; ROOT = HERE.parent; W = Path(sys.argv[1]); sys.path[:0] = [str(HERE), str(HERE/'build'), str(W), str(ROOT/'08_R4_Tissue'), str(ROOT/'11_Rig_R5'), str(ROOT/'12_Soft_R6')]; sys.dont_write_bytecode = True
 from clothes.fit import K, Follow, normals, unit
 from base import B0, HEAD, HTRI, R, TRI, apose, figure, normals as nrm, posed
-from pieces import O
+try:
+    from pieces2 import O                                             # second package
+except ImportError:
+    from pieces import O
 from plan import KINDS, PLAN
 
 NB = 43642
@@ -93,7 +96,7 @@ def main(name):
     for w_, g_ in {(int(a), bool(b)) for a, b in zip(want, glove) if a >= 0}:          # a piece that belongs to a limb or to the trunk only looks there, even if a hand hangs beside it
         q = (want == w_) & (glove == g_); i_ = np.flatnonzero(out_ & ((lab == w_) | (g_ & (lab == w_+2)))); d[q], j[q] = (lambda a, b: (a, i_[b]))(*cKDTree(skin[i_]).query(v[q], k=60))
     same = (sn[j]*n[:, None]).sum(2); score = d+np.where(same < .1, .035, 0)+np.where((want[:, None] >= 0) & (lab[j] != want[:, None]) & ~(glove[:, None] & (lab[j] == want[:, None]+2)), .2, 0); b = score.argmin(1); near, far = j[np.arange(len(v)), b], d[np.arange(len(v)), b]; high = ((v-skin[near])*sn[near]).sum(1)
-    e, extra = joined(v, tri, piece); a = known_[e]; ok_ = ~((a >= 0).all(1) & (a[:, 0] != a[:, 1])); e, extra = e[ok_], extra[ok_]; g = graph(len(v), e, v, extra)
+    e, extra = joined(v, tri, piece); a = known_[e]; ok_ = ~((a >= 0).all(1) & (a[:, 0] != a[:, 1])); e, extra = e[ok_], extra[ok_]; vs = plain(v, tri, piece, known_, names, P); g = graph(len(v), e, vs, extra); ns = np.where((vs != v).any(1)[:, None], normals(vs, tri), n)          # pleats and ribs are a relief on a plain sheet: the sheet moves, the relief goes along
     # what is what
     kind = np.zeros(len(v), int); hold = np.zeros(len(v)); step = np.full(len(v), .025); cluster = np.full(len(v), -1); info = []
     for k, p in enumerate(names):
@@ -112,21 +115,21 @@ def main(name):
         while len(s) < most and dd.max() > .006:
             s.append(i[dd.argmax()]); dd = np.minimum(dd, np.linalg.norm(v[i]-v[s[-1]], axis=1))
         first += s
-    N = pick(g, v, step, first)
+    N = pick(g, vs, step, first)
     for turn_ in range(6):                                           # thin ends get carriers of their own
-        x = v[N]; nc = cluster[N]; dg = dijkstra(g, indices=N, limit=.16).T; idx = np.zeros((len(v), K), int); w = np.zeros((len(v), K))
+        x = vs[N]; nc = cluster[N]; dg = dijkstra(g, indices=N, limit=.16).T; idx = np.zeros((len(v), K), int); w = np.zeros((len(v), K))
         for i in range(len(v)):
-            c = cluster[i]; q = np.flatnonzero((nc == c) if c >= 0 else (dg[i] < .16) & (piece[N] == piece[i])); r = dg[i, q] if c < 0 else np.linalg.norm(x[q]-v[i], axis=1)
+            c = cluster[i]; q = np.flatnonzero((nc == c) if c >= 0 else (dg[i] < .16) & (piece[N] == piece[i])); r = dg[i, q] if c < 0 else np.linalg.norm(x[q]-vs[i], axis=1)
             if len(q) < 4:
-                q = np.flatnonzero(piece[N] == piece[i]) if c < 0 else q; r = np.linalg.norm(x[q]-v[i], axis=1)
+                q = np.flatnonzero(piece[N] == piece[i]) if c < 0 else q; r = np.linalg.norm(x[q]-vs[i], axis=1)
             a, b_ = nine(q, r, r.max()*1.3+1e-6); idx[i, :len(a)] = a; idx[i, len(a):] = a[0]; w[i, :len(a)] = b_
             if c >= 0:
                 w[i, :len(a)] = 1/len(a)
-        off = np.where(cluster < 0, np.linalg.norm(np.einsum('nk,nka->na', w, x[idx])-v, axis=1), 0.)/step; more = []
+        off = np.where(cluster < 0, np.linalg.norm(np.einsum('nk,nka->na', w, x[idx])-vs, axis=1), 0.)/step; more = []
         for i in np.argsort(-off):
             if off[i] < 1.05 or len(more) > 150:
                 break
-            if all(np.linalg.norm(v[i]-v[m]) > .4*step[i] for m in more) and dg[i].min() > .3*step[i]:
+            if all(np.linalg.norm(vs[i]-vs[m]) > .4*step[i] for m in more) and dg[i].min() > .3*step[i]:
                 more.append(int(i))
         if not more or turn_ == 5:
             break
@@ -157,15 +160,57 @@ def main(name):
                 A[z], aw[z] = a, b_; grow[z] = float(len(r) > 1)
     skinf = Follow.bind(x, skin, A, aw, grow); err = np.abs(skinf(skin)-x).max(), np.abs(lean(x)-v).max(); print('  back to the start', [f'{q*1e6:.1f} um' for q in err])
     # links for the solver: neighbours along the garment, second neighbours against folding, contact between layers
-    dn = dijkstra(g, indices=N, limit=.09)[:, N]; st = step[N]; far_ = np.maximum.outer(st, st); a, b_ = np.where(np.triu(dn < 2.15*far_, 1)); ring = np.c_[a, b_]; a, b_ = np.where(np.triu((dn >= 2.15*far_) & (dn < 3.7*far_), 1)); fold = np.c_[a, b_]; pr = tn.query_pairs(.032, output_type='ndarray'); pr = pr[dn[pr[:, 0], pr[:, 1]] > .055]; nn = n[N]; q = x[pr[:, 1]]-x[pr[:, 0]]; stack = pr[np.abs((q*nn[pr[:, 0]]).sum(1)) > .45*np.linalg.norm(q, axis=1)]
+    dn = dijkstra(g, indices=N, limit=.09)[:, N]; st = step[N]; far_ = np.maximum.outer(st, st); a, b_ = np.where(np.triu(dn < 2.15*far_, 1)); ring = np.c_[a, b_]; a, b_ = np.where(np.triu((dn >= 2.15*far_) & (dn < 3.7*far_), 1)); fold = np.c_[a, b_]; pr = tn.query_pairs(.032, output_type='ndarray'); pr = pr[dn[pr[:, 0], pr[:, 1]] > .055]; nn = ns[N]; q = x[pr[:, 1]]-x[pr[:, 0]]; stack = pr[np.abs((q*nn[pr[:, 0]]).sum(1)) > .45*np.linalg.norm(q, axis=1)]
     # the solver works on the points that can move, group after group, so that no point is in one group twice
     move = hold[N] < .97; pinned = np.flatnonzero(~move); np_ = piece[N]; pinned = np.unique(np.r_[pinned, np.concatenate([np.flatnonzero((np_ == q) & (hold[N] >= .9*hold[N][np_ == q].max())) if not (~move[np_ == q]).any() else np.zeros(0, int) for q in np.unique(np_)])]); L = lambda q: np.linalg.norm(x[q[:, 0]]-x[q[:, 1]], axis=1); sewn = np.array([P['pieces'][names[k]].get('sewn', lambda z: False)(z) for k, z in zip(piece[N], x[:, 2])]); limb = np.where(lab[near[N]] > 2, lab[near[N]]-2, lab[near[N]]); two = (sewn[stack].all(1) | (np.linalg.norm(x[stack[:, 0]]-x[stack[:, 1]], axis=1) < .016)) & (limb[stack[:, 0]] == limb[stack[:, 1]]) if len(stack) else np.zeros(0, bool); rows = [np.c_[q, np.full(len(q), k)] for k, q in enumerate((ring, fold, stack[~two], stack[two])) if len(q)]; links = np.concatenate(rows); links = links[move[links[:, :2]].any(1)]; hard_ = np.isin(links[:, 2], (0, 3)); a = links[hard_]; order, start = groups(a, len(N)); links = np.r_[a[order], links[~hard_]];          # the strong links come first and in groups, the weak ones are worked out together
     dp = dijkstra(g, indices=N[pinned] if len(pinned) else [N[0]], limit=3.)[:, N]; q = dp.argmin(0); root = (pinned if len(pinned) else np.array([0]))[q]; reach_ = dp[q, np.arange(len(N))]; root = np.where(np.isfinite(reach_), root, -1); reach_ = np.where(np.isfinite(reach_), reach_, 0.); cut = np.array([P['pieces'][names[k]].get('cut', .85) for k in piece[N]])
     gap = np.where(high < .045, np.clip(high*.72, .0016, .0055), 0.); pair = np.where((high < .045) & (high > -.002), near, -1)
-    hidden, to, by = cover(skin, sn, stri, v, tri, sg, P, piece); hidden = np.where(lab == 0, 0, hidden) if P.get('arms only') else hidden; spec = dict(name=name, title=P['title'], pieces=[dict(name=p, title=P['pieces'][p].get('title', p)) for p in names], kinds=list(KINDS), hard=info, heel=O[name].get('heel', 0.), below=P.get('below', False), arm=arm, body=NB, over=P.get('over', []), hair=P.get('hair', False))
+    hidden, to, by = cover(skin, sn, stri, v, tri, sg, P, piece); hidden = np.where(lab == 0, 0, hidden) if P.get('arms only') else hidden; spec = dict(name=name, title=P['title'], pieces=[dict(name=p, title=P['pieces'][p].get('title', p)) for p in names], kinds=list(KINDS), hard=info, heel=O[name].get('heel', 0.), below=P.get('below', False), arm=arm, body=NB, over=P.get('over', []), hair=P.get('hair', False), shoes=P.get('shoes'), long=P.get('long', False)); behind = layers(v, tri, n, piece, known_, names, P)
     im = cv2.blur(cv2.imread(str(W/f'bake_{name}_color.png')), (9, 9))[:, :, ::-1]/255.; im_ = im[np.clip(((1-uv[:, :, 1])*len(im)).astype(int), 0, len(im)-1), np.clip((uv[:, :, 0]*len(im)).astype(int), 0, len(im)-1)]; tone = np.stack([np.bincount(tri.ravel(), im_[:, :, k].ravel(), len(v)) for k in range(3)], 1)/np.maximum(np.bincount(tri.ravel(), minlength=len(v)), 1)[:, None]          # colour for the plain grey view
-    np.savez_compressed(HERE/f'data/{name}.npz', tone=(tone*255).astype(np.uint8), tri=tri.astype(np.int32), uv=uv.astype(np.float32), piece=piece.astype(np.int8), cluster=nc.astype(np.int16), part=cluster.astype(np.int16), hold=hold[N].astype(np.float32), kind=kind[N].astype(np.int8), node_piece=piece[N].astype(np.int8), links=links.astype(np.int32), length=L(links).astype(np.float32), start=start.astype(np.int32), root=root.astype(np.int32), reach=reach_.astype(np.float32), cut=cut.astype(np.float32), most=np.array([P['pieces'][names[k]].get('most', lambda x, d: d+.018)(q, r) for k, q, r in zip(piece[N], x, far[N])], np.float32), limb=limb.astype(np.int8), facing=n[N].astype(np.float32), pair=pair.astype(np.int32), gap=gap.astype(np.float32), skin_pair=near[N].astype(np.int32), high=high[N].astype(np.float32), under=hidden.astype(np.float32), under_to=to.astype(np.int32), under_by=by.astype(np.int8), at=x.astype(np.float32), spec=json.dumps(spec), **skinf.pack('skin'), **lean.pack('nodes'))
+    np.savez_compressed(HERE/f'data/{name}.npz', tone=(tone*255).astype(np.uint8), tri=tri.astype(np.int32), uv=uv.astype(np.float32), piece=piece.astype(np.int8), cluster=nc.astype(np.int16), part=cluster.astype(np.int16), hold=hold[N].astype(np.float32), kind=kind[N].astype(np.int8), node_piece=piece[N].astype(np.int8), links=links.astype(np.int32), length=L(links).astype(np.float32), start=start.astype(np.int32), root=root.astype(np.int32), reach=reach_.astype(np.float32), cut=cut.astype(np.float32), most=np.array([P['pieces'][names[k]].get('most', lambda x, d: d+.018)(q, r) for k, q, r in zip(piece[N], x, far[N])], np.float32), limb=limb.astype(np.int8), facing=ns[N].astype(np.float32), pair=pair.astype(np.int32), gap=gap.astype(np.float32), skin_pair=near[N].astype(np.int32), high=high[N].astype(np.float32), under=hidden.astype(np.float32), under_to=to.astype(np.int32), under_by=by.astype(np.int8), behind=behind.astype(np.int32), lie=np.array([(lambda q: np.clip(h_, .006, .013) if q is None else q(x_))(P['pieces'][names[k]].get('lie')) for k, h_, x_ in zip(piece[N], high[N], x)], np.float32), at=x.astype(np.float32), spec=json.dumps(spec), **skinf.pack('skin'), **lean.pack('nodes'))
     print('  links', len(ring), len(fold), len(stack), 'groups', len(start)-1, 'that move', int(move.sum()), ' holds >.9: %.2f  free <.1: %.2f' % ((hold[N] > .9).mean(), (hold[N] < .1).mean()), ' covered skin %.2f' % (hidden > .01).mean(), round((HERE/f'data/{name}.npz').stat().st_size/1e6, 2), 'MB', flush=True)
+
+
+def plain(v, tri, piece, lab, names, P):
+    """The same mesh with pleats, ribs and small folds drawn flat, for the pieces that ask for it: every point goes to the middle of the cloth around it. relief: how far around, in metres."""
+    out = v.copy(); r = np.random.default_rng(2)
+    for k, p in enumerate(names):
+        far = P['pieces'][p].get('relief')
+        if not far:
+            continue
+        for w in np.unique(np.maximum(lab[piece == k], 0)):          # sleeves and trunk each for themselves
+            on = (piece == k) & (np.maximum(lab, 0) == w); t = tri[on[tri].all(1)]; a = np.linalg.norm(np.cross(v[t[:, 1]]-v[t[:, 0]], v[t[:, 2]]-v[t[:, 0]]), axis=1); i = r.choice(len(t), 60000, p=a/a.sum()); q = r.random((60000, 2)); q = np.where(q.sum(1, keepdims=True) > 1, 1-q, q); c = np.c_[1-q.sum(1), q]; x = v[on]
+            for _ in range(2):
+                y = (v if _ == 0 else out); y = np.einsum('nk,nka->na', c, y[t[i]]); d, j = cKDTree(y).query(x, k=400); g = np.exp(-(d/far)**2/2); x = np.einsum('nk,nka->na', g/g.sum(1, keepdims=True), y[j]); out[on] = x
+        i = piece == k; print('  ', p, 'relief mm', np.quantile(np.linalg.norm(out-v, axis=1)[i]*1e3, [.5, .9, 1]).round(1))
+    return out
+
+
+def layers(v, tri, n, piece, lab, names, P):
+    """Which points of a piece lie hidden below other pieces of the same outfit, far enough from every edge: they are left out while that piece is worn. One bit for every covering piece."""
+    import trimesh
+    from trimesh.ray.ray_pyembree import RayMeshIntersector
+    out = np.zeros(len(v), int)
+    for k, p in enumerate(names):
+        q = P['pieces'][p].get('behind')
+        if not q:
+            continue
+        i = np.flatnonzero(piece == k); t = tri[(piece[tri] == k).all(1)]; back = np.full(len(v), -1); back[i] = np.arange(len(i)); g = graph(len(i), back[edges_of(t)], v[i]); s1 = unit(np.cross(n[i], (.3, .5, .8))); s2 = np.cross(n[i], s1)
+        for j, w in enumerate(names):
+            if j == k:
+                continue
+            r = RayMeshIntersector(trimesh.Trimesh(v, tri[(piece[tri] == j).all(1)], process=False)); hit = np.zeros(len(i))
+            for a, b in ((0, 0), (.6, 0), (-.6, 0), (0, .6), (0, -.6)):
+                l, m, _ = r.intersects_location(v[i]-n[i]*.020, unit(n[i]+a*s1+b*s2), multiple_hits=False); hit[m] += np.linalg.norm(l-v[i][m], axis=1) < (q['reach'](v[i][m]) if callable(q['reach']) else q['reach'])
+            on = hit >= 4; far = np.minimum(dijkstra(g, indices=np.flatnonzero(~on), min_only=True, limit=.3), .3) if (~on).any() else np.full(len(i), .3); on &= far > (q['margin'](v[i]) if callable(q['margin']) else q['margin'])
+            if q.get('sleeves') == w:
+                on |= lab[i] > 0
+            b_ = back[edges_of(t)]; bare = np.zeros(len(i), bool); bare[b_[~on[b_[:, 1]], 0]] = True; bare[b_[~on[b_[:, 0]], 1]] = True; on &= ~bare          # a triangle goes only when all of it is hidden
+            if w in q.get('tucked', {}):                              # tucked into a waistband
+                on |= (v[i, 2] < q['tucked'][w]) & (lab[i] <= 0)
+            out[i[on]] |= 1 << j
+        print('  ', p, 'hidden below other pieces %.2f' % (out[i] > 0).mean())
+    return out
 
 
 def groups(e, n):
@@ -183,10 +228,10 @@ def cover(skin, sn, stri, v, tri, sg, P, part):
     """Which skin lies closely below clothes, far enough from every opening: it steps back to the inside. Result per point: how far on the way to a point inside (0..1), two skin points whose middle is that point, and the piece that covers it."""
     import trimesh
     from trimesh.ray.ray_pyembree import RayMeshIntersector
-    r = RayMeshIntersector(trimesh.Trimesh(v, tri, process=False)); hit = np.zeros(len(skin), bool); o = skin-sn*.002; cnt = np.zeros(len(skin)); by = np.full(len(skin), -1); s1 = unit(np.cross(sn, (.3, .5, .8))); s2 = np.cross(sn, s1)
+    r = RayMeshIntersector(trimesh.Trimesh(v, tri, process=False)); hit = np.zeros(len(skin), bool); o = skin-sn*.002; cnt = np.zeros(len(skin)); by = np.full(len(skin), -1); s1 = unit(np.cross(sn, (.3, .5, .8))); s2 = np.cross(sn, s1); reach = P.get('cover', .030); reach = reach(skin) if callable(reach) else np.full(len(skin), reach)          # how far away cloth may be and still count as cover
     for k, w in enumerate(((0, 0), (.45, 0), (-.45, 0), (0, .45), (0, -.45))):
-        d = unit(sn+w[0]*s1+w[1]*s2); l, i, _ = r.intersects_location(o, d, multiple_hits=False); far = np.full(len(skin), 1e9); far[i] = np.linalg.norm(l-o[i], axis=1); cnt += far < P.get('cover', .030)
-        for_ = i[(far[i] < P.get('cover', .030)) & (by[i] < 0)]; q = np.full(len(skin), -1); q[i] = part[tri[_, 0]]; by[for_] = q[for_]
+        d = unit(sn+w[0]*s1+w[1]*s2); l, i, _ = r.intersects_location(o, d, multiple_hits=False); far = np.full(len(skin), 1e9); far[i] = np.linalg.norm(l-o[i], axis=1); cnt += far < reach
+        for_ = i[(far[i] < reach[i]) & (by[i] < 0)]; q = np.full(len(skin), -1); q[i] = part[tri[_, 0]]; by[for_] = q[for_]
     print('  rays that meet cloth', [round(float((cnt >= q).mean()), 2) for q in (1, 3, 5)]); hit = cnt >= 4; hit[NB:] &= P.get('face', False); e = edges_of(stri); m = ~hit[e].any(1); _, l = connected_components(coo_matrix((np.ones(m.sum()), (e[m, 0], e[m, 1])), shape=(len(skin),)*2)); area = np.linalg.norm(np.cross(skin[stri[:, 1]]-skin[stri[:, 0]], skin[stri[:, 2]]-skin[stri[:, 0]]), axis=1)/2; big = np.bincount(l[stri[:, 0]], area, l.max()+1); hit |= big[l] < 9e-4          # a pin hole is no opening
     bare = np.flatnonzero(~hit); dist = dijkstra(sg, indices=bare, min_only=True, limit=.12); dist = np.minimum(dist, .12); body = RayMeshIntersector(trimesh.Trimesh(skin, stri, process=False)); l, i, t = body.intersects_location(skin-sn*4e-4, -sn, multiple_hits=False); thick = np.full(len(skin), .05); thick[i] = np.linalg.norm(l-skin[i], axis=1); opp = np.arange(len(skin)); f = stri[t]; opp[i] = f[np.arange(len(f)), np.argmin(np.linalg.norm(skin[f]-l[:, None], axis=2), 1)]
     deep = np.minimum(.022, .33*thick)*ss((dist-.006)/.042); T = np.clip(deep/np.maximum(np.linalg.norm(skin[opp]-skin, axis=1), 1e-3), 0, .6); T[deep == 0] = 0; A = np.stack([opp, opp], 1)

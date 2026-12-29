@@ -8,7 +8,7 @@ import bpy
 import bpy.utils.previews
 import numpy as np
 
-OUTFITS = (('knit', 'Knit dress'), ('casual', 'T-shirt and jeans'), ('coat', 'Trench coat'), ('qipao_armor', 'Armoured dress'), ('qipao_flower', 'Embroidered dress'), ('rogue', 'Hooded rogue'))
+OUTFITS = (('knit', 'Knit dress'), ('casual', 'T-shirt and jeans'), ('coat', 'Trench coat'), ('qipao_armor', 'Armoured dress'), ('qipao_flower', 'Embroidered dress'), ('rogue', 'Hooded rogue'), ('pilot', 'Pilot armour'), ('gown', 'Evening gown'), ('bow', 'Bow blouse'))
 TRAVEL = {'Walk': 1.14, 'Run': 2.6}                                  # wind of her own speed, metres a second
 _job, _note, _seen, _live, _busy = [None, ''], [''], [None, 0.], [None, 0.], [False]
 _pictures = [None]
@@ -225,7 +225,11 @@ class HSC_OT_wear(bpy.types.Operator):
                 new = [w[0]] if 'coat' in w else [w[0], 'coat']
             else:
                 new = [n] if n else []
-            C.wear(ctx.scene, new); _job[:] = [None, '']; _seen[0] = None
+            C.wear(ctx.scene, new)
+            from clothes import shoes as F
+            if F.with_outfit(ctx.scene, new, play=lambda p: bpy.ops.hsr.pose(name=p)) and F.worn():
+                show_colours(ctx.scene, F)
+            _job[:] = [None, '']; _seen[0] = None
         except Exception as e:
             self.report({'WARNING'}, str(e)[:90]); return {'CANCELLED'}
         return {'FINISHED'}
@@ -335,7 +339,7 @@ class HSC_PT_stockings(bpy.types.Panel):
         c.row(align=True).prop(q, 'pattern', expand=True); f = c.column(align=True); f.prop(q, 'size' if q.pattern == 'NET' else 'denier', slider=True); f.prop(q, 'shine', slider=True); f.prop(q, 'tight', slider=True); r = c.row(align=True); r.prop(q, 'colour', text=''); r.prop(q, 'reinforced')
 
 
-SHOES = (('skate', 'Skate shoes'), ('runner', 'Running shoes'), ('high_top', 'High sneakers'), ('slipper', 'House slippers'), ('slides', 'Slides'), ('pumps', 'High heels'), ('sandals', 'Heel sandals'), ('flats', 'Ballet flats'), ('loafers', 'Loafers'), ('boots', 'Ankle boots'))
+SHOES = (('skate', 'Skate shoes'), ('runner', 'Running shoes'), ('high_top', 'High sneakers'), ('slipper', 'House slippers'), ('slides', 'Slides'), ('pumps', 'High heels'), ('sandals', 'Heel sandals'), ('flats', 'Ballet flats'), ('loafers', 'Loafers'), ('boots', 'Ankle boots'), ('evening', 'Evening sandals'), ('armor_boots', 'Armour boots'))
 
 
 def shoe_on(): o = bpy.data.objects.get('HC shoes'); return o['shoe'] if o is not None else ''
@@ -345,6 +349,15 @@ def paint_shoes(self, ctx):
     """A colour of the shoes was changed."""
     if not _quiet[0] and shoe_on():
         pack(); from clothes import shoes as F; F.colour(shoe_on(), [self.main, self.second, self.sole, self.trim])
+
+
+def show_colours(s, F):
+    """The four colour fields show the colours the shoes have now."""
+    was = _quiet[0]; _quiet[0] = True
+    try:
+        q = s.hs_shoes; N = F.material(F.worn()).node_tree.nodes; q.main, q.second, q.sole = (N[f'Colour {i}'].inputs[7].default_value[:3] for i in (1, 2, 3)); q.trim = N['Colour 4'].outputs[0].default_value[:3]
+    finally:
+        _quiet[0] = was
 
 
 def follow_shoes():
@@ -366,8 +379,9 @@ class HSC_OT_shoes(bpy.types.Operator):
         pack(); from clothes import shoes as F; q = ctx.scene.hs_shoes
         try:
             F.change(ctx.scene, self.name or None, play=lambda p: bpy.ops.hsr.pose(name=p))
+            ctx.scene.objects['HS_Rig']['hs_shoe_with'] = ''
             if self.name:
-                _quiet[0] = True; q.main, q.second, q.sole, q.trim = F.spec(self.name)['colours']
+                show_colours(ctx.scene, F)
         except Exception as e:
             self.report({'ERROR'}, str(e)); return {'CANCELLED'}
         finally:

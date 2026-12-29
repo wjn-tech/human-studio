@@ -2,9 +2,9 @@
  "blender": "4.3.0",
  "passed": 17,
  "of": 17,
- "seconds": 603,
+ "seconds": 806,
  "results": {
-  "seven figures, ten shoes: no foot comes through": {
+  "seven figures, all shoes: no foot comes through": {
    "ok": true,
    "percent": {
     "Model": {
@@ -15,7 +15,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.223
     },
     "Slim": {
      "skate": 0.0,
@@ -25,7 +26,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.223
     },
     "Heavier": {
      "skate": 0.0,
@@ -35,7 +37,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.195
     },
     "Long feet": {
      "skate": 0.0,
@@ -45,7 +48,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.223
     },
     "Short feet": {
      "skate": 0.0,
@@ -55,7 +59,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.195
     },
     "Wide feet": {
      "skate": 0.0,
@@ -65,7 +70,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.195
     },
     "Tall": {
      "skate": 0.0,
@@ -75,7 +81,8 @@
      "pumps": 0.0,
      "flats": 0.0,
      "loafers": 0.0,
-     "boots": 0.0
+     "boots": 0.0,
+     "armor_boots": 0.223
     }
    }
   },
@@ -122,6 +129,14 @@
      "boots": [
       0.1,
       0.2
+     ],
+     "evening": [
+      0.1,
+      0.3
+     ],
+     "armor_boots": [
+      0.5,
+      0.6
      ]
     },
     "Slim": {
@@ -164,6 +179,14 @@
      "boots": [
       0.1,
       0.2
+     ],
+     "evening": [
+      0.1,
+      0.3
+     ],
+     "armor_boots": [
+      0.5,
+      0.6
      ]
     },
     "Heavier": {
@@ -206,6 +229,14 @@
      "boots": [
       0.1,
       0.2
+     ],
+     "evening": [
+      0.1,
+      0.3
+     ],
+     "armor_boots": [
+      0.5,
+      0.6
      ]
     },
     "Long feet": {
@@ -248,6 +279,14 @@
      "boots": [
       -0.4,
       -0.3
+     ],
+     "evening": [
+      -1.5,
+      -1.3
+     ],
+     "armor_boots": [
+      -1.1,
+      -0.9
      ]
     },
     "Short feet": {
@@ -290,6 +329,14 @@
      "boots": [
       0.2,
       0.2
+     ],
+     "evening": [
+      0.2,
+      0.3
+     ],
+     "armor_boots": [
+      0.5,
+      0.6
      ]
     },
     "Wide feet": {
@@ -332,6 +379,14 @@
      "boots": [
       -0.0,
       0.1
+     ],
+     "evening": [
+      -0.0,
+      0.1
+     ],
+     "armor_boots": [
+      0.4,
+      0.5
      ]
     },
     "Tall": {
@@ -374,6 +429,14 @@
      "boots": [
       0.1,
       0.1
+     ],
+     "evening": [
+      0.1,
+      0.2
+     ],
+     "armor_boots": [
+      0.5,
+      0.6
      ]
     }
    }
@@ -393,6 +456,10 @@
      0.0,
      0.93
     ],
+    "evening, Model": [
+     0.0,
+     1.13
+    ],
     "slides, Long feet": [
      0.0,
      -1.17
@@ -400,6 +467,10 @@
     "sandals, Long feet": [
      0.0,
      2.34
+    ],
+    "evening, Long feet": [
+     0.0,
+     2.24
     ],
     "slides, Wide feet": [
      0.0,
@@ -409,6 +480,10 @@
      0.0,
      2.35
     ],
+    "evening, Wide feet": [
+     0.0,
+     2.32
+    ],
     "slides, Heavier": [
      0.0,
      -1.28
@@ -416,6 +491,10 @@
     "sandals, Heavier": [
      0.0,
      0.87
+    ],
+    "evening, Heavier": [
+     0.0,
+     1.47
     ]
    }
   },
@@ -493,7 +572,8 @@
     "pumps": 0.0,
     "flats": 0.0,
     "loafers": 0.0,
-    "boots": 0.0
+    "boots": 0.0,
+    "armor_boots": 0.0
    },
    "note": "What is left are folds at the ball while the foot leaves the floor"
   },
@@ -640,7 +720,8 @@
     "pumps": 0.0,
     "flats": 0.0,
     "loafers": 0.0,
-    "boots": 0.0
+    "boots": 0.0,
+    "armor_boots": 0.0
    }
   },
   "light enough for a game": {
@@ -655,7 +736,9 @@
     "sandals": 18432,
     "flats": 17968,
     "loafers": 22560,
-    "boots": 25360
+    "boots": 25360,
+    "evening": 19024,
+    "armor_boots": 10400
    }
   },
   "panel: button and colours work": {

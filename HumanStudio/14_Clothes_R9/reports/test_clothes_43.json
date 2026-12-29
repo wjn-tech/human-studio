@@ -5,14 +5,17 @@
  "results": {
   "every outfit fits every figure: what lies on the body lies outside the skin": {
    "passed": true,
-   "figures": 2,
+   "figures": 4,
    "least_mm": {
     "knit": 2.29,
     "casual": 1.6,
     "coat": 1.6,
     "qipao_armor": 1.6,
     "qipao_flower": 1.6,
-    "rogue": 1.6
+    "rogue": 1.6,
+    "pilot": 1.6,
+    "gown": 1.6,
+    "bow": 1.6
    }
   },
   "no skin comes through where clothes cover it": {
@@ -21,9 +24,12 @@
     "knit": 0.027,
     "casual": 0.056,
     "coat": 0.0,
-    "qipao_armor": 0.02,
+    "qipao_armor": 0.03,
     "qipao_flower": 0.088,
-    "rogue": 0.052
+    "rogue": 0.046,
+    "pilot": 0.016,
+    "gown": 0.078,
+    "bow": 0.059
    },
    "worst_percent": {
     "knit": 0.08,
@@ -31,7 +37,10 @@
     "coat": 0.0,
     "qipao_armor": 0.06,
     "qipao_flower": 0.27,
-    "rogue": 0.12
+    "rogue": 0.12,
+    "pilot": 0.02,
+    "gown": 0.19,
+    "bow": 0.2
    }
   },
   "hard armor is never bent, on no figure": {
@@ -42,7 +51,10 @@
     "coat": 0.0,
     "qipao_armor": 0.0,
     "qipao_flower": 0.0,
-    "rogue": 0.0
+    "rogue": 0.0,
+    "pilot": 0.0,
+    "gown": 0.0,
+    "bow": 0.0
    }
   },
   "walk, run, jump: no skin comes through": {
@@ -77,6 +89,21 @@
      "Walk": 0.05,
      "Run": 0.0,
      "Jump": 0.0
+    },
+    "pilot": {
+     "Walk": 0.0,
+     "Run": 0.0,
+     "Jump": 0.0
+    },
+    "gown": {
+     "Walk": 0.0,
+     "Run": 0.13,
+     "Jump": 0.0
+    },
+    "bow": {
+     "Walk": 0.0,
+     "Run": 0.0,
+     "Jump": 0.0
     }
    }
   },
@@ -85,7 +112,7 @@
    "step_against_largest": {
     "knit": {
      "Walk": 0.83,
-     "Run": 0.81,
+     "Run": 0.68,
      "Jump": 0.12
     },
     "casual": {
@@ -95,11 +122,11 @@
     },
     "coat": {
      "Walk": 0.43,
-     "Run": 0.46,
+     "Run": 0.49,
      "Jump": 0.32
     },
     "qipao_armor": {
-     "Walk": 0.68,
+     "Walk": 0.65,
      "Run": 0.49,
      "Jump": 0.25
     },
@@ -109,9 +136,24 @@
      "Jump": 0.15
     },
     "rogue": {
-     "Walk": 0.57,
+     "Walk": 0.64,
+     "Run": 0.5,
+     "Jump": 0.23
+    },
+    "pilot": {
+     "Walk": 0.36,
      "Run": 0.48,
-     "Jump": 0.19
+     "Jump": 0.08
+    },
+    "gown": {
+     "Walk": 0.14,
+     "Run": 0.25,
+     "Jump": 0.08
+    },
+    "bow": {
+     "Walk": 0.39,
+     "Run": 0.61,
+     "Jump": 0.3
     }
    }
   },
@@ -129,12 +171,12 @@
      "Jump": 0.0
     },
     "coat": {
-     "Walk": 0.024,
-     "Run": 0.047,
+     "Walk": 0.023,
+     "Run": 0.049,
      "Jump": 0.126
     },
     "qipao_armor": {
-     "Walk": 0.002,
+     "Walk": 0.001,
      "Run": 0.002,
      "Jump": 0.004
     },
@@ -147,6 +189,21 @@
      "Walk": 0.0,
      "Run": 0.0,
      "Jump": 0.0
+    },
+    "pilot": {
+     "Walk": 0.001,
+     "Run": 0.001,
+     "Jump": 0.001
+    },
+    "gown": {
+     "Walk": 0.0,
+     "Run": 0.0,
+     "Jump": 0.0
+    },
+    "bow": {
+     "Walk": 0.0,
+     "Run": 0.0,
+     "Jump": 0.0
     }
    }
   },
@@ -154,9 +211,9 @@
    "passed": true,
    "longer": {
     "knit": {
-     "Walk": 1.082,
-     "Run": 1.118,
-     "Jump": 1.062
+     "Walk": 1.111,
+     "Run": 1.134,
+     "Jump": 1.094
     },
     "casual": {
      "Walk": 1.098,
@@ -164,31 +221,46 @@
      "Jump": 1.127
     },
     "coat": {
-     "Walk": 1.059,
-     "Run": 1.072,
-     "Jump": 1.057
+     "Walk": 1.061,
+     "Run": 1.078,
+     "Jump": 1.061
     },
     "qipao_armor": {
-     "Walk": 1.048,
-     "Run": 1.041,
-     "Jump": 1.041
+     "Walk": 1.066,
+     "Run": 1.064,
+     "Jump": 1.052
     },
     "qipao_flower": {
-     "Walk": 1.075,
-     "Run": 1.083,
-     "Jump": 1.081
+     "Walk": 1.078,
+     "Run": 1.085,
+     "Jump": 1.083
     },
     "rogue": {
-     "Walk": 1.063,
-     "Run": 1.05,
-     "Jump": 1.051
+     "Walk": 1.074,
+     "Run": 1.065,
+     "Jump": 1.063
+    },
+    "pilot": {
+     "Walk": 1.0,
+     "Run": 1.0,
+     "Jump": 1.0
+    },
+    "gown": {
+     "Walk": 1.13,
+     "Run": 1.121,
+     "Jump": 1.108
+    },
+    "bow": {
+     "Walk": 1.152,
+     "Run": 1.169,
+     "Jump": 1.151
     }
    },
    "worst_picture": {
     "knit": {
-     "Walk": 1.11,
-     "Run": 1.14,
-     "Jump": 1.12
+     "Walk": 1.13,
+     "Run": 1.15,
+     "Jump": 1.17
     },
     "casual": {
      "Walk": 1.15,
@@ -201,19 +273,34 @@
      "Jump": 1.18
     },
     "qipao_armor": {
-     "Walk": 1.07,
-     "Run": 1.05,
-     "Jump": 1.1
+     "Walk": 1.08,
+     "Run": 1.08,
+     "Jump": 1.11
     },
     "qipao_flower": {
      "Walk": 1.12,
-     "Run": 1.12,
+     "Run": 1.11,
      "Jump": 1.17
     },
     "rogue": {
-     "Walk": 1.08,
-     "Run": 1.12,
+     "Walk": 1.1,
+     "Run": 1.13,
      "Jump": 1.16
+    },
+    "pilot": {
+     "Walk": 1.0,
+     "Run": 1.0,
+     "Jump": 1.0
+    },
+    "gown": {
+     "Walk": 1.15,
+     "Run": 1.13,
+     "Jump": 1.32
+    },
+    "bow": {
+     "Walk": 1.17,
+     "Run": 1.19,
+     "Jump": 1.28
     }
    }
   },
@@ -221,40 +308,55 @@
    "passed": true,
    "seconds": {
     "knit": {
-     "Walk": 24.5,
-     "Run": 17.5,
-     "Jump": 32.1
+     "Walk": 21.5,
+     "Run": 19.0,
+     "Jump": 26.3
     },
     "casual": {
-     "Walk": 25.0,
-     "Run": 20.9,
-     "Jump": 28.4
+     "Walk": 26.0,
+     "Run": 22.6,
+     "Jump": 27.5
     },
     "coat": {
-     "Walk": 26.5,
-     "Run": 22.2,
-     "Jump": 34.6
+     "Walk": 26.6,
+     "Run": 24.1,
+     "Jump": 32.8
     },
     "qipao_armor": {
-     "Walk": 26.9,
-     "Run": 25.3,
-     "Jump": 40.3
+     "Walk": 30.1,
+     "Run": 24.5,
+     "Jump": 38.1
     },
     "qipao_flower": {
-     "Walk": 31.8,
-     "Run": 27.6,
-     "Jump": 40.0
+     "Walk": 33.3,
+     "Run": 24.0,
+     "Jump": 37.0
     },
     "rogue": {
-     "Walk": 30.7,
-     "Run": 24.2,
-     "Jump": 33.5
+     "Walk": 31.5,
+     "Run": 28.1,
+     "Jump": 39.3
+    },
+    "pilot": {
+     "Walk": 27.3,
+     "Run": 21.1,
+     "Jump": 30.3
+    },
+    "gown": {
+     "Walk": 38.4,
+     "Run": 37.1,
+     "Jump": 43.8
+    },
+    "bow": {
+     "Walk": 31.5,
+     "Run": 24.0,
+     "Jump": 43.2
     }
    },
    "swing_mm": {
     "knit": {
-     "Walk": 63,
-     "Run": 94,
+     "Walk": 62,
+     "Run": 93,
      "Jump": 76
     },
     "casual": {
@@ -263,14 +365,14 @@
      "Jump": 37
     },
     "coat": {
-     "Walk": 613,
-     "Run": 928,
-     "Jump": 450
+     "Walk": 619,
+     "Run": 930,
+     "Jump": 453
     },
     "qipao_armor": {
-     "Walk": 348,
+     "Walk": 332,
      "Run": 624,
-     "Jump": 377
+     "Jump": 381
     },
     "qipao_flower": {
      "Walk": 1321,
@@ -278,20 +380,35 @@
      "Jump": 1799
     },
     "rogue": {
-     "Walk": 391,
-     "Run": 549,
-     "Jump": 347
+     "Walk": 401,
+     "Run": 537,
+     "Jump": 328
+    },
+    "pilot": {
+     "Walk": 32,
+     "Run": 33,
+     "Jump": 37
+    },
+    "gown": {
+     "Walk": 1039,
+     "Run": 1227,
+     "Jump": 768
+    },
+    "bow": {
+     "Walk": 166,
+     "Run": 230,
+     "Jump": 182
     }
    }
   },
   "silk flies, leather stays on the body, metal moves only as a whole": {
    "passed": true,
    "swing_mm": {
-    "brocade": 571.4,
+    "brocade": 565.1,
     "leather": 0.0,
     "metal": 0.0,
-    "box": 71.0,
-    "tassel": 548.6
+    "box": 60.8,
+    "tassel": 611.5
    },
    "kinds": {
     "brocade": "cloth",
@@ -306,14 +423,14 @@
    "folded_percent_and_place_mm": {
     "usual": [
      6.3,
-     24
+     23
     ],
     "stiff": [
      1.8,
      -4
     ],
     "limp": [
-     8.6,
+     8.4,
      52
     ],
     "light": [
@@ -359,46 +476,49 @@
     "coat": 28347,
     "qipao_armor": 36669,
     "qipao_flower": 24054,
-    "rogue": 42868
+    "rogue": 42868,
+    "pilot": 44857,
+    "gown": 31045,
+    "bow": 33659
    }
   }
  },
  "movements": {
   "knit": {
    "Walk": {
-    "seconds": 24.5,
+    "seconds": 21.5,
     "end_fits": 0.0,
     "seam": 0.83,
     "through": 0.0,
     "bent": 0.0,
-    "stretch": 1.082,
-    "worst": 1.11,
-    "swing_mm": 63
+    "stretch": 1.111,
+    "worst": 1.13,
+    "swing_mm": 62
    },
    "Run": {
-    "seconds": 17.5,
+    "seconds": 19.0,
     "end_fits": 0.0,
-    "seam": 0.81,
+    "seam": 0.68,
     "through": 0.0,
     "bent": 0.0,
-    "stretch": 1.118,
-    "worst": 1.14,
-    "swing_mm": 94
+    "stretch": 1.134,
+    "worst": 1.15,
+    "swing_mm": 93
    },
    "Jump": {
-    "seconds": 32.1,
+    "seconds": 26.3,
     "end_fits": 0.0,
     "seam": 0.12,
     "through": 0.58,
     "bent": 0.0,
-    "stretch": 1.062,
-    "worst": 1.12,
+    "stretch": 1.094,
+    "worst": 1.17,
     "swing_mm": 76
    }
   },
   "casual": {
    "Walk": {
-    "seconds": 25.0,
+    "seconds": 26.0,
     "end_fits": 0.0,
     "seam": 0.29,
     "through": 0.0,
@@ -408,7 +528,7 @@
     "swing_mm": 23
    },
    "Run": {
-    "seconds": 20.9,
+    "seconds": 22.6,
     "end_fits": 0.0,
     "seam": 0.62,
     "through": 0.0,
@@ -418,7 +538,7 @@
     "swing_mm": 29
    },
    "Jump": {
-    "seconds": 28.4,
+    "seconds": 27.5,
     "end_fits": 0.0,
     "seam": 0.12,
     "through": 0.0,
@@ -430,130 +550,226 @@
   },
   "coat": {
    "Walk": {
-    "seconds": 26.5,
+    "seconds": 26.6,
     "end_fits": 0.0,
     "seam": 0.43,
     "through": 0.0,
-    "bent": 0.024,
-    "stretch": 1.059,
+    "bent": 0.023,
+    "stretch": 1.061,
     "worst": 1.08,
-    "swing_mm": 613
+    "swing_mm": 619
    },
    "Run": {
-    "seconds": 22.2,
+    "seconds": 24.1,
     "end_fits": 0.0,
-    "seam": 0.46,
+    "seam": 0.49,
     "through": 0.0,
-    "bent": 0.047,
-    "stretch": 1.072,
+    "bent": 0.049,
+    "stretch": 1.078,
     "worst": 1.08,
-    "swing_mm": 928
+    "swing_mm": 930
    },
    "Jump": {
-    "seconds": 34.6,
+    "seconds": 32.8,
     "end_fits": 0.0,
     "seam": 0.32,
     "through": 0.0,
     "bent": 0.126,
-    "stretch": 1.057,
+    "stretch": 1.061,
     "worst": 1.18,
-    "swing_mm": 450
+    "swing_mm": 453
    }
   },
   "qipao_armor": {
    "Walk": {
-    "seconds": 26.9,
+    "seconds": 30.1,
     "end_fits": 0.0,
-    "seam": 0.68,
+    "seam": 0.65,
     "through": 0.0,
-    "bent": 0.002,
-    "stretch": 1.048,
-    "worst": 1.07,
-    "swing_mm": 348
+    "bent": 0.001,
+    "stretch": 1.066,
+    "worst": 1.08,
+    "swing_mm": 332
    },
    "Run": {
-    "seconds": 25.3,
+    "seconds": 24.5,
     "end_fits": 0.0,
     "seam": 0.49,
     "through": 0.0,
     "bent": 0.002,
-    "stretch": 1.041,
-    "worst": 1.05,
+    "stretch": 1.064,
+    "worst": 1.08,
     "swing_mm": 624
    },
    "Jump": {
-    "seconds": 40.3,
+    "seconds": 38.1,
     "end_fits": 0.0,
     "seam": 0.25,
     "through": 0.0,
     "bent": 0.004,
-    "stretch": 1.041,
-    "worst": 1.1,
-    "swing_mm": 377
+    "stretch": 1.052,
+    "worst": 1.11,
+    "swing_mm": 381
    }
   },
   "qipao_flower": {
    "Walk": {
-    "seconds": 31.8,
+    "seconds": 33.3,
     "end_fits": 0.0,
     "seam": 0.34,
     "through": 0.0,
     "bent": 0.0,
-    "stretch": 1.075,
+    "stretch": 1.078,
     "worst": 1.12,
     "swing_mm": 1321
    },
    "Run": {
-    "seconds": 27.6,
+    "seconds": 24.0,
     "end_fits": 0.0,
     "seam": 0.41,
     "through": 0.0,
     "bent": 0.0,
-    "stretch": 1.083,
-    "worst": 1.12,
+    "stretch": 1.085,
+    "worst": 1.11,
     "swing_mm": 1218
    },
    "Jump": {
-    "seconds": 40.0,
+    "seconds": 37.0,
     "end_fits": 0.0,
     "seam": 0.15,
     "through": 1.12,
     "bent": 0.0,
-    "stretch": 1.081,
+    "stretch": 1.083,
     "worst": 1.17,
     "swing_mm": 1799
    }
   },
   "rogue": {
    "Walk": {
-    "seconds": 30.7,
+    "seconds": 31.5,
     "end_fits": 0.0,
-    "seam": 0.57,
+    "seam": 0.64,
     "through": 0.05,
     "bent": 0.0,
-    "stretch": 1.063,
-    "worst": 1.08,
-    "swing_mm": 391
+    "stretch": 1.074,
+    "worst": 1.1,
+    "swing_mm": 401
    },
    "Run": {
-    "seconds": 24.2,
+    "seconds": 28.1,
+    "end_fits": 0.0,
+    "seam": 0.5,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.065,
+    "worst": 1.13,
+    "swing_mm": 537
+   },
+   "Jump": {
+    "seconds": 39.3,
+    "end_fits": 0.0,
+    "seam": 0.23,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.063,
+    "worst": 1.16,
+    "swing_mm": 328
+   }
+  },
+  "pilot": {
+   "Walk": {
+    "seconds": 27.3,
+    "end_fits": 0.0,
+    "seam": 0.36,
+    "through": 0.0,
+    "bent": 0.001,
+    "stretch": 1.0,
+    "worst": 1.0,
+    "swing_mm": 32
+   },
+   "Run": {
+    "seconds": 21.1,
     "end_fits": 0.0,
     "seam": 0.48,
     "through": 0.0,
-    "bent": 0.0,
-    "stretch": 1.05,
-    "worst": 1.12,
-    "swing_mm": 549
+    "bent": 0.001,
+    "stretch": 1.0,
+    "worst": 1.0,
+    "swing_mm": 33
    },
    "Jump": {
-    "seconds": 33.5,
+    "seconds": 30.3,
     "end_fits": 0.0,
-    "seam": 0.19,
+    "seam": 0.08,
+    "through": 0.0,
+    "bent": 0.001,
+    "stretch": 1.0,
+    "worst": 1.0,
+    "swing_mm": 37
+   }
+  },
+  "gown": {
+   "Walk": {
+    "seconds": 38.4,
+    "end_fits": 0.0,
+    "seam": 0.14,
     "through": 0.0,
     "bent": 0.0,
-    "stretch": 1.051,
-    "worst": 1.16,
-    "swing_mm": 347
+    "stretch": 1.13,
+    "worst": 1.15,
+    "swing_mm": 1039
+   },
+   "Run": {
+    "seconds": 37.1,
+    "end_fits": 0.0,
+    "seam": 0.25,
+    "through": 0.13,
+    "bent": 0.0,
+    "stretch": 1.121,
+    "worst": 1.13,
+    "swing_mm": 1227
+   },
+   "Jump": {
+    "seconds": 43.8,
+    "end_fits": 0.0,
+    "seam": 0.08,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.108,
+    "worst": 1.32,
+    "swing_mm": 768
+   }
+  },
+  "bow": {
+   "Walk": {
+    "seconds": 31.5,
+    "end_fits": 0.0,
+    "seam": 0.39,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.152,
+    "worst": 1.17,
+    "swing_mm": 166
+   },
+   "Run": {
+    "seconds": 24.0,
+    "end_fits": 0.0,
+    "seam": 0.61,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.169,
+    "worst": 1.19,
+    "swing_mm": 230
+   },
+   "Jump": {
+    "seconds": 43.2,
+    "end_fits": 0.0,
+    "seam": 0.3,
+    "through": 0.0,
+    "bent": 0.0,
+    "stretch": 1.151,
+    "worst": 1.28,
+    "swing_mm": 182
    }
   }
  }

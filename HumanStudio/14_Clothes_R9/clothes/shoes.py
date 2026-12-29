@@ -10,8 +10,8 @@ import numpy as np
 from .fit import DATA, unit
 
 NAME = 'HC shoes'
-LOOKS = ('skate', 'runner', 'high_top', 'slipper', 'slides', 'pumps', 'sandals', 'flats', 'loafers', 'boots')
-TITLES = dict(skate='Skate shoes', runner='Running shoes', high_top='High sneakers', slipper='House slippers', slides='Slides', pumps='High heels', sandals='Heel sandals', flats='Ballet flats', loafers='Loafers', boots='Ankle boots')
+LOOKS = ('skate', 'runner', 'high_top', 'slipper', 'slides', 'pumps', 'sandals', 'flats', 'loafers', 'boots', 'evening', 'armor_boots')
+TITLES = dict(skate='Skate shoes', runner='Running shoes', high_top='High sneakers', slipper='House slippers', slides='Slides', pumps='High heels', sandals='Heel sandals', flats='Ballet flats', loafers='Loafers', boots='Ankle boots', evening='Evening sandals', armor_boots='Armour boots')
 ORDER = ('heel', 'inner', 'outer', 'toe_in', 'toe_out', 'tip', 'shin', 'calf', 'leg_in', 'leg_out')
 SIDES = np.array([1., -1.])
 _kept = {}
@@ -179,6 +179,22 @@ def change(scene, name, colours=None, play=None):
     return o
 
 
+def with_outfit(scene, names, play=None):
+    """Shoes that belong to an outfit are put on together with it and go when it goes. Shoes she chose herself stay. True if something was changed."""
+    import bpy
+
+    from .blend import outfit
+    a = bpy.data.objects['HS_Rig']; q = next((outfit(n).spec['shoes'] for n in names if outfit(n).spec.get('shoes')), None); mine = worn() is not None and a.get('hs_shoe_with', '') == worn()
+    if worn() is not None and not mine:
+        return False
+    if q is None:
+        a['hs_shoe_with'] = ''
+        if mine:
+            change(scene, None, play=play)
+        return mine
+    change(scene, q['name'], q.get('colours'), play=play); a['hs_shoe_with'] = q['name']; return True
+
+
 def _poses():
     from rig import motion
     try:
@@ -221,10 +237,10 @@ def lift(R):
 # ---- for the cloth simulation --------------------------------------------------------------------------------------------------------------------
 class Layer:
     """The upper part of the shoes as something the clothes lie on: hems hang over a high shoe, not through it. need: numbers of the skin points the solver knows."""
-    def __init__(s, name, need, size=.009):
+    def __init__(s, name, need, size=.009, low=False):
         from .fit import normals
         from .skin import thin
-        q = load(name); s.base, m = base(name); s.at = np.searchsorted(need, m); v = s.base['O'][0, 0]+q['off'][:, 0].astype(float)@s.base['R'][0, 0]; parts = q['spec']['parts']; out = np.isin(q['part'], [i for i, p in enumerate(parts) if p in ('upper', 'tongue', 'strap', 'ankle strap', 'heel cup', 'back strap', 'pull tab')]) & (v[:, 2] > .035); f = q['f'].astype(int); n = normals(v, np.r_[f[:, :3], f[:, [0, 2, 3]]]); mid = np.c_[np.full(len(v), .105), np.clip(v[:, 1], -.05, .03), np.minimum(v[:, 2], .16)]; out &= ((v-mid)*n).sum(1) > 0; i = np.flatnonzero(out); i = i[thin(v[i], size)]; s.q = {k: q[k][i] for k in ('off', 'off_r', 'wb', 'wc')}; s.n = [np.stack([(n[i]*(m, 1, 1))@s.base['R'][j, k].T for k in range(3)], 1) for j, m in enumerate((1, -1))]; s.last = None
+        q = load(name); s.base, m = base(name); s.at = np.searchsorted(need, m); v = s.base['O'][0, 0]+q['off'][:, 0].astype(float)@s.base['R'][0, 0]; parts = q['spec']['parts']; out = np.isin(q['part'], [i for i, p in enumerate(parts) if p in ('upper', 'tongue', 'strap', 'ankle strap', 'heel cup', 'back strap', 'pull tab')]) & (v[:, 2] > .035); out |= low & np.isin(q['part'], [i for i, p in enumerate(parts) if p in ('heel', 'heel cup', 'sole edge')]); f = q['f'].astype(int); n = normals(v, np.r_[f[:, :3], f[:, [0, 2, 3]]]); mid = np.c_[np.full(len(v), .105), np.clip(v[:, 1], -.05, .03), np.minimum(v[:, 2], .16)]; out &= ((v-mid)*n).sum(1) > 0; i = np.flatnonzero(out); i = i[thin(v[i], size)]; s.q = {k: q[k][i] for k in ('off', 'off_r', 'wb', 'wc')}; s.n = [np.stack([(n[i]*(m, 1, 1))@s.base['R'][j, k].T for k in range(3)], 1) for j, m in enumerate((1, -1))]; s.last = None
 
     def __call__(s, p):
         """(places before, places now, directions) for the skin points p."""

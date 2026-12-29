@@ -13,7 +13,7 @@ from .fit import DATA, Outfit
 
 BODY_MOD, GROUP, HEEL = 'Under the clothes', 'CLOTHES', 'HS_Heel'
 _kept = {}
-TITLES = {'knit': 'Knit dress', 'casual': 'T-shirt and jeans', 'coat': 'Trench coat', 'qipao_armor': 'Armoured dress', 'qipao_flower': 'Embroidered dress', 'rogue': 'Hooded rogue'}
+TITLES = {'knit': 'Knit dress', 'casual': 'T-shirt and jeans', 'coat': 'Trench coat', 'qipao_armor': 'Armoured dress', 'qipao_flower': 'Embroidered dress', 'rogue': 'Hooded rogue', 'pilot': 'Pilot armour', 'gown': 'Evening gown', 'bow': 'Bow blouse and skirt'}
 
 
 def outfit(name):
@@ -159,12 +159,19 @@ def piece(name, k, on):
     x = mesh_of(name); a = set(int(i) for i in x['away']); (a.discard if on else a.add)(int(k)); x['away'] = sorted(a); refresh()
 
 
+def hidden(q, on):
+    """Points of a piece that lie well below another piece that is worn: a blouse in a cardigan, a suit under armour."""
+    if 'behind' not in q.z:
+        return np.zeros(q.m, bool)
+    return (q.z['behind'] & sum(1 << k for k in range(len(q.spec['pieces'])) if on(k))) > 0
+
+
 def refresh():
     """Everything that depends on which pieces are worn: covered skin, nails, hair, height of the heels."""
     from . import shoes
     b = body(); n = len(b.data.vertices); own = shoes.worn(); T, A, B = np.zeros(n, np.float32), np.zeros(n, np.int32), np.zeros(n, np.int32); feet, hands, hood, heel = False, set(), False, 0.
     for w in worn():
-        q, x = outfit(w), mesh_of(w); away = [int(i) for i in x['away']]+[k for k, p in enumerate(q.spec['pieces']) if own and p['name'][:-2] in ('shoe', 'boot')]; on = lambda k: k not in away; below = (q.z['limb'][q.on_nodes.index] > 0)*q.on_nodes.share if w != 'coat' and 'coat' in worn() else np.zeros((q.m, 1)); _attribute(x.data, 'HC_Away', 'FLOAT', 'value', (np.isin(q.piece, away) | (below.sum(1) > .5)).astype(np.float32));          # short sleeves are left out below the coat
+        q, x = outfit(w), mesh_of(w); away = [int(i) for i in x['away']]+[k for k, p in enumerate(q.spec['pieces']) if own and p['name'][:-2] in ('shoe', 'boot')]; on = lambda k: k not in away; below = (q.z['limb'][q.on_nodes.index] > 0)*q.on_nodes.share if w != 'coat' and 'coat' in worn() else np.zeros((q.m, 1)); _attribute(x.data, 'HC_Away', 'FLOAT', 'value', (np.isin(q.piece, away) | (below.sum(1) > .5) | hidden(q, on)).astype(np.float32));          # short sleeves are left out below the coat
         x.data.update(); t = np.where(np.isin(q.under_by, away) | (q.under_by < 0), 0, q.under)[:n]; m = t > T; T[m] = t[m]; A[m], B[m] = q.under_to[:n][m, 0], q.under_to[:n][m, 1]
         for k, p in enumerate(q.spec['pieces']):
             s = p['name']
@@ -233,7 +240,7 @@ def ground(scene, choice, R, S, M):
     from rig import motion
     from rig.core import key_weights
     for w in worn():
-        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c, shoes.base(shoes.worn())[1].ravel() if shoes.worn() else []]).astype(int); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); s_.shoes = shoes.Layer(shoes.worn(), need) if shoes.worn() else None; ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
+        q = outfit(w); need = np.unique(np.r_[q.on_skin.index.ravel(), a, c, shoes.base(shoes.worn())[1].ravel() if shoes.worn() else []]).astype(int); s = Skin(R, RB.flesh(), v, h, tri, ft, need, soft=S); s_ = Solver(q, np.flatnonzero(np.isin(need, np.r_[a, c])), need, s.limb, soft=choice[0], stiff=choice[1], heavy=choice[2]); s_.floor = -outfit_heel(); s_.shoes = shoes.Layer(shoes.worn(), need, low=q.spec.get('long', False)) if shoes.worn() else None; ang, root = motion.solve(R, R.now, fitting(q.spec['arm'])); s_.fit(s(R.pose(R.now, ang, root), key_weights(R, R.now, R.local))[0]); out.append((q, s, s_))
     R.now = R.now; _kept.update({'solver key': key, 'solver': out}); return out
 
 

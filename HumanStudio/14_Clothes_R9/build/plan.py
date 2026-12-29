@@ -1,11 +1,11 @@
-"""What every piece of the six outfits is made of, what holds on the body, what hangs, and which parts are hard. Decided by looking at the pieces and at their metal maps.
+"""What every piece of the outfits is made of, what holds on the body, what hangs, and which parts are hard. Decided by looking at the pieces and at their metal maps.
 x: places in the fitting pose, d: distance to the skin, n: direction. Result of `what`: (kind, hold 0..1, distance of the carriers)"""
 import cv2
 import numpy as np
 from scipy.sparse import coo_matrix
 from scipy.sparse.csgraph import connected_components
 
-KINDS = ('knit', 'jersey', 'denim', 'canvas', 'gabardine', 'satin', 'brocade', 'leather', 'metal', 'box', 'tassel')
+KINDS = ('knit', 'jersey', 'denim', 'canvas', 'gabardine', 'satin', 'brocade', 'leather', 'metal', 'box', 'tassel', 'cotton', 'pleats', 'chiffon', 'stretch', 'shell')
 ss = lambda x: np.clip(x, 0, 1)**2*(3-2*np.clip(x, 0, 1))
 near = lambda d, a=.012, b=.045: 1-ss((d-a)/b)                        # holds where it lies on the skin
 
@@ -15,6 +15,8 @@ def _look(c, kind):
     n, p = c['name'], c['piece']; F = c['low'][p+'.f']; L = F[F >= 0]; u = c['uv'][p]; N = len(c['low'][p+'.v'])
     if kind == 'metal':
         m = cv2.blur(cv2.imread(str(c['folder']/f'bake_{n}_metallic.png'), 0), (7, 7))/255.
+    elif kind == 'white':                                              # light plates on dark cloth
+        a = cv2.blur(cv2.imread(str(c['folder']/f'bake_{n}_color.png')), (15, 15)).astype(float); m = np.clip((a.min(2)-95)/45, 0, 1)
     else:
         a = cv2.blur(cv2.imread(str(c['folder']/f'bake_{n}_color.png')), (25, 25)).astype(float); m = np.clip((a[:, :, 2]-a[:, :, 0]-14)/28, 0, 1)*(a[:, :, 2] > 70)
     s = m[np.clip(((1-u[:, 1])*m.shape[0]).astype(int), 0, m.shape[0]-1), np.clip((u[:, 0]*m.shape[1]).astype(int), 0, m.shape[1]-1)]; return np.bincount(L, s, N)/np.maximum(np.bincount(L, minlength=N), 1)
@@ -74,6 +76,27 @@ def gloves(x, d, n): return 'leather', 1., np.where(x[:, 2] < .84, .012, .018)
 def hang(top, length, kind='tassel', step=.014): return lambda x, d, n: (kind, ss((x[:, 2]-(x[:, 2].max()-top-length))/length), step)
 
 
+def gown(x, d, n):
+    z = x[:, 2]; return 'satin', np.maximum(ss((z-.90)/.12), .50*ss((z-.66)/.30)), .026
+
+
+def shawl(x, d, n):
+    """Lies over both arms and the back. It holds where it lies on the arms, everything else hangs."""
+    a = np.abs(x[:, 0]); return 'chiffon', near(d, .012, .030)*ss((a-.135)/.05)*ss((x[:, 2]-.98)/.10), .028
+
+
+def pleats(x, d, n): return 'pleats', ss((x[:, 2]-1.02)/.09), .025
+def blouse(x, d, n): z = x[:, 2]; return 'cotton', np.maximum.reduce([1-ss((z-1.17)/.10), near(d, .010, .035), np.full(len(z), .10)]), .024
+
+
+def cardigan(x, d, n):
+    z = x[:, 2]; a = np.abs(x[:, 0]); top = ss((z-1.30)/.09); cuff = near(d, .012, .022)*(a > .20); return 'knit', np.maximum.reduce([top*near(d, .018, .045), .9*cuff, .22*near(d, .02, .06)]), .025
+
+
+def below_skirt(right=False): return lambda x: .030+.17*ss((x[:, 2]-.48)/.10)*(x[:, 2] < 1.12)*(np.abs(x[:, 0]) < .22)*((x[:, 0] < .02) | (not right))          # thighs and knees step back below a wide skirt
+def rigid(title): return whole(title, 'shell', hold=1.)
+
+
 loose = lambda x, d: 9.                                               # skirts and capes go where they like, tubes stay round their limb
 bronze = dict(kind='metal', by='bronze', limit=.4)
 PLAN = {
@@ -96,4 +119,12 @@ PLAN = {
         'arm_L': dict(title='Left glove', side=1, hand=True, what=gloves, hard=plates(20., 4)), 'arm_R': dict(title='Right glove', side=2, hand=True, what=gloves, hard=plates(20., 4)),
         'pauldron_L': dict(title='Left shoulder plate', side=1, what=boots, hard=whole('shoulder plate', hold=1.)), 'pauldron_R': dict(title='Right shoulder plate', side=2, what=boots, hard=whole('shoulder plate', hold=1.)),
         'hood': dict(title='Hood', most=lambda x, d: .03 if x[2] > 1.45 else 9., what=hood), 'cape_side': dict(title='Hip cloth', most=loose, side=0, wide=True, what=lambda x, d, n: ('canvas', ss((x[:, 2]-.87)/.09), .024)), 'mask': dict(title='Mask', what=lambda x, d, n: ('jersey', 1., .016))}, gather=[foot(1, .165, .115), foot(-1, .165, .115)]),
+    'pilot': dict(title='Pilot armour', shoes=dict(name='armor_boots'), cover=.022, pieces={
+        'suit': dict(title='Undersuit', behind=dict(margin=.028, reach=lambda x: np.where(x[:, 2] > 1.0, .045, .022)), what=lambda x, d, n: ('stretch', 1., np.where((np.abs(x[:, 0]) > .20) | (x[:, 2] < .85), .020, .024))),
+        'chest': dict(title='Chest armour', side=0, what=lambda x, d, n: ('leather', 1., .024), hard=plates(14., 6, 'shell', 'white', .5)), 'belt': dict(title='Belt', side=0, what=lambda x, d, n: ('leather', 1-.45*ss((d-.026)/.030), .022), hard=plates(7., 8, 'shell', 'white', .5)),
+        **{f'{p}_{s}': dict(title=f'{w} {t}', side=side, **q) for p, t, limb, q in (('thigh', 'thigh plate', 0, dict(what=boots, hard=plates(25., 2, 'shell', 'white', .5))), ('knee', 'knee plate', 0, dict(what=boots, hard=rigid('knee plate'))), ('shin', 'shin plate', 0, dict(what=boots, hard=rigid('shin plate'))), ('shoulder', 'shoulder plate', 1, dict(what=boots, hard=rigid('shoulder plate'))), ('fore', 'arm plate', 1, dict(what=boots, hard=rigid('arm plate'))), ('glove', 'glove', 1, dict(hand=True, what=gloves, hard=plates(5., 4, 'shell', 'white', .5)))) for s, w, k in (('L', 'Left', 1), ('R', 'Right', 2)) for side in (k*limb,)}}),
+    'gown': dict(title='Evening gown', shoes=dict(name='evening'), cover=below_skirt(True), long=True, pieces={
+        'dress': dict(title='Gown', wide=True, most=loose, side=0, what=gown), 'shawl': dict(title='Shawl', cut=0., wide=True, most=loose, sewn=lambda z: True, what=shawl)}),
+    'bow': dict(title='Bow blouse and skirt', shoes=dict(name='flats', colours=[(.74, .66, .54), (.74, .66, .54), (.16, .075, .035), (.62, .50, .38)]), cover=below_skirt(), pieces={
+        'blouse': dict(title='Blouse', most=lambda x, d: d+.030, relief=.006, behind=dict(margin=lambda x: np.where((x[:, 1] > .0) & (x[:, 2] < 1.42), .004, .022), reach=.090, sleeves='cardigan', tucked=dict(skirt=1.140)), what=blouse), 'skirt': dict(title='Pleated skirt', behind=dict(margin=.085, reach=.090), lie=lambda x: .010+.016*ss((1.02-x[2])/.17), relief=.016, wide=True, most=loose, side=0, what=pleats), 'cardigan': dict(title='Cardigan', relief=.010, lie=lambda x: .012+.018*ss((1.14-x[2])/.10), wide=True, most=lambda x, d: d+.045, sewn=lambda z: z < 1.12, what=cardigan)}),
 }
