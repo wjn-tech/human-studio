@@ -1,0 +1,27 @@
+{
+ "schema": "human-studio-stockings/1",
+ "look": "Sheer black",
+ "figure": "Model",
+ "values": {
+  "kind": "THIGH",
+  "height": 0.0,
+  "top": "LACE",
+  "pattern": "PLAIN",
+  "denier": 15.0,
+  "size": 1.0,
+  "shine": 0.4,
+  "tight": 0.5,
+  "reinforced": false,
+  "colour": [
+   0.006,
+   0.006,
+   0.008
+  ]
+ },
+ "triangles": 23862,
+ "material": "blend, one-sided. Draw after the skin",
+ "opacity_in_the_picture": "seen a little from the side (cos 0.85)",
+ "real_look": "tau = -0.85*ln(1-alpha); opacity = 1-exp(-tau/max(0.13, dot(N, V)))",
+ "lies_on_the_skin": "yes, 0.6 mm above it, no cloth simulation",
+ "band_dent": "The dent of the band is in the skin of the character file. For an engine it belongs into the body mesh of the character"
+}

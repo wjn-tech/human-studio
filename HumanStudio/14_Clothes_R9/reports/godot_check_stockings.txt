@@ -1,0 +1,2 @@
+CHK load 0
+CHK stockings: bones 64 triangles 23862 size (0.308633, 0.706791, 0.227283) see-through true picture (2048.0, 4096.0) one-sided true

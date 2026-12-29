@@ -1,6 +1,6 @@
 {
- "passed": 12,
- "of": 12,
+ "passed": 17,
+ "of": 17,
  "results": {
   "mouse: the button puts the knit dress on": true,
   "sportswear is off, the dress is worked out by itself": true,
@@ -13,8 +13,13 @@
   "the trench coat over jeans and T-shirt, both move": true,
   "live: the coat answers when an arm is turned": true,
   "no outfit: the sportswear is back": true,
-  "her skin is as before": true
+  "her skin is as before": true,
+  "the tab in the file is the one of the folder": true,
+  "stockings: put on by the button": true,
+  "now tights, more mesh": true,
+  "tights below the knit dress": true,
+  "stockings off again": true
  },
- "walk_seconds": 58.3,
+ "walk_seconds": 53.1,
  "pictures_in_2_s": 6
 }

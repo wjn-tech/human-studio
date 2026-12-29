@@ -138,7 +138,7 @@ def live(s, B, X, C, w):
 
 def tick():
     try:
-        w = work(); _note[0] = ''; return w
+        follow_stockings(); w = work(); _note[0] = ''; return w
     except Exception as e:                                          # a timer must not die, the panel shows the reason
         _job[:] = [None, '']; _note[0] = str(e)[:90]; redraw(); return 1.5
 
@@ -148,6 +148,57 @@ def redraw():
         for a in w.screen.areas:
             if a.type == 'VIEW_3D':
                 a.tag_redraw()
+
+
+def follow_stockings():
+    if 'HC stockings' in bpy.data.objects and cage() is not None:
+        pack(); from clothes import stockings as K; K.follow(bpy.context.scene)
+
+
+_quiet = [False]
+
+
+def stock(self, ctx):
+    """A value of the stockings was changed: show it at once."""
+    if _quiet[0]:
+        return
+    try:
+        pack(); from clothes import stockings as K; K.put(ctx.scene); _note[0] = ''
+    except Exception as e:
+        _note[0] = str(e)[:90]
+
+
+class HSStockings(bpy.types.PropertyGroup):
+    wear: bpy.props.BoolProperty(name='Stockings', default=False, update=stock, description='Stockings or tights, below every outfit. They follow figure, pose and movement by themselves')
+    kind: bpy.props.EnumProperty(name='Length', default='THIGH', update=stock, items=(('KNEE', 'Knee', 'Up to just below the knee'), ('OVER', 'Over knee', 'A hand above the knee'), ('THIGH', 'Thigh', 'Up to the upper thigh'), ('TIGHTS', 'Tights', 'Up to the waist')))
+    height: bpy.props.FloatProperty(name='Higher or lower', default=0., min=-.10, max=.09, unit='LENGTH', update=stock, description='Moves the upper edge')
+    top: bpy.props.EnumProperty(name='Edge', default='BAND', update=stock, items=(('BAND', 'Band', 'Plain elastic band'), ('LACE', 'Lace', 'Lace band with a scalloped edge'), ('NONE', 'None', 'Only a fine edge')))
+    pattern: bpy.props.EnumProperty(name='Pattern', default='PLAIN', update=stock, items=(('PLAIN', 'Plain', 'Fine smooth knit'), ('SEAM', 'Seam', 'A line at the back'), ('RIBS', 'Ribs', 'Fine ribs along the leg'), ('NET', 'Net', 'Fishnet'), ('DOTS', 'Dots', 'Small woven dots')))
+    denier: bpy.props.FloatProperty(name='Thickness (den)', default=20., min=5., max=120., update=stock, description='Denier, as on the packet: 10 almost invisible, 20 sheer, 40 half, 80 and more opaque. Looks thinner where the leg stretches it')
+    size: bpy.props.FloatProperty(name='Net size', default=1., min=.4, max=3., update=stock, description='Size of the meshes of the fishnet')
+    shine: bpy.props.FloatProperty(name='Shine', default=.4, min=0., max=1., update=stock, description='0 matt cotton, 1 glossy')
+    tight: bpy.props.FloatProperty(name='Tight band', default=.5, min=0., max=1., update=stock, description='How far the band presses into the leg. Softer legs give way more')
+    reinforced: bpy.props.BoolProperty(name='Darker heel and toe', default=False, update=stock, description='Stronger knit at heel and toes')
+    colour: bpy.props.FloatVectorProperty(name='Colour', subtype='COLOR', size=3, default=(.006, .006, .008), min=0., max=1., update=stock)
+
+
+class HSC_OT_stockings(bpy.types.Operator):
+    bl_idname = 'hsc.stockings'; bl_label = 'Stockings'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Put these on. Everything can be changed below'; name: bpy.props.StringProperty()
+
+    def execute(self, ctx):
+        pack(); from clothes import stockings as K; q = ctx.scene.hs_stockings; _quiet[0] = True
+        try:
+            if self.name:
+                for k, v in K.look(self.name).items():
+                    setattr(q, k, v)
+            q.wear = bool(self.name)
+        finally:
+            _quiet[0] = False
+        try:
+            K.put(ctx.scene)
+        except Exception as e:
+            self.report({'WARNING'}, str(e)[:90]); return {'CANCELLED'}
+        return {'FINISHED'}
 
 
 class HSClothes(bpy.types.PropertyGroup):
@@ -263,6 +314,26 @@ class HSC_PT_main(bpy.types.Panel):
             l.label(text=_note[0], icon='ERROR')
 
 
+class HSC_PT_stockings(bpy.types.Panel):
+    bl_label = 'Stockings'; bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = 'Clothes'; bl_order = 5
+    LOOKS = ('Sheer black', 'Back seam', 'Nude tights', 'Opaque tights', 'Fishnet', 'Dots', 'Ribbed over-knee', 'White knee socks')
+
+    @classmethod
+    def poll(cls, ctx):
+        return cage() is not None and arm() is not None
+
+    def draw_header(self, ctx): self.layout.prop(ctx.scene.hs_stockings, 'wear', text='')
+
+    def draw(self, ctx):
+        l = self.layout; q = ctx.scene.hs_stockings; g = l.grid_flow(row_major=True, columns=2, even_columns=True, align=True)
+        for n in self.LOOKS:
+            g.operator('hsc.stockings', text=n).name = n
+        l.operator('hsc.stockings', text='No stockings', depress=not q.wear).name = ''; c = l.column(); c.enabled = q.wear; c.row(align=True).prop(q, 'kind', expand=True); f = c.column(align=True)
+        if q.kind != 'TIGHTS':
+            f.prop(q, 'height', slider=True); f.row(align=True).prop(q, 'top', expand=True)
+        c.row(align=True).prop(q, 'pattern', expand=True); f = c.column(align=True); f.prop(q, 'size' if q.pattern == 'NET' else 'denier', slider=True); f.prop(q, 'shine', slider=True); f.prop(q, 'tight', slider=True); r = c.row(align=True); r.prop(q, 'colour', text=''); r.prop(q, 'reinforced')
+
+
 def made_of(o):
     """Which cloth, which soft armor, which hard armor."""
     from clothes.materials import CLOTH
@@ -272,16 +343,29 @@ def made_of(o):
     return [t for t in out if t]
 
 
-CLASSES = (HSClothes, HSC_OT_wear, HSC_OT_piece, HSC_OT_reset, HSC_OT_mine, HSC_PT_main)
+CLASSES = (HSClothes, HSStockings, HSC_OT_stockings, HSC_PT_stockings, HSC_OT_wear, HSC_OT_piece, HSC_OT_reset, HSC_OT_mine, HSC_PT_main)
+
+
+def newest():
+    """The text inside the file may be older than clothes_panel.py in the folder: then the folder wins, so an update of the project needs no new character file."""
+    t = bpy.data.texts.get('HS_CLOTHES_PANEL.py'); here = Path(bpy.path.abspath('//')); f = next((p/'14_Clothes_R9/clothes_panel.py' for p in (here.parent, here, here.parent.parent) if (p/'14_Clothes_R9/clothes_panel.py').is_file()), None)
+    if t is None or f is None or 'folder' in globals() or Path(globals().get('__file__') or 'x').is_file():          # this is not the text of the file
+        return False
+    s = f.read_text(encoding='utf-8')
+    if s.strip() == t.as_string().strip():
+        return False
+    t.clear(); t.write(s); t.cursor_set(0); g = {'__name__': 'HS_CLOTHES_PANEL', '__file__': str(f), 'folder': True}; exec(compile(s, str(f), 'exec'), g); g['register'](); return True
 
 
 def register():
+    if newest():
+        return
     for k in CLASSES:
         old = getattr(bpy.types, k.__name__, None)
         if old is not None:
             bpy.utils.unregister_class(old)
         bpy.utils.register_class(k)
-    bpy.types.Scene.hs_clothes = bpy.props.PointerProperty(type=HSClothes)
+    bpy.types.Scene.hs_clothes = bpy.props.PointerProperty(type=HSClothes); bpy.types.Scene.hs_stockings = bpy.props.PointerProperty(type=HSStockings)
     if not bpy.app.background and not bpy.app.timers.is_registered(tick):
         bpy.app.timers.register(tick, first_interval=2.4)
 

@@ -106,3 +106,8 @@
 | 102 | Own cloth solver in NumPy instead of Blender's cloth. | It has to know leather and metal, follow every figure without settings, close loops and go into an engine later. | `clothes/cloth.py` can be replaced alone |
 | 103 | Leather is soft armor: it bends with the body and does not flutter. Metal and boxes are hard armor: they never bend and grow only as a whole. | Order of the owner to separate both, decided by looking at the pieces and by the metal in the pictures. | `build/plan.py`, `clothes/materials.py` |
 | 104 | The originals of the outfits stay out of the repository, only names and checksums are recorded. | 325 MB, and their rights are not cleared. | `LICENSE_REGISTRY_R9.json` |
+| 105 | Stockings are the skin of the legs, lifted 0.6 mm, and not a simulated cloth. | They are always tight. So they cannot slip or poke through, cost little and follow every slider at once. | Wrinkles would need an own step |
+| 106 | One smooth cap around the toes, built from a distance field. | A stocking does not go between the toes. Smoothing the skin itself left creases and toes that came through. | `build/build_stockings.py` can be run again |
+| 107 | The band makes its dent as a step in the modifier, from the soft layer and the body fat. | The body data stay untouched. The same door is ready for tight belts and straps. | Switch it off with the slider at 0 |
+| 108 | The knit is a formula, the lace is drawn by formulas. | Sharp at any distance, free settings, no licence questions. | An engine gets a baked picture |
+| 109 | The tab in the character file renews itself from the folder. | A change of the tab does not need a new file of 72 MB. | One function, `newest()` |

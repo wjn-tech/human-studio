@@ -70,8 +70,19 @@ def s28(): bpy.ops.hsc.wear(name='')
 def s29(): pass
 def s30(): ok('no outfit: the sportswear is back', not worn() and not O['HS_Sportswear'].hide_viewport and not any(o.name.startswith('HC ') for o in O)); a = np.empty(43642, np.float32); next(o for o in O if 'Press' in o.modifiers and o.name != 'HS_Face').data.attributes['HC_T'].data.foreach_get('value', a); ok('her skin is as before', a.max() == 0); shot('c8')
 
+def s31(): t = bpy.data.texts['HS_CLOTHES_PANEL.py'].as_string(); ok('the tab in the file is the one of the folder', t.strip() == (Path(bpy.path.abspath('//')).parent/'14_Clothes_R9/clothes_panel.py').read_text(encoding='utf-8').strip()); bpy.ops.hsc.stockings(name='Back seam'); look((0, 0, .62), 2.3, 150)
+def s32(): e = O['HC stockings'].evaluated_get(bpy.context.evaluated_depsgraph_get()).data; K['s'] = len(e.polygons); ok('stockings: put on by the button', S().hs_stockings.wear and K['s'] > 8000, K['s']); shot('c9')
+def s33(): S().hs_stockings.kind = 'TIGHTS'; S().hs_stockings.denier = 40
+def s34(): e = O['HC stockings'].evaluated_get(bpy.context.evaluated_depsgraph_get()).data; ok('now tights, more mesh', len(e.polygons) > K['s'], len(e.polygons)); bpy.ops.hsc.wear(name='knit'); look((0, 0, .92), 3.1, 25)
+def s35(): return mark('knit') not in ('', 'off')
+def s36(): ok('tights below the knit dress', worn() == ['knit'] and 'HC stockings' in O); shot('c10'); bpy.ops.hsr.pose(name='Walk'); T0[0] = time.time()
+def s37(): return film('knit') == 33
+def s38(): shot('c11'); bpy.ops.hsr.pose(name='Standing'); bpy.ops.screen.animation_cancel(restore_frame=False) if bpy.context.screen.is_animation_playing else None
+def s39(): bpy.ops.hsc.stockings(name=''); bpy.ops.hsc.wear(name='')
+def s40(): o = O.get('HC stockings'); ok('stockings off again', not S().hs_stockings.wear and (o is None or o.hide_viewport)); shot('c12')
 
-STEPS = [(f's{i}{c}', globals()[f's{i}{c}']) for i in range(99) for c in ('', *'abc') if f's{i}{c}' in globals()]; N = [0]; WAIT = {'s4', 's7', 's10', 's13', 's19', 's22'}; START = [0.]
+
+STEPS = [(f's{i}{c}', globals()[f's{i}{c}']) for i in range(99) for c in ('', *'abc') if f's{i}{c}' in globals()]; N = [0]; WAIT = {'s4', 's7', 's10', 's13', 's19', 's22', 's35', 's37'}; START = [0.]
 
 
 def run():

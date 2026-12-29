@@ -1,0 +1,263 @@
+{
+ "blender": "5.2.2 LTS",
+ "passed": 12,
+ "of": 12,
+ "results": {
+  "five figures, standing, sitting, crouching: no skin comes through": {
+   "ok": true,
+   "percent_and_mm": {
+    "Model": {
+     "Standing": [
+      0.0,
+      0.0
+     ],
+     "Sitting": [
+      0.01,
+      0.57
+     ],
+     "Crouching": [
+      0.04,
+      0.59
+     ]
+    },
+    "Slim": {
+     "Standing": [
+      0.0,
+      0.0
+     ],
+     "Sitting": [
+      0.0,
+      0.0
+     ],
+     "Crouching": [
+      0.03,
+      0.58
+     ]
+    },
+    "Heavier": {
+     "Standing": [
+      0.0,
+      0.0
+     ],
+     "Sitting": [
+      0.01,
+      0.58
+     ],
+     "Crouching": [
+      0.03,
+      0.59
+     ]
+    },
+    "Strong": {
+     "Standing": [
+      0.0,
+      0.0
+     ],
+     "Sitting": [
+      0.01,
+      0.57
+     ],
+     "Crouching": [
+      0.04,
+      0.59
+     ]
+    },
+    "Full curves": {
+     "Standing": [
+      0.0,
+      0.0
+     ],
+     "Sitting": [
+      0.01,
+      0.38
+     ],
+     "Crouching": [
+      0.03,
+      0.59
+     ]
+    }
+   }
+  },
+  "walk with moving flesh: no skin comes through": {
+   "ok": true,
+   "percent_and_mm": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.026,
+     1.09
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.04,
+     1.2
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "run: no skin comes through": {
+   "ok": true,
+   "percent_and_mm": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     0.0
+    ]
+   ]
+  },
+  "all eight looks can be put on": {
+   "ok": true,
+   "points_triangles_seconds_through": {
+    "Sheer black": [
+     11974,
+     23862,
+     0.4,
+     0.0
+    ],
+    "Back seam": [
+     11974,
+     23862,
+     0.4,
+     0.0
+    ],
+    "Nude tights": [
+     14718,
+     29354,
+     0.41,
+     0.0
+    ],
+    "Opaque tights": [
+     14718,
+     29354,
+     0.36,
+     0.0
+    ],
+    "Fishnet": [
+     14718,
+     29354,
+     0.36,
+     0.0
+    ],
+    "Dots": [
+     14718,
+     29354,
+     0.36,
+     0.0
+    ],
+    "Ribbed over-knee": [
+     10841,
+     21596,
+     0.39,
+     0.0
+    ],
+    "White knee socks": [
+     9211,
+     18332,
+     0.4,
+     0.0
+    ]
+   }
+  },
+  "light enough for a game": {
+   "ok": true
+  },
+  "the band presses in, softer legs give way more": {
+   "ok": true,
+   "most_mm": {
+    "Slim": 5.4,
+    "Model": 7.7,
+    "Heavier": 11.3
+   }
+  },
+  "the dent stays near the band": {
+   "ok": true,
+   "metres": 0.123
+  },
+  "the slider goes from nothing to tight": {
+   "ok": true,
+   "mm": {
+    "0.0": 0.0,
+    "0.5": 3.828801768273115,
+    "1.0": 7.65760353654623
+   }
+  },
+  "below every outfit: the stockings do not come through the cloth": {
+   "ok": true,
+   "covered_points_and_through": {
+    "knit": [
+     408,
+     0
+    ],
+    "casual": [
+     2411,
+     0
+    ],
+    "coat": [
+     345,
+     0
+    ],
+    "qipao_armor": [
+     1306,
+     0
+    ],
+    "qipao_flower": [
+     581,
+     0
+    ],
+    "rogue": [
+     2459,
+     0
+    ]
+   }
+  },
+  "boots: she stands on her heels and the foot of the stocking is inside": {
+   "ok": true
+  },
+  "taken off: nothing is left, her skin is as before": {
+   "ok": true,
+   "mm": 0.0
+  },
+  "panel: values and buttons work": {
+   "ok": true
+  }
+ }
+}

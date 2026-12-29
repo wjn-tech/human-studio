@@ -18,7 +18,7 @@ Checked on 2026-12-27 by content and hash, not by file name. Paths start at `Hum
 | Tissue coupling, approved | **R4.4**, `data/Tissue_Coupling_R4.json` and `.npz`, approved by the owner on 2026-12-25 | `08_R4_Tissue/` | c3cb9c92, 03a76948 |
 | Corrective shapes, approved | **R4.5**, `data/Tissue_Correctives_R4_5.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | 4f078191, 8f32add4 |
 | Whole figure | `HS_Figure.blend`, R9 face on the body, face and neck follow body fat (H2), starts as the model figure (M1), made by `build/build_join.py`. Earlier states: Git tags `h1-approved`, `h2-approved`, `m1-approved` | `10_Head_Body/` | 0b840369 |
-| Whole character with skeleton, moving face, soft tissue, sportswear, skin, makeup, tab for clothes | **R5, R6, R7 and R9**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure. Skeleton approved by the owner on 2026-12-26 (Git tag `r5-body-approved`). Moving face and soft tissue approved on 2026-12-28 (tag `r6-approved`). Skin in review | `11_Rig_R5/` | 5097cbc0 |
+| Whole character with skeleton, moving face, soft tissue, sportswear, skin, makeup, tab for clothes | **R5, R6, R7 and R9**, `HS_Character.blend`, made by `build/build_character.py` from the whole figure. Skeleton approved by the owner on 2026-12-26 (Git tag `r5-body-approved`). Moving face and soft tissue approved on 2026-12-28 (tag `r6-approved`). Skin in review | `11_Rig_R5/` | 3d4944f5 |
 | Skeleton and weights, approved | `data/Rig_R5.npz` and `.json` | `11_Rig_R5/` | 2a2e1165, 2fa81819 |
 | Corrective shapes for bent joints, approved | `data/Pose_Shapes_R5.npz`, `data/Pose_Rules_R5.json` | `11_Rig_R5/` | f04c35fe, 5ac54e57 |
 | Export for game engines, experiment | `export/HS_Start_Figure_Walk.glb` | `11_Rig_R5/` | 94f82609 |
@@ -30,6 +30,7 @@ Checked on 2026-12-27 by content and hash, not by file name. Paths start at `Hum
 | Movements of the face, approved on 2026-12-28 | `data/Face_Shapes_R5.npz`, `data/Face_Lids_R5.npz`, `data/Face_Lines_R5.png` | `11_Rig_R5/` | 26d439dc, f37140fc, 6707f030 |
 | Sounds of English words, spoken sample | `data/Words_CMUdict.txt.gz`, `data/voice/Sample_sentence.wav` | `11_Rig_R5/` | 499be871, ed70944b |
 | Maps of skin, lips, eyes, in review | **R7**, `data/Face_*.png`, `data/Skin_Tile*.png`, `data/Eye_*.png`, `data/HS_Skin_Table_*.png`, made by `build/` | `13_Skin_R7/` | 79efa130, b2a754c2, da01c13a, 55045db8, 508582af, 49f30f12, 4b7ebc84, 10ddfe00, eaad0579, f987fca5, 320fd5c1, 1f0695a8 |
+| Stockings and lace, in review, own work | **R9**, `data/stockings.npz`, `data/textures/stockings_lace.png`, made by `build/build_stockings.py` and `build/make_lace.py` | `14_Clothes_R9/` | 779c2b37, 2526fc3f |
 | Six outfits, in review, **rights not cleared** | **R9**, `data/<outfit>.npz`, `data/textures/`, made by `build/` from files of the owner | `14_Clothes_R9/` | 57fb7f8d, 6097d86d, cf38eb53, 82f237cc, d5bd3542, 4b38622c |
 | Tissue Lab file | `HS_Tissue_Lab_R4_5b.blend`, starts as the model figure | `08_R4_Tissue/` | 4be04bb8 |
 | Neck shapes, approved | **H2**, `data/Tissue_Neck_R4.json` and `.npz`, approved by the owner on 2026-12-26 | `08_R4_Tissue/` | f7eda39b, 6f956cab |

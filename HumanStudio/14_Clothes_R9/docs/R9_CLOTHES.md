@@ -1,6 +1,6 @@
 # R9: clothes
 
-Six outfits from the owner's package of 2026-12-28, made light, fitted on the character, following every figure and every movement, with cloth simulation.
+Stockings and tights have their own chapter below. The six outfits are from the owner's package of 2026-12-28, made light, fitted on the character, following every figure and every movement, with cloth simulation.
 
 | Outfit | Original | Now | Cloth | Soft armor | Hard armor |
 |---|---|---|---|---|---|
@@ -61,9 +61,51 @@ In the walk and the run she moves on the spot. The simulation adds the air that 
 | Character without clothes against the last delivery | The same to the last bit: 26 meshes, at rest, with bent limbs, with changed sliders |
 | Exported outfit in Godot 4.4.1 | Loads with skeleton, textures and the cloth movement of the walk |
 | Tests in Blender 4.3 and 5.2 | 18 of 18, 18 of 18 |
-| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress | 12 of 12 |
+| Real window of Blender 4.3.2: outfit by mouse, pieces, sliders, walk, coat over jeans, live, undress, stockings | 17 of 17 |
 
-## Known limits
+## Stockings and tights
+Ordered by the owner on 2026-12-29. Own work from the first point to the last thread, no files of others.
+
+![Stockings](../review/sheets/R9_6_Stockings.jpg)
+
+A stocking is as tight as skin, so it is not simulated. Its mesh is the skin of her legs, cut at the wished height and lifted 0.6 mm. Every point sits on the finished skin of the picture. Therefore it follows every slider, pose, movement and touch at once, goes into shoes with the feet and lies below every outfit. Only the toes are different: a stocking does not go between them. There one smooth cap was built around all toes. Nine places of the skin carry each of its points, and it is pushed out where the bent toes come near.
+
+| Look | Length | Knit |
+|---|---|---|
+| Sheer black | Thigh | 15 den, band of lace |
+| Back seam | Thigh | 15 den, seam, darker heel and toe |
+| Nude tights | Waist | 10 den |
+| Opaque tights | Waist | 90 den |
+| Fishnet | Waist | Net, closed toe |
+| Dots | Waist | 12 den with dots |
+| Ribbed over-knee | Above the knee | 95 den, ribs |
+| White knee socks | Below the knee | 110 den |
+
+Length, height of the edge, band, pattern, thickness, size of the net, shine, colour, darker heel and toe and the pressure of the band can be changed freely.
+
+**The knit.** The picture is calculated: how much yarn lies on the way of the eye. So the legs look darker towards their edge, thick yarn is opaque, and the knit gets lighter where it is stretched over a knee or a wide thigh. The values were set by eye. They are not measurements of real yarn.
+
+**The band presses into the soft flesh.** How deep depends on the soft layer below and on her body fat. A small bulge stands above it. At the tightest setting it is 5.4 mm on a slim, 7.7 mm on the model and 11.3 mm on a heavier figure.
+
+| Check of the stockings | Result |
+|---|---|
+| Five figures, standing, sitting, crouching: skin that comes through | At most 0.04 percent of the points, 0.59 mm |
+| Walk with moving flesh | At most 0.053 percent, 1.19 mm, at the bent toes |
+| Run | 0.0 percent |
+| Below all six outfits: stockings that come through the cloth | None |
+| Weight of both legs together | 18,332 to 29,354 triangles |
+| Taken off | Her skin is as before |
+| Tests in Blender 4.3 and 5.2 | 12 of 12, 12 of 12 |
+| Export in Godot 4.4.1 | Loads with skeleton and picture, bends with the knee |
+
+Limits of the stockings:
+- When the foot is strongly bent on the toes, a fine crease shows where the cap begins.
+- The net gets wider round the heel, as real nets do, but its lines are not quite even there.
+- There are no wrinkles, no runs and no garters.
+- The dent of the band belongs to the character file. For a game engine it has to be put into the body mesh. That is part of the exporter, stage R10.
+- An engine shows the usual opacity from the exported picture. For the darker edge its material needs one line, which is in the file next to the export.
+
+## Known limits of the outfits
 - The clothes do not press into her body yet. Tight belts and straps lie on the skin.
 - Clothes do not collide with themselves in detail. In fast movements layers of a skirt can pass through each other for a moment, mostly in the run.
 - The coat has the weakest original. The sides below the arms and the pockets look a little crumpled, and with both arms raised the edges at the armpit are rough.

@@ -1,8 +1,8 @@
 {
  "schema": "human-studio-license-registry/1",
  "stage": "R9 clothes",
- "date": "2026-12-28",
- "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open",
+ "date": "2026-12-29",
+ "status": "Internal development. The right to sell the six outfits is NOT cleared yet, see still_open. The stockings are own work and not affected",
  "shipped": [
   {
    "item": "clothes/, build/, tests/, review/, clothes_panel.py",
@@ -10,16 +10,39 @@
    "license": "Project code. clothes_panel.py and clothes/blend.py run inside Blender and are GPL-2.0-or-later, as Blender requires for add-ons"
   },
   {
-   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/",
+   "item": "data/stockings.npz, data/textures/stockings_lace.png, export/HS_stockings_*",
+   "source": "Written and drawn for this project on 2026-12-29. The mesh is cut from the project's own body, the lace is drawn by formulas (build/make_lace.py)",
+   "license": "Project asset, own work, no material of others"
+  },
+  {
+   "item": "data/*.npz, data/textures/*.jpg, data/pictures/*.jpg, export/HS_qipao_*  (everything of the six outfits, not the stockings)",
    "source": "Made from six FBX files supplied by the owner on 2026-12-28 (package 20261027230051.zip). Shapes were split, thinned out, remeshed and fitted, colours transferred onto new UVs. The originals are not in the repository",
    "license": "Open. Supplied by the owner, origin and terms not stated",
    "originals_sha256": {
-    "knit": ["20261027230051_e7c624b3.fbx", "c2e3af27bafdb99d9e760a814ea98ea1c02901b3c28ac005686a35c10ae24e75"],
-    "qipao_armor": ["20261028182546_6c10ee58.fbx", "8a0596f93b1c6da5326d00f6c03afa8a37cf8e4479e30efa973b4e230bc31d49"],
-    "coat": ["20261028182903_baf956f3.fbx", "c7d6436c1e93d98e15319e0dcaa217b1c4066af8188bcbebe42159c32bcfba1c"],
-    "casual": ["20261028183216_4ecd6610.fbx", "e5bd214650ca79310c08b0f9b38afb88247015a82aef653cacea46de4601faa1"],
-    "rogue": ["20261028185709_8dc52ed4.fbx", "950575f568a79f9ed72aa4aa7a7972b92ae622c4e9e28dbb304b2fc4a5834bc0"],
-    "qipao_flower": ["20261102174730_d4b29a02.fbx", "f932400821694db669da9cb2a90e62e2f31a8b9de10bfa71a3778376afea0cbd"]
+    "knit": [
+     "20261027230051_e7c624b3.fbx",
+     "c2e3af27bafdb99d9e760a814ea98ea1c02901b3c28ac005686a35c10ae24e75"
+    ],
+    "qipao_armor": [
+     "20261028182546_6c10ee58.fbx",
+     "8a0596f93b1c6da5326d00f6c03afa8a37cf8e4479e30efa973b4e230bc31d49"
+    ],
+    "coat": [
+     "20261028182903_baf956f3.fbx",
+     "c7d6436c1e93d98e15319e0dcaa217b1c4066af8188bcbebe42159c32bcfba1c"
+    ],
+    "casual": [
+     "20261028183216_4ecd6610.fbx",
+     "e5bd214650ca79310c08b0f9b38afb88247015a82aef653cacea46de4601faa1"
+    ],
+    "rogue": [
+     "20261028185709_8dc52ed4.fbx",
+     "950575f568a79f9ed72aa4aa7a7972b92ae622c4e9e28dbb304b2fc4a5834bc0"
+    ],
+    "qipao_flower": [
+     "20261102174730_d4b29a02.fbx",
+     "f932400821694db669da9cb2a90e62e2f31a8b9de10bfa71a3778376afea0cbd"
+    ]
    }
   }
  ],

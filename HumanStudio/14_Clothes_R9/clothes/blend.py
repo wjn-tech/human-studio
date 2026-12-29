@@ -75,12 +75,17 @@ def _mix(g, flag, a, b):
 
 
 def prepare(b):
-    """The body remembers its skin for the clothes, and covered skin steps back. Once per file."""
-    if BODY_MOD in b.modifiers:
+    """The body remembers its skin for the clothes, gives way below tight bands, and covered skin steps back. Once per file. Files from before the stockings get the dent added."""
+    old = b.modifiers.get(BODY_MOD)
+    if old is not None and 'HC_Squeeze' in b.data.attributes:
         return
-    for n, kind, v in (('HC_T', 'FLOAT', 0.), ('HC_ToA', 'INT', 0), ('HC_ToB', 'INT', 0)):
-        _attribute(b.data, n, kind, 'value', np.full(len(b.data.vertices), v, np.int32 if kind == 'INT' else np.float32))
-    g = Tree('HC skin below clothes'); pos = g.new('GeometryNodeInputPosition').outputs[0]; q = g.store(g.store(g.inn, 'HC_Skin', pos), 'HC_Normal', g.new('GeometryNodeInputNormal').outputs[0]); skin = g.attr('HC_Skin', 'FLOAT_VECTOR'); to = g.vec('SCALE', g.vec('ADD', g.at(q, skin, g.attr('HC_ToA', 'INT')), g.at(q, skin, g.attr('HC_ToB', 'INT'))), .5); g.put(g.end, g.move(q, position=_mix(g, g.attr('HC_T', 'FLOAT'), pos, to), where=g.math('GREATER_THAN', g.attr('HC_T', 'FLOAT'), 1e-4))); m = b.modifiers.new(BODY_MOD, 'NODES'); m.node_group = g.t; b.modifiers.move(len(b.modifiers)-1, b.modifiers.find(BACK) if BACK in b.modifiers else b.modifiers.find('Press')+1)
+    for n, kind, v in (('HC_T', 'FLOAT', 0.), ('HC_ToA', 'INT', 0), ('HC_ToB', 'INT', 0), ('HC_Squeeze', 'FLOAT', 0.)):
+        if n not in b.data.attributes:
+            _attribute(b.data, n, kind, 'value', np.full(len(b.data.vertices), v, np.int32 if kind == 'INT' else np.float32))
+    g = Tree('HC skin below clothes'); pos = g.new('GeometryNodeInputPosition').outputs[0]; dent = g.attr('HC_Squeeze', 'FLOAT'); s = g.move(g.inn, offset=g.vec('SCALE', g.new('GeometryNodeInputNormal').outputs[0], dent), where=g.math('GREATER_THAN', g.math('ABSOLUTE', dent), 1e-6)); q = g.store(g.store(s, 'HC_Skin', pos), 'HC_Normal', g.new('GeometryNodeInputNormal').outputs[0]); skin = g.attr('HC_Skin', 'FLOAT_VECTOR'); to = g.vec('SCALE', g.vec('ADD', g.at(q, skin, g.attr('HC_ToA', 'INT')), g.at(q, skin, g.attr('HC_ToB', 'INT'))), .5); g.put(g.end, g.move(q, position=_mix(g, g.attr('HC_T', 'FLOAT'), pos, to), where=g.math('GREATER_THAN', g.attr('HC_T', 'FLOAT'), 1e-4)))
+    if old is not None:
+        old.node_group = g.t; return
+    m = b.modifiers.new(BODY_MOD, 'NODES'); m.node_group = g.t; b.modifiers.move(len(b.modifiers)-1, b.modifiers.find(BACK) if BACK in b.modifiers else b.modifiers.find('Press')+1)
 
 
 def material(name):
