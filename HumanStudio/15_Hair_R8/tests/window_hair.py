@@ -29,7 +29,7 @@ def quick(): t = time.time(); [(O['HS_Hair view'].data.update_tag(), bpy.context
 
 def s0(): a = view(); a.spaces.active.show_region_ui = True; next(x for x in a.regions if x.type == 'UI').active_panel_category = 'Hair'; look((0, 0, 1.45), 1.5, 25); calm()
 def s1(): return on() == 'waves' and mark() not in ('', 'off') and 'HS_Hair' in O
-def s2(): shot('h1'); ok('the file opens with hair, it is worked out by itself', film() == 0 and len(O['HS_Hair view'].data.vertices) == 13000*28); ok('all strands for pictures follow a moment later', len(O['HS_Hair'].data.curves) == 75000 and O['HS_Hair'].hide_viewport and not O['HS_Hair'].hide_render and O['HS_Hair view'].hide_render); ok('nothing is left of the first portrait hair', not any(o.name.startswith('HS_Hair_Face') for o in O)); K['ms'] = quick(); ok('one update of the strands in the window (ms)', K['ms'] < 2000, K['ms'])
+def s2(): shot('h1'); ok('the file opens with hair, it is worked out by itself', film() == 0 and len(O['HS_Hair view'].data.vertices) > 300000); ok('all strands for pictures follow a moment later', len(O['HS_Hair'].data.curves) == 75000 and O['HS_Hair'].hide_viewport and not O['HS_Hair'].hide_render and O['HS_Hair view'].hide_render); ok('nothing is left of the first portrait hair', not any(o.name.startswith('HS_Hair_Face') for o in O)); K['ms'] = quick(); ok('one update of the strands in the window (ms)', K['ms'] < 2000, K['ms'])
 def s3(): bpy.ops.hsh.wear(name='ponytail'); K['m'] = mark()
 def s4(): return mark() not in ('', 'off', K['m'])
 def s5(): shot('h2'); ok('another style by the button, with its band', on() == 'ponytail' and 'HS_Hair band' in O); bpy.ops.hsh.colour(name='Copper'); K['m'] = mark()

@@ -1,0 +1,129 @@
+{
+ "blender": "5.2.2 LTS",
+ "passed": 23,
+ "of": 23,
+ "seconds": 131,
+ "results": {
+  "thirteen styles with pictures": {
+   "ok": true
+  },
+  "nothing of the first portrait hair is in the file": {
+   "ok": true
+  },
+  "waves: standing it keeps its shape, on the skin, not in it": {
+   "ok": true,
+   "moved_90_mm": 3.8,
+   "moved_99_mm": 22.1,
+   "in_body": 0.01,
+   "in_head": 0.0,
+   "roots_mm": 0.82,
+   "seconds": 5.7
+  },
+  "fringe: standing it keeps its shape, on the skin, not in it": {
+   "ok": true,
+   "moved_90_mm": 1.9,
+   "moved_99_mm": 8.2,
+   "in_body": 0.09,
+   "in_head": 0.0,
+   "roots_mm": 0.57,
+   "seconds": 5.5
+  },
+  "pixie: standing it keeps its shape, on the skin, not in it": {
+   "ok": true,
+   "moved_90_mm": 0.8,
+   "moved_99_mm": 1.3,
+   "in_body": 0.0,
+   "in_head": 0.0,
+   "roots_mm": 0.57,
+   "seconds": 5.2
+  },
+  "braid: standing it keeps its shape, on the skin, not in it": {
+   "ok": true,
+   "moved_90_mm": 2.2,
+   "moved_99_mm": 7.8,
+   "in_body": 0.0,
+   "in_head": 0.0,
+   "roots_mm": 1.28,
+   "seconds": 5.1
+  },
+  "figure Hourglass: the hair lies on her": {
+   "ok": true,
+   "in_body": 0.07
+  },
+  "a bigger head: every strand goes along at once": {
+   "ok": true,
+   "roots_mm": 0.82
+  },
+  "Walk: hair swings, stays whole, the loop closes": {
+   "ok": true,
+   "far_95_cm": 3.7,
+   "farthest_cm": 8.2,
+   "stretch_99": 1.02,
+   "seam": 0.92,
+   "seconds": 4.8
+  },
+  "Walk: in the middle of it hair and body stay apart": {
+   "ok": true,
+   "in_body": 0.03
+  },
+  "coat: the hair lies on the clothes": {
+   "ok": true,
+   "in_cloth": 4.09,
+   "in_skin": 1.0,
+   "seconds": 3.6
+  },
+  "hood off: the hair is back": {
+   "ok": true
+  },
+  "length: half as long": {
+   "ok": true,
+   "lowest": [
+    1.214,
+    1.381
+   ]
+  },
+  "volume: more hair above the scalp": {
+   "ok": true,
+   "top": [
+    1.723,
+    1.739
+   ]
+  },
+  "curls: straight hair curls": {
+   "ok": true,
+   "turned": [
+    2.5,
+    25.0
+   ]
+  },
+  "colour: strands, ribbons, scalp and brows go along": {
+   "ok": true
+  },
+  "all strands for pictures": {
+   "ok": true,
+   "strands": 75000,
+   "points": 2400000
+  },
+  "light version 0": {
+   "ok": true,
+   "triangles": 18082
+  },
+  "light version 1": {
+   "ok": true,
+   "triangles": 8146
+  },
+  "light version 2": {
+   "ok": true,
+   "triangles": 2346
+  },
+  "back to strands": {
+   "ok": true
+  },
+  "no hair: nothing is left": {
+   "ok": true
+  },
+  "and a bob": {
+   "ok": true
+  }
+ }
+}

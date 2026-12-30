@@ -11,7 +11,7 @@ import numpy as np
 
 STYLES = (('waves', 'Waves'), ('half', 'Half up'), ('sleek', 'Sleek'), ('layers', 'Layers'), ('fringe', 'Fringe'), ('beach', 'Tousled'), ('bob', 'Bob'), ('curls', 'Curls'), ('pixie', 'Crop'), ('ponytail', 'Ponytail'), ('twins', 'Twin tails'), ('bun', 'Low bun'), ('braid', 'Braid'))
 # root, tip, lighter locks, share of lighter locks
-COLOURS = {'Black': ((.0065, .0055, .0060), (.010, .0085, .009), (.030, .022, .020), 0.), 'Dark brown': ((.022, .012, .008), (.036, .019, .012), (.090, .046, .025), 0.), 'Brown': ((.030, .016, .010), (.052, .028, .017), (.160, .085, .045), .0), 'Chestnut': ((.050, .020, .010), (.095, .038, .018), (.210, .095, .045), .10), 'Auburn': ((.070, .018, .008), (.150, .040, .014), (.300, .100, .035), .10), 'Copper': ((.160, .045, .012), (.330, .105, .028), (.500, .220, .080), .12), 'Caramel': ((.045, .023, .012), (.230, .125, .055), (.370, .220, .110), .25), 'Honey': ((.150, .080, .033), (.400, .250, .115), (.560, .400, .220), .25), 'Blonde': ((.300, .200, .100), (.560, .430, .260), (.720, .610, .430), .30), 'Platinum': ((.500, .440, .350), (.760, .710, .620), (.860, .830, .770), .25), 'Ash': ((.075, .062, .052), (.260, .225, .190), (.420, .380, .330), .20), 'Silver': ((.230, .235, .250), (.560, .570, .600), (.780, .790, .820), .25), 'Burgundy': ((.028, .0050, .0080), (.120, .010, .022), (.260, .030, .055), .10), 'Rose': ((.260, .110, .100), (.720, .330, .340), (.850, .520, .520), .20), 'Blue': ((.0060, .0085, .020), (.020, .060, .200), (.060, .180, .420), .15), 'Lavender': ((.150, .115, .230), (.480, .380, .680), (.680, .600, .840), .20)}
+COLOURS = {'Black': ((.0065, .0055, .0060), (.010, .0085, .009), (.030, .022, .020), 0.), 'Dark brown': ((.022, .012, .008), (.036, .019, .012), (.090, .046, .025), 0.), 'Brown': ((.030, .016, .010), (.052, .028, .017), (.160, .085, .045), .0), 'Chestnut': ((.050, .020, .010), (.095, .038, .018), (.210, .095, .045), .10), 'Auburn': ((.070, .018, .008), (.150, .040, .014), (.300, .100, .035), .10), 'Copper': ((.160, .042, .011), (.370, .088, .022), (.560, .180, .055), .12), 'Caramel': ((.045, .021, .010), (.320, .112, .038), (.500, .210, .085), .25), 'Honey': ((.190, .072, .025), (.560, .205, .065), (.720, .340, .150), .25), 'Blonde': ((.360, .180, .080), (.760, .380, .200), (.860, .540, .340), .30), 'Platinum': ((.580, .420, .290), (.880, .700, .550), (.930, .810, .700), .25), 'Ash': ((.085, .064, .048), (.290, .235, .180), (.450, .390, .320), .20), 'Silver': ((.230, .235, .250), (.560, .570, .600), (.780, .790, .820), .25), 'Burgundy': ((.028, .0050, .0080), (.120, .010, .022), (.260, .030, .055), .10), 'Rose': ((.300, .100, .090), (.860, .300, .300), (.930, .480, .460), .20), 'Blue': ((.0060, .0085, .020), (.020, .060, .200), (.060, .180, .420), .15), 'Lavender': ((.150, .105, .230), (.500, .340, .740), (.700, .580, .880), .20)}
 _job, _note, _seen, _live, _busy, _dirty, _full, _pictures, _face = [None, ''], [''], [None, 0.], [None, 0., None], [False], [0.], [0.], [None], [None]
 
 
@@ -49,7 +49,7 @@ def picture(k, colour=None):
 
 
 # ---- from the sliders to the hair ----------------------------------------------------------------------------------------------------------------
-def wish(q): return dict(length=round(q.length, 3), volume=round(q.volume, 3), curls=round(q.curls*.012, 5), curl_size=round(q.size, 4))
+def wish(q): return dict(length=round(q.length, 3), volume=round(q.volume, 3), curls=round(q.curls*.014, 5), curl_size=round(q.size, 4))
 
 
 def shaped(self, ctx):
@@ -73,12 +73,14 @@ def brows(s):
 
 def put(s, name, full=False):
     """The style with all choices of the panel."""
-    H = pack()[-1]; q = s.hs_hair; H.wear(s, name, wish(q) if name else None, q.thick, full, q.amount); _dirty[0] = 0.; _full[0] = 0. if full or not name else time.perf_counter(); _live[0] = None
+    H = pack()[-1]; q = s.hs_hair; o = bpy.data.objects.get('HS_Hair light version'); level = o['level'] if o else None; H.show_light(False) if o else None; H.wear(s, name, wish(q) if name else None, q.thick, full, q.amount); _dirty[0] = 0.; _full[0] = 0. if full or not name else time.perf_counter(); _live[0] = None
     if name:
         coloured(q, bpy.context); c = bpy.data.collections.get('HAIR')
         if c and not c.get('hc'):
             c.hide_viewport = c.hide_render = False
         old_portraits(True)
+        if level is not None:
+            H.light(s, level, wish(q))
 
 
 def old_portraits(off):
@@ -195,7 +197,7 @@ class HSHair(bpy.types.PropertyGroup):
     length: _slide('Length', 1., .3, 1.3, shaped, '1: as designed. Less cuts it, more lets the loose part grow')
     volume: _slide('Volume', 0., 0., 1., shaped, 'More body above the scalp')
     curls: _slide('Extra curls', 0., 0., 1., shaped, 'Curls every lock on top of the style')
-    size: _slide('Curl size', .036, .018, .080, shaped, 'Length of one turn in metres')
+    size: _slide('Curl size', .06, .045, .120, shaped, 'Length of one turn in metres')
     thick: _slide('Strand thickness', 1., .6, 1.6, shaped)
     amount: _slide('Density', 1., .5, 1.2, shaped, 'How many strands')
     loose: _slide('Looseness', 1., .3, 2., lambda s, c: None, 'How freely the hair swings')
@@ -307,7 +309,28 @@ class HSH_PT_move(bpy.types.Panel):
         l = self.layout; q = ctx.scene.hs_hair; l.prop(q, 'on'); c = l.column(align=True); c.active = q.on; c.prop(q, 'loose', slider=True); c.prop(ctx.scene.hs_clothes, 'wind', slider=True); l.operator('hsh.mine', icon='FILE_REFRESH'); l.label(text='The window shows fewer strands, pictures show all')
 
 
-CLASSES = (HSHair, HSH_OT_wear, HSH_OT_colour, HSH_OT_reset, HSH_OT_mine, HSH_PT_main, HSH_PT_colour, HSH_PT_shape, HSH_PT_move)
+class HSH_OT_light(bpy.types.Operator):
+    bl_idname = 'hsh.light'; bl_label = 'Light version'; bl_options = {'REGISTER', 'UNDO'}; bl_description = 'Shows the version for games: strips with a painted texture instead of strands'; level: bpy.props.IntProperty(default=0)
+
+    def execute(self, ctx):
+        H = pack()[-1]; H.light(ctx.scene, self.level, wish(ctx.scene.hs_hair)) if self.level >= 0 else H.show_light(False); return {'FINISHED'}
+
+
+class HSH_PT_light(bpy.types.Panel):
+    bl_label = 'Version for games'; bl_parent_id = 'HSH_PT_main'; bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = 'Hair'; bl_options = {'DEFAULT_CLOSED'}
+
+    @classmethod
+    def poll(cls, ctx): return bool(on())
+
+    def draw(self, ctx):
+        l = self.layout; o = bpy.data.objects.get('HS_Hair light version'); r = l.row(align=True)
+        for k, t in ((-1, 'Strands'), (0, 'Near'), (1, 'Middle'), (2, 'Far')):
+            r.operator('hsh.light', text=t, depress=(o['level'] if o else -1) == k).level = k
+        if o:
+            l.label(text=f"{o['triangles']:,} triangles, one texture. Colours: press again after a change")
+
+
+CLASSES = (HSHair, HSH_OT_wear, HSH_OT_colour, HSH_OT_reset, HSH_OT_mine, HSH_OT_light, HSH_PT_main, HSH_PT_colour, HSH_PT_shape, HSH_PT_move, HSH_PT_light)
 
 
 def newest():

@@ -1,0 +1,24 @@
+{
+ "passed": 17,
+ "of": 17,
+ "tests": {
+  "the file opens with hair, it is worked out by itself": true,
+  "all strands for pictures follow a moment later": true,
+  "nothing is left of the first portrait hair": true,
+  "one update of the strands in the window (ms)": true,
+  "another style by the button, with its band": true,
+  "colour by the button, brows go along": true,
+  "shorter and with curls by the sliders": true,
+  "Run: the hair is worked out while she runs": true,
+  "standing again: the hair is at rest": true,
+  "another figure: the hair lies on her shoulders anew": true,
+  "the hair lies on the trench coat": true,
+  "a hood hides the hair": true,
+  "without the hood it is back": true,
+  "live: the hair answers when the head is turned": true,
+  "no hair: everything is gone": true,
+  "a bob": true,
+  "the tab in the file is the one of the folder": true
+ },
+ "update_ms": 39
+}

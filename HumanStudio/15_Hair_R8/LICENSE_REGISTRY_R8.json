@@ -1,0 +1,38 @@
+{
+ "schema": "human-studio-license-registry/1",
+ "stage": "R8 hair",
+ "date": "2026-12-30",
+ "status": "Internal development. Everything in this folder is own work. Nothing in it waits for a clearance",
+ "shipped": [
+  {
+   "item": "hair/, build/, tests/, review/, hair_panel.py",
+   "source": "Written for this project",
+   "license": "Project code. hair_panel.py and hair/blend.py run inside Blender and are GPL-2.0-or-later, as Blender requires for add-ons"
+  },
+  {
+   "item": "data/*.npz, data/pictures/*, export/HS_hair_*",
+   "source": "Designed and calculated for this project on 2026-12-30 by build/build_hair.py on the project's own head. The texture of the light version is painted by hair/cards.py. No scan, model, picture, weights or data set of others",
+   "license": "Project asset, own work, no material of others"
+  }
+ ],
+ "looked_at_not_used": [
+  {
+   "name": "Humanoit (MIT code)",
+   "note": "Read for the idea of guides and followers. No code, hairstyle or weights taken over: its hairstyles and the SAFE-Hair weights are not cleared for commercial use"
+  },
+  {
+   "name": "USC-HairSalon",
+   "note": "Research licence, not used"
+  }
+ ],
+ "methods_from_publications_own_code": [
+  "Extended position based dynamics (Macklin, Mueller, Chentanez 2016), small steps (Macklin and others 2019)",
+  "Fast simulation of inextensible hair, follow the leader with velocity correction (Mueller, Kim, Chentanez 2012)"
+ ],
+ "tools_not_shipped": [
+  "Python, NumPy, SciPy, Numba (BSD)",
+  "Blender 4.3 and 5.2 (GPL)",
+  "Godot 4.4.1 (MIT) for the check of the export"
+ ],
+ "still_open": []
+}

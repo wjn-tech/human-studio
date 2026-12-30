@@ -11,7 +11,7 @@ One skin for face and body. The colour is worked out from what is in skin, brown
 | Blushing with laughing and anger, fine lines that stay | Passed the engineering checks. **Waiting for the owner's art review** |
 | GLB with baked pictures, brows, lashes, eye makeup | Experiment, opened in Godot 4.4.1 |
 | Scars, tattoos, new teeth and tongue colours, freckles below the neck | Not started |
-| Hair colours | Still the ones of R9, sampled from the references. They are replaced with the hair, stage R8 |
+| Hair colours | Own since 2026-12-30, see `15_Hair_R8` |
 
 ## Use it
 

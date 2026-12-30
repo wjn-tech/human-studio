@@ -20,7 +20,7 @@ class Style:
 
 
 def azimuth(p): return np.arctan2(p[:, 0], -(p[:, 1]-AXIS[1]))
-def forehead(p, wide=.050, deep=-.040): return (p[:, 1] < deep) & (np.abs(p[:, 0]) < wide*np.clip((deep-p[:, 1])/(deep+.088), 0, 1.15)) & (p[:, 2] > 1.655)
+def forehead(p, wide=.050, deep=-.040, low=1.655): return (p[:, 1] < deep) & (np.abs(p[:, 0]) < wide*np.clip((deep-p[:, 1])/(deep+.088), 0, 1.15)) & (p[:, 2] > low)
 def cap(p): return smooth(p[:, 2], 1.60, 1.64)
 
 
@@ -63,8 +63,8 @@ def layers(H):
 
 
 def fringe(H):
-    p, k = leads(H, 4000); part = Parting(0., 0., .030); fr = lambda q: forehead(q, .066, -.018); lock = lambda q: (~fr(q)) & (q[:, 1] < -.012) & (np.abs(q[:, 0]) > .040) & (q[:, 2] < 1.690); z = lambda q: np.where(fr(q), 5, part.side(q)*np.where(lock(q), 2, 1)); f, l = fr(p), lock(p); side = part.side(p)
-    more = lambda q, way, d: np.where(f[:, None], (-BACK*1.2+LEFT*(p[:, 0]*3.2)[:, None])*np.exp(-(way/.060)**4), 0.)
+    p, k = leads(H, 4000); part = Parting(0., 0., .030); fr = lambda q: forehead(q, .125, -.018, 1.643); lock = lambda q: (~fr(q)) & (q[:, 1] < -.012) & (np.abs(q[:, 0]) > .040) & (q[:, 2] < 1.675); z = lambda q: np.where(fr(q), 5, part.side(q)*np.where(lock(q), 2, 1)); f, l = fr(p), lock(p); side = part.side(p)
+    more = lambda q, way, d: np.where(f[:, None], (-BACK*1.2+LEFT*(p[:, 0]*7.0)[:, None])*np.exp(-(way/.060)**4), 0.)
     P = parted(H, p, k, part, np.where(f, .20, .74), np.where(f, .009, .003+.007*smooth(p[:, 2], 1.64, 1.70)), sweep=np.where(f | l, 0, .55), hold=np.where(f, .012, .075)[:, None], layer=.022, inward=.18, more=more, stiff=np.where(f, .70, .78)[:, None], free=f, cling=np.where(f, 1.4, .55), forward=.16); lab = z(p); big = group(P, 140, side=lab); P = gather(P, big, .30, begin=.3); P, _ = finish(P, 0, lab, .55, .3, 1000)
     P = cut(P, np.where(f, 1.6245-.55*np.maximum(np.abs(p[:, 0])-.030, 0), np.where(l, 1.508, 1.235)), soft=np.where(f, .0020, .004)); P = turn(P, np.where(f, .006, np.where(l, .006, .010)), .55); return Style('Full fringe with side locks', outside(H, soften(P)), z, dict(gather=.45, loose=.0006, stray=.018, fly=.004, tail=.04), more=dict(spring=.3))
 
@@ -141,8 +141,8 @@ def half(H):
 
 
 def twins(H):
-    p, k = leads(H, 4400); part = Parting(0., 0., .11); fr = lambda q: forehead(q, .066, -.022); z = lambda q: np.where(fr(q), 5, part.side(q)*np.where(loose_front(H, q), 2, 1)); f = fr(p); w = loose_front(H, p) & ~f; side = part.side(p); out = np.zeros((len(p), 32, 3)); ties = []
-    m = np.flatnonzero(f); more = lambda q, way, d: (-BACK*1.2+LEFT*(p[m, 0]*3.2)[:, None])*np.exp(-(way/.060)**4); F = comb(H, p[m], k[m], np.full(len(m), .20), more, .008, layer=.022, inward=.2, stiff=.70, cling=1.4); g = group(F, 30); F = gather(F, g, .60, begin=.25); F = cut(F, 1.6225-.7*np.maximum(np.abs(p[m, 0])-.030, 0)+.006*np.random.default_rng(1).uniform(-1, 1, g.max()+1)[g], soft=.0025); out[m] = outside(H, soften(F)); out[w] = wisps(H, p[w], k[w], side[w], 1.525)
+    p, k = leads(H, 4400); part = Parting(0., 0., .11); fr = lambda q: forehead(q, .125, -.020, 1.645); z = lambda q: np.where(fr(q), 5, part.side(q)*np.where(loose_front(H, q), 2, 1)); f = fr(p); w = loose_front(H, p) & ~f; side = part.side(p); out = np.zeros((len(p), 32, 3)); ties = []
+    m = np.flatnonzero(f); more = lambda q, way, d: (-BACK*1.2+LEFT*(p[m, 0]*7.0)[:, None])*np.exp(-(way/.060)**4); F = comb(H, p[m], k[m], np.full(len(m), .20), more, .008, layer=.022, inward=.2, stiff=.70, cling=1.4); g = group(F, 30); F = gather(F, g, .60, begin=.25); F = cut(F, 1.6225-.7*np.maximum(np.abs(p[m, 0])-.030, 0)+.006*np.random.default_rng(1).uniform(-1, 1, g.max()+1)[g], soft=.0025); out[m] = outside(H, soften(F)); out[w] = wisps(H, p[w], k[w], side[w], 1.525)
     for s_ in (1, -1):
         m = np.flatnonzero((side == s_) & ~f & ~w); at, axis, ring = (s_*.071, .045, 1.690), (s_*.92, .22, .25), .0115; A, ang, rad, u, v = tie_up(H, p[m], k[m], at, axis, ring); B = tail(H, at, axis, ang, rad, u, v, ring, .60, spread=.44, push=.022); big = group(B, 30, pull=(.3, 1., 1.)); B = gather(B, big, .45, begin=.2); B = wave(B, big, .013, .150, begin=.2, full=.45, order=.95, by_height=True, flat=.8, plane=True); g = group(B, 260, seed=9); B = gather(B, g, .6, begin=.15); B = cut(B, 1.260+.10*rad**3, soft=.02); out[m] = join(outside(H, soften(A)), outside(H, soften(B), .004)); ties.append((at, axis, ring, .0050))
     return Style('Twin tails', out, z, dict(single=True, gather=.55, loose=.0006, stray=.02, fly=.004, begin=.3), ties, more=dict(spring=.6, tied=.40))

@@ -12,5 +12,5 @@ def write(j):
 
 
 if __name__ == '__main__':
-    from hair_bench import H, K, X, C, B, V, s, hair                                             # noqa: E402
-    H.still = lambda *a: None; hair('waves'); P, w, loop = K.way(s, B, X, V, C, ''); write(H.Work(s, B.rig(), X.fitted(s, K.soft_choice(s)), P, w, loop))
+    from hair_bench import H, K, X, C, B, V, pose, s, hair                                             # noqa: E402
+    H.still = lambda *a: None; pose('Standing'); hair('waves'); P, w, loop = K.way(s, B, X, V, C, ''); write(H.Work(s, B.rig(), X.fitted(s, K.soft_choice(s)), P, w, loop))

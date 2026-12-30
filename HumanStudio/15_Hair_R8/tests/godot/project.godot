@@ -1,0 +1,9 @@
+config_version=5
+[application]
+config/name="HS check"
+run/main_scene="res://main.tscn"
+[rendering]
+renderer/rendering_method="gl_compatibility"
+[display]
+window/size/viewport_width=1200
+window/size/viewport_height=720

@@ -10,7 +10,7 @@ COLUMNS, CAP = 7, 1/8          # the texture has a column for the cap (an eighth
 
 def strips(S, P, level=0):
     """Vertices, quads, uv, leading strand and place along it for every vertex, directions for soft light. level 0: near, 1: middle, 2: far."""
-    k = P.shape[1]; r = np.random.default_rng(4); lock = S.lock.copy(); seg, over = ((10, 3), (7, 2), (5, 2))[level]
+    k = P.shape[1]; r = np.random.default_rng(4); lock = S.lock.copy(); seg, over = ((18, 2), (9, 2), (5, 2))[level]; rope = S.spec.get('rope') is not None; seg = seg if not rope else (30, 16, 9)[level]
     if level == 2:                                                   # further away several locks share one strip
         n = lock.max()+1; c = np.stack([np.stack([np.bincount(lock, P[:, j, a], n) for a in range(3)], 1) for j in (0, k//2, k-1)], 1).reshape(n, -1)/np.bincount(lock, minlength=n)[:, None]; side = np.sign(np.bincount(lock, S.tied, n)-.05); m = max(12, n//3); pick = [int(r.integers(n))]; d = np.full(n, 9.)
         for _ in range(m-1):
@@ -21,17 +21,17 @@ def strips(S, P, level=0):
         i = np.flatnonzero(lock == l)
         if len(i) < few:
             continue
-        m = P[i].mean(0); a = unit(np.diff(m, axis=0)); turn = np.r_[0, np.arccos(np.clip((a[1:]*a[:-1]).sum(1), -1, 1)), 0]; w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m, axis=0), axis=1)/max(np.linalg.norm(np.diff(m, axis=0), axis=1).sum(), 1e-9)+.55*(turn[1:]+turn[:-1])/max(turn.sum()*2, 1e-9))]; t = np.interp(np.linspace(0, w[-1], seg+1), w, np.arange(k)); u = t/(k-1)          # more points where the lock bends
+        m = P[i].mean(0); a = unit(np.diff(m, axis=0)); turn = np.r_[0, np.arccos(np.clip((a[1:]*a[:-1]).sum(1), -1, 1)), 0]; bent = .15 if rope else .45; w = np.r_[0, np.cumsum(np.linalg.norm(np.diff(m, axis=0), axis=1)/max(np.linalg.norm(np.diff(m, axis=0), axis=1).sum(), 1e-9)+bent*(turn[1:]+turn[:-1])/max(turn.sum()*2, 1e-9))]; t = np.interp(np.linspace(0, w[-1], seg+1), w, np.arange(k)); u = t/(k-1)          # more points where the lock bends
         q = at(P[i], np.tile(t, (len(i), 1))); c = q.mean(0); a = unit(np.gradient(c, axis=0)); o = c-head; o[:, 1] *= .35; o = unit(o-(o*a).sum(1, keepdims=True)*a); b = np.cross(a, o); x = np.einsum('nka,ka->nk', q-c, b); z = np.einsum('nka,ka->nk', q-c, o); wide = np.clip(1.9*x.std(0)+.0035, .0055, (.017, .021, .036)[level]); thick = z.std(0); wide = np.r_[wide[:1]*1.15, (wide[:-2]+2*wide[1:-1]+wide[2:])/4, wide[-1:]]; s = i[((q-c)**2).sum((1, 2)).argmin()]
-        layers = [0.] if level or np.median(thick) < .0035 else [-.8, .8]; loose = level == 0 and r.random() < .30
+        layers = [0.] if level or np.median(thick) < .0035 else [-.8, .8]; loose = level == 0 and r.random() < .22
         for h in [*layers, *([1.6] if loose else [])]:
-            fly = h == 1.6; e = np.linspace(-1, 1, over); w = wide*(1.25 if fly else 1.); y = c+o*(h*thick+(.0022 if fly else 0))[:, None]+b*((r.uniform(-.3, .3)*wide)[:, None] if len(layers) > 1 or fly else 0); v = y[:, None]+b[:, None]*(e[None, :, None]*w[:, None, None])-o[:, None]*((e**2)[None, :, None]*w[:, None, None]*.28); f = int(r.integers(5, 7)) if fly else int(r.integers(0, 5)); m = r.random() < .5; x0 = CAP+(1-CAP)*f/COLUMNS; g = (e if m else -e)*.5+.5; V.append(v.reshape(-1, 3)); O.append(unit(o[:, None]+.55*b[:, None]*e[None, :, None]).reshape(-1, 3)); U.append(np.stack(np.broadcast_arrays(x0+(1-CAP)/COLUMNS*(.02+.96*g[None]), 1-u[:, None]), -1).reshape(-1, 2)); j, n_ = np.meshgrid(np.arange(seg), np.arange(over-1), indexing='ij'); p = count+j*over+n_; Q.append(np.stack([p, p+1, p+over+1, p+over], -1).reshape(-1, 4)); at_.append(np.full((seg+1)*over, s)); W.append(np.repeat(u, over)); count += len(V[-1])
+            fly = h == 1.6; e = np.linspace(-1, 1, over); w = wide*(1.25 if fly else 1.); y = c+o*((.5*thick+.0016) if fly else h*thick)[:, None]+b*((r.uniform(-.3, .3)*wide)[:, None] if len(layers) > 1 or fly else 0); v = y[:, None]+b[:, None]*(e[None, :, None]*w[:, None, None])-o[:, None]*((e**2)[None, :, None]*w[:, None, None]*.28); f = int(r.integers(5, 7)) if fly else int(r.integers(0, 5)); m = r.random() < .5; x0 = CAP+(1-CAP)*f/COLUMNS; g = (e if m else -e)*.5+.5; V.append(v.reshape(-1, 3)); O.append(unit(o[:, None]+.55*b[:, None]*e[None, :, None]).reshape(-1, 3)); U.append(np.stack(np.broadcast_arrays(x0+(1-CAP)/COLUMNS*(.02+.96*g[None]), 1-u[:, None]), -1).reshape(-1, 2)); j, n_ = np.meshgrid(np.arange(seg), np.arange(over-1), indexing='ij'); p = count+j*over+n_; Q.append(np.stack([p, p+1, p+over+1, p+over], -1).reshape(-1, 4)); at_.append(np.full((seg+1)*over, s)); W.append(np.repeat(u, over)); count += len(V[-1])
     return np.concatenate(V), np.concatenate(Q), np.concatenate(U), np.concatenate(at_), np.concatenate(W), np.concatenate(O)
 
 
 def cap(skin, tri, paint):
     """A thin layer of hair on the scalp. skin: places in the space of the head bone, paint: 0..1 for every point. -> places, triangles, directions, uv, numbers of the skin points"""
-    t = tri[(paint[tri] > .02).any(1)]; i, q = np.unique(t, return_inverse=True); q = q.reshape(-1, 3); v = skin[i]; n = np.zeros_like(v); a = np.cross(v[q[:, 1]]-v[q[:, 0]], v[q[:, 2]]-v[q[:, 0]]); [np.add.at(n, q[:, j], a) for j in range(3)]; n = unit(n); x = np.arctan2(v[:, 0], v[:, 2]-.01)*3.2; x = np.abs((x/2) % 2-1); return v+n*.0012, q, n, np.c_[CAP*(.04+.92*x), .02+.96*paint[i]], i
+    t = tri[(paint[tri] > .30).any(1)]; i, q = np.unique(t, return_inverse=True); q = q.reshape(-1, 3); v = skin[i]; n = np.zeros_like(v); a = np.cross(v[q[:, 1]]-v[q[:, 0]], v[q[:, 2]]-v[q[:, 0]]); [np.add.at(n, q[:, j], a) for j in range(3)]; n = unit(n); x = np.arctan2(v[:, 0], v[:, 2]-.01)*3.2; x = np.abs((x/2) % 2-1); return v+n*.0012, q, n, np.c_[CAP*(.04+.92*x), .02+.96*np.clip((paint[i]-.30)/.70, 0, 1)], i
 
 
 def texture(root, tip, streak=None, streaks=0., fade=.45, size=1024, seed=7):
@@ -61,4 +61,4 @@ def texture(root, tip, streak=None, streaks=0., fade=.45, size=1024, seed=7):
         for ax in (0, 1):
             num = num+np.roll(num, 1, ax)+np.roll(num, -1, ax); den = den+np.roll(den, 1, ax)+np.roll(den, -1, ax)
         num, den = num/9, den/9
-    tone = np.where(know, tone, np.where(den > 1e-9, num/np.maximum(den, 1e-9), .7)); rgb = np.clip(col*tone[..., None]*1.18, 0, 1); gx = (np.roll(high, -1, 1)-np.roll(high, 1, 1))*1.6; gy = (np.roll(high, -1, 0)-np.roll(high, 1, 0))*.25; N = unit(np.stack([-gx, gy, np.ones_like(gx)], -1)); rough = np.clip(.62-.16*tone, .3, .8); return np.concatenate([rgb, alpha[..., None]], -1).astype(np.float32), (N*.5+.5).astype(np.float32), rough.astype(np.float32)
+    tone = np.where(know, tone, np.where(den > 1e-9, num/np.maximum(den, 1e-9), .7)); rgb = np.clip(col*tone[..., None]*1.75, 0, 1); gx = (np.roll(high, -1, 1)-np.roll(high, 1, 1))*.9; gy = (np.roll(high, -1, 0)-np.roll(high, 1, 0))*.15; N = unit(np.stack([-gx, gy, np.ones_like(gx)], -1)); rough = np.clip(.62-.16*tone, .3, .8); return np.concatenate([rgb, alpha[..., None]], -1).astype(np.float32), (N*.5+.5).astype(np.float32), rough.astype(np.float32)

@@ -2,7 +2,7 @@
  "blender": "4.3.0",
  "passed": 17,
  "of": 17,
- "seconds": 289,
+ "seconds": 204,
  "tests": {
   "fair and deep skin lie where measured skin lies (CIE Lab)": {
    "ok": true,

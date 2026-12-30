@@ -14,7 +14,7 @@
 | Body skin takes the tone of the face, soft change on the neck | Completed, passed engineering validation |
 | One file with body, face and figure controls | Completed, tested by mouse in a real Blender window |
 | Face and neck follow body fat | Not completed. On heavy bodies they stay slim |
-| Hair on a full figure | Not completed. The R9 hair has no crown and is hidden at the start |
+| Hair on a full figure | Completed in stage R8 (2026-12-30), `15_Hair_R8`. The R9 hair in this file has no crown and is hidden at the start |
 | Export to a game engine | Not started. The joined figure exists in Blender only |
 | Manual artistic approval | **Open. This is what the review sheets are for** |
 

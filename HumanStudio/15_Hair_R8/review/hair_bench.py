@@ -7,6 +7,9 @@ from bench import *                                                             
 from bench import B, C, K, O, V, X, bpy, np, s                                             # noqa: E402
 import importlib                                                                           # noqa: E402
 import hair.blend as H                                                                     # noqa: E402
+from soft.blend import get                                                                 # noqa: E402,F401
+
+HERE = Path(__file__).resolve().parents[1]; tab = panel('hs_hair_panel', HERE/'hair_panel.py'); tab.register(); tab.pack = lambda: (B, X, V, C, K, H)          # noqa: F405
 
 
 def comb(act='', loose=1.):
