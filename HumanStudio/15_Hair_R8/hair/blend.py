@@ -1,6 +1,6 @@
 """Hair inside Blender. Works on HS_Character.blend.
 
-`HS_Hair` has all strands for pictures, `HS_Hair view` the same style with fewer and thicker strands for the window. Both ride on the head bone. Geometry nodes move every strand with its place on the skin of the head,
+`HS_Hair` has all strands for pictures, `HS_Hair view` the same style as fine ribbons for the window (a mesh, because the plain grey view shows colours on meshes only). Both ride on the head bone. Geometry nodes move every strand with its place on the skin of the head,
 so hair follows each face and head size at once, and add what the guides have moved: `HS_Hair guides` holds the movement of about 260 guide strands in metres, at rest directly, for a movement as absolute shape keys, one
 for every picture. So files play and render without any script."""
 import bpy
@@ -12,8 +12,8 @@ from soft.blend import get
 from . import data as D
 from .solve import Hair, Surface, unit
 
-HAIR, VIEW, GUIDES, BAND, SCALP = 'HS_Hair', 'HS_Hair view', 'HS_Hair guides', 'HS_Hair band', 'HS_Hair scalp'
-FULL, QUICK, POINTS = 75000, 15000, 16
+HAIR, VIEW, GUIDES, BAND, SCALP, LIGHT = 'HS_Hair', 'HS_Hair view', 'HS_Hair guides', 'HS_Hair band', 'HS_Hair scalp', 'HS_Hair light version'
+FULL, QUICK, POINTS = 75000, 13000, 14
 LOOK = dict(root=(.030, .016, .010), tip=(.052, .028, .017), streak=(.16, .085, .045), streaks=0., fade=.45, shine=.6, vary=.35, band=(.012, .012, .014))
 _kept = {}
 
@@ -56,12 +56,12 @@ def nodes(name, curves):
     c, d = guide(size), guide(g.math('MULTIPLY', size, 2.)); much = add('LENGTH', d); d = add('NORMALIZE', d); o = add('SUBTRACT', pos, c); h = add('DOT_PRODUCT', o, d); side = g.math('SUBTRACT', add('DOT_PRODUCT', o, o), g.math('MULTIPLY', h, h)); drop = g.math('MINIMUM', g.math('MULTIPLY', side, 4.2), .016); push = g.clamp(g.math('SUBTRACT', g.math('SUBTRACT', g.math('ADD', .0012, g.math('MULTIPLY', g.attr('HH_Rise', 'FLOAT'), .006)), h), drop), 0., .05); k = g.clamp(g.math('MULTIPLY', g.math('SUBTRACT', much, .35), 2.5), 0., 1.); k = g.math('MULTIPLY', k, g.clamp(g.math('SUBTRACT', t, 1.), 0., 1.)); g.put(g.end, g.move(e, offset=add('SCALE', d, g.math('MULTIPLY', push, k)))); return g.t
 
 
-def material():
-    """Hair for both renderers: real light scattering in Cycles, a quick one with a long highlight in EEVEE and in the window. Colours are free."""
-    m = bpy.data.materials.get(HAIR+' material')
+def material(plain=False):
+    """Hair for both renderers: real light scattering in Cycles, a quick one with a long highlight in EEVEE. plain: only the quick one, for the ribbons of the window. Colours are free."""
+    name = HAIR+(' ribbons' if plain else ' material'); m = bpy.data.materials.get(name)
     if m:
         return m
-    m = bpy.data.materials.new(HAIR+' material'); m.use_nodes = True; t = m.node_tree; N, L = t.nodes, t.links; N.clear()
+    m = bpy.data.materials.new(name); m.use_nodes = True; t = m.node_tree; N, L = t.nodes, t.links; N.clear()
 
     def new(kind, name='', **k):
         n = N.new(kind); n.name = n.label = name or n.name; n.location = (len(N)*60-900, -(len(N)*97) % 700); [setattr(n, a, b) for a, b in k.items()]; return n
@@ -82,8 +82,9 @@ def material():
         n = new('ShaderNodeMix', data_type='RGBA', blend_type=how); L.new(f, n.inputs[0]) if isinstance(f, bpy.types.NodeSocket) else setattr(n.inputs[0], 'default_value', f); L.new(a, n.inputs[6]); L.new(b, n.inputs[7]); return n.outputs[2]
     own, lock, u = attr('HH_Own'), attr('HH_Lock'), attr('HH_U'); fade = value('Fade', LOOK['fade']); f = math('DIVIDE', math('SUBTRACT', u, math('MULTIPLY', fade, .75)), .45, True); f = math('MULTIPLY', math('MULTIPLY', f, f), math('SUBTRACT', 3., math('MULTIPLY', f, 2.))); c = mix(f, colour('Root', LOOK['root']), colour('Tip', LOOK['tip']))
     k = math('MULTIPLY', math('LESS_THAN', math('ADD', math('MULTIPLY', lock, .8), math('MULTIPLY', own, .2)), value('Streaks', LOOK['streaks'])), math('MULTIPLY', math('MULTIPLY', u, 7.), 1., True)); c = mix(math('MULTIPLY', k, .8), c, colour('Streak', LOOK['streak'])); v = new('ShaderNodeVectorMath', operation='SCALE'); L.new(c, v.inputs[0]); L.new(math('ADD', math('MULTIPLY', math('SUBTRACT', own, .5), math('MULTIPLY', value('Vary', LOOK['vary']), 2.)), 1.), v.inputs['Scale']); c = v.outputs[0]; shine = value('Shine', LOOK['shine']); rough = math('SUBTRACT', .42, math('MULTIPLY', shine, .24))
-    h = new('ShaderNodeBsdfHairPrincipled', 'Strand'); h.model = 'CHIANG'; h.parametrization = 'COLOR'; L.new(c, h.inputs['Color']); L.new(rough, h.inputs['Roughness']); h.inputs['Radial Roughness'].default_value = .38; h.inputs['Random Roughness'].default_value = .25; L.new(own, h.inputs['Random']); o = new('ShaderNodeOutputMaterial', 'Cycles', target='CYCLES'); L.new(h.outputs[0], o.inputs[0])
-    p = new('ShaderNodeBsdfPrincipled', 'Quick'); w = new('ShaderNodeVectorMath', operation='SCALE'); w.inputs['Scale'].default_value = 1.7; L.new(c, w.inputs[0]); L.new(w.outputs[0], p.inputs['Base Color']); L.new(math('ADD', rough, .16), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = .45; o = new('ShaderNodeOutputMaterial', 'Eevee', target='EEVEE'); L.new(p.outputs[0], o.inputs[0]); m.diffuse_color = (*[x**.45 for x in LOOK['root']], 1); m.roughness = .45; return m
+    if not plain:
+        h = new('ShaderNodeBsdfHairPrincipled', 'Strand'); h.model = 'CHIANG'; h.parametrization = 'COLOR'; L.new(c, h.inputs['Color']); L.new(rough, h.inputs['Roughness']); h.inputs['Radial Roughness'].default_value = .38; h.inputs['Random Roughness'].default_value = .25; L.new(own, h.inputs['Random']); o = new('ShaderNodeOutputMaterial', 'Cycles', target='CYCLES'); L.new(h.outputs[0], o.inputs[0])
+    p = new('ShaderNodeBsdfPrincipled', 'Quick'); w = new('ShaderNodeVectorMath', operation='SCALE'); w.inputs['Scale'].default_value = 1.7; L.new(c, w.inputs[0]); L.new(w.outputs[0], p.inputs['Base Color']); L.new(math('ADD', rough, .16), p.inputs['Roughness']); p.inputs['Specular IOR Level'].default_value = .45; o = new('ShaderNodeOutputMaterial', 'Eevee', target='ALL' if plain else 'EEVEE'); L.new(p.outputs[0], o.inputs[0]); m.diffuse_color = (*[x**.45 for x in LOOK['root']], 1); m.roughness = .45; return m
 
 
 def band_material():
@@ -95,14 +96,23 @@ def band_material():
 
 def colours(**k):
     """root, tip, streak: linear colours, streaks: share of lighter locks, fade: where the tip colour begins, shine, vary, band."""
-    m = material(); N = m.node_tree.nodes
-    for a, v in k.items():
-        if a == 'band':
-            b = band_material(); b.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*v, 1); b.diffuse_color = (*[x**.45 for x in v], 1)
-        else:
-            N[a.capitalize()].outputs[0].default_value = (*v, 1) if a in ('root', 'tip', 'streak') else v
-    if 'root' in k:
-        m.diffuse_color = (*[x**.45 for x in k['root']], 1); scalp()
+    for m in (material(), material(True)):
+        N = m.node_tree.nodes
+        for a, v in k.items():
+            if a != 'band':
+                N[a.capitalize()].outputs[0].default_value = (*v, 1) if a in ('root', 'tip', 'streak') else v
+        m.diffuse_color = (*[x**.45 for x in N['Root'].outputs[0].default_value[:3]], 1)
+    if 'band' in k:
+        b = band_material(); b.node_tree.nodes['Principled BSDF'].inputs['Base Color'].default_value = (*k['band'], 1); b.diffuse_color = (*[x**.45 for x in k['band']], 1)
+    scalp(); paint()
+
+
+def paint():
+    """The same colours on the ribbons, for the plain grey view."""
+    o = bpy.data.objects.get(VIEW)
+    if o is None:
+        return
+    N = material().node_tree.nodes; c = lambda n: np.array(N[n].outputs[0].default_value[:3]); w = lambda n: N[n].outputs[0].default_value; d = o.data; f = lambda n: get(d.attributes[n].data, 'value', 1); u, own, lock = f('HH_U'), f('HH_Own'), f('HH_Lock'); t = np.clip((u-w('Fade')*.75)/.45, 0, 1); t = (t*t*(3-2*t))[:, None]; q = c('Root')*(1-t)+c('Tip')*t; k = ((lock*.8+own*.2 < w('Streaks'))*np.clip(u*7, 0, 1)*.8)[:, None]; q = (q*(1-k)+c('Streak')*k)*(1+(own-.5)*2*w('Vary'))[:, None]; a = d.color_attributes.get('HS_Tissue_View') or d.color_attributes.new('HS_Tissue_View', 'FLOAT_COLOR', 'POINT'); a.data.foreach_set('color', np.c_[np.clip(q*1.5, 0, 1), np.ones(len(q))].astype(np.float32).ravel()); d.color_attributes.active_color = a; d.update()
 
 
 # ---- scalp ---------------------------------------------------------------------------------------------------------------------------------------
@@ -151,6 +161,17 @@ def curves(scene, name, S, F, i, thick):
     d.update_tag(); o.hide_select = True; return o
 
 
+def ribbons(scene, S, F, i, thick):
+    """The hair of the window: a flat ribbon for every strand, turned outwards."""
+    n, k = F.shape[:2]; o = bpy.data.objects.get(VIEW); r = D.roots(); q = S.near[i, 0]; g = np.random.default_rng(2); u = np.linspace(0, 1, k)
+    if o is not None and len(o.data.vertices) != 2*n*k:
+        d = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(d); o = None
+    if o is None:
+        d = bpy.data.meshes.new(VIEW); a = (np.arange(n)[:, None]*2*k+np.arange(k-1)[None]*2)[..., None]+np.array([0, 1, 3, 2]); m = n*(k-1); d.vertices.add(2*n*k); d.loops.add(4*m); d.polygons.add(m); d.loops.foreach_set('vertex_index', a.astype(np.int32).ravel()); d.polygons.foreach_set('loop_start', np.arange(m, dtype=np.int32)*4); d.polygons.foreach_set('loop_total', np.full(m, 4, np.int32)); d.polygons.foreach_set('use_smooth', np.ones(m, bool)); d.update(calc_edges=True); o = bpy.data.objects.new(VIEW, d); _collection(scene).objects.link(o); _on_head(o); o.modifiers.new('With head and guides', 'NODES').node_group = bpy.data.node_groups.get('HH band') or nodes('HH band', False); d.materials.append(material(True))
+    t = unit(np.gradient(F, axis=1)); c = np.array([0, .06, .012], np.float32); v = F-c; v[..., 1] *= .35; side = unit(np.cross(t, unit(v-(v*t).sum(2, keepdims=True)*t))); own = g.random(n); w = (.00044*thick*(13000/n)**.8*(.5+.5*r['thin'][i]/255.)*(.72+.56*own))[:, None]*(1-.62*u[None]**2.2); x = np.stack([F-side*w[..., None], F+side*w[..., None]], 2); l = np.random.default_rng(5).random(S.lock.max()+1)[S.lock[q]]; d = o.data; f = lambda a: np.repeat(a, 2*k, 0)
+    d.vertices.foreach_set('co', x.astype(np.float32).ravel()); _attributes(d, {'HH_G': ('FLOAT_VECTOR', f(S.by[q]*D.NODES)), 'HH_S': ('FLOAT_VECTOR', f(S.much[q])), 'HH_I': ('FLOAT_VECTOR', f(r['corner'][i])), 'HH_W': ('FLOAT_VECTOR', f(r['share'][i])), 'HH_Rest': ('FLOAT_VECTOR', f(r['root'][i])), 'HH_Own': ('FLOAT', f(own)), 'HH_Lock': ('FLOAT', f(l)), 'HH_Rise': ('FLOAT', f(g.random(n))), 'HH_U': ('FLOAT', np.tile(np.repeat(u, 2), n)), 'HH_T': ('FLOAT', np.tile(np.repeat(u*(D.NODES-1), 2), n))}, 'POINT'); d.update(); o.hide_select = True; return o
+
+
 def bands(scene, S, P):
     """Hair bands of a style as one mesh."""
     old = bpy.data.objects.get(BAND); ties = S.spec['ties']
@@ -162,7 +183,40 @@ def bands(scene, S, P):
     for t in ties:
         c, x = np.array(t['at']), unit(np.array(t['axis'])); a = unit(np.cross(x, [0, 1, 0] if abs(x[1]) < .9 else [1, 0, 0])); b = np.cross(x, a); p, q = np.meshgrid(np.arange(m)*2*np.pi/m, np.arange(n)*2*np.pi/n, indexing='ij'); d = np.cos(p)[..., None]*a+np.sin(p)[..., None]*b; e = t['thick']*(1+.10*np.sin(p*9+q*2)); v = c+d*(t['ring']+t['thick']*.35+e*np.cos(q))[..., None]+x*(e*np.sin(q))[..., None]; k = len(V)*m*n; i, j = np.meshgrid(np.arange(m), np.arange(n), indexing='ij'); f = np.stack([i*n+j, ((i+1) % m)*n+j, ((i+1) % m)*n+(j+1) % n, i*n+(j+1) % n], -1).reshape(-1, 4); T.append(f+k); V.append(v.reshape(-1, 3))
         w = np.linalg.norm(P-c, axis=2); z = w.min(1).argmin(); U.append((z, w[z].argmin()/(P.shape[1]-1))); at.append(np.linalg.norm(r['root']-c, axis=1).argmin())
-    v, f = np.concatenate(V), np.concatenate(T); me = bpy.data.meshes.new(BAND); me.from_pydata(v.tolist(), [], f.tolist()); me.polygons.foreach_set('use_smooth', [True]*len(f)); o = bpy.data.objects.new(BAND, me); _collection(scene).objects.link(o); _on_head(o); z = np.repeat([a for a, _ in U], m*n); i = np.repeat(at, m*n); _attributes(me, {'HH_G': ('FLOAT_VECTOR', S.by[z]*D.NODES), 'HH_S': ('FLOAT_VECTOR', S.much[z]), 'HH_I': ('FLOAT_VECTOR', r['corner'][i]), 'HH_W': ('FLOAT_VECTOR', r['share'][i]), 'HH_Rest': ('FLOAT_VECTOR', r['root'][i]), 'HH_T': ('FLOAT', np.repeat([b for _, b in U], m*n)*(D.NODES-1))}, 'POINT'); o.modifiers.new('With head and guides', 'NODES').node_group = bpy.data.node_groups.get('HH band') or nodes('HH band', False); me.materials.append(band_material()); o.hide_select = True; return o
+    v, f = np.concatenate(V), np.concatenate(T); me = bpy.data.meshes.new(BAND); me.from_pydata(v.tolist(), [], f.tolist()); me.polygons.foreach_set('use_smooth', [True]*len(f)); o = bpy.data.objects.new(BAND, me); _collection(scene).objects.link(o); _on_head(o); z = np.repeat([a for a, _ in U], m*n); i = np.repeat(at, m*n); _attributes(me, {'HH_G': ('FLOAT_VECTOR', S.by[z]*D.NODES), 'HH_S': ('FLOAT_VECTOR', S.much[z]), 'HH_I': ('FLOAT_VECTOR', r['corner'][i]), 'HH_W': ('FLOAT_VECTOR', r['share'][i]), 'HH_Rest': ('FLOAT_VECTOR', r['root'][i]), 'HH_T': ('FLOAT', np.repeat([b for _, b in U], m*n)*(D.NODES-1)), 'HH_Rise': ('FLOAT', np.zeros(len(v)))}, 'POINT'); o.modifiers.new('With head and guides', 'NODES').node_group = bpy.data.node_groups.get('HH band') or nodes('HH band', False); me.materials.append(band_material()); o.hide_select = True; return o
+
+
+def light(scene, level=0, wish=None):
+    """The light version for games: strips with a painted texture and a thin cap. It follows head, face and guides like the strands. level: 0 near, 1 middle, 2 far."""
+    from . import cards as K
+    from clothes.blend import _tris
+    S = D.style(worn()); P = S.leading(**(wish or {})); v, q, uv, s_, u, out = K.strips(S, P, level); r = D.roots(); f = face(); e = np.zeros(len(f.data.vertices)); e[r['paint'].astype(int)] = r['painted']/255.; B = np.array(rig().pose.bones['Head'].matrix); x = f.evaluated_get(bpy.context.evaluated_depsgraph_get()); W = np.array(x.matrix_world); h = (get(x.data.vertices, 'co', 3)[:len(e)].astype(float)@W[:3, :3].T+W[:3, 3]-B[:3, 3])@B[:3, :3]; tri = _tris(f); c, t, cn, cuv, i = K.cap(h, tri, e); n = len(v); old = bpy.data.objects.get(LIGHT)
+    if old is not None:
+        d = old.data; bpy.data.objects.remove(old); bpy.data.meshes.remove(d)
+    me = bpy.data.meshes.new(LIGHT); me.from_pydata(np.concatenate([v, c]).tolist(), [], [*q.tolist(), *(t+n).tolist()]); me.polygons.foreach_set('use_smooth', [True]*len(me.polygons)); L = np.empty(len(me.loops), np.int32); me.loops.foreach_get('vertex_index', L); me.uv_layers.new(name='UVMap').data.foreach_set('uv', np.concatenate([uv, cuv])[L].astype(np.float32).ravel()); me.normals_split_custom_set_from_vertices(np.concatenate([out, cn]).tolist()); o = bpy.data.objects.new(LIGHT, me); _collection(scene).objects.link(o); _on_head(o); w_, b_ = np.unique(s_, return_inverse=True); near = np.concatenate([Surface.between(P[w_[k:k+100], 0], r['root']).argmin(1) for k in range(0, len(w_), 100)])[b_]; m = len(c); o3 = np.zeros((m, 3))
+    _attributes(me, {'HH_G': ('FLOAT_VECTOR', np.r_[S.by[s_]*D.NODES, o3]), 'HH_S': ('FLOAT_VECTOR', np.r_[S.much[s_], o3]), 'HH_I': ('FLOAT_VECTOR', np.r_[r['corner'][near], np.repeat(i[:, None], 3, 1)]), 'HH_W': ('FLOAT_VECTOR', np.r_[r['share'][near], np.tile([1., 0, 0], (m, 1))]), 'HH_Rest': ('FLOAT_VECTOR', np.r_[r['root'][near], h[i]]), 'HH_T': ('FLOAT', np.r_[u*(D.NODES-1), np.zeros(m)]), 'HH_Rise': ('FLOAT', np.r_[np.random.default_rng(1).random(n), np.zeros(m)])}, 'POINT'); o.modifiers.new('With head and guides', 'NODES').node_group = bpy.data.node_groups.get('HH band') or nodes('HH band', False); me.materials.append(light_material()); o['level'] = level; o['cap'] = n; o['triangles'] = int(2*len(q)+len(t)); o.hide_select = True; show_light(True); return o
+
+
+def light_material():
+    from . import cards as K
+    m = bpy.data.materials.get(LIGHT) or bpy.data.materials.new(LIGHT); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.clear(); q = material().node_tree.nodes; w = lambda n: q[n].outputs[0].default_value; c, n, r = K.texture(w('Root')[:3], w('Tip')[:3], w('Streak')[:3], w('Streaks'), w('Fade')); size = len(c); f = lambda x: np.where(x < .0031308, 12.92*x, 1.055*np.maximum(x, 1e-9)**(1/2.4)-.055); one = np.ones((size, size, 1), np.float32); r = np.clip(r+.12-.25*w('Shine'), .2, .9); T = {}
+    for k, a, space in (('colour', np.concatenate([f(c[..., :3]), c[..., 3:]], -1), 'sRGB'), ('relief', np.concatenate([n, one], -1), 'Non-Color'), ('rough', np.concatenate([one, r[..., None], one*0, one], -1), 'Non-Color')):
+        im = bpy.data.images.get(f'{LIGHT} {k}') or bpy.data.images.new(f'{LIGHT} {k}', size, size, alpha=k == 'colour'); im.colorspace_settings.name = space; im.alpha_mode = 'CHANNEL_PACKED' if k == 'colour' else im.alpha_mode; im.pixels.foreach_set(a[::-1].astype(np.float32).ravel()); im.update(); im.pack(); T[k] = N.new('ShaderNodeTexImage'); T[k].image = im
+    p = N.new('ShaderNodeBsdfPrincipled'); o = N.new('ShaderNodeOutputMaterial'); L.new(p.outputs[0], o.inputs[0]); L.new(T['colour'].outputs[0], p.inputs['Base Color']); g = N.new('ShaderNodeMath'); g.operation = 'GREATER_THAN'; g.inputs[1].default_value = .38; L.new(T['colour'].outputs[1], g.inputs[0]); L.new(g.outputs[0], p.inputs['Alpha']); s_ = N.new('ShaderNodeSeparateColor'); L.new(T['rough'].outputs[0], s_.inputs[0]); L.new(s_.outputs[1], p.inputs['Roughness']); L.new(s_.outputs[2], p.inputs['Metallic']); a = N.new('ShaderNodeNormalMap'); L.new(T['relief'].outputs[0], a.inputs['Color']); L.new(a.outputs[0], p.inputs['Normal']); m.use_backface_culling = False; m.diffuse_color = (*[x**.45 for x in w('Root')[:3]], 1); return m
+
+
+def show_light(on):
+    """The light version instead of the strands, in the window and in pictures."""
+    o, v, h = (bpy.data.objects.get(n) for n in (LIGHT, VIEW, HAIR))
+    if not on and o is not None:
+        d = o.data; bpy.data.objects.remove(o); bpy.data.meshes.remove(d); o = None
+    if v is not None:
+        v.hide_viewport = o is not None
+    show_view(h is None)
+    if o is not None:
+        for x in (v, h):
+            if x is not None:
+                x.hide_render = True
 
 
 def guides(scene, count):
@@ -179,15 +233,18 @@ def guides(scene, count):
 def wear(scene, name, wish=None, thick=1., full=True, amount=1.):
     """Put on a hairstyle, or change it. wish: length, volume, curls, curl_size for data.Style.leading, full: also all strands for pictures (about a second), amount: share of the strands."""
     if not name:
-        for n in (HAIR, VIEW, BAND, GUIDES):
+        for n in (HAIR, VIEW, BAND, LIGHT, GUIDES):
             o = bpy.data.objects.get(n)
             if o is not None:
-                d = o.data; bpy.data.objects.remove(o); (bpy.data.hair_curves if n in (HAIR, VIEW) else bpy.data.meshes).remove(d)
+                d = o.data; bpy.data.objects.remove(o); (bpy.data.hair_curves if n == HAIR else bpy.data.meshes).remove(d)
         for g in ('HH strands', 'HH band'):
             if g in bpy.data.node_groups:
                 bpy.data.node_groups.remove(bpy.data.node_groups[g])
         scalp(False); return None
-    S = D.style(name); P = S.leading(**(wish or {})); q = guides(scene, len(S.guide)); q['for'] = '' if q.get('hair') != name or full is None else q['for']; q['hair'] = name; F, i = S.strands(P, int(QUICK*amount), POINTS); v = curves(scene, VIEW, S, F, i, thick); v['hair'] = name; bands(scene, S, P); _kept['guides'] = (name, tuple(sorted((wish or {}).items())), S.guides(P), S.spec); all_(scene, name, wish, thick, amount) if full else show_view(True); scalp(); return v
+    S = D.style(name); P = S.leading(**(wish or {})); q = guides(scene, len(S.guide))
+    if q.get('hair') != name:                                        # another style: no movement until it is worked out
+        rest(np.zeros((len(q.data.vertices), 3))); q['hair'] = name
+    F, i = S.strands(P, int(QUICK*amount), POINTS); v = ribbons(scene, S, F, i, thick); v['hair'] = name; bands(scene, S, P); _kept['guides'] = (name, tuple(sorted((wish or {}).items())), S.guides(P), S.spec); all_(scene, name, wish, thick, amount) if full else show_view(True); scalp(); paint(); return v
 
 
 def all_(scene, name, wish=None, thick=1., amount=1.):
@@ -198,6 +255,8 @@ def all_(scene, name, wish=None, thick=1., amount=1.):
 def show_view(alone):
     """alone: the strands of the window are also those of the picture, as long as the full head is not made."""
     v, o = bpy.data.objects.get(VIEW), bpy.data.objects.get(HAIR)
+    if LIGHT in bpy.data.objects:
+        return
     if v is not None:
         v.hide_render = not alone
     if o is not None:
@@ -212,14 +271,14 @@ def rest(d, mark=''):
     o.data.vertices.foreach_set('co', np.asarray(d, np.float32).ravel()); o.data.update(); o['for'] = mark
 
 
-def film(X, first, mark=''):
-    """X: movement of all guides for every picture of a loop, from the picture `first`."""
+def film(X, first, mark='', loop=True):
+    """X: what Work gives for every picture, from the picture `first`. loop: after the last one it starts again."""
     o = bpy.data.objects[GUIDES]; n = len(X)
     if o.data.shape_keys:
         o.shape_key_clear()
-    for i, d in enumerate([*X, X[0]]):
+    for i, d in enumerate([*X, X[0]] if loop else X):
         k = o.shape_key_add(name=f'{i:04d}', from_mix=False); k.data.foreach_set('co', np.asarray(d, np.float32).ravel()); k.interpolation = 'KEY_LINEAR'
-    q = o.data.shape_keys; q.use_relative = False; w = q.driver_add('eval_time').driver; w.type = 'SCRIPTED'; w.expression = f'(frame-{first})%{n}*10'; o.data.update(); o['for'] = mark
+    q = o.data.shape_keys; q.use_relative = False; w = q.driver_add('eval_time').driver; w.type = 'SCRIPTED'; w.expression = f'(frame-{first})%{n}*10' if loop else f'min(max(frame-{first},0),{n-1})*10'; o.data.update(); o['for'] = mark
 
 
 def surface(name, low):
@@ -240,7 +299,18 @@ def cloth(sol, p, d, on):
 def cloth_film(name):
     """What the clothes have stored: movement of the carriers for every picture, or one at rest."""
     from clothes.blend import points_of
-    o = points_of(name); k = o.data.shape_keys; return [get(o.data.vertices, 'co', 3).astype(float)] if k is None else [get(b.data, 'co', 3).astype(float) for b in k.key_blocks[:-1]]
+    o = points_of(name); k = o.data.shape_keys
+    if k is None:
+        return [get(o.data.vertices, 'co', 3).astype(float)]
+    loop = '%' in k.animation_data.drivers[0].driver.expression; return [get(b.data, 'co', 3).astype(float) for b in list(k.key_blocks)[:-1 if loop else None]]
+
+
+def top_layer(p, n, wide=.012):
+    """Hair lies on what is on top: points that have others above them, within 5 cm, are left out: skin below cloth, a coat below its collar."""
+    q = p-p.mean(0); q, n = q.astype(np.float32), n.astype(np.float32); keep = np.ones(len(q), bool); l = (q*q).sum(1)
+    for a in range(0, len(q), 1500):
+        i = slice(a, a+1500); h = n[i]@q.T-(n[i]*q[i]).sum(1)[:, None]; d = l[i][:, None]+l[None]-2*(q[i]@q.T); keep[i] = ~((h > .003) & (h < .05) & (d-h*h < wide*wide) & (n[i]@n.T > .25)).any(1)
+    return np.flatnonzero(keep)
 
 
 def between(A, B, u):
@@ -292,12 +362,10 @@ class Work:
         else:
             M_, w, d, wind = q; M = M_[s.head]; u = 1.
             def skin(f): return f(M_, w, d)
-        p, n = skin(s.skin); more = [cloth(sol, skin(f)[0], F[k % len(F)]*u, on) for (_, f, sol), F, on in zip(s.sets, s.films, s.on)]
-        if s.keep is None:                                           # covered skin does not count, hair lies on the cloth
-            s.keep = np.arange(len(p)); a = [x for x, _ in more if len(x)]
-            if a:
-                s.keep = np.flatnonzero(Surface.between(p, np.concatenate(a)).min(1) > .030**2)
-        return M@s.bone, np.concatenate([p[s.keep], *[x for x, _ in more]]), np.concatenate([n[s.keep], *[x for _, x in more]]), np.asarray(wind, float)
+        p, n = skin(s.skin); more = [cloth(sol, skin(f)[0], F[k % len(F)]*u, on) for (_, f, sol), F, on in zip(s.sets, s.films, s.on)]; p, n = np.concatenate([p, *[x for x, _ in more]]), np.concatenate([n, *[x for _, x in more]])
+        if s.keep is None:
+            s.keep = top_layer(p, n) if more else np.arange(len(p))
+        return M@s.bone, p[s.keep], n[s.keep], np.asarray(wind, float)
 
     def step(s):
         i = s.i; n = len(s.poses); M, p, nn, s.hair.wind = s.frame(i); j = i-n
