@@ -84,11 +84,11 @@ def work():
     redraw(); return .01
 
 
-def plan(s, B, X, V, C, act):
-    """What has to be worked out: every picture of a loop, or the way into a pose at rest."""
+def way(s, B, X, V, C, act):
+    """What happens to the body: every picture of a loop, or the way into a pose at rest. -> bones, shapes, soft tissue and wind of every picture, pictures before the first one, loop or not. Clothes and hair use the same."""
     from rig import motion
     from rig.core import key_weights
-    q = s.hs_clothes; R = B.rig(); J = R.now; fly = np.array([0, TRAVEL.get(act, 0.) if q.travel else 0., 0]); S = X.fitted(s, soft_choice(s)); P = []
+    q = s.hs_clothes; R = B.rig(); J = R.now; fly = np.array([0, TRAVEL.get(act, 0.) if q.travel else 0., 0]); P = []
 
     def at(pose, d, wind):
         ang, root = motion.solve(R, J, pose); M = R.pose(J, ang, root); return M, key_weights(R, J, R.local), d, wind
@@ -96,13 +96,26 @@ def plan(s, B, X, V, C, act):
         n = V.LENGTH[act]; how = V.MOVES.get(act, motion.walk)
         for i in range(n):
             P.append(at(how(i/n), C.swing(i) if s.hs_soft.on else None, fly+C.breeze(q.wind, i/n)))
-        w = C.Work(C.ground(s, choice(q), R, S, P[0][0]), P, 45 if n > 40 else 2*n, True); w.stay_ = False; return w
+        return P, 45 if n > 40 else 2*n, True
     if act:                                                          # a movement of the user: on demand
         return None
-    M = C.matrices(R); w1 = key_weights(R, J, X.turns(R, M)); d = C.swing() if s.hs_soft.on else None; sets = C.ground(s, choice(q), R, S, M); ang, root = motion.solve(R, J, motion.POSES['Standing']); M0 = R.pose(J, ang, root); w0 = key_weights(R, J, R.local)
+    M = C.matrices(R); w1 = key_weights(R, J, X.turns(R, M)); d = C.swing() if s.hs_soft.on else None; ang, root = motion.solve(R, J, motion.POSES['Standing']); M0 = R.pose(J, ang, root); w0 = key_weights(R, J, R.local)
     if q.wind > .001:                                                # a breeze needs time: a loop of 96 pictures, it shows when the timeline plays
-        w = C.Work(sets, [(M, w1, d, C.breeze(q.wind, i/96)) for i in range(96)], 60, True); w.stay_ = False; return w
-    P = [('mix', M0, w0, M, w1, d, k) for k in np.r_[np.zeros(6), np.arange(1, 25)/24, np.ones(26)]] if np.abs(M-M0).max() > .02 else [(M, w1, d, (0, 0, 0))]*26; w = C.Work([(a, Mix(b), c) for a, b, c in sets], [p if p[0] is not None and not isinstance(p[0], str) else (p, None, None, (0, 0, 0)) for p in P], 0, False); w.stay_ = True; return w
+        return [(M, w1, d, C.breeze(q.wind, i/96)) for i in range(96)], 60, True
+    return [('mix', M0, w0, M, w1, d, k) for k in np.r_[np.zeros(6), np.arange(1, 25)/24, np.ones(26)]] if np.abs(M-M0).max() > .02 else [(M, w1, d, (0, 0, 0))]*26, 0, False
+
+
+def plan(s, B, X, V, C, act):
+    """The work for the clothes that are worn."""
+    R = B.rig(); w = way(s, B, X, V, C, act)
+    if w is None:
+        return None
+    P, warm, loop = w; M = P[0][0] if loop else C.matrices(R); sets = C.ground(s, choice(s.hs_clothes), R, X.fitted(s, soft_choice(s)), M)
+    if loop:
+        j = C.Work(sets, P, warm, True)
+    else:
+        j = C.Work([(a, Mix(b), c) for a, b, c in sets], [p if not isinstance(p[0], str) else (p, None, None, (0, 0, 0)) for p in P], 0, False)
+    j.stay_ = not loop; return j
 
 
 class Mix:
